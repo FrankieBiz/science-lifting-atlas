@@ -1,0 +1,527 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Methodology & Evidence Standards';
+const description =
+  'The scientific taxonomy, certainty rating scale, retraction monitoring protocol, and AI operating model powering the Science-Based Lifting Atlas.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  baseUrl="../"
+  activePath="/methodology"
+>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="plate-eyebrow">
+        <span class="plate-number">Scientific Governance</span>
+        <span class="plate-divider" aria-hidden="true">·</span>
+        <span>Evidence Verification Protocol</span>
+      </div>
+      <h1 class="page-title">{title}</h1>
+      <p class="page-desc">
+        How claims are formulated, audited for citation entailment, rated for
+        certainty, and continuously monitored against retractions.
+      </p>
+    </header>
+
+    <!-- SECTION 1: CLAIM TAXONOMY -->
+    <section class="method-section" id="taxonomy">
+      <div class="section-header">
+        <div class="section-eyebrow">Taxonomy</div>
+        <h2 class="section-title">Evidence Claim Taxonomy</h2>
+        <p class="section-desc">
+          Every statement in the atlas is typed into one of five functional
+          categories, preventing misleading extrapolation across domains.
+        </p>
+      </div>
+
+      <div class="taxonomy-grid">
+        <div class="tax-card">
+          <span class="tax-badge">Anatomy</span>
+          <h3>1. Anatomy & Morphology</h3>
+          <p>
+            Objective structural facts: origins, insertions, fiber pennation
+            angles, innervation pathways, and ontologies (MeSH, UBERON, FMA).
+          </p>
+          <div class="tax-rule">
+            <strong>Standard:</strong> Verified across at least two independent authoritative
+            anatomical reference texts or cadaveric dissections.
+          </div>
+        </div>
+
+        <div class="tax-card">
+          <span class="tax-badge">Biomechanics</span>
+          <h3>2. Exercise Mechanics</h3>
+          <p>
+            Kinematics and kinetics: joint excursion angles, external moment
+            arms, lines of pull, and resistance profiles throughout a range of
+            motion.
+          </p>
+          <div class="tax-rule">
+            <strong>Standard:</strong> Measured via 3D motion capture, electrogoniometry,
+            or classical Newtonian rigid-body physics.
+          </div>
+        </div>
+
+        <div class="tax-card">
+          <span class="tax-badge">EMG Response</span>
+          <h3>3. Acute Neuromuscular Response</h3>
+          <p>
+            Surface and intramuscular electromyography (sEMG/iEMG) measuring
+            muscle excitation across varying angles, grip widths, or loads.
+          </p>
+          <div class="tax-rule">
+            <strong>Critical Boundary:</strong> EMG measures electrical activation,
+            not mechanical force and not muscle hypertrophy. The atlas prohibits claiming
+            higher EMG automatically produces greater long-term growth.
+          </div>
+        </div>
+
+        <div class="tax-card">
+          <span class="tax-badge">Hypertrophy</span>
+          <h3>4. Longitudinal Adaptation</h3>
+          <p>
+            Direct measurements of muscle cross-sectional area
+            (ultrasound/MRI/CT) and 1RM dynamic strength transfer across chronic
+            training interventions.
+          </p>
+          <div class="tax-rule">
+            <strong>Standard:</strong> Randomized controlled trials (RCTs) lasting
+            &ge; 6–12 weeks in human populations.
+          </div>
+        </div>
+
+        <div class="tax-card">
+          <span class="tax-badge">Clinical Safety</span>
+          <h3>5. Safety & Harms Context</h3>
+          <p>
+            Documented injury mechanisms, tendon rupture circumstances, and
+            pathomechanical strain zones under extreme loads.
+          </p>
+          <div class="tax-rule">
+            <strong>Standard:</strong> Clinical case series, biomechanical tissue
+            tolerance limits, and surgical repair meta-analyses.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CERTAINTY SCALE -->
+    <section class="method-section" id="certainty">
+      <div class="section-header">
+        <div class="section-eyebrow">Certainty Framework</div>
+        <h2 class="section-title">The Scientific Certainty Scale</h2>
+        <p class="section-desc">
+          Language calibration is strictly audited: probabilistic assertions are
+          never framed as settled facts, and preliminary findings carry explicit
+          caveats.
+        </p>
+      </div>
+
+      <div class="certainty-table-wrapper">
+        <table class="certainty-table">
+          <thead>
+            <tr>
+              <th scope="col">Certainty Grade</th>
+              <th scope="col">Evidence Threshold</th>
+              <th scope="col">Permitted Language</th>
+              <th scope="col">Prohibited Overclaims</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="badge-est">Established Descriptive Fact</span>
+              </td>
+              <td>
+                Consensus across authoritative anatomical textbooks and
+                cadaveric series.
+              </td>
+              <td>"is", "originates from", "inserts into", "innervated by"</td>
+              <td>Speculative variations stated as universal anatomy</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="badge-high">High Certainty</span>
+              </td>
+              <td>
+                Multiple robust RCTs or high-quality systematic reviews with low
+                risk of bias.
+              </td>
+              <td
+                >"demonstrates", "produces significant increases", "reliably"</td
+              >
+              <td
+                >Claiming absolute universal hypertrophy across all individuals</td
+              >
+            </tr>
+            <tr>
+              <td>
+                <span class="badge-mod">Moderate Certainty</span>
+              </td>
+              <td>
+                Controlled acute EMG trials, single RCTs, or consistent
+                biomechanical models.
+              </td>
+              <td
+                >"indicates", "shifts activation toward", "suggests",
+                "associated with"</td
+              >
+              <td>"proves superior growth", "maximizes", "the best exercise"</td
+              >
+            </tr>
+            <tr>
+              <td>
+                <span class="badge-low">Low / Preliminary</span>
+              </td>
+              <td>
+                Indirect evidence, small sample sizes (&lt;10), or conflicting
+                contradictory outcomes.
+              </td>
+              <td
+                >"preliminary evidence suggests", "may", "conflicting data
+                exists"</td
+              >
+              <td>Any definitive practical command or training rule</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RETRACTIONS & CONTINUOUS MONITORING -->
+    <section class="method-section" id="retractions">
+      <div class="section-header">
+        <div class="section-eyebrow">Quality Controls</div>
+        <h2 class="section-title">Retraction & Freshness Monitoring</h2>
+      </div>
+
+      <div class="monitoring-grid">
+        <div class="mon-card">
+          <h3>Monthly Automated Audits</h3>
+          <p>
+            Every DOI and PubMed identifier in the atlas is checked against the
+            Crossref REST API and the Retraction Watch database on a recurring
+            schedule.
+          </p>
+        </div>
+        <div class="mon-card">
+          <h3>Emergency Incident Protocol</h3>
+          <p>
+            If a cited study is retracted, flagged with an expression of
+            concern, or materially corrected, a blocking repository incident is
+            opened immediately to unpublish or annotate the dependent claims
+            within 24 hours.
+          </p>
+        </div>
+        <div class="mon-card">
+          <h3>Deterministic Checksums</h3>
+          <p>
+            Published claim records and review reports are cryptographically
+            signed with SHA-256 digests. Any post-review modification to a
+            statement breaks the build until re-reviewed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: AI OPERATING MODEL -->
+    <section class="method-section" id="ai-model">
+      <div class="section-header">
+        <div class="section-eyebrow">Operating Model</div>
+        <h2 class="section-title">Multi-Agent Review Separation</h2>
+        <p class="section-desc">
+          To prevent hallucination and self-review bias, distinct AI agents
+          operate under strict cryptographic and role boundaries.
+        </p>
+      </div>
+
+      <div class="roles-grid">
+        <div class="role-card">
+          <span class="role-badge">Authoring Role</span>
+          <h3>Claude Research</h3>
+          <p>
+            Formulates PICO/PECO research questions, performs targeted database
+            searches, extracts empirical facts, and drafts structured atomic
+            claims. Writes only to <code>research/</code> and <code
+              >content-drafts/</code
+            >.
+          </p>
+        </div>
+
+        <div class="role-card">
+          <span class="role-badge">Auditing Role</span>
+          <h3>Claude Review</h3>
+          <p>
+            An independent adversarial auditor running in a separate
+            environment. Independently verifies citation entailment, checks for
+            contradictory studies, and enforces certainty rules. Never edits the
+            artifact under review.
+          </p>
+        </div>
+
+        <div class="role-card">
+          <span class="role-badge">Integration Role</span>
+          <h3>Codex Lead</h3>
+          <p>
+            Architecture, schemas, compiler, visual engineering, and production
+            builds. Codex is the sole authority permitted to promote reviewed
+            content into published releases.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 50rem;
+  }
+
+  .plate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+  }
+
+  .plate-number {
+    font-weight: 600;
+    color: #2dd4bf;
+  }
+
+  .plate-divider {
+    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .page-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .method-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .section-header {
+    max-width: 48rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+    font-family: ui-monospace, monospace;
+    margin-bottom: 0.35rem;
+  }
+
+  .section-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .section-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    line-height: 1.5;
+  }
+
+  .taxonomy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tax-card {
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .tax-badge {
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.18);
+    color: #38bdf8;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .tax-card h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .tax-card p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .tax-rule {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    font-size: 0.75rem;
+    color: #9cb1c2;
+    line-height: 1.4;
+  }
+
+  .tax-rule strong {
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .certainty-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    background: var(--color-bg-surface, #0f1822);
+  }
+
+  .certainty-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.8125rem;
+  }
+
+  .certainty-table th,
+  .certainty-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 12%));
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .certainty-table thead th {
+    background: var(--color-bg-base, #080e13);
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .badge-est {
+    color: #2dd4bf;
+    font-family: ui-monospace, monospace;
+    font-weight: 500;
+  }
+
+  .badge-high {
+    color: #38bdf8;
+    font-family: ui-monospace, monospace;
+    font-weight: 500;
+  }
+
+  .badge-mod {
+    color: #f59e0b;
+    font-family: ui-monospace, monospace;
+    font-weight: 500;
+  }
+
+  .badge-low {
+    color: #a78bfa;
+    font-family: ui-monospace, monospace;
+    font-weight: 500;
+  }
+
+  .monitoring-grid,
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .mon-card,
+  .role-card {
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .role-badge {
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(142, 160, 173, 0.15);
+    color: var(--color-text-secondary, #8ea0ad);
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .mon-card h3,
+  .role-card h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .mon-card p,
+  .role-card p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  @media (max-width: 60rem) {
+    .taxonomy-grid,
+    .monitoring-grid,
+    .roles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,320 @@
+---
+interface Props {
+  baseUrl?: string;
+  activePath?: string;
+}
+
+const { baseUrl = './', activePath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'Anatomy', href: `${baseUrl}anatomy/`, key: 'anatomy' },
+  {
+    label: 'Pectoralis Major',
+    href: `${baseUrl}muscles/pectoralis-major/`,
+    key: 'muscle',
+  },
+  { label: 'Exercises', href: `${baseUrl}exercises/`, key: 'exercises' },
+  { label: 'Compare', href: `${baseUrl}compare/`, key: 'compare' },
+  { label: 'Sources', href: `${baseUrl}sources/`, key: 'sources' },
+  { label: 'Methodology', href: `${baseUrl}methodology/`, key: 'methodology' },
+];
+---
+
+<header class="masthead" aria-label="Site header">
+  <div class="masthead__inner">
+    <a
+      class="wordmark"
+      href={baseUrl}
+      aria-label="Science-Based Lifting Atlas, home"
+    >
+      <span class="wordmark__mark" aria-hidden="true">S</span>
+      <span class="wordmark__text">Science-Based Lifting Atlas</span>
+    </a>
+
+    <nav class="masthead__nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                class:list={[
+                  'nav-link',
+                  { 'nav-link--active': activePath.includes(item.key) },
+                ]}
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="masthead__actions">
+      <button
+        class="search-trigger-btn"
+        type="button"
+        data-open-search
+        aria-label="Open search dialog (shortcut: Cmd+K)"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="search-trigger-btn__label">Search</span>
+        <kbd class="search-trigger-btn__kbd">⌘K</kbd>
+      </button>
+
+      <button
+        id="mobile-nav-toggle"
+        class="mobile-nav-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span class="mobile-nav-btn__bar"></span>
+        <span class="mobile-nav-btn__bar"></span>
+        <span class="mobile-nav-btn__bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+    <ul class="mobile-drawer__list">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              class:list={[
+                'mobile-drawer__link',
+                {
+                  'mobile-drawer__link--active': activePath.includes(item.key),
+                },
+              ]}
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggleBtn = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggleBtn || !drawer) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      drawer.hidden = isExpanded;
+    });
+  })();
+</script>
+
+<style>
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(8, 14, 19, 0.88);
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    padding: 0.75rem clamp(1.25rem, 4vw, 4rem);
+    font-family: inherit;
+    font-size: 0.8125rem;
+  }
+
+  .masthead__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 90rem;
+    margin: 0 auto;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    gap: 0.75rem;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-text-primary, #e8e3d7);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+
+  .wordmark__mark {
+    display: grid;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(212 106 95 / 64%);
+    border-radius: 50%;
+    color: #e8e3d7;
+    font-family: 'Iowan Old Style', Georgia, serif;
+    font-size: 0.875rem;
+    background: radial-gradient(circle, rgb(212 106 95 / 20%), transparent 70%);
+  }
+
+  .masthead__nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm, 4px);
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background var(--motion-fast, 120ms ease-out);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .nav-link--active {
+    color: var(--color-text-primary, #e8e3d7);
+    background: rgba(142, 160, 173, 0.12);
+    font-weight: 500;
+  }
+
+  .masthead__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .search-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 22%));
+    background: var(--color-bg-surface, #0f1822);
+    color: var(--color-text-secondary, #8ea0ad);
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all var(--motion-fast, 120ms ease-out);
+  }
+
+  .search-trigger-btn:hover {
+    border-color: var(--color-border-strong, rgb(142 160 173 / 45%));
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .search-trigger-btn__kbd {
+    display: inline-block;
+    padding: 0.1rem 0.3rem;
+    background: var(--color-bg-base, #080e13);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 25%));
+    border-radius: 3px;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .mobile-nav-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mobile-nav-btn__bar {
+    width: 100%;
+    height: 2px;
+    background: var(--color-text-secondary, #8ea0ad);
+    border-radius: 1px;
+  }
+
+  .mobile-drawer {
+    padding: 1rem 0 0.5rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    margin-top: 0.75rem;
+  }
+
+  .mobile-drawer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-drawer__link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+    font-size: 0.875rem;
+  }
+
+  .mobile-drawer__link--active,
+  .mobile-drawer__link:hover {
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  @media (max-width: 58rem) {
+    .masthead__nav {
+      display: none;
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+    }
+
+    .search-trigger-btn__label {
+      display: none;
+    }
+  }
+
+  @media (max-width: 32rem) {
+    .wordmark__text {
+      font-size: 0.875rem;
+    }
+  }
+</style>

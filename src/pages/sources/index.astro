@@ -1,0 +1,431 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Peer-Reviewed Sources';
+const description =
+  'Complete bibliography of 68 authoritative peer-reviewed studies, clinical meta-analyses, and cadaveric anatomical investigations.';
+
+const sourcesEntries = await getCollection('sources');
+const sources = sourcesEntries
+  .map((e) => e.data)
+  .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+
+// Study type counts
+const typeCounts = sources.reduce(
+  (acc, s) => {
+    acc[s.type] = (acc[s.type] || 0) + 1;
+    return acc;
+  },
+  {} as Record<string, number>,
+);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  baseUrl="../"
+  activePath="/sources"
+>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="plate-eyebrow">
+        <span class="plate-number">Evidence Repository</span>
+        <span class="plate-divider" aria-hidden="true">·</span>
+        <span>Crossref & PubMed Monitored</span>
+      </div>
+      <h1 class="page-title">Peer-Reviewed Bibliography</h1>
+      <p class="page-desc">
+        All {sources.length} studies supporting the Science-Based Lifting Atlas. Every
+        source is monitored for corrections, errata, and retractions via Crossref
+        and Retraction Watch feeds.
+      </p>
+    </header>
+
+    <!-- CLIENT FILTER BAR -->
+    <div class="sources-filter-bar">
+      <div class="search-box">
+        <input
+          id="source-search-input"
+          class="source-search-input"
+          type="search"
+          placeholder="Filter sources by author, keyword, or journal..."
+          aria-label="Filter sources"
+        />
+      </div>
+
+      <div
+        class="type-filter-pills"
+        role="group"
+        aria-label="Filter by study type"
+      >
+        <button
+          class="type-pill type-pill--active"
+          data-type-filter="all"
+          type="button"
+        >
+          All ({sources.length})
+        </button>
+        {
+          Object.entries(typeCounts).map(([type, count]) => (
+            <button class="type-pill" data-type-filter={type} type="button">
+              {type} ({count})
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- SOURCES LIST -->
+    <div class="sources-list" id="sources-container">
+      {
+        sources.map((src) => {
+          const authorStr = src.authors
+            ? src.authors.join(', ')
+            : 'Unknown Authors';
+          const pubUrl = src.urls?.doi ?? src.urls?.pubmed ?? src.urls?.primary;
+          const biasClass = `bias--${src.quality?.riskOfBias ?? 'moderate'}`;
+
+          return (
+            <article
+              class="source-card"
+              data-source-id={src.id}
+              data-source-type={src.type}
+              data-search-text={`${src.title} ${authorStr} ${src.year} ${src.id}`.toLowerCase()}
+            >
+              <div class="source-card__meta">
+                <span class="source-type-badge">{src.type}</span>
+                <span class:list={['bias-badge', biasClass]}>
+                  Risk of Bias: {src.quality?.riskOfBias ?? 'evaluated'}
+                </span>
+                <span class="source-year">{src.year}</span>
+                <span class="source-id">{src.id}</span>
+              </div>
+
+              <h2 class="source-card__title">
+                <a href={`../sources/${src.id}/`}>{src.title}</a>
+              </h2>
+
+              <p class="source-card__authors">
+                {authorStr} ({src.year})
+              </p>
+
+              {src.projectSummary && (
+                <p class="source-card__summary">{src.projectSummary}</p>
+              )}
+
+              <div class="source-card__footer">
+                <a class="source-card__link" href={`../sources/${src.id}/`}>
+                  View Study Record & Linked Claims →
+                </a>
+                {pubUrl && (
+                  <a
+                    class="external-btn"
+                    href={pubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open at Publisher / PubMed ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    /** @type {HTMLInputElement | null} */
+    const input = /** @type {any} */ (
+      document.getElementById('source-search-input')
+    );
+    const container = document.getElementById('sources-container');
+    const filterButtons = document.querySelectorAll('[data-type-filter]');
+
+    if (input && container) {
+      let activeType = 'all';
+
+      function filterSources() {
+        if (!input || !container) return;
+        const q = input.value.trim().toLowerCase();
+        /** @type {NodeListOf<HTMLElement>} */
+        const cards = container.querySelectorAll('.source-card');
+
+        cards.forEach((card) => {
+          const type = card.getAttribute('data-source-type');
+          const text = card.getAttribute('data-search-text') || '';
+          const matchesQuery = !q || text.includes(q);
+          const matchesType = activeType === 'all' || type === activeType;
+
+          if (matchesQuery && matchesType) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      input.addEventListener('input', filterSources);
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('type-pill--active'));
+          btn.classList.add('type-pill--active');
+          activeType = btn.getAttribute('data-type-filter') || 'all';
+          filterSources();
+        });
+      });
+    }
+  })();
+</script>
+
+<style>
+  .page-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .plate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+  }
+
+  .plate-number {
+    font-weight: 600;
+    color: #2dd4bf;
+  }
+
+  .plate-divider {
+    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .page-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .sources-filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+  }
+
+  .source-search-input {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 25%));
+    background: var(--color-bg-base, #080e13);
+    color: var(--color-text-primary, #e8e3d7);
+    font-size: 0.9375rem;
+  }
+
+  .source-search-input:focus {
+    border-color: #38bdf8;
+    outline: none;
+  }
+
+  .type-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .type-pill {
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm, 4px);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    background: var(--color-bg-base, #080e13);
+    color: var(--color-text-secondary, #8ea0ad);
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: ui-monospace, monospace;
+    transition: all var(--motion-fast, 120ms ease-out);
+  }
+
+  .type-pill:hover {
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .type-pill--active {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border-color: #38bdf8;
+  }
+
+  .sources-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .source-card {
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    background: var(--color-bg-surface, #0f1822);
+    border-radius: var(--radius-md, 8px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    transition: all var(--motion-fast, 120ms ease-out);
+  }
+
+  .source-card:hover {
+    border-color: var(--color-border-strong, rgb(142 160 173 / 35%));
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .source-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-size: 0.6875rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .source-type-badge {
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    background: rgba(245, 158, 11, 0.18);
+    color: #f59e0b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .bias-badge {
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    background: rgba(142, 160, 173, 0.15);
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .bias--low {
+    background: rgba(45, 212, 191, 0.18);
+    color: #2dd4bf;
+  }
+
+  .bias--moderate {
+    background: rgba(245, 158, 11, 0.18);
+    color: #f59e0b;
+  }
+
+  .bias--high {
+    background: rgba(239, 68, 68, 0.18);
+    color: #ef4444;
+  }
+
+  .source-year {
+    color: var(--color-text-primary, #e8e3d7);
+    font-weight: 600;
+  }
+
+  .source-id {
+    color: var(--color-text-tertiary, #5c7080);
+    margin-left: auto;
+  }
+
+  .source-card__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .source-card__title a {
+    color: var(--color-text-primary, #e8e3d7);
+    text-decoration: none;
+  }
+
+  .source-card__title a:hover {
+    color: #38bdf8;
+    text-decoration: underline;
+  }
+
+  .source-card__authors {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .source-card__summary {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #9cb1c2;
+  }
+
+  .source-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    flex-wrap: wrap;
+  }
+
+  .source-card__link {
+    font-size: 0.8125rem;
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .source-card__link:hover {
+    text-decoration: underline;
+  }
+
+  .external-btn {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    transition: all var(--motion-fast, 120ms ease-out);
+  }
+
+  .external-btn:hover {
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-base, #080e13);
+  }
+</style>

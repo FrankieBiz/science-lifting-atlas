@@ -1,0 +1,228 @@
+---
+interface Props {
+  baseUrl?: string;
+}
+
+const { baseUrl = './' } = Astro.props;
+---
+
+<footer class="atlas-footer" aria-label="Site footer">
+  <div class="atlas-footer__inner">
+    <div class="atlas-footer__brand">
+      <div class="atlas-footer__wordmark">
+        <span class="atlas-footer__mark" aria-hidden="true">S</span>
+        <span class="atlas-footer__title">Science-Based Lifting Atlas</span>
+      </div>
+      <p class="atlas-footer__desc">
+        A clinical-grade, evidence-first reference atlas for resistance training
+        anatomy, biomechanics, and muscle hypertrophy.
+      </p>
+    </div>
+
+    <div class="atlas-footer__links">
+      <div class="atlas-footer__col">
+        <span class="atlas-footer__heading">Atlas Reference</span>
+        <ul>
+          <li><a href={`${baseUrl}anatomy/`}>Anatomy Explorer</a></li>
+          <li>
+            <a href={`${baseUrl}muscles/pectoralis-major/`}>Pectoralis Major</a>
+          </li>
+          <li>
+            <a href={`${baseUrl}exercises/barbell-flat-bench-press/`}
+              >Bench Press</a
+            >
+          </li>
+          <li>
+            <a
+              href={`${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`}
+              >Cable Fly</a
+            >
+          </li>
+          <li><a href={`${baseUrl}compare/`}>Exercise Comparison</a></li>
+        </ul>
+      </div>
+
+      <div class="atlas-footer__col">
+        <span class="atlas-footer__heading">Evidence & Standards</span>
+        <ul>
+          <li><a href={`${baseUrl}sources/`}>Peer-Reviewed Bibliography</a></li>
+          <li><a href={`${baseUrl}methodology/`}>Evidence Taxonomy</a></li>
+          <li>
+            <a href={`${baseUrl}methodology/#certainty`}>Certainty Scale</a>
+          </li>
+          <li>
+            <a href={`${baseUrl}methodology/#retractions`}
+              >Retraction Controls</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="atlas-footer__col">
+        <span class="atlas-footer__heading">System Status</span>
+        <div class="status-indicator">
+          <span class="status-indicator__dot"></span>
+          <span>Verified Slice SBLA-012</span>
+        </div>
+        <p class="atlas-footer__meta">
+          WCAG 2.2 AA Conformance<br />
+          No client tracking · 100% Static
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="atlas-footer__bottom">
+    <span>Build 2026 · Peer-reviewed musculoskeletal atlas</span>
+    <span class="atlas-footer__bullet" aria-hidden="true">◆</span>
+    <span>Clinical Cinematic System</span>
+  </div>
+</footer>
+
+<style>
+  .atlas-footer {
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    background: var(--color-bg-base, #080e13);
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 4rem) 2rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .atlas-footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 2fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 90rem;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+  }
+
+  .atlas-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .atlas-footer__wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-text-primary, #e8e3d7);
+    font-weight: 500;
+  }
+
+  .atlas-footer__mark {
+    display: grid;
+    width: 1.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(212 106 95 / 64%);
+    border-radius: 50%;
+    color: #e8e3d7;
+    font-family: 'Iowan Old Style', Georgia, serif;
+    font-size: 0.75rem;
+  }
+
+  .atlas-footer__desc {
+    margin: 0;
+    max-width: 26rem;
+    line-height: 1.5;
+    font-size: 0.8125rem;
+  }
+
+  .atlas-footer__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .atlas-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .atlas-footer__heading {
+    font-family: ui-monospace, monospace;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .atlas-footer__col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .atlas-footer__col a {
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+    transition: color var(--motion-fast, 120ms ease-out);
+  }
+
+  .atlas-footer__col a:hover {
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--color-certainty-established, #2dd4bf);
+    font-family: ui-monospace, monospace;
+  }
+
+  .status-indicator__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-certainty-established, #2dd4bf);
+    box-shadow: 0 0 8px var(--color-certainty-established, #2dd4bf);
+  }
+
+  .atlas-footer__meta {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: var(--color-text-tertiary, #5c7080);
+    line-height: 1.4;
+  }
+
+  .atlas-footer__bottom {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 12%));
+    font-family: ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary, #5c7080);
+  }
+
+  .atlas-footer__bullet {
+    color: var(--color-accent-muscle, #d46a5f);
+  }
+
+  @media (max-width: 48rem) {
+    .atlas-footer__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .atlas-footer__links {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 32rem) {
+    .atlas-footer__links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
