@@ -116,7 +116,7 @@ const typeCounts = sources.reduce(
 
               <div class="source-card__footer">
                 <a class="source-card__link" href={`../sources/${src.id}/`}>
-                  View Study Record & Linked Claims →
+                  View study record →
                 </a>
                 {pubUrl && (
                   <a
@@ -275,7 +275,11 @@ const typeCounts = sources.reduce(
     font-size: 0.75rem;
     cursor: pointer;
     font-family: ui-monospace, monospace;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .type-pill:hover {
@@ -303,7 +307,11 @@ const typeCounts = sources.reduce(
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .source-card:hover {
@@ -421,7 +429,11 @@ const typeCounts = sources.reduce(
     border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
     border-radius: 4px;
     font-family: ui-monospace, monospace;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .external-btn:hover {

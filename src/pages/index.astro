@@ -1,7 +1,29 @@
 ---
+import { getCollection } from 'astro:content';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnatomyViewer from '../components/anatomy/AnatomyViewer.astro';
 import ExerciseComparison from '../components/comparison/ExerciseComparison.astro';
+import { claimsForPage } from '../lib/presentation/claim-pages';
+import { loadClaimPages } from '../lib/presentation/load-claim-pages';
+import { localOwnerReview } from '../lib/presentation/routes';
+
+// Entity pages, the anatomy plate, and the comparison tool rest on reviewed
+// but unpublished claims, so they appear only in the local owner-review build.
+const review = localOwnerReview();
+
+const [claims, sources] = await Promise.all([
+  getCollection('claims'),
+  getCollection('sources'),
+]);
+const claimCount = claims.length;
+const muscleClaimCount = review
+  ? claimsForPage(await loadClaimPages(), 'muscles/pectoralis-major/').length
+  : 0;
+const sourceCount = sources.length;
+const publishedCount = claims.filter(
+  (entry) => entry.data.publicationState === 'published',
+).length;
 
 const title = 'Science-Based Lifting Atlas';
 const description = 'Evidence-first resistance training anatomy';
@@ -20,202 +42,232 @@ const description = 'Evidence-first resistance training anatomy';
       <h1 id="page-title" class="hero-title">{title}</h1>
       <p class="thesis">{description}</p>
       <p class="hero-subtext">
-        Every anatomical assertion, moment arm curve, and hypertrophy
-        recommendation in this atlas is directly entailed by peer-reviewed
-        literature and rated for scientific certainty.
+        Every claim must cite its sources with exact locators, pass an
+        independent citation review, and be approved by the owner before it is
+        published here. Until then, the bibliography and the methodology are
+        public; the claims are not.
       </p>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="./anatomy/"> Explore Anatomy Plate → </a>
-        <a class="btn-secondary" href="./compare/"> Compare Exercises </a>
+        {
+          review ? (
+            <>
+              <a class="btn-primary" href="./anatomy/">
+                Explore Anatomy Plate →
+              </a>
+              <a class="btn-secondary" href="./compare/">
+                Compare Exercises
+              </a>
+            </>
+          ) : (
+            <>
+              <a class="btn-primary" href="./sources/">
+                Browse the Sources →
+              </a>
+              <a class="btn-secondary" href="./methodology/">
+                Read the Methodology
+              </a>
+            </>
+          )
+        }
         <button class="btn-tertiary" type="button" data-open-search>
-          Search Atlas (⌘K)
+          Search Atlas <kbd class="hero-kbd">/</kbd>
         </button>
       </div>
 
       <!-- Live Atlas Verification Statistics -->
       <dl class="atlas-metrics" aria-label="Atlas verified statistics">
         <div class="metric-card">
-          <dt>Verified Claims</dt>
-          <dd>23</dd>
-          <span class="metric-note">Audited by AI Review</span>
+          <dt>Reviewed Claims</dt>
+          <dd>{claimCount}</dd>
+          <span class="metric-note">Awaiting owner publication approval</span>
         </div>
         <div class="metric-card">
-          <dt>Peer-Reviewed Sources</dt>
-          <dd>68</dd>
-          <span class="metric-note">Crossref & PubMed Tracked</span>
+          <dt>Sources</dt>
+          <dd>{sourceCount}</dd>
+          <span class="metric-note">Identifier and retraction tracked</span>
         </div>
         <div class="metric-card">
-          <dt>Unsourced Assertions</dt>
-          <dd>0</dd>
-          <span class="metric-note">Strict AST Gate</span>
-        </div>
-        <div class="metric-card">
-          <dt>Architecture</dt>
-          <dd>100%</dd>
-          <span class="metric-note">Deterministic Static</span>
+          <dt>Published Claims</dt>
+          <dd>{publishedCount}</dd>
+          <span class="metric-note">Owner-approved batches only</span>
         </div>
       </dl>
     </div>
   </section>
 
-  <!-- INTERACTIVE ANATOMY PLATE SECTION -->
-  <section class="section-container" aria-labelledby="anatomy-heading">
-    <div class="section-header">
-      <div class="section-eyebrow">Interactive Plate</div>
-      <h2 id="anatomy-heading" class="section-title">
-        Pectoralis Major & Chest Wall Anatomy
-      </h2>
-      <p class="section-desc">
-        Select anatomical subdivisions, skeletal landmarks, or innervation
-        branches to inspect fiber orientations, lines of pull, and active
-        biomechanical claims.
-      </p>
-    </div>
+  {
+    review && (
+      <>
+        <section class="section-container" aria-labelledby="anatomy-heading">
+          <div class="section-header">
+            <div class="section-eyebrow">Interactive Plate</div>
+            <h2 id="anatomy-heading" class="section-title">
+              Pectoralis Major & Chest Wall Anatomy
+            </h2>
+            <p class="section-desc">
+              Select anatomical subdivisions, skeletal landmarks, or innervation
+              branches to inspect fiber orientations, lines of pull, and active
+              biomechanical claims.
+            </p>
+          </div>
 
-    <AnatomyViewer
-      baseUrl="./"
-      initialSelectedId="pectoralis-major-sternocostal"
-    />
-  </section>
+          <AnatomyViewer
+            baseUrl="./"
+            initialSelectedId="pectoralis-major-sternocostal"
+          />
+        </section>
 
-  <!-- HEAD-TO-HEAD COMPARISON ENGINE TEASER -->
-  <section class="section-container" aria-labelledby="compare-heading">
-    <div class="section-header">
-      <div class="section-eyebrow">Biomechanical Analysis</div>
-      <h2 id="compare-heading" class="section-title">
-        Exercise Comparison: Bench Press vs. Cable Fly
-      </h2>
-      <p class="section-desc">
-        Explore how differing resistance profiles, moment arms, and elbow joint
-        excursions alter pectoral recruitment and injury risk profiles.
-      </p>
-    </div>
+        <section class="section-container" aria-labelledby="compare-heading">
+          <div class="section-header">
+            <div class="section-eyebrow">Biomechanical Analysis</div>
+            <h2 id="compare-heading" class="section-title">
+              Exercise Comparison: Bench Press vs. Cable Fly
+            </h2>
+            <p class="section-desc">
+              Explore how differing resistance profiles, moment arms, and elbow
+              joint excursions alter pectoral recruitment and injury risk
+              profiles.
+            </p>
+          </div>
 
-    <ExerciseComparison baseUrl="./" />
-  </section>
+          <ExerciseComparison baseUrl="./" />
+        </section>
 
-  <!-- FEATURED ENTITIES GRID -->
-  <section class="section-container" aria-labelledby="featured-heading">
-    <div class="section-header">
-      <div class="section-eyebrow">Atlas Catalog</div>
-      <h2 id="featured-heading" class="section-title">
-        Featured Vertical Slice Entities
-      </h2>
-      <p class="section-desc">
-        Deep dives into the anatomical structure, execution biomechanics, and
-        cited literature.
-      </p>
-    </div>
+        <section class="section-container" aria-labelledby="featured-heading">
+          <div class="section-header">
+            <div class="section-eyebrow">Atlas Catalog</div>
+            <h2 id="featured-heading" class="section-title">
+              Featured Vertical Slice Entities
+            </h2>
+            <p class="section-desc">
+              Deep dives into the anatomical structure, execution biomechanics,
+              and cited literature.
+            </p>
+          </div>
 
-    <div class="entities-grid">
-      <!-- Muscle Card -->
-      <article class="entity-card entity-card--muscle">
-        <div class="entity-card__header">
-          <span class="entity-pill entity-pill--muscle">Target Muscle</span>
-          <span class="entity-id">UBERON:0002381</span>
-        </div>
-        <h3 class="entity-card__title">
-          <a href="./muscles/pectoralis-major/">Pectoralis Major</a>
-        </h3>
-        <p class="entity-card__latin">Musculus pectoralis major</p>
-        <p class="entity-card__desc">
-          Triangular fan-shaped muscle of the anterior thoracic wall consisting
-          of three distinct functional portions: clavicular, sternocostal, and
-          abdominal.
-        </p>
-        <ul class="entity-features">
-          <li>
-            <strong>Attachments:</strong> Clavicle, sternum, costal cartilages 1–6
-            → Humerus
-          </li>
-          <li>
-            <strong>Innervation:</strong> Medial & Lateral pectoral nerves (C5–T1)
-          </li>
-          <li>
-            <strong>Claims:</strong> 13 audited claims linked to 35+ citations
-          </li>
-        </ul>
-        <a class="entity-card__link" href="./muscles/pectoralis-major/">
-          Open Muscle Atlas →
-        </a>
-      </article>
+          <div class="entities-grid">
+            <article class="entity-card entity-card--muscle">
+              <div class="entity-card__header">
+                <span class="entity-pill entity-pill--muscle">
+                  Target Muscle
+                </span>
+                <span class="entity-id">UBERON:0002381</span>
+              </div>
+              <h3 class="entity-card__title">
+                <a href="./muscles/pectoralis-major/">Pectoralis Major</a>
+              </h3>
+              <p class="entity-card__latin">Musculus pectoralis major</p>
+              <p class="entity-card__desc">
+                Triangular fan-shaped muscle of the anterior thoracic wall
+                consisting of three distinct functional portions: clavicular,
+                sternocostal, and abdominal.
+              </p>
+              <ul class="entity-features">
+                <li>
+                  <strong>Attachments:</strong> Clavicle, sternum, costal
+                  cartilages 1–6 → Humerus
+                </li>
+                <li>
+                  <strong>Innervation:</strong> Medial & Lateral pectoral nerves
+                  (C5–T1)
+                </li>
+                <li>
+                  <strong>Claims:</strong> {muscleClaimCount} reviewed claims
+                </li>
+              </ul>
+              <a class="entity-card__link" href="./muscles/pectoralis-major/">
+                Open Muscle Atlas →
+              </a>
+            </article>
 
-      <!-- Exercise 1 Card -->
-      <article class="entity-card entity-card--exercise">
-        <div class="entity-card__header">
-          <span class="entity-pill entity-pill--exercise">Compound Press</span>
-          <span class="entity-id">barbell-flat-bench-press</span>
-        </div>
-        <h3 class="entity-card__title">
-          <a href="./exercises/barbell-flat-bench-press/"
-            >Barbell Flat Bench Press</a
-          >
-        </h3>
-        <p class="entity-card__latin">Supine horizontal free-weight press</p>
-        <p class="entity-card__desc">
-          Horizontal push utilizing shoulder horizontal adduction and elbow
-          extension. Characterized by descending shoulder moment arm to lockout
-          and heavy pectoral recruitment.
-        </p>
-        <ul class="entity-features">
-          <li>
-            <strong>Primary Driver:</strong> Sternal head of pectoralis major
-          </li>
-          <li>
-            <strong>Synergists:</strong> Anterior deltoid, triceps brachii
-          </li>
-          <li>
-            <strong>Safety:</strong> Acute rupture risk during deep eccentric stretch
-          </li>
-        </ul>
-        <a
-          class="entity-card__link"
-          href="./exercises/barbell-flat-bench-press/"
-        >
-          Open Exercise Guide →
-        </a>
-      </article>
+            <article class="entity-card entity-card--exercise">
+              <div class="entity-card__header">
+                <span class="entity-pill entity-pill--exercise">
+                  Compound Press
+                </span>
+                <span class="entity-id">barbell-flat-bench-press</span>
+              </div>
+              <h3 class="entity-card__title">
+                <a href="./exercises/barbell-flat-bench-press/">
+                  Barbell Flat Bench Press
+                </a>
+              </h3>
+              <p class="entity-card__latin">
+                Supine horizontal free-weight press
+              </p>
+              <p class="entity-card__desc">
+                Horizontal push utilizing shoulder horizontal adduction and
+                elbow extension. Characterized by descending shoulder moment arm
+                to lockout and heavy pectoral recruitment.
+              </p>
+              <ul class="entity-features">
+                <li>
+                  <strong>Primary Driver:</strong> Sternal head of pectoralis
+                  major
+                </li>
+                <li>
+                  <strong>Synergists:</strong> Anterior deltoid, triceps brachii
+                </li>
+                <li>
+                  <strong>Safety:</strong> Acute rupture risk during deep
+                  eccentric stretch
+                </li>
+              </ul>
+              <a
+                class="entity-card__link"
+                href="./exercises/barbell-flat-bench-press/"
+              >
+                Open Exercise Guide →
+              </a>
+            </article>
 
-      <!-- Exercise 2 Card -->
-      <article class="entity-card entity-card--exercise">
-        <div class="entity-card__header">
-          <span class="entity-pill entity-pill--exercise">Isolation Fly</span>
-          <span class="entity-id">cable-fly-standing-bilateral</span>
-        </div>
-        <h3 class="entity-card__title">
-          <a href="./exercises/cable-fly-standing-bilateral-shoulder-height/">
-            Standing Bilateral Cable Fly
-          </a>
-        </h3>
-        <p class="entity-card__latin">
-          Bilateral cable pulleys at shoulder height
-        </p>
-        <p class="entity-card__desc">
-          Single-joint horizontal adduction exercise maintaining continuous
-          tension through the entire arc of motion, sustaining peak moment arm
-          at terminal contraction.
-        </p>
-        <ul class="entity-features">
-          <li>
-            <strong>Primary Driver:</strong> Global pectoralis major horizontal adduction
-          </li>
-          <li>
-            <strong>Kinematics:</strong> Minimal elbow joint excursion (&lt;20°)
-          </li>
-          <li>
-            <strong>Safety:</strong> Low acute tendon rupture risk vs. barbell load
-          </li>
-        </ul>
-        <a
-          class="entity-card__link"
-          href="./exercises/cable-fly-standing-bilateral-shoulder-height/"
-        >
-          Open Exercise Guide →
-        </a>
-      </article>
-    </div>
-  </section>
+            <article class="entity-card entity-card--exercise">
+              <div class="entity-card__header">
+                <span class="entity-pill entity-pill--exercise">
+                  Isolation Fly
+                </span>
+                <span class="entity-id">cable-fly-standing-bilateral</span>
+              </div>
+              <h3 class="entity-card__title">
+                <a href="./exercises/cable-fly-standing-bilateral-shoulder-height/">
+                  Standing Bilateral Cable Fly
+                </a>
+              </h3>
+              <p class="entity-card__latin">
+                Bilateral cable pulleys at shoulder height
+              </p>
+              <p class="entity-card__desc">
+                Single-joint horizontal adduction exercise maintaining
+                continuous tension through the entire arc of motion, sustaining
+                peak moment arm at terminal contraction.
+              </p>
+              <ul class="entity-features">
+                <li>
+                  <strong>Primary Driver:</strong> Global pectoralis major
+                  horizontal adduction
+                </li>
+                <li>
+                  <strong>Kinematics:</strong> Minimal elbow joint excursion
+                  (&lt;20°)
+                </li>
+                <li>
+                  <strong>Safety:</strong> Low acute tendon rupture risk vs.
+                  barbell load
+                </li>
+              </ul>
+              <a
+                class="entity-card__link"
+                href="./exercises/cable-fly-standing-bilateral-shoulder-height/"
+              >
+                Open Exercise Guide →
+              </a>
+            </article>
+          </div>
+        </section>
+      </>
+    )
+  }
 
   <!-- SCIENTIFIC METHODOLOGY & CERTAINTY EXPLAINER -->
   <section class="section-container" aria-labelledby="method-heading">
@@ -226,9 +278,9 @@ const description = 'Evidence-first resistance training anatomy';
           Calibrated Evidence Hierarchy
         </h2>
         <p class="methodology-banner__desc">
-          We reject bro-science, superficial influencer claims, and uncalibrated
-          EMG extrapolation. Every assertion in this atlas follows a multi-tier
-          evidence pipeline:
+          Every claim carries a certainty rating from a multi-tier evidence
+          pipeline, so a single EMG study is never presented like settled
+          anatomy:
         </p>
         <div class="certainty-legend-grid">
           <div class="certainty-legend-item certainty-legend-item--established">
@@ -306,6 +358,7 @@ const description = 'Evidence-first resistance training anatomy';
   }
 
   .hero-title {
+    max-width: 10ch;
     margin: 0;
     font-family: 'Iowan Old Style', Georgia, serif;
     font-size: clamp(2.5rem, 6vw, 5.25rem);
@@ -350,7 +403,11 @@ const description = 'Evidence-first resistance training anatomy';
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .btn-primary:hover {
@@ -369,12 +426,25 @@ const description = 'Evidence-first resistance training anatomy';
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .btn-secondary:hover {
     background: var(--color-bg-elevated, #162230);
     border-color: var(--color-border-strong, rgb(142 160 173 / 45%));
+  }
+
+  .hero-kbd {
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    font-size: 0.75rem;
+    border: 1px solid var(--color-border-strong, rgb(142 160 173 / 35%));
+    border-radius: var(--radius-sm, 4px);
+    padding: 0 0.375rem;
+    margin-left: var(--space-1, 0.25rem);
   }
 
   .btn-tertiary {
@@ -387,7 +457,11 @@ const description = 'Evidence-first resistance training anatomy';
     color: var(--color-text-secondary, #8ea0ad);
     font-size: 0.875rem;
     cursor: pointer;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .btn-tertiary:hover {
@@ -484,13 +558,16 @@ const description = 'Evidence-first resistance training anatomy';
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .entity-card:hover {
     border-color: var(--color-border-strong, rgb(142 160 173 / 35%));
     background: var(--color-bg-elevated, #162230);
-    transform: translateY(-2px);
   }
 
   .entity-card__header {

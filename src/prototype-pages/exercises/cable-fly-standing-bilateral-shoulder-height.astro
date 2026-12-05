@@ -1,4 +1,6 @@
 ---
+import { claimsForPage } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimCard from '../../components/evidence/ClaimCard.astro';
 
@@ -6,15 +8,10 @@ const title = 'Standing Bilateral Cable Fly at Shoulder Height';
 const description =
   'Kinematic analysis, continuous resistance curves, minimal elbow excursion, and hypertrophy evidence for standing cable flyes.';
 
-const claimIds = [
-  'claim-cable-crossover-shoulder-moment-larger-than-bench-press',
-  'claim-cable-crossover-elbow-excursion-smaller-than-bench-press',
-  'claim-machine-fly-increases-pectoralis-thickness',
-  'claim-press-versus-fly-activation-mixed',
-  'claim-fly-machine-pectoralis-rupture',
-  'claim-multi-joint-versus-single-joint-programme-strength',
-  'claim-pectoralis-major-surface-emg-limitation',
-];
+const claimIds = claimsForPage(
+  await loadClaimPages(),
+  'exercises/cable-fly-standing-bilateral-shoulder-height/',
+);
 ---
 
 <BaseLayout
@@ -55,7 +52,7 @@ const claimIds = [
         <span class="meta-pill meta-pill--target">
           Prime Target: Pectoralis Major
         </span>
-        <span class="meta-pill">7 Audited Claims</span>
+        <span class="meta-pill">{claimIds.length} Reviewed Claims</span>
       </div>
 
       <p class="exercise-lead">

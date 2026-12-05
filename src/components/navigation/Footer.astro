@@ -1,9 +1,10 @@
 ---
 interface Props {
   baseUrl?: string;
+  review?: boolean;
 }
 
-const { baseUrl = './' } = Astro.props;
+const { baseUrl = './', review = false } = Astro.props;
 ---
 
 <footer class="atlas-footer" aria-label="Site footer">
@@ -14,33 +15,44 @@ const { baseUrl = './' } = Astro.props;
         <span class="atlas-footer__title">Science-Based Lifting Atlas</span>
       </div>
       <p class="atlas-footer__desc">
-        A clinical-grade, evidence-first reference atlas for resistance training
-        anatomy, biomechanics, and muscle hypertrophy.
+        An evidence-first reference atlas for resistance-training anatomy,
+        exercise mechanics, and claim-level source inspection.
       </p>
     </div>
 
     <div class="atlas-footer__links">
-      <div class="atlas-footer__col">
-        <span class="atlas-footer__heading">Atlas Reference</span>
-        <ul>
-          <li><a href={`${baseUrl}anatomy/`}>Anatomy Explorer</a></li>
-          <li>
-            <a href={`${baseUrl}muscles/pectoralis-major/`}>Pectoralis Major</a>
-          </li>
-          <li>
-            <a href={`${baseUrl}exercises/barbell-flat-bench-press/`}
-              >Bench Press</a
-            >
-          </li>
-          <li>
-            <a
-              href={`${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`}
-              >Cable Fly</a
-            >
-          </li>
-          <li><a href={`${baseUrl}compare/`}>Exercise Comparison</a></li>
-        </ul>
-      </div>
+      {
+        review && (
+          <div class="atlas-footer__col">
+            <span class="atlas-footer__heading">Atlas Reference</span>
+            <ul>
+              <li>
+                <a href={`${baseUrl}anatomy/`}>Anatomy Explorer</a>
+              </li>
+              <li>
+                <a href={`${baseUrl}muscles/pectoralis-major/`}>
+                  Pectoralis Major
+                </a>
+              </li>
+              <li>
+                <a href={`${baseUrl}exercises/barbell-flat-bench-press/`}>
+                  Bench Press
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`}
+                >
+                  Cable Fly
+                </a>
+              </li>
+              <li>
+                <a href={`${baseUrl}compare/`}>Exercise Comparison</a>
+              </li>
+            </ul>
+          </div>
+        )
+      }
 
       <div class="atlas-footer__col">
         <span class="atlas-footer__heading">Evidence & Standards</span>
@@ -62,11 +74,11 @@ const { baseUrl = './' } = Astro.props;
         <span class="atlas-footer__heading">System Status</span>
         <div class="status-indicator">
           <span class="status-indicator__dot"></span>
-          <span>Verified Slice SBLA-012</span>
+          <span>Evidence slice reviewed (SBLA-011)</span>
         </div>
         <p class="atlas-footer__meta">
-          WCAG 2.2 AA Conformance<br />
-          No client tracking · 100% Static
+          Claims await owner publication approval<br />
+          No client tracking · Static site
         </p>
       </div>
     </div>
@@ -81,6 +93,12 @@ const { baseUrl = './' } = Astro.props;
 
 <style>
   .atlas-footer {
+    /* Block, not the foundation's flex row: brand, links, and the bottom
+       strip stack vertically at every width. */
+    display: block;
+    text-transform: none;
+    letter-spacing: normal;
+    font-family: inherit;
     border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
     background: var(--color-bg-base, #080e13);
     padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 4rem) 2rem;

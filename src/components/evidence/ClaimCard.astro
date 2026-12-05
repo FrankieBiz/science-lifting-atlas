@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 
+import { classifyPreviewRecord } from '../../lib/presentation/sbla012';
+import { localOwnerReview } from '../../lib/presentation/routes';
+
 interface Props {
   id: string;
   baseUrl?: string;
@@ -15,6 +18,15 @@ const claim = claims.find((c) => c.data.id === id)?.data;
 if (!claim) {
   throw new Error(`ClaimCard: Unknown claim ID "${id}"`);
 }
+
+// Fail closed, exactly like Claim.astro: only an owner-approved, published
+// claim renders publicly. A reviewed-but-unpublished claim renders only in the
+// explicit local owner-review prototype, and is labelled as unpublished.
+const eligibility = classifyPreviewRecord(claim, localOwnerReview());
+if (eligibility === 'blocked') {
+  throw new Error(`Claim ${id} is not eligible for public rendering.`);
+}
+const unpublished = eligibility === 'prototype';
 
 const sources = await getCollection('sources');
 const sourceMap = new Map(sources.map((s) => [s.data.id, s.data]));
@@ -53,6 +65,7 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
   id={claim.id}
   data-certainty={claim.evidence.certainty}
   data-claim-type={claim.type}
+  data-publication-state={claim.publicationState}
 >
   <header class="claim-card__header">
     <div class="claim-card__meta">
@@ -62,6 +75,11 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
         {certaintyLabel}
       </span>
       <span class="claim-type-tag">{typeLabel}</span>
+      {
+        unpublished && (
+          <span class="claim-unpublished-tag">Unpublished · owner review</span>
+        )
+      }
       {
         hasMixedEvidence && (
           <span
@@ -305,6 +323,17 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     letter-spacing: 0.06em;
   }
 
+  .claim-unpublished-tag {
+    font-size: 0.6875rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-certainty-moderate, #f59e0b);
+    border: 1px dashed currentColor;
+    border-radius: var(--radius-sm, 4px);
+    padding: 0.125rem 0.375rem;
+  }
+
   .claim-warning-tag {
     font-size: 0.625rem;
     padding: 0.15rem 0.4rem;
@@ -352,7 +381,11 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     color: var(--color-text-secondary, #8ea0ad);
     font-size: 0.75rem;
     cursor: pointer;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .claim-toggle-btn:hover {

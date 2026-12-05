@@ -1,4 +1,6 @@
 ---
+import { claimsForPage } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimCard from '../../components/evidence/ClaimCard.astro';
 import AnatomyViewer from '../../components/anatomy/AnatomyViewer.astro';
@@ -7,36 +9,25 @@ const title = 'Pectoralis Major';
 const description =
   'Anatomical architecture, functional subdivisions, innervation, and resistance training evidence for the pectoralis major.';
 
-const claimIds = [
-  'claim-pectoralis-major-portions',
-  'claim-pectoralis-major-attachments',
-  'claim-pectoralis-major-innervation',
-  'claim-pectoralis-major-adduction',
-  'claim-pectoralis-major-enthesis-unilaminar',
-  'claim-pectoralis-major-humeral-footprint',
-  'claim-pectoralis-major-regional-activation-varies-with-position',
-  'claim-pectoralis-major-regional-differentiation',
-  'claim-pectoralis-major-structural-variation',
-  'claim-pectoralis-major-surface-emg-limitation',
-  'claim-pectoralis-major-hypertrophy-with-chest-resistance-training',
-  'claim-bench-press-pectoralis-activation',
-  'claim-bench-press-inclination-shifts-regional-activation',
-];
+const claimIds = claimsForPage(
+  await loadClaimPages(),
+  'muscles/pectoralis-major/',
+);
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  baseUrl="../"
+  baseUrl="../../"
   activePath="/muscles"
 >
   <div class="muscle-page-container">
     <!-- BREADCRUMBS -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumbs">
       <ol class="breadcrumb-list">
-        <li><a href="../">Home</a></li>
+        <li><a href="../../">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="../anatomy/">Anatomy</a></li>
+        <li><a href="../../anatomy/">Anatomy</a></li>
         <li aria-hidden="true">/</li>
         <li aria-current="page">Pectoralis Major</li>
       </ol>
@@ -57,7 +48,9 @@ const claimIds = [
         <span class="onto-pill">MeSH: D010369</span>
         <span class="onto-pill">UBERON: 0002381</span>
         <span class="onto-pill">FMA: 9627</span>
-        <span class="onto-pill onto-pill--status">13 Audited Claims</span>
+        <span class="onto-pill onto-pill--status"
+          >{claimIds.length} Reviewed Claims</span
+        >
       </div>
 
       <p class="muscle-lead">
@@ -82,7 +75,7 @@ const claimIds = [
         </p>
       </div>
       <AnatomyViewer
-        baseUrl="../"
+        baseUrl="../../"
         initialSelectedId="pectoralis-major-sternocostal"
       />
     </section>
@@ -173,7 +166,7 @@ const claimIds = [
       <div class="exercise-links-grid">
         <a
           class="exercise-link-card"
-          href="../exercises/barbell-flat-bench-press/"
+          href="../../exercises/barbell-flat-bench-press/"
         >
           <div class="exercise-link-card__top">
             <span class="ex-type">Free Weight · Multi-Joint</span>
@@ -188,7 +181,7 @@ const claimIds = [
 
         <a
           class="exercise-link-card"
-          href="../exercises/cable-fly-standing-bilateral-shoulder-height/"
+          href="../../exercises/cable-fly-standing-bilateral-shoulder-height/"
         >
           <div class="exercise-link-card__top">
             <span class="ex-type">Cables · Single-Joint</span>
@@ -214,7 +207,7 @@ const claimIds = [
       </div>
 
       <div class="claims-stack">
-        {claimIds.map((cid) => <ClaimCard id={cid} baseUrl="../" />)}
+        {claimIds.map((cid) => <ClaimCard id={cid} baseUrl="../../" />)}
       </div>
     </section>
   </div>
@@ -416,13 +409,16 @@ const claimIds = [
     flex-direction: column;
     gap: 0.5rem;
     text-decoration: none;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .exercise-link-card:hover {
     border-color: #38bdf8;
     background: var(--color-bg-elevated, #162230);
-    transform: translateY(-2px);
   }
 
   .exercise-link-card__top {

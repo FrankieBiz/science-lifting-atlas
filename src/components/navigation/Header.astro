@@ -2,11 +2,13 @@
 interface Props {
   baseUrl?: string;
   activePath?: string;
+  review?: boolean;
 }
 
-const { baseUrl = './', activePath = '/' } = Astro.props;
+const { baseUrl = './', activePath = '/', review = false } = Astro.props;
 
-const navItems = [
+// Entity and tool pages exist only in the local owner-review build.
+const reviewNavItems = [
   { label: 'Anatomy', href: `${baseUrl}anatomy/`, key: 'anatomy' },
   {
     label: 'Pectoralis Major',
@@ -15,9 +17,14 @@ const navItems = [
   },
   { label: 'Exercises', href: `${baseUrl}exercises/`, key: 'exercises' },
   { label: 'Compare', href: `${baseUrl}compare/`, key: 'compare' },
+];
+const publicNavItems = [
   { label: 'Sources', href: `${baseUrl}sources/`, key: 'sources' },
   { label: 'Methodology', href: `${baseUrl}methodology/`, key: 'methodology' },
 ];
+const navItems = review
+  ? [...reviewNavItems, ...publicNavItems]
+  : publicNavItems;
 ---
 
 <header class="masthead" aria-label="Site header">
@@ -56,7 +63,8 @@ const navItems = [
         class="search-trigger-btn"
         type="button"
         data-open-search
-        aria-label="Open search dialog (shortcut: Cmd+K)"
+        aria-label="Search the atlas"
+        aria-keyshortcuts="/ Control+K Meta+K"
       >
         <svg
           width="14"
@@ -71,7 +79,7 @@ const navItems = [
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <span class="search-trigger-btn__label">Search</span>
-        <kbd class="search-trigger-btn__kbd">⌘K</kbd>
+        <kbd class="search-trigger-btn__kbd">/</kbd>
       </button>
 
       <button
@@ -123,11 +131,21 @@ const navItems = [
       toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
       drawer.hidden = isExpanded;
     });
+
+    // Escape closes the open drawer and returns focus to its toggle.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || drawer.hidden) return;
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      drawer.hidden = true;
+      toggleBtn.focus();
+    });
   })();
 </script>
 
 <style>
   .masthead {
+    /* Block, not the foundation's flex row: the mobile drawer stacks below. */
+    display: block;
     position: sticky;
     top: 0;
     z-index: 50;
@@ -156,7 +174,14 @@ const navItems = [
     color: var(--color-text-primary, #e8e3d7);
     font-weight: 500;
     letter-spacing: -0.01em;
-    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .wordmark__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .wordmark__mark {
@@ -166,6 +191,7 @@ const navItems = [
     place-items: center;
     border: 1px solid rgb(212 106 95 / 64%);
     border-radius: 50%;
+    flex-shrink: 0;
     color: #e8e3d7;
     font-family: 'Iowan Old Style', Georgia, serif;
     font-size: 0.875rem;
@@ -215,6 +241,7 @@ const navItems = [
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
   }
 
   .search-trigger-btn {
@@ -228,9 +255,14 @@ const navItems = [
     color: var(--color-text-secondary, #8ea0ad);
     cursor: pointer;
     font-size: 0.75rem;
-    transition: all var(--motion-fast, 120ms ease-out);
+    min-height: 2.75rem;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out);
   }
 
+  .search-trigger-btn:focus-visible,
   .search-trigger-btn:hover {
     border-color: var(--color-border-strong, rgb(142 160 173 / 45%));
     color: var(--color-text-primary, #e8e3d7);
@@ -252,9 +284,9 @@ const navItems = [
     flex-direction: column;
     justify-content: center;
     gap: 4px;
-    width: 2rem;
-    height: 2rem;
-    padding: 0.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.625rem;
     border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
     border-radius: 4px;
     background: transparent;
@@ -293,6 +325,7 @@ const navItems = [
   }
 
   .mobile-drawer__link--active,
+  .mobile-drawer__link:focus-visible,
   .mobile-drawer__link:hover {
     color: var(--color-text-primary, #e8e3d7);
     background: var(--color-bg-elevated, #162230);
@@ -307,7 +340,8 @@ const navItems = [
       display: flex;
     }
 
-    .search-trigger-btn__label {
+    .search-trigger-btn__label,
+    .search-trigger-btn__kbd {
       display: none;
     }
   }

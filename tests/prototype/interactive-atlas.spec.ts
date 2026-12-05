@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { crawlSite, expectNoFailures } from '../e2e/support/crawl';
 
 test.describe('Interactive Atlas Journey', () => {
   test('navigates through the clinical atlas and interacts with key workbench features', async ({
@@ -11,9 +12,11 @@ test.describe('Interactive Atlas Journey', () => {
     ).toBeVisible();
 
     // Verify key metrics exist
-    await expect(page.getByText('Verified Claims')).toBeVisible();
     await expect(
-      page.getByText('Peer-Reviewed Sources', { exact: true }),
+      page.getByRole('term').filter({ hasText: 'Reviewed Claims' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('term').filter({ hasText: 'Published Claims' }),
     ).toBeVisible();
 
     // 2. Test Global Search Modal (Cmd+K)
@@ -119,5 +122,96 @@ test.describe('Interactive Atlas Journey', () => {
     await expect(
       page.locator('[data-source-id="source-bookshelf-nbk556059"]'),
     ).toBeHidden();
+  });
+});
+
+test.describe('Local owner-review prototype', () => {
+  for (const [label, viewport] of [
+    ['phone', { width: 390, height: 844 }],
+    ['desktop', { width: 1440, height: 900 }],
+  ] as const) {
+    test(`every page and link works at ${label} width`, async ({ page }) => {
+      test.setTimeout(180_000);
+      await page.setViewportSize(viewport);
+      const report = await crawlSite(page);
+      for (const route of [
+        '/anatomy/',
+        '/compare/',
+        '/exercises/',
+        '/exercises/barbell-flat-bench-press/',
+        '/exercises/cable-fly-standing-bilateral-shoulder-height/',
+        '/muscles/pectoralis-major/',
+      ]) {
+        expect(report.pages).toContain(route);
+      }
+      await expectNoFailures(report);
+    });
+  }
+
+  test('labels every page and claim as unpublished', async ({ page }) => {
+    await page.goto('/muscles/pectoralis-major/');
+    await expect(
+      page.getByRole('complementary', { name: 'Unpublished preview notice' }),
+    ).toContainText('not for distribution');
+    const cards = page.locator('.claim-card');
+    await expect(cards.first()).toBeVisible();
+    const total = await cards.count();
+    await expect(page.locator('.claim-unpublished-tag')).toHaveCount(total);
+  });
+
+  test('search links every claim to the page that shows it', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.keyboard.press('/');
+    await page
+      .getByRole('searchbox', { name: 'Search the atlas' })
+      .fill('cable');
+    const claimResult = page
+      .locator('#search-results .search-item')
+      .filter({ hasText: 'claim-cable-crossover' })
+      .first();
+    await expect(claimResult).toBeVisible();
+    await claimResult.click();
+    await expect(page).toHaveURL(
+      /\/exercises\/[a-z-]+\/#claim-cable-crossover/,
+    );
+    const anchor = decodeURIComponent(new URL(page.url()).hash.slice(1));
+    await expect(page.locator(`[id="${anchor}"]`)).toBeVisible();
+  });
+
+  test('comparison tabs follow the keyboard tabs pattern', async ({ page }) => {
+    await page.goto('/compare/');
+    const tabs = page.getByRole('tablist', { name: 'Comparison measure' });
+    const first = tabs.getByRole('tab').first();
+    await first.focus();
+    await page.keyboard.press('ArrowRight');
+    const second = tabs.getByRole('tab').nth(1);
+    await expect(second).toBeFocused();
+    await expect(second).toHaveAttribute('aria-selected', 'true');
+    await expect(first).toHaveAttribute('tabindex', '-1');
+    const panelId = await second.getAttribute('aria-controls');
+    await expect(page.locator(`#${panelId}`)).toBeVisible();
+    await page.keyboard.press('End');
+    await expect(tabs.getByRole('tab').last()).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(first).toBeFocused();
+  });
+
+  test('view mode and layer buttons expose their pressed state', async ({
+    page,
+  }) => {
+    await page.goto('/anatomy/');
+    const threeD = page.locator('#btn-mode-3d');
+    await threeD.click();
+    await expect(threeD).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#btn-mode-2d')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    const skeleton = page.locator('button[data-layer-filter="skeleton"]');
+    await page.locator('#btn-mode-2d').click();
+    await skeleton.click();
+    await expect(skeleton).toHaveAttribute('aria-pressed', 'true');
   });
 });

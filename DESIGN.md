@@ -56,3 +56,9 @@ A high-density, museum-grade scientific atlas for serious resistance training. I
 - `--motion-medium`: `220ms cubic-bezier(0.16, 1, 0.3, 1)` (drawers, tabs, card reveals)
 - `--motion-slow`: `350ms cubic-bezier(0.16, 1, 0.3, 1)` (modal transitions, scene camera)
 - `@media (prefers-reduced-motion: reduce)`: All animations switch to instant or subtle opacity fades (`transition-duration: 0.01ms`).
+
+### 6. Publication States
+
+- **Normal build:** only the home shell, the source bibliography, source records, and the methodology are built. Reviewed claims stay unpublished until the owner approves an exact batch manifest; source pages say how many reviewed claims cite them without showing the claims.
+- **Local owner review** (`pnpm dev:prototype`, `pnpm build:prototype`; refuses `CI=true` and `DEPLOYMENT_ENV=production`): adds the anatomy plate, muscle, exercise, and comparison pages. A dashed amber banner (`--color-certainty-moderate`) marks every page as not for distribution, and every claim card carries an "Unpublished · owner review" tag.
+- Pages render the claim set and order from each reviewed entity record's `sections[].claimIds`, never a hand-kept list.

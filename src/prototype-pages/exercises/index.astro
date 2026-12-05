@@ -1,5 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { claimsForPage } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+
+const claimPages = await loadClaimPages();
+const benchClaims = claimsForPage(
+  claimPages,
+  'exercises/barbell-flat-bench-press/',
+).length;
+const cableClaims = claimsForPage(
+  claimPages,
+  'exercises/cable-fly-standing-bilateral-shoulder-height/',
+).length;
 
 const title = 'Exercises';
 const description =
@@ -67,8 +79,8 @@ const description =
             <dd>60°–90° flexion/extension</dd>
           </div>
           <div>
-            <dt>Audited Claims:</dt>
-            <dd>10 claims with 20+ peer-reviewed citations</dd>
+            <dt>Reviewed Claims:</dt>
+            <dd>{benchClaims}</dd>
           </div>
         </dl>
 
@@ -120,8 +132,8 @@ const description =
             <dd>&lt;15°–20° (fixed joint angle)</dd>
           </div>
           <div>
-            <dt>Audited Claims:</dt>
-            <dd>5 claims with comparative kinematics</dd>
+            <dt>Reviewed Claims:</dt>
+            <dd>{cableClaims}</dd>
           </div>
         </dl>
 
@@ -205,13 +217,16 @@ const description =
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .exercise-card:hover {
     border-color: var(--color-border-strong, rgb(142 160 173 / 35%));
     background: var(--color-bg-elevated, #162230);
-    transform: translateY(-2px);
   }
 
   .exercise-card__top {
@@ -323,7 +338,11 @@ const description =
     padding: 0.25rem 0.5rem;
     border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
     border-radius: 4px;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .compare-btn:hover {

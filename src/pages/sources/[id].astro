@@ -2,16 +2,22 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimCard from '../../components/evidence/ClaimCard.astro';
+import { classifyPreviewRecord } from '../../lib/presentation/sbla012';
+import { localOwnerReview } from '../../lib/presentation/routes';
 
 export async function getStaticPaths() {
   const sources = await getCollection('sources');
   const claims = await getCollection('claims');
+  const review = localOwnerReview();
 
   return sources.map((entry) => {
-    const linkedClaims = claims
-      .filter((c) =>
-        c.data.sourceLinks.some((l) => l.sourceId === entry.data.id),
-      )
+    const citing = claims.filter((c) =>
+      c.data.sourceLinks.some((l) => l.sourceId === entry.data.id),
+    );
+    // Only claims that may render in this build are shown; the rest are
+    // counted so the page can say they exist but are not yet published.
+    const linkedClaims = citing
+      .filter((c) => classifyPreviewRecord(c.data, review) !== 'blocked')
       .map((c) => c.data.id);
 
     return {
@@ -19,12 +25,13 @@ export async function getStaticPaths() {
       props: {
         source: entry.data,
         linkedClaimIds: linkedClaims,
+        withheldClaimCount: citing.length - linkedClaims.length,
       },
     };
   });
 }
 
-const { source, linkedClaimIds } = Astro.props;
+const { source, linkedClaimIds, withheldClaimCount } = Astro.props;
 
 const pubUrl =
   source.urls?.doi ?? source.urls?.pubmed ?? source.urls?.primary ?? null;
@@ -161,20 +168,33 @@ const authorStr = source.authors
     <section class="linked-claims-section">
       <div class="section-subheading">
         <h2>
-          Atlas Claims Citing This Source ({linkedClaimIds.length})
+          Atlas Claims Citing This Source ({
+            linkedClaimIds.length + withheldClaimCount
+          })
         </h2>
         <p>
-          Every factual claim in the atlas that relies upon this publication for
-          evidence, qualification, or contradiction.
+          Reviewed claims that rely on this publication for evidence,
+          qualification, or contradiction.
         </p>
       </div>
 
       {
-        linkedClaimIds.length === 0 ? (
-          <p class="empty-claims">
-            This source is preserved in the research extraction registry and
-            currently supports secondary background analyses.
+        withheldClaimCount > 0 && (
+          <p class="empty-claims" data-withheld-claims={withheldClaimCount}>
+            {withheldClaimCount} reviewed{' '}
+            {withheldClaimCount === 1 ? 'claim cites' : 'claims cite'} this
+            source. Claims are published only after the owner approves an exact
+            publication batch, so they are not shown here yet.
           </p>
+        )
+      }
+      {
+        linkedClaimIds.length === 0 ? (
+          withheldClaimCount === 0 && (
+            <p class="empty-claims">
+              No atlas claim currently cites this source.
+            </p>
+          )
         ) : (
           <div class="claims-stack">
             {linkedClaimIds.map((cid) => (
@@ -189,6 +209,8 @@ const authorStr = source.authors
 
 <style>
   .source-page-container {
+    /* Appraisal notes can hold unbroken hashes and identifiers. */
+    overflow-wrap: break-word;
     max-width: 90rem;
     margin: 0 auto;
     padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;

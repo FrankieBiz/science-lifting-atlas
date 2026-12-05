@@ -1,9 +1,65 @@
 ---
+import { claimHref } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+
 interface Props {
   baseUrl?: string;
+  review?: boolean;
 }
 
-const { baseUrl = './' } = Astro.props;
+const { baseUrl = './', review = false } = Astro.props;
+
+// Only routes that exist in this build may appear in results. Muscles,
+// exercises, and claims exist only in the local owner-review build.
+const claimPages = review ? await loadClaimPages() : new Map();
+const claimLinks = Object.fromEntries(
+  [...claimPages.values()]
+    .flat()
+    .map((id: string) => [id, claimHref(claimPages, id)]),
+);
+
+const quickIndex = [
+  ...(review
+    ? [
+        {
+          kind: 'Muscle',
+          href: `${baseUrl}muscles/pectoralis-major/`,
+          title: 'Pectoralis Major',
+          detail: 'Anatomy, attachments, innervation, regional claims',
+        },
+        {
+          kind: 'Exercise',
+          href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          title: 'Barbell Flat Bench Press',
+          detail: 'Mechanics, moment arms, grip width, rupture context',
+        },
+        {
+          kind: 'Exercise',
+          href: `${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`,
+          title: 'Standing Bilateral Cable Fly',
+          detail: 'Elbow excursion, shoulder moment, hypertrophy claims',
+        },
+        {
+          kind: 'Tool',
+          href: `${baseUrl}compare/`,
+          title: 'Exercise Comparison',
+          detail: 'Bench press and cable fly side by side',
+        },
+      ]
+    : []),
+  {
+    kind: 'Sources',
+    href: `${baseUrl}sources/`,
+    title: 'Source bibliography',
+    detail: 'Every study and reference the reviewed claims cite',
+  },
+  {
+    kind: 'Method',
+    href: `${baseUrl}methodology/`,
+    title: 'Methodology',
+    detail: 'How claims are sourced, reviewed, and rated',
+  },
+];
 ---
 
 <dialog
@@ -11,6 +67,8 @@ const { baseUrl = './' } = Astro.props;
   class="search-modal"
   aria-label="Atlas Search"
   data-base-url={baseUrl}
+  data-review={review ? 'true' : 'false'}
+  data-claim-links={JSON.stringify(claimLinks)}
 >
   <div class="search-modal__container">
     <div class="search-modal__header">
@@ -32,7 +90,11 @@ const { baseUrl = './' } = Astro.props;
           id="search-input"
           class="search-modal__input"
           type="search"
-          placeholder="Search muscles, exercises, claims, sources... (Esc to close)"
+          placeholder={review
+            ? 'Search muscles, exercises, claims, sources…'
+            : 'Search sources by title, author, or ID…'}
+          aria-label="Search the atlas"
+          aria-controls="search-results"
           autocomplete="off"
           spellcheck="false"
         />
@@ -51,66 +113,32 @@ const { baseUrl = './' } = Astro.props;
       id="search-results"
       class="search-modal__results"
       role="region"
+      aria-label="Search results"
       aria-live="polite"
     >
-      <div class="search-modal__empty">
+      <div class="search-modal__empty" data-quick-index>
         <p class="search-modal__empty-heading">Quick Index</p>
         <div class="search-modal__shortcuts">
-          <a class="search-item" href={`${baseUrl}muscles/pectoralis-major/`}>
-            <span class="search-item__tag search-item__tag--muscle">Muscle</span
-            >
-            <div class="search-item__content">
-              <strong>Pectoralis Major</strong>
-              <span>Anatomy, attachments, innervation, regional claims</span>
-            </div>
-          </a>
-          <a
-            class="search-item"
-            href={`${baseUrl}exercises/barbell-flat-bench-press/`}
-          >
-            <span class="search-item__tag search-item__tag--exercise"
-              >Exercise</span
-            >
-            <div class="search-item__content">
-              <strong>Barbell Flat Bench Press</strong>
-              <span>Biomechanics, moment arms, grip width, pec rupture</span>
-            </div>
-          </a>
-          <a
-            class="search-item"
-            href={`${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`}
-          >
-            <span class="search-item__tag search-item__tag--exercise"
-              >Exercise</span
-            >
-            <div class="search-item__content">
-              <strong>Standing Bilateral Cable Fly</strong>
-              <span>Elbow excursion, shoulder moment, hypertrophy claims</span>
-            </div>
-          </a>
-          <a class="search-item" href={`${baseUrl}compare/`}>
-            <span class="search-item__tag search-item__tag--tool">Tool</span>
-            <div class="search-item__content">
-              <strong>Exercise Comparison Engine</strong>
-              <span
-                >Head-to-head biomechanics, moment arms, activation profiles</span
-              >
-            </div>
-          </a>
-          <a class="search-item" href={`${baseUrl}sources/`}>
-            <span class="search-item__tag search-item__tag--source"
-              >Sources</span
-            >
-            <div class="search-item__content">
-              <strong>68 Peer-Reviewed Sources</strong>
-              <span>Search RCTs, meta-analyses, and cadaveric studies</span>
-            </div>
-          </a>
+          {
+            quickIndex.map((item) => (
+              <a class="search-item" href={item.href}>
+                <span
+                  class={`search-item__tag search-item__tag--${item.kind.toLowerCase()}`}
+                >
+                  {item.kind}
+                </span>
+                <div class="search-item__content">
+                  <strong>{item.title}</strong>
+                  <span>{item.detail}</span>
+                </div>
+              </a>
+            ))
+          }
         </div>
       </div>
     </div>
 
-    <div class="search-modal__footer">
+    <div class="search-modal__footer" aria-hidden="true">
       <span>Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
       <span><kbd>↵</kbd> to select</span>
       <span><kbd>ESC</kbd> to dismiss</span>
@@ -125,227 +153,214 @@ const { baseUrl = './' } = Astro.props;
     /** @type {any} */
     const input = document.getElementById('search-input');
     const closeBtn = document.getElementById('search-close-btn');
+    /** @type {any} */
     const resultsContainer = document.getElementById('search-results');
-    const baseUrl = dialog?.dataset.baseUrl || './';
+    if (!dialog || !input || !closeBtn || !resultsContainer) return;
 
-    if (dialog && input && closeBtn && resultsContainer) {
-      /** @type {any} */
-      let graphData = null;
-      let isLoading = false;
+    const baseUrl = dialog.dataset.baseUrl || './';
+    const review = dialog.dataset.review === 'true';
+    /** @type {Record<string, string>} */
+    const claimLinks = JSON.parse(dialog.dataset.claimLinks || '{}');
+    const quickIndex = resultsContainer.innerHTML;
 
-      async function loadGraphData() {
-        if (graphData || isLoading) return;
-        isLoading = true;
-        try {
-          const url = `${baseUrl}data/evidence-graph.v1.json`;
-          const res = await fetch(url);
-          if (res.ok) {
-            graphData = await res.json();
-            if (input && input.value.trim()) {
-              input.dispatchEvent(new Event('input'));
-            }
+    /** @type {any} */
+    let graphData = null;
+    /** @type {Promise<void> | null} */
+    let loading = null;
+
+    function loadGraphData() {
+      if (graphData || loading) return loading;
+      loading = fetch(`${baseUrl}data/evidence-graph.v1.json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          graphData = data;
+          if (input.value.trim()) render();
+        })
+        .catch(() => {
+          graphData = null;
+        })
+        .finally(() => {
+          loading = null;
+          if (!graphData && input.value.trim()) {
+            resultsContainer.innerHTML =
+              '<p class="search-modal__notice">The search index could not be loaded. Check your connection and try again.</p>';
           }
-        } catch (err) {
-          console.warn('Could not load evidence graph:', err);
-        } finally {
-          isLoading = false;
-        }
+        });
+      return loading;
+    }
+
+    /** Only nodes with a page in this build are searchable. @param {any} node */
+    function hrefFor(node) {
+      if (node.kind === 'source') return `${baseUrl}sources/${node.id}/`;
+      if (!review) return null;
+      if (node.kind === 'muscle' || node.kind === 'exercise') {
+        return `${baseUrl}${node.kind === 'muscle' ? 'muscles' : 'exercises'}/${node.id}/`;
       }
-
-      // Pre-warm graph index
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadGraphData);
-      } else {
-        loadGraphData();
+      if (node.kind === 'claim' && claimLinks[node.id]) {
+        return `${baseUrl}${claimLinks[node.id]}`;
       }
+      return null;
+    }
 
-      function openSearch() {
-        if (!dialog || !input) return;
-        if (typeof dialog.showModal === 'function') {
-          dialog.showModal();
-        } else {
-          dialog.setAttribute('open', '');
-        }
-        input.value = '';
-        input.focus();
-        loadGraphData();
+    /** @type {Element | null} */
+    let opener = null;
+
+    function openSearch() {
+      opener = document.activeElement;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      input.value = '';
+      render();
+      input.focus();
+      loadGraphData();
+    }
+
+    function closeSearch() {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    // Return focus to whatever opened the dialog.
+    dialog.addEventListener('close', () => {
+      if (opener instanceof HTMLElement) opener.focus();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closeSearch();
+        else openSearch();
+        return;
       }
-
-      function closeSearch() {
-        if (!dialog) return;
-        if (typeof dialog.close === 'function') {
-          dialog.close();
-        } else {
-          dialog.removeAttribute('open');
-        }
+      const target = /** @type {any} */ (e.target);
+      const typing =
+        target &&
+        (target.isContentEditable ||
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+      if (e.key === '/' && !typing && !dialog.open) {
+        e.preventDefault();
+        openSearch();
       }
+    });
 
-      // Global keyboard shortcuts: Cmd+K or Ctrl+K or '/' or 'Escape'
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && dialog.open) {
-          e.preventDefault();
-          closeSearch();
-        } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-          e.preventDefault();
-          if (dialog.open) {
-            closeSearch();
-          } else {
-            openSearch();
-          }
-        } else if (
-          e.key === '/' &&
-          !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
-        ) {
-          e.preventDefault();
-          openSearch();
-        }
-      });
+    closeBtn.addEventListener('click', closeSearch);
+    dialog.addEventListener('click', (/** @type {any} */ e) => {
+      if (e.target === dialog) closeSearch();
+    });
 
-      dialog.addEventListener('cancel', () => {
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    // Arrow keys move between the input and the visible results. Escape is
+    // handled here because a search input swallows it to clear its text.
+    dialog.addEventListener('keydown', (/** @type {any} */ e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         closeSearch();
-      });
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const items = Array.from(
+        resultsContainer.querySelectorAll('.search-item'),
+      );
+      if (items.length === 0) return;
+      e.preventDefault();
+      const index = items.indexOf(/** @type {any} */ (document.activeElement));
+      if (e.key === 'ArrowDown') {
+        /** @type {any} */ (
+          items[index < 0 ? 0 : Math.min(index + 1, items.length - 1)]
+        ).focus();
+      } else if (index <= 0) {
+        input.focus();
+      } else {
+        /** @type {any} */ (items[index - 1]).focus();
+      }
+    });
 
-      closeBtn.addEventListener('click', closeSearch);
-      dialog.addEventListener('click', (/** @type {any} */ e) => {
-        if (e.target === dialog) closeSearch();
-      });
+    function render() {
+      const query = input.value.trim().toLowerCase();
+      if (!query) {
+        resultsContainer.innerHTML = quickIndex;
+        return;
+      }
 
-      // Wire trigger buttons
-      document.querySelectorAll('[data-open-search]').forEach((btn) => {
-        btn.addEventListener('click', openSearch);
-      });
+      if (!graphData || !graphData.nodes) {
+        resultsContainer.innerHTML =
+          '<p class="search-modal__notice">Searching atlas index…</p>';
+        return;
+      }
 
-      // Filtering logic
-      input.addEventListener('input', () => {
-        const query = input.value.trim().toLowerCase();
-        if (!query) {
-          resultsContainer.innerHTML = `
-          <div class="search-modal__empty">
-            <p class="search-modal__empty-heading">Quick Index</p>
-            <div class="search-modal__shortcuts">
-              <a class="search-item" href="${baseUrl}muscles/pectoralis-major/">
-                <span class="search-item__tag search-item__tag--muscle">Muscle</span>
-                <div class="search-item__content">
-                  <strong>Pectoralis Major</strong>
-                  <span>Anatomy, attachments, innervation, regional claims</span>
-                </div>
-              </a>
-              <a class="search-item" href="${baseUrl}exercises/barbell-flat-bench-press/">
-                <span class="search-item__tag search-item__tag--exercise">Exercise</span>
-                <div class="search-item__content">
-                  <strong>Barbell Flat Bench Press</strong>
-                  <span>Biomechanics, moment arms, grip width, pec rupture</span>
-                </div>
-              </a>
-              <a class="search-item" href="${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/">
-                <span class="search-item__tag search-item__tag--exercise">Exercise</span>
-                <div class="search-item__content">
-                  <strong>Standing Bilateral Cable Fly</strong>
-                  <span>Elbow excursion, shoulder moment, hypertrophy claims</span>
-                </div>
-              </a>
-              <a class="search-item" href="${baseUrl}compare/">
-                <span class="search-item__tag search-item__tag--tool">Tool</span>
-                <div class="search-item__content">
-                  <strong>Exercise Comparison Engine</strong>
-                  <span>Head-to-head biomechanics, moment arms, activation profiles</span>
-                </div>
-              </a>
-              <a class="search-item" href="${baseUrl}sources/">
-                <span class="search-item__tag search-item__tag--source">Sources</span>
-                <div class="search-item__content">
-                  <strong>68 Peer-Reviewed Sources</strong>
-                  <span>Search RCTs, meta-analyses, and cadaveric studies</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        `;
-          return;
-        }
+      const matches = graphData.nodes
+        .map((/** @type {any} */ node) => ({ node, href: hrefFor(node) }))
+        .filter((/** @type {any} */ { node, href }) => {
+          if (!href) return false;
+          const haystack = [
+            node.id,
+            String(node.id || '').replace(/-/g, ' '),
+            node.label,
+            node.title,
+            node.plainLanguage,
+            node.statement,
+            node.kind,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
+        })
+        .slice(0, 15);
 
-        if (!graphData || !graphData.nodes) {
-          resultsContainer.innerHTML =
-            '<p class="search-modal__notice">Searching atlas index...</p>';
-          return;
-        }
-
-        const matches = graphData.nodes
-          .filter((/** @type {any} */ node) => {
-            const id = (node.id || '').toLowerCase();
-            const label = (node.label || node.title || '').toLowerCase();
-            const desc = (
-              node.plainLanguage ||
-              node.statement ||
-              ''
-            ).toLowerCase();
-            const kind = (node.kind || '').toLowerCase();
-            // Also match hyphens converted to spaces
-            const normalizedId = id.replace(/-/g, ' ');
-            return (
-              id.includes(query) ||
-              normalizedId.includes(query) ||
-              label.includes(query) ||
-              desc.includes(query) ||
-              kind.includes(query)
-            );
-          })
-          .slice(0, 15);
-
-        if (matches.length === 0) {
-          resultsContainer.innerHTML = `
+      if (matches.length === 0) {
+        const hint = review
+          ? 'Try "pectoralis", "bench press", "cable fly", "hypertrophy", or "rupture".'
+          : 'Search matches source titles and identifiers, for example "pectoralis" or "pmid".';
+        resultsContainer.innerHTML = `
           <div class="search-modal__none">
-            <p>No exact records found matching "<strong>${escapeHtml(query)}</strong>".</p>
-            <span>Try searching for "pectoralis", "bench press", "cable fly", "hypertrophy", or "rupture".</span>
-          </div>
-        `;
-          return;
-        }
+            <p>No records match "<strong>${escapeHtml(query)}</strong>".</p>
+            <span>${escapeHtml(hint)}</span>
+          </div>`;
+        return;
+      }
 
-        let html = '<div class="search-modal__list">';
-        matches.forEach((/** @type {any} */ node) => {
-          let href = '#';
-          const label = node.label || node.title || node.id;
-          const subtitle = node.plainLanguage || node.statement || node.id;
-          const kind = node.kind || 'claim';
-
-          if (kind === 'muscle') {
-            href = `${baseUrl}muscles/${node.id}/`;
-          } else if (kind === 'exercise') {
-            href = `${baseUrl}exercises/${node.id}/`;
-          } else if (kind === 'source') {
-            href = `${baseUrl}sources/${node.id}/`;
-          } else if (kind === 'claim') {
-            href = `${baseUrl}muscles/pectoralis-major/#${node.id}`;
-          }
-
-          html += `
-          <a class="search-item" href="${href}">
-            <span class="search-item__tag search-item__tag--${kind}">${kind}</span>
+      resultsContainer.innerHTML =
+        `<p class="visually-hidden">${matches.length} result${matches.length === 1 ? '' : 's'}</p><div class="search-modal__list">` +
+        matches
+          .map((/** @type {any} */ { node, href }) => {
+            const kind = node.kind || 'claim';
+            const label = node.label || node.title || node.id;
+            const subtitle =
+              kind === 'claim'
+                ? node.id
+                : node.plainLanguage || node.statement || node.id;
+            return `
+          <a class="search-item" href="${escapeHtml(href)}">
+            <span class="search-item__tag search-item__tag--${escapeHtml(kind)}">${escapeHtml(kind)}</span>
             <div class="search-item__content">
               <strong>${escapeHtml(label)}</strong>
               <span>${escapeHtml(subtitle)}</span>
             </div>
-          </a>
-        `;
-        });
-        html += '</div>';
-        resultsContainer.innerHTML = html;
-      });
+          </a>`;
+          })
+          .join('') +
+        '</div>';
+    }
 
-      /** @param {any} str */
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
+    input.addEventListener('input', render);
+
+    /** @param {any} str */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
   })();
 </script>
 
-<style>
+<!-- Global: result rows are created at runtime and carry no scope attribute. -->
+<style is:global>
   .search-modal {
     position: fixed;
     inset: 0;
@@ -491,12 +506,14 @@ const { baseUrl = './' } = Astro.props;
     color: #2dd4bf;
   }
 
-  .search-item__tag--source {
+  .search-item__tag--source,
+  .search-item__tag--sources {
     background: rgb(245 158 11 / 20%);
     color: #f59e0b;
   }
 
-  .search-item__tag--tool {
+  .search-item__tag--tool,
+  .search-item__tag--method {
     background: rgb(167 139 250 / 20%);
     color: #a78bfa;
   }
@@ -551,5 +568,14 @@ const { baseUrl = './' } = Astro.props;
     border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
     border-radius: 3px;
     color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>

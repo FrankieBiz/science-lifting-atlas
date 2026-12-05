@@ -1,4 +1,6 @@
 ---
+import { claimsForPage } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimCard from '../../components/evidence/ClaimCard.astro';
 
@@ -6,17 +8,10 @@ const title = 'Barbell Flat Bench Press';
 const description =
   'Biomechanical kinematics, moment arm curves, grip width comparisons, and safety evidence for the barbell flat bench press.';
 
-const claimIds = [
-  'claim-bench-press-pectoralis-activation',
-  'claim-bench-press-inclination-shifts-regional-activation',
-  'claim-bench-press-grip-width-activation-mixed',
-  'claim-bench-press-shoulder-moment-arm-decreases',
-  'claim-bench-press-pectoralis-rupture',
-  'claim-press-versus-fly-activation-mixed',
-  'claim-multi-joint-versus-single-joint-programme-strength',
-  'claim-pectoralis-major-hypertrophy-with-chest-resistance-training',
-  'claim-pectoralis-major-surface-emg-limitation',
-];
+const claimIds = claimsForPage(
+  await loadClaimPages(),
+  'exercises/barbell-flat-bench-press/',
+);
 ---
 
 <BaseLayout
@@ -56,7 +51,7 @@ const claimIds = [
         <span class="meta-pill meta-pill--target">
           Prime Target: Pectoralis Major
         </span>
-        <span class="meta-pill">9 Audited Claims</span>
+        <span class="meta-pill">{claimIds.length} Reviewed Claims</span>
       </div>
 
       <p class="exercise-lead">
@@ -135,10 +130,7 @@ const claimIds = [
           1RM.
         </p>
         <div class="safety-actions">
-          <a
-            class="safety-link"
-            href="../../muscles/pectoralis-major/#claim-bench-press-pectoralis-rupture"
-          >
+          <a class="safety-link" href="#claim-bench-press-pectoralis-rupture">
             Review Rupture Meta-Analysis Evidence (Bak et al. 2000) →
           </a>
         </div>

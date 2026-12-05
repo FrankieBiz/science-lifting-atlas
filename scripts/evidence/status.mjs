@@ -7,7 +7,7 @@ import {
 import { loadAndValidateRecords, printIssues } from '../content/validate.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
-const asOf = process.env.SBLA_AS_OF ?? '2026-09-15';
+const asOf = process.env.SBLA_AS_OF ?? new Date().toISOString().slice(0, 10);
 const asOfIssues = validateAsOfDate(asOf);
 
 if (asOfIssues.length > 0) {

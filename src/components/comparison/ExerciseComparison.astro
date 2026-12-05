@@ -1,9 +1,12 @@
 ---
+import { claimHref } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
 interface Props {
   baseUrl?: string;
 }
 
 const { baseUrl = '../' } = Astro.props;
+const claimPages = await loadClaimPages();
 
 const comparisonMetrics = [
   {
@@ -134,13 +137,20 @@ const comparisonMetrics = [
     </div>
   </div>
 
-  <div class="comparison-tool__tabs" role="tablist">
+  <div
+    class="comparison-tool__tabs"
+    role="tablist"
+    aria-label="Comparison measure"
+  >
     {
       comparisonMetrics.map((m, idx) => (
         <button
           class:list={['comp-tab-btn', { 'comp-tab-btn--active': idx === 0 }]}
           role="tab"
+          id={`tab-${m.id}`}
           aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${m.id}`}
+          tabindex={idx === 0 ? 0 : -1}
           data-tab-target={m.id}
           type="button"
         >
@@ -157,6 +167,8 @@ const comparisonMetrics = [
           class:list={['comp-panel', { 'comp-panel--active': idx === 0 }]}
           id={`panel-${m.id}`}
           role="tabpanel"
+          aria-labelledby={`tab-${m.id}`}
+          tabindex="0"
           hidden={idx !== 0}
         >
           <div class="comp-panel__grid">
@@ -235,7 +247,7 @@ const comparisonMetrics = [
                 <span class="comp-claim-tag">Atlas Evidence Claim:</span>
                 <a
                   class="comp-claim-link"
-                  href={`${baseUrl}muscles/pectoralis-major/#${m.benchPress.claimId}`}
+                  href={`${baseUrl}${claimHref(claimPages, m.benchPress.claimId)}`}
                 >
                   {m.benchPress.claimText}
                 </a>
@@ -320,7 +332,7 @@ const comparisonMetrics = [
                 <span class="comp-claim-tag">Atlas Evidence Claim:</span>
                 <a
                   class="comp-claim-link"
-                  href={`${baseUrl}muscles/pectoralis-major/#${m.cableFly.claimId}`}
+                  href={`${baseUrl}${claimHref(claimPages, m.cableFly.claimId)}`}
                 >
                   {m.cableFly.claimText}
                 </a>
@@ -338,32 +350,52 @@ const comparisonMetrics = [
     const root = document.getElementById('comparison-tool');
     if (!root) return;
 
-    const tabs = root.querySelectorAll('.comp-tab-btn');
+    /** @type {HTMLElement[]} */
+    const tabs = Array.from(root.querySelectorAll('.comp-tab-btn'));
     /** @type {NodeListOf<HTMLElement>} */
     const panels = root.querySelectorAll('.comp-panel');
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.getAttribute('data-tab-target');
+    /** @param {HTMLElement} tab */
+    function select(tab) {
+      const targetId = tab.getAttribute('data-tab-target');
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('comp-tab-btn--active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        const active = p.id === `panel-${targetId}`;
+        p.hidden = !active;
+        p.classList.toggle('comp-panel--active', active);
+      });
+    }
 
-        tabs.forEach((t) => {
-          t.classList.remove('comp-tab-btn--active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('comp-tab-btn--active');
-        tab.setAttribute('aria-selected', 'true');
-
-        panels.forEach((p) => {
-          if (p.id === `panel-${targetId}`) {
-            p.hidden = false;
-            p.removeAttribute('hidden');
-            p.classList.add('comp-panel--active');
-          } else {
-            p.hidden = true;
-            p.setAttribute('hidden', '');
-            p.classList.remove('comp-panel--active');
-          }
-        });
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      // WAI-ARIA tabs: arrows, Home, and End move and select.
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next =
+          e.key === 'ArrowRight'
+            ? index === last
+              ? 0
+              : index + 1
+            : e.key === 'ArrowLeft'
+              ? index === 0
+                ? last
+                : index - 1
+              : e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? last
+                  : null;
+        if (next === null) return;
+        e.preventDefault();
+        const target = tabs[next];
+        if (!target) return;
+        select(target);
+        target.focus();
       });
     });
   })();
@@ -469,7 +501,11 @@ const comparisonMetrics = [
     font-size: 0.75rem;
     cursor: pointer;
     white-space: nowrap;
-    transition: all var(--motion-fast, 120ms ease-out);
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
   }
 
   .comp-tab-btn:hover {
