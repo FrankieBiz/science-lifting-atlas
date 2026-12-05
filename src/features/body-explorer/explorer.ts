@@ -657,6 +657,8 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         break;
       }
     }
+    // Instant (reduced-motion) camera moves emit no update event of their own.
+    stage?.invalidate();
   });
 
   document.addEventListener('keydown', (event) => {
@@ -716,6 +718,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     if (action) {
       event.preventDefault();
       action();
+      stage.invalidate();
     }
   });
 
@@ -914,19 +917,40 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       stage: liveStage,
       body: model,
       async measure(frames = 120) {
-        const samples: number[] = [];
-        liveStage.frameListener = (ms) => samples.push(ms);
+        // CPU time inside renderer.render(), plus frame-to-frame intervals
+        // with a GPU sync (readPixels) so GPU work is included.
+        const cpu: number[] = [];
+        const interval: number[] = [];
+        const gl = liveStage.renderer.getContext();
+        const pixel = new Uint8Array(4);
+        liveStage.frameListener = (ms) => {
+          cpu.push(ms);
+          gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        };
+        let last = performance.now();
         for (let i = 0; i < frames; i += 1) {
           void liveStage.controls.rotate((Math.PI * 2) / frames, 0, false);
+          liveStage.invalidate();
           await new Promise((resolve) => requestAnimationFrame(resolve));
+          const now = performance.now();
+          interval.push(now - last);
+          last = now;
         }
         liveStage.frameListener = null;
-        samples.sort((a, b) => a - b);
+        const stat = (values: number[]) => {
+          const sorted = [...values].sort((a, b) => a - b);
+          return {
+            median: sorted[Math.floor(sorted.length / 2)],
+            p95: sorted[Math.floor(sorted.length * 0.95)],
+          };
+        };
         return {
-          frames: samples.length,
-          medianMs: samples[Math.floor(samples.length / 2)],
-          p95Ms: samples[Math.floor(samples.length * 0.95)],
-          info: liveStage.renderer.info.render,
+          frames,
+          cpuRenderMs: stat(cpu),
+          frameIntervalMs: stat(interval.slice(5)),
+          drawCalls: liveStage.renderer.info.render.calls,
+          triangles: liveStage.renderer.info.render.triangles,
+          pixelRatio: liveStage.renderer.getPixelRatio(),
         };
       },
       selectStructure: (id: string) => selectStructure(id, { from: 'debug' }),

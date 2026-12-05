@@ -96,7 +96,7 @@ export class Stage {
     this.camera.position.set(0, 1.15, 5.2);
 
     this.scene.environment = createStudioEnvironment(this.renderer);
-    this.scene.environmentIntensity = 0.55;
+    this.scene.environmentIntensity = 0.45;
 
     this.lights = createStudioLights();
     this.camera.add(

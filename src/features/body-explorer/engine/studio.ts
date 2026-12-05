@@ -92,7 +92,7 @@ export interface StudioLights {
  * there is no realtime shadow map to re-render as the camera moves.
  */
 export function createStudioLights(): StudioLights {
-  const key = new DirectionalLight(0xffe1c2, 2.4);
+  const key = new DirectionalLight(0xffe1c2, 2.75);
   key.position.set(-2.2, 2.6, 1.2);
   key.target.position.set(0, 0, -5);
 
