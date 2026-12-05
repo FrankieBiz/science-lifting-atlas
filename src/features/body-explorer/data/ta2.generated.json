@@ -1,0 +1,562 @@
+{
+  "abductor-pollicis-longus": {
+    "id": 2517,
+    "term": "Abductor pollicis longus",
+    "latin": "Abductor longus pollicis"
+  },
+  "adductor-brevis": {
+    "id": 2629,
+    "term": "Adductor brevis",
+    "latin": "Adductor brevis"
+  },
+  "adductor-longus": {
+    "id": 2628,
+    "term": "Adductor longus",
+    "latin": "Adductor longus"
+  },
+  "adductor-magnus": {
+    "id": 2630,
+    "term": "Adductor magnus",
+    "latin": "Adductor magnus"
+  },
+  "anconeus": {
+    "id": 2510,
+    "term": "Anconeus muscle",
+    "latin": "Musculus anconeus"
+  },
+  "biceps-brachii": {
+    "id": 2464,
+    "term": "Biceps brachii muscle",
+    "latin": "Musculus biceps brachii"
+  },
+  "biceps-femoris": {
+    "id": 2638,
+    "term": "Biceps femoris muscle",
+    "latin": "Musculus biceps femoris"
+  },
+  "biceps-femoris-long-head": {
+    "id": 2639,
+    "term": "Long head of biceps femoris",
+    "latin": "Caput longum musculi bicipitis femoris"
+  },
+  "biceps-femoris-short-head": {
+    "id": 2640,
+    "term": "Short head of biceps femoris",
+    "latin": "Caput breve musculi bicipitis femoris"
+  },
+  "biceps-long-head": {
+    "id": 2465,
+    "term": "Long head of biceps brachii",
+    "latin": "Caput longum musculi bicipitis brachii"
+  },
+  "biceps-short-head": {
+    "id": 2466,
+    "term": "Short head of biceps brachii",
+    "latin": "Caput breve musculi bicipitis brachii"
+  },
+  "brachialis": {
+    "id": 2469,
+    "term": "Brachialis muscle",
+    "latin": "Musculus brachialis"
+  },
+  "brachioradialis": {
+    "id": 2496,
+    "term": "Brachioradialis muscle",
+    "latin": "Musculus brachioradialis"
+  },
+  "calcaneal-tendon": {
+    "id": 2662,
+    "term": "Calcaneal tendon",
+    "latin": "Tendo calcaneus"
+  },
+  "coracobrachialis": {
+    "id": 2468,
+    "term": "Coracobrachialis muscle",
+    "latin": "Musculus coracobrachialis"
+  },
+  "deltoid": {
+    "id": 2452,
+    "term": "Deltoid muscle",
+    "latin": "Musculus deltoideus"
+  },
+  "deltoid-acromial": {
+    "id": 2454,
+    "term": "Acromial part of deltoid muscle",
+    "latin": "Pars acromialis musculi deltoidei"
+  },
+  "deltoid-clavicular": {
+    "id": 2453,
+    "term": "Clavicular part of deltoid muscle",
+    "latin": "Pars clavicularis musculi deltoidei"
+  },
+  "deltoid-spinal": {
+    "id": 2455,
+    "term": "Scapular spinal part of deltoid muscle",
+    "latin": "Pars spinalis scapularis musculi deltoidei"
+  },
+  "erector-spinae": {
+    "id": 2254,
+    "term": "Erector spinae",
+    "latin": "Erector spinae"
+  },
+  "extensor-carpi-radialis-brevis": {
+    "id": 2499,
+    "term": "Extensor carpi radialis brevis",
+    "latin": "Extensor radialis brevis carpi"
+  },
+  "extensor-carpi-radialis-longus": {
+    "id": 2497,
+    "term": "Extensor carpi radialis longus",
+    "latin": "Extensor radialis longus carpi"
+  },
+  "extensor-carpi-ulnaris": {
+    "id": 2507,
+    "term": "Extensor carpi ulnaris",
+    "latin": "Extensor ulnaris carpi"
+  },
+  "extensor-digiti-minimi": {
+    "id": 2506,
+    "term": "Extensor digiti minimi",
+    "latin": "Extensor digiti minimi"
+  },
+  "extensor-digitorum": {
+    "id": 2500,
+    "term": "Extensor digitorum",
+    "latin": "Extensor digitorum"
+  },
+  "extensor-digitorum-longus": {
+    "id": 2645,
+    "term": "Extensor digitorum longus",
+    "latin": "Extensor longus digitorum"
+  },
+  "extensor-hallucis-longus": {
+    "id": 2650,
+    "term": "Extensor hallucis longus",
+    "latin": "Extensor longus hallucis"
+  },
+  "extensor-indicis": {
+    "id": 2515,
+    "term": "Extensor indicis",
+    "latin": "Extensor indicis"
+  },
+  "extensor-pollicis-brevis": {
+    "id": 2518,
+    "term": "Extensor pollicis brevis",
+    "latin": "Extensor brevis pollicis"
+  },
+  "extensor-pollicis-longus": {
+    "id": 2516,
+    "term": "Extensor pollicis longus",
+    "latin": "Extensor longus pollicis"
+  },
+  "external-oblique": {
+    "id": 2364,
+    "term": "External abdominal oblique muscle",
+    "latin": "Musculus obliquus externus abdominis"
+  },
+  "fibularis-brevis": {
+    "id": 2653,
+    "term": "Fibularis brevis muscle",
+    "latin": "Musculus fibularis brevis"
+  },
+  "fibularis-longus": {
+    "id": 2652,
+    "term": "Fibularis longus muscle",
+    "latin": "Musculus fibularis longus"
+  },
+  "fibularis-tertius": {
+    "id": 2649,
+    "term": "Fibularis tertius muscle",
+    "latin": "Musculus fibularis tertius"
+  },
+  "flexor-carpi-radialis": {
+    "id": 2481,
+    "term": "Flexor carpi radialis",
+    "latin": "Flexor radialis carpi"
+  },
+  "flexor-carpi-ulnaris": {
+    "id": 2483,
+    "term": "Flexor carpi ulnaris",
+    "latin": "Flexor ulnaris carpi"
+  },
+  "flexor-digitorum-longus": {
+    "id": 2667,
+    "term": "Flexor digitorum longus",
+    "latin": "Musculus flexor digitorum longus"
+  },
+  "flexor-digitorum-profundus": {
+    "id": 2491,
+    "term": "Flexor digitorum profundus",
+    "latin": "Flexor profundus digitorum"
+  },
+  "flexor-digitorum-superficialis": {
+    "id": 2486,
+    "term": "Flexor digitorum superficialis",
+    "latin": "Flexor superficialis digitorum superficialis"
+  },
+  "flexor-hallucis-longus": {
+    "id": 2668,
+    "term": "Flexor hallucis longus",
+    "latin": "Flexor longus hallucis"
+  },
+  "flexor-pollicis-longus": {
+    "id": 2492,
+    "term": "Flexor pollicis longus",
+    "latin": "Flexor longus pollicis"
+  },
+  "foot-muscles": {
+    "id": 2669,
+    "term": "Muscles of foot",
+    "latin": "Musculi pedis"
+  },
+  "gastrocnemius": {
+    "id": 2657,
+    "term": "Gastrocnemius muscle",
+    "latin": "Musculus gastrocnemius"
+  },
+  "gastrocnemius-lateral-head": {
+    "id": 2658,
+    "term": "Lateral head of gastrocnemius",
+    "latin": "Caput laterale musculi gastrocnemii"
+  },
+  "gastrocnemius-medial-head": {
+    "id": 2659,
+    "term": "Medial head of gastrocnemius",
+    "latin": "Caput mediale musculi gastrocnemii"
+  },
+  "gluteus-maximus": {
+    "id": 2598,
+    "term": "Gluteus maximus muscle",
+    "latin": "Musculus gluteus maximus"
+  },
+  "gluteus-medius": {
+    "id": 2599,
+    "term": "Gluteus medius muscle",
+    "latin": "Musculus gluteus medius"
+  },
+  "gluteus-minimus": {
+    "id": 2600,
+    "term": "Gluteus minimus muscle",
+    "latin": "Musculus gluteus minimus"
+  },
+  "gracilis": {
+    "id": 2635,
+    "term": "Gracilis muscle",
+    "latin": "Musculus gracilis"
+  },
+  "hand-muscles": {
+    "id": 2519,
+    "term": "Muscles of hand",
+    "latin": "Musculi manus"
+  },
+  "iliacus": {
+    "id": 2594,
+    "term": "Iliacus muscle",
+    "latin": "Musculus iliacus"
+  },
+  "iliocostalis": {
+    "id": 2257,
+    "term": "Iliocostalis muscles",
+    "latin": "Musculi iliocostales"
+  },
+  "iliopsoas": {
+    "id": 2593,
+    "term": "Iliopsoas muscle",
+    "latin": "Iliopsoas"
+  },
+  "iliotibial-tract": {
+    "id": 2690,
+    "term": "Iliotibial tract",
+    "latin": "Tractus iliotibialis"
+  },
+  "infraspinatus": {
+    "id": 2458,
+    "term": "Infraspinatus muscle",
+    "latin": "Musculus infraspinatus"
+  },
+  "internal-oblique": {
+    "id": 2373,
+    "term": "Internal abdominal oblique muscle",
+    "latin": "Musculus obliquus internus abdominis"
+  },
+  "latissimus-dorsi": {
+    "id": 2231,
+    "term": "Latissimus dorsi muscle",
+    "latin": "Musculus latissimus dorsi"
+  },
+  "levator-scapulae": {
+    "id": 2234,
+    "term": "Levator scapulae",
+    "latin": "Levator scapulae"
+  },
+  "longissimus": {
+    "id": 2262,
+    "term": "Longissimus muscles",
+    "latin": "Musculi longissimi"
+  },
+  "multifidus": {
+    "id": 2276,
+    "term": "Multifidus muscles",
+    "latin": "Musculi multifidi"
+  },
+  "obturator-externus": {
+    "id": 2636,
+    "term": "Obturator externus",
+    "latin": "Obturator externus"
+  },
+  "obturator-internus": {
+    "id": 2605,
+    "term": "Obturator internus",
+    "latin": "Obturator internus"
+  },
+  "palmaris-longus": {
+    "id": 2482,
+    "term": "Palmaris longus muscle",
+    "latin": "Musculus palmaris longus"
+  },
+  "pectineus": {
+    "id": 2627,
+    "term": "Pectineus muscle",
+    "latin": "Musculus pectineus"
+  },
+  "pectoralis-major": {
+    "id": 2301,
+    "term": "Pectoralis major muscle",
+    "latin": "Musculus pectoralis major"
+  },
+  "pectoralis-major-clavicular": {
+    "id": 2302,
+    "term": "Clavicular head of pectoralis major muscle",
+    "latin": "Pars clavicularis musculi pectoralis majoris"
+  },
+  "pectoralis-major-sternocostal": {
+    "id": 2303,
+    "term": "Sternocostal head of pectoralis major muscle",
+    "latin": "Pars sternocostalis musculi pectoralis majoris"
+  },
+  "pectoralis-minor": {
+    "id": 2305,
+    "term": "Pectoralis minor muscle",
+    "latin": "Musculus pectoralis minor"
+  },
+  "piriformis": {
+    "id": 2604,
+    "term": "Piriformis muscle",
+    "latin": "Musculus piriformis"
+  },
+  "plantaris": {
+    "id": 2663,
+    "term": "Plantaris muscle",
+    "latin": "Musculus plantaris"
+  },
+  "popliteus": {
+    "id": 2665,
+    "term": "Popliteus muscle",
+    "latin": "Musculus popliteus"
+  },
+  "pronator-quadratus": {
+    "id": 2493,
+    "term": "Pronator quadratus",
+    "latin": "Pronator quadratus"
+  },
+  "pronator-teres": {
+    "id": 2478,
+    "term": "Pronator teres",
+    "latin": "Pronator teres"
+  },
+  "psoas-major": {
+    "id": 2595,
+    "term": "Psoas major",
+    "latin": "Psoas major"
+  },
+  "quadratus-femoris": {
+    "id": 2608,
+    "term": "Quadratus femoris muscle",
+    "latin": "Musculus quadratus femoris"
+  },
+  "quadratus-lumborum": {
+    "id": 2382,
+    "term": "Quadratus lumborum muscle",
+    "latin": "Musculus quadratus lumborum"
+  },
+  "quadriceps": {
+    "id": 2613,
+    "term": "Quadriceps femoris muscle",
+    "latin": "Musculus quadriceps femoris"
+  },
+  "rectus-abdominis": {
+    "id": 2357,
+    "term": "Rectus abdominis muscle",
+    "latin": "Musculus rectus abdominis"
+  },
+  "rectus-femoris": {
+    "id": 2614,
+    "term": "Rectus femoris muscle",
+    "latin": "Musculus rectus femoris"
+  },
+  "rhomboid-major": {
+    "id": 2232,
+    "term": "Rhomboid major muscle",
+    "latin": "Musculus rhomboideus major"
+  },
+  "rhomboid-minor": {
+    "id": 2233,
+    "term": "Rhomboid minor muscle",
+    "latin": "Musculus rhomboideus minor"
+  },
+  "sartorius": {
+    "id": 2610,
+    "term": "Sartorius muscle",
+    "latin": "Musculus sartorius"
+  },
+  "semimembranosus": {
+    "id": 2642,
+    "term": "Semimembranosus muscle",
+    "latin": "Musculus semimembranosus"
+  },
+  "semispinalis": {
+    "id": 2280,
+    "term": "Semispinalis muscles",
+    "latin": "Musculus semispinalis"
+  },
+  "semitendinosus": {
+    "id": 2641,
+    "term": "Semitendinosus muscle",
+    "latin": "Musculus semitendinosus"
+  },
+  "serratus-anterior": {
+    "id": 2307,
+    "term": "Serratus anterior muscle",
+    "latin": "Musculus serratus anterior"
+  },
+  "soleus": {
+    "id": 2660,
+    "term": "Soleus muscle",
+    "latin": "Musculus soleus"
+  },
+  "spinalis": {
+    "id": 2267,
+    "term": "Spinalis muscles",
+    "latin": "Musculi spinales"
+  },
+  "splenius": {
+    "id": 2272,
+    "term": "Splenius muscles",
+    "latin": "Musculi splenii"
+  },
+  "sternocleidomastoid": {
+    "id": 2156,
+    "term": "Sternocleidomastoid muscle",
+    "latin": "Musculus sternocleidomastoideus"
+  },
+  "subclavius": {
+    "id": 2306,
+    "term": "Subclavius muscle",
+    "latin": "Musculus subclavius"
+  },
+  "subscapularis": {
+    "id": 2460,
+    "term": "Subscapularis muscle",
+    "latin": "Musculus subscapularis"
+  },
+  "supinator": {
+    "id": 2512,
+    "term": "Supinator",
+    "latin": "Supinator"
+  },
+  "supraspinatus": {
+    "id": 2457,
+    "term": "Supraspinatus muscle",
+    "latin": "Musculus supraspinatus"
+  },
+  "tensor-fasciae-latae": {
+    "id": 2602,
+    "term": "Tensor fasciae latae",
+    "latin": "Tensor fasciae latae"
+  },
+  "tensor-fasciae-latae-belly": {
+    "id": 2602,
+    "term": "Tensor fasciae latae",
+    "latin": "Tensor fasciae latae"
+  },
+  "teres-major": {
+    "id": 2462,
+    "term": "Teres major muscle",
+    "latin": "Musculus teres major"
+  },
+  "teres-minor": {
+    "id": 2459,
+    "term": "Teres minor muscle",
+    "latin": "Musculus teres minor"
+  },
+  "tibialis-anterior": {
+    "id": 2644,
+    "term": "Tibialis anterior muscle",
+    "latin": "Musculus tibialis anterior"
+  },
+  "tibialis-posterior": {
+    "id": 2666,
+    "term": "Tibialis posterior muscle",
+    "latin": "Musculus tibialis posterior"
+  },
+  "transversus-abdominis": {
+    "id": 2375,
+    "term": "Transversus abdominis muscle",
+    "latin": "Musculus transversus abdominis"
+  },
+  "trapezius": {
+    "id": 2226,
+    "term": "Trapezius muscle",
+    "latin": "Musculus trapezius"
+  },
+  "trapezius-ascending": {
+    "id": 2229,
+    "term": "Ascending part of trapezius muscle",
+    "latin": "Pars ascendens musculi trapezii"
+  },
+  "trapezius-descending": {
+    "id": 2227,
+    "term": "Descending part of trapezius muscle",
+    "latin": "Pars descendens musculi trapezii"
+  },
+  "trapezius-transverse": {
+    "id": 2228,
+    "term": "Transverse part of trapezius muscle",
+    "latin": "Pars transversa musculi trapezii"
+  },
+  "triceps-brachii": {
+    "id": 2471,
+    "term": "Triceps brachii muscle",
+    "latin": "Musculus triceps brachii"
+  },
+  "triceps-lateral-head": {
+    "id": 2473,
+    "term": "Lateral head of triceps brachii",
+    "latin": "Caput laterale musculi tricipitis brachii"
+  },
+  "triceps-long-head": {
+    "id": 2472,
+    "term": "Long head of triceps brachii",
+    "latin": "Caput longum musculi tricipitis brachii"
+  },
+  "triceps-medial-head": {
+    "id": 2474,
+    "term": "Medial head of triceps brachii",
+    "latin": "Caput mediale musculi tricipitis caput brachii"
+  },
+  "vastus-intermedius": {
+    "id": 2619,
+    "term": "Vastus intermedius muscle",
+    "latin": "Musculus vastus intermedius"
+  },
+  "vastus-lateralis": {
+    "id": 2618,
+    "term": "Vastus lateralis muscle",
+    "latin": "Musculus vastus lateralis"
+  },
+  "vastus-medialis": {
+    "id": 2620,
+    "term": "Vastus medialis muscle",
+    "latin": "Musculus vastus medialis"
+  }
+}

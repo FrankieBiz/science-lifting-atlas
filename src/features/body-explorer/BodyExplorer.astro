@@ -1,0 +1,451 @@
+---
+/**
+ * Interactive 3D body explorer. Server-rendered shell: every control, the
+ * muscle index and the credits exist as HTML before any JavaScript runs, and
+ * the canvas hydrates on top of a matching poster.
+ */
+import drafts from './data/drafts.json';
+import { catalog } from './catalog';
+import './explorer.css';
+
+interface Props {
+  baseUrl: string;
+  review: boolean;
+}
+
+const { baseUrl, review } = Astro.props;
+const assetBase = `${baseUrl}body-explorer/`;
+const structureCount = catalog.structures.length;
+const muscleCount = catalog.muscles.length;
+const layers = [
+  { id: 'skin', label: 'Skin' },
+  { id: 'superficial', label: 'Superficial' },
+  { id: 'deep', label: 'Deep' },
+  { id: 'skeleton', label: 'Skeleton' },
+];
+// Exercise names for the owner-review cross-links (review builds only).
+const exerciseRecords = import.meta.glob<{ id: string; name: string }>(
+  '../../../content/exercises/*.json',
+  { eager: true, import: 'default' },
+);
+const reviewData = review
+  ? {
+      drafts: drafts.entries,
+      exercises: Object.fromEntries(
+        Object.values(exerciseRecords).map((record) => [
+          record.id,
+          record.name,
+        ]),
+      ),
+    }
+  : null;
+const byRegion = catalog.regions
+  .map((region) => ({
+    ...region,
+    muscles: catalog.muscles.filter((muscle) => muscle.region === region.id),
+  }))
+  .filter((region) => region.muscles.length > 0);
+---
+
+<div
+  class="bx"
+  data-state="loading"
+  data-asset-base={assetBase}
+  data-site-base={baseUrl}
+  data-review={review ? 'true' : 'false'}
+  data-review-json={reviewData ? JSON.stringify(reviewData) : undefined}
+>
+  <div class="bx-stage">
+    <img
+      class="bx-poster"
+      src={`${assetBase}poster.webp`}
+      alt=""
+      width="1200"
+      height="1600"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <canvas
+      class="bx-canvas"
+      tabindex="0"
+      aria-roledescription="3D viewer"
+      aria-label="Human body, superficial muscle layer. Use arrow keys to turn, plus and minus to zoom, 1 to 4 to change layer."
+      aria-describedby="bx-keys-hint"></canvas>
+    <p class="bx-visually-hidden" id="bx-keys-hint">
+      Tab to the muscle search or the layer control to choose a muscle without a
+      pointer. Escape clears the selection.
+    </p>
+    <div class="bx-hover-label" aria-hidden="true" hidden></div>
+    <p class="bx-status" role="status" aria-live="polite">
+      <span class="bx-status__text">Loading the body…</span>
+    </p>
+  </div>
+
+  <header class="bx-topbar">
+    <a class="bx-back" href={baseUrl}>
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+        ><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg
+      >
+      <span>Atlas</span>
+    </a>
+    <div class="bx-title">
+      <h1 class="bx-title__name">Body</h1>
+      {review && <span class="bx-review-tag">Owner review · draft text</span>}
+    </div>
+    <div class="bx-topbar__actions">
+      <button
+        type="button"
+        class="bx-button bx-button--search"
+        data-action="search"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="/"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><circle cx="8.5" cy="8.5" r="5.25"></circle><path d="m12.5 12.5 4 4"
+          ></path></svg
+        >
+        <span class="bx-button__label">Search muscles</span>
+        <kbd class="bx-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button
+        type="button"
+        class="bx-button bx-button--icon"
+        data-action="about"
+        aria-haspopup="dialog"
+        aria-label="About this model and credits"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><circle cx="10" cy="10" r="7.25"></circle><path d="M10 9v5"
+          ></path><circle cx="10" cy="6.4" r="0.6" class="bx-dot"></circle></svg
+        >
+      </button>
+    </div>
+  </header>
+
+  <div class="bx-viewtools">
+    <button
+      type="button"
+      class="bx-tool bx-viewtools__toggle"
+      data-action="toggle-tools"
+      aria-expanded="false"
+      aria-controls="bx-viewtools-items"
+      aria-label="View controls"
+    >
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+        ><circle cx="10" cy="10" r="2.2"></circle><path
+          d="M10 2.8v2.4M10 14.8v2.4M2.8 10h2.4M14.8 10h2.4"></path></svg
+      >
+    </button>
+    <div
+      class="bx-viewtools__items"
+      id="bx-viewtools-items"
+      role="toolbar"
+      aria-label="View"
+      aria-orientation="vertical"
+    >
+      <button
+        type="button"
+        class="bx-tool"
+        data-action="turn-left"
+        aria-label="Turn left"
+        aria-keyshortcuts="ArrowLeft"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M8 5.5 3.5 10 8 14.5"></path><path
+            d="M4 10h8.5a4 4 0 0 1 4 4v1"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-tool"
+        data-action="turn-right"
+        aria-label="Turn right"
+        aria-keyshortcuts="ArrowRight"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="m12 5.5 4.5 4.5-4.5 4.5"></path><path
+            d="M16 10H7.5a4 4 0 0 0-4 4v1"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-tool"
+        data-action="zoom-in"
+        aria-label="Zoom in"
+        aria-keyshortcuts="+"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M10 4.5v11M4.5 10h11"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-tool"
+        data-action="zoom-out"
+        aria-label="Zoom out"
+        aria-keyshortcuts="-"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M4.5 10h11"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-tool"
+        data-action="reset"
+        aria-label="Reset view"
+        aria-keyshortcuts="0"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M4.5 10a5.5 5.5 0 1 0 1.6-3.9"></path><path d="M4.5 3.5v3h3"
+          ></path></svg
+        >
+      </button>
+    </div>
+  </div>
+
+  <div class="bx-layers">
+    <div
+      class="bx-layers__track"
+      role="slider"
+      tabindex="0"
+      aria-label="Layer"
+      aria-valuemin="0"
+      aria-valuemax="3"
+      aria-valuenow="1"
+      aria-valuetext="Superficial muscles"
+    >
+      <span class="bx-layers__thumb" aria-hidden="true"></span>
+      {
+        layers.map((layer, index) => (
+          <button
+            type="button"
+            class="bx-layers__stop"
+            data-layer-index={index}
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            {layer.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <aside class="bx-sheet" aria-labelledby="bx-sheet-title" hidden>
+    <div class="bx-sheet__grabber" aria-hidden="true"></div>
+    <header class="bx-sheet__header">
+      <p class="bx-sheet__eyebrow"></p>
+      <h2 class="bx-sheet__title" id="bx-sheet-title" tabindex="-1">Muscle</h2>
+      <p class="bx-sheet__common"></p>
+      <button
+        type="button"
+        class="bx-button bx-button--icon bx-sheet__close"
+        data-action="clear"
+        aria-label="Clear selection"
+        aria-keyshortcuts="Escape"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+          ><path d="m5 5 10 10M15 5 5 15"></path></svg
+        >
+      </button>
+    </header>
+    <div class="bx-sheet__body">
+      <div class="bx-parts" role="group" aria-label="Parts" hidden></div>
+      <dl class="bx-facts"></dl>
+      <section class="bx-draft" hidden>
+        <h3 class="bx-sheet__heading">
+          What it does <span class="bx-draft__tag"
+            >Draft · not evidence-reviewed</span
+          >
+        </h3>
+        <p class="bx-draft__action"></p>
+        <h3 class="bx-sheet__heading bx-draft__lifts-heading">Trained in</h3>
+        <ul class="bx-chips bx-draft__lifts"></ul>
+      </section>
+      <section class="bx-evidence" hidden>
+        <h3 class="bx-sheet__heading">In the atlas</h3>
+        <ul class="bx-links"></ul>
+      </section>
+      <p class="bx-sheet__note" data-public-note hidden>
+        Function and training notes are in evidence review and appear here once
+        they are published.
+      </p>
+    </div>
+    <footer class="bx-sheet__footer">
+      <button
+        type="button"
+        class="bx-button bx-button--quiet"
+        data-action="prev"
+        aria-keyshortcuts="["
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+          ><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg
+        >
+        <span>Previous</span>
+      </button>
+      <button
+        type="button"
+        class="bx-button bx-button--quiet"
+        data-action="next"
+        aria-keyshortcuts="]"
+      >
+        <span>Next</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+          ><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg
+        >
+      </button>
+    </footer>
+  </aside>
+
+  <dialog class="bx-dialog bx-search" aria-label="Search muscles">
+    <form method="dialog" class="bx-search__form" role="search">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+        ><circle cx="8.5" cy="8.5" r="5.25"></circle><path d="m12.5 12.5 4 4"
+        ></path></svg
+      >
+      <input
+        class="bx-search__input"
+        type="search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        aria-controls="bx-search-results"
+        aria-label="Muscle name, lifting name or region"
+        placeholder="Lats, rear delt, hamstrings…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" class="bx-button bx-button--quiet" value="cancel"
+        >Close</button
+      >
+    </form>
+    <div
+      class="bx-search__results"
+      id="bx-search-results"
+      role="listbox"
+      aria-label="Muscles"
+    >
+      {
+        byRegion.map((region) => (
+          <div
+            role="group"
+            aria-labelledby={`bx-region-${region.id}`}
+            class="bx-search__group"
+          >
+            <p
+              class="bx-search__group-name"
+              id={`bx-region-${region.id}`}
+              role="presentation"
+            >
+              {region.name}
+            </p>
+            {region.muscles.map((muscle) => (
+              <div
+                role="option"
+                aria-selected="false"
+                class="bx-option"
+                id={`bx-option-${muscle.id}`}
+                data-structure={
+                  muscle.structureIds.length > 1
+                    ? muscle.id
+                    : muscle.structureIds[0]
+                }
+              >
+                <span class="bx-option__name">{muscle.name}</span>
+                <span class="bx-option__common">{muscle.common}</span>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <p class="bx-search__empty" hidden>No muscle matches that.</p>
+  </dialog>
+
+  <dialog class="bx-dialog bx-about" aria-labelledby="bx-about-title">
+    <form method="dialog" class="bx-about__inner">
+      <header class="bx-about__header">
+        <h2 id="bx-about-title">About this body</h2>
+        <button
+          type="submit"
+          class="bx-button bx-button--icon"
+          aria-label="Close"
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+            ><path d="m5 5 10 10M15 5 5 15"></path></svg
+          >
+        </button>
+      </header>
+      <p>
+        {muscleCount} muscles and muscle groups, split into {structureCount} selectable
+        structures, with the skeleton and skin, prepared for the web from an open
+        anatomical model.
+      </p>
+      <h3>Model credits</h3>
+      <p>
+        3D anatomy from
+        <a
+          href="https://github.com/Z-Anatomy/Models-of-human-anatomy"
+          rel="noopener">Z-Anatomy — The libre 3D atlas of anatomy</a
+        >
+        by Gauthier Kervyn and contributors, licensed
+        <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          rel="license noopener">CC BY-SA 4.0</a
+        >. Z-Anatomy's models derive in part from
+        <a
+          href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/"
+          rel="noopener">BodyParts3D</a
+        >, © The Database Center for Life Science, credited by Z-Anatomy under
+        CC BY-SA 2.1 Japan.
+      </p>
+      <p>
+        Changes: only the musculoskeletal system and skin were kept; left and
+        right sides were joined, surfaces smoothed, ambient occlusion baked, and
+        meshes simplified and compressed. No anatomy was added or generated. The
+        adapted model files are themselves licensed CC BY-SA 4.0:
+        <a href={`${assetBase}models/LICENSE.md`}>licence and notice</a>,
+        <a href={`${assetBase}models/manifest.json`}>build manifest</a>.
+      </p>
+      <p class="bx-about__fine">
+        Muscle names follow Terminologia Anatomica 2 (TA2), from Z-Anatomy's TA2
+        table. The rest of the atlas is covered by its own licence.
+      </p>
+      <h3>Keyboard</h3>
+      <dl class="bx-keys">
+        <div><dt><kbd>/</kbd></dt><dd>Search muscles</dd></div>
+        <div>
+          <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>
+            Turn the body (with the viewer focused)
+          </dd>
+        </div>
+        <div><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoom</dd></div>
+        <div>
+          <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>
+            Skin, superficial, deep, skeleton
+          </dd>
+        </div>
+        <div>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next muscle</dd>
+        </div>
+        <div><dt><kbd>0</kbd></dt><dd>Reset the view</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Clear the selection</dd></div>
+      </dl>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="bx-noscript">
+      The 3D body needs JavaScript and WebGL. The muscle list in the search
+      panel and the credits remain available as text.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  import { mountBodyExplorer } from './explorer';
+
+  const root = document.querySelector<HTMLElement>('.bx');
+  if (root) void mountBodyExplorer(root);
+</script>

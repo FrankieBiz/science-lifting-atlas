@@ -7,6 +7,8 @@ import {
 } from './src/lib/presentation/routes';
 
 export default defineConfig({
+  // The dev toolbar overlaps the full-bleed body explorer HUD.
+  devToolbar: { enabled: false },
   build: {
     assets: 'assets',
     assetsPrefix: '.',
