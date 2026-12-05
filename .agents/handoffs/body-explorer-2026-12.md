@@ -13,7 +13,7 @@ on phone and desktop. Evidence base: `~/.orca/bots/miscbot/research/{a-model-sou
 
 ## Status
 
-_Living section — see "Final state" at the end for the last verified results._
+Done and verified locally; see "Final state" at the end.
 
 ## Decisions (and why)
 
@@ -90,3 +90,69 @@ _Living section — see "Final state" at the end for the last verified results._
 - Real phone frame rate is unmeasured (no device here). Headless numbers are a
   proxy only.
 - Draft action text needs the evidence pipeline before it can be public.
+- The accepted SBLA-005 asset scorecard (`pnpm assets:spike`, `docs/licenses/`)
+  still lists Z-Anatomy as "INELIGIBLE — mixed licensing". This work follows
+  the owner's 2026-12-05 dispatch (Z-Anatomy musculoskeletal + skin only, NC
+  parts excluded) instead; the scorecard and its gate were not edited. A
+  follow-up should record the new decision as an ADR and update the inventory
+  once the licence evidence is re-verified (that gate is date-expired anyway).
+- The 2D-authoritative Gate A decision and the old SVG `AnatomyViewer` are
+  untouched; the explorer is a separate page. Retiring or merging them is an
+  owner call, as is the existing `FrankieBiz/puffin` vs this-branch product-line
+  question from `resume-2026-12.md`.
+
+## What still looks off (art direction, honest)
+
+- Pec/sternum junction and some aponeurosis edges are jagged: that is the
+  Z-Anatomy source geometry; fixing it means hand retopology of hero muscles.
+- Hands and feet read busy (many thin tendons at this scale).
+- Muscle surfaces are smooth satin with no fibre direction (no UVs, no normal
+  maps). Close-ups look sculpted rather than fibrous; a baked fibre normal map
+  is the next quality step if UVs are added.
+- When the skin head is ghosted during isolation the skull with teeth shows
+  through faintly; acceptable but slightly morbid.
+- Mid-peel frames have mild transparency sorting artefacts (transitional only).
+- Transparent ghosts sort per object, so overlapping ghosts can flicker
+  slightly while orbiting.
+
+## Final state (2026-12-05)
+
+Commits on `FrankieBiz/body-explorer`: `dc640fa` (explorer + pipeline),
+`da431c2` (look/framing/measurement), `3cc9943` (accessibility), plus this
+handoff update.
+
+Run: `pnpm install --frozen-lockfile && pnpm dev`, open
+`http://localhost:4321/explore/` (public build: names + TA2 only). Owner review
+with draft function text: `pnpm dev:prototype` → same URL.
+
+Gates (Node 24.21, pnpm 11.24.0): pass — `format:check`, `lint`, `typecheck`,
+`content:slice:check`, `validate:content`, `lint:content-prose`,
+`validate:graph`, `validate:research`, `build`, `test:portability`,
+`verify:foundation`, `assets:decision`, `test:a11y`, `test:visual`,
+`test:performance`, `test:e2e` (12/12, 5 new explorer tests),
+`test:prototype` (7/7). `pnpm test`: 352/353 — the one failure is the known
+date-expired `asset-spike.test.ts`. `evidence:status` and `assets:spike` fail
+on the same calendar expiries as `main`; not touched. axe-core 4.14.1 (one-off,
+not committed) on desktop, selected, phone-selected, search and credits states:
+0 violations after fixes.
+
+Sizes: `body-core.glb` 2.01 MB (1.53 MB gzip on the wire; 366k triangles, 69
+meshes), `body-deep.glb` 0.77 MB (136k triangles, 44 meshes, idle-loaded),
+`poster.webp` 70 KB, explorer JS 749 KB raw / 186 KB gzip (three.js,
+camera-controls, GLTFLoader, meshopt decoder, catalog). Draw calls 113.
+
+Headless frame time (`node scripts/body-explorer/measure.mjs <url>`; GPU-synced
+with readPixels): Intel Panther Lake iGPU via ANGLE/GL — 16.6 ms median frame
+interval (vsync-capped 60 fps) at 390×844@2 and 1440×900@1, 2.1 ms CPU in
+`render()`, same while isolated; first frame 0.6–1.1 s on localhost.
+SwiftShader (software): 250–570 ms per frame — not representative of phones.
+**Real phone fps is unmeasured.**
+
+Screenshots: `~/.config/orca/chat-scratch/69d6b32b0dd484b43c1a45a00fa847da/body-explorer-shots/`
+(heroes at 390/768/1440, isolate, skin/deep/skeleton/mid-peel, reduced motion,
+search, credits, owner-review draft text).
+
+Next concrete step: owner looks at `/explore/` on a real iPhone/Android
+(`pnpm build && pnpm preview --host`), then decides on (a) publishing the
+public build of the page, (b) sending drafts.json through the evidence
+pipeline, (c) the CC BY-SA boundary question with a lawyer.
