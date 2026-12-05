@@ -47,7 +47,7 @@ const byRegion = catalog.regions
   .filter((region) => region.muscles.length > 0);
 ---
 
-<div
+<main
   class="bx"
   data-state="loading"
   data-asset-base={assetBase}
@@ -68,6 +68,7 @@ const byRegion = catalog.regions
     <canvas
       class="bx-canvas"
       tabindex="0"
+      role="img"
       aria-roledescription="3D viewer"
       aria-label="Human body, superficial muscle layer. Use arrow keys to turn, plus and minus to zoom, 1 to 4 to change layer."
       aria-describedby="bx-keys-hint"></canvas>
@@ -82,7 +83,7 @@ const byRegion = catalog.regions
   </div>
 
   <header class="bx-topbar">
-    <a class="bx-back" href={baseUrl}>
+    <a class="bx-back" href={baseUrl} aria-label="Back to the atlas">
       <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
         ><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg
       >
@@ -97,6 +98,7 @@ const byRegion = catalog.regions
         type="button"
         class="bx-button bx-button--search"
         data-action="search"
+        aria-label="Search muscles"
         aria-haspopup="dialog"
         aria-keyshortcuts="/"
       >
@@ -218,15 +220,13 @@ const byRegion = catalog.regions
       <span class="bx-layers__thumb" aria-hidden="true"></span>
       {
         layers.map((layer, index) => (
-          <button
-            type="button"
+          <span
             class="bx-layers__stop"
             data-layer-index={index}
-            tabindex="-1"
             aria-hidden="true"
           >
             {layer.label}
-          </button>
+          </span>
         ))
       }
     </div>
@@ -441,7 +441,7 @@ const byRegion = catalog.regions
       panel and the credits remain available as text.
     </p>
   </noscript>
-</div>
+</main>
 
 <script>
   import { mountBodyExplorer } from './explorer';

@@ -13,7 +13,7 @@
   --bx-hairline-strong: rgb(255 238 220 / 16%);
   --bx-text: #f2ede6;
   --bx-text-2: #aaa197;
-  --bx-text-3: #7d756c;
+  --bx-text-3: #968d83;
   --bx-accent: #d9673f;
   --bx-accent-text: #f0a184;
   --bx-focus: #f0a184;
@@ -420,6 +420,8 @@
 
 .bx-layers__stop {
   position: relative;
+  display: inline-flex;
+  align-items: center;
   min-height: 40px;
   padding: 0 var(--bx-space-4);
   border: 0;

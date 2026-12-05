@@ -72,15 +72,15 @@ Apple-like restraint, one accent. It deliberately drops the navy surfaces,
 the cyan/teal certainty colours (no certainty data appears here), glows and
 glass. Tokens live in `src/features/body-explorer/explorer.css` (`--bx-*`).
 
-| Token                     | Value                             | Role                                        |
-| ------------------------- | --------------------------------- | ------------------------------------------- |
-| `--bx-bg-top/mid/bottom`  | `#24201c` / `#171512` / `#0e0d0b` | Warm graphite cyclorama (radial)            |
-| `--bx-surface`            | `#1d1a17`                         | Solid control and sheet surface             |
-| `--bx-surface-raised`     | `#2a2622`                         | Selected/hovered control                    |
-| `--bx-hairline`           | `rgb(255 238 220 / 9%)`           | 1 px borders                                |
-| `--bx-text` / `-2` / `-3` | `#f2ede6` / `#aaa197` / `#7d756c` | Primary, secondary, tertiary text           |
-| `--bx-accent`             | `#d9673f`                         | The one accent: selection, pressed chip     |
-| `--bx-accent-text`        | `#f0a184`                         | Accent on text (AA on surfaces), focus ring |
+| Token                     | Value                                                       | Role                                        |
+| ------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
+| `--bx-bg-top/mid/bottom`  | `#24201c` / `#171512` / `#0e0d0b`                           | Warm graphite cyclorama (radial)            |
+| `--bx-surface`            | `#1d1a17`                                                   | Solid control and sheet surface             |
+| `--bx-surface-raised`     | `#2a2622`                                                   | Selected/hovered control                    |
+| `--bx-hairline`           | `rgb(255 238 220 / 9%)`                                     | 1 px borders                                |
+| `--bx-text` / `-2` / `-3` | `#f2ede6` / `#aaa197` / `#968d83` (all ≥ 4.5:1 on surfaces) | Primary, secondary, tertiary text           |
+| `--bx-accent`             | `#d9673f`                                                   | The one accent: selection, pressed chip     |
+| `--bx-accent-text`        | `#f0a184`                                                   | Accent on text (AA on surfaces), focus ring |
 
 - **Type:** the platform UI face (`-apple-system`, SF Pro on Apple devices, then
   Inter/system-ui). Sizes 12 / 13 / 15 / 17 / 26 px; display tracking −0.022em.
