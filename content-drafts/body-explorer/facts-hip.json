@@ -387,7 +387,7 @@
     },
     "obturator-externus": {
       "origin": {
-        "text": "Outer surface of the bone around the obturator foramen and the outer obturator membrane.",
+        "text": "Margin of the obturator foramen and the obturator membrane.",
         "sources": [
           {
             "id": "gray-1918",
@@ -400,7 +400,7 @@
         ]
       },
       "insertion": {
-        "text": "Femur, behind the femoral neck at the greater trochanter.",
+        "text": "Femur, at the greater trochanter.",
         "sources": [
           {
             "id": "gray-1918",

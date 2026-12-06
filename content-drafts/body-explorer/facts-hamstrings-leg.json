@@ -48,7 +48,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Biceps femoris"
+            "loc": "pp. 478–479, Biceps femoris"
           },
           {
             "id": "statpearls-36086",
@@ -190,7 +190,7 @@
           },
           {
             "id": "statpearls-22091",
-            "loc": "Introduction"
+            "loc": "Introduction; Structure and Function"
           }
         ]
       },
@@ -419,7 +419,7 @@
     },
     "extensor-digitorum-longus": {
       "origin": {
-        "text": "Lateral condyle of the tibia, the front of the fibula and the interosseous membrane.",
+        "text": "Lateral condyle of the tibia, the fibula and the interosseous membrane.",
         "sources": [
           {
             "id": "gray-1918",
@@ -681,7 +681,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 485, Tibialis posterior"
+            "loc": "pp. 485–486, Tibialis posterior"
           },
           {
             "id": "statpearls-30185",

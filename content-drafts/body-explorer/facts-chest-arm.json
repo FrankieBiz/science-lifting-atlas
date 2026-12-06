@@ -43,7 +43,7 @@
         ]
       },
       "actions": {
-        "text": "Adducts and medially rotates the humerus. The clavicular head flexes the shoulder; the sternocostal fibres pull a raised arm back down toward the trunk.",
+        "text": "Adducts and medially rotates the humerus.",
         "sources": [
           {
             "id": "gray-1918",
@@ -67,19 +67,6 @@
           {
             "id": "statpearls-26785",
             "loc": "Introduction; Other Issues (summary)"
-          }
-        ]
-      },
-      "actions": {
-        "text": "Flexes the shoulder (raises the arm forward).",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 439, Actions"
-          },
-          {
-            "id": "statpearls-26785",
-            "loc": "Structure and Function"
           }
         ]
       }
@@ -539,7 +526,7 @@
         ]
       },
       "insertion": {
-        "text": "Lateral side of the olecranon and the upper posterior shaft of the ulna.",
+        "text": "Lateral side of the olecranon and the upper ulna.",
         "sources": [
           {
             "id": "gray-1918",

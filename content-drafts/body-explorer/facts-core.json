@@ -32,7 +32,7 @@
     },
     "external-oblique": {
       "origin": {
-        "text": "Outer surfaces of the lower seven or eight ribs.",
+        "text": "Lower seven or eight ribs.",
         "sources": [
           {
             "id": "gray-1918",
@@ -156,7 +156,7 @@
         "qualifier": "Gray (1918) adds the thoracolumbar fascia and the inguinal ligament; StatPearls adds the lumbar vertebrae and the iliopsoas fascia."
       },
       "insertion": {
-        "text": "Linea alba through its aponeurosis, and, with the internal oblique, the conjoint tendon.",
+        "text": "Its aponeurosis joins the rectus sheath, and with the internal oblique it forms the conjoint tendon.",
         "sources": [
           {
             "id": "gray-1918",
@@ -238,7 +238,7 @@
         ]
       },
       "actions": {
-        "text": "Tilts the lumbar spine and pelvis to the same side and assists inspiration.",
+        "text": "Anatomy texts describe it as bending the lumbar spine to the side and assisting inspiration.",
         "sources": [
           {
             "id": "gray-1918",
@@ -248,7 +248,8 @@
             "id": "statpearls-28131",
             "loc": "Structure and Function (Function)"
           }
-        ]
+        ],
+        "qualifier": "StatPearls reports that its measured forces are small and questions these conventional roles, favouring a force-transfer account."
       }
     }
   }

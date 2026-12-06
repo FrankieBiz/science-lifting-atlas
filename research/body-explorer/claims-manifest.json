@@ -68,7 +68,7 @@
       "structure": "adductor-brevis",
       "field": "insertion",
       "certainty": "established-descriptive-fact",
-      "text": "Line from the lesser trochanter to the linea aspera, and the upper linea aspera.",
+      "text": "Upper linea aspera of the femur.",
       "sources": [
         {
           "id": "gray-1918",
@@ -79,7 +79,7 @@
           "loc": "Muscles"
         }
       ],
-      "checksum": "0b34bb3f03fd02a387fcd3be3ac61b2061d5bc70adaedfbfb56bb5513a4dc769"
+      "checksum": "afff4a7ac39e3d20171201dac28e72c26afb0422201a75916661b185217061a7"
     },
     {
       "id": "bx-adductor-brevis-origin",
@@ -284,7 +284,7 @@
       "structure": "anconeus",
       "field": "insertion",
       "certainty": "established-descriptive-fact",
-      "text": "Lateral side of the olecranon and the upper posterior shaft of the ulna.",
+      "text": "Lateral side of the olecranon and the upper ulna.",
       "sources": [
         {
           "id": "gray-1918",
@@ -295,7 +295,7 @@
           "loc": "Muscles"
         }
       ],
-      "checksum": "e2c9a29dd4b0033afeedea9c709328e39a51906f719ef0c25a9ef82b0b500312"
+      "checksum": "30262ccd4fa7918bbc9a346eb964a851d52db07133adc07199c3a89bd130f778"
     },
     {
       "id": "bx-anconeus-origin",
@@ -441,14 +441,14 @@
       "sources": [
         {
           "id": "gray-1918",
-          "loc": "p. 478, Biceps femoris"
+          "loc": "pp. 478–479, Biceps femoris"
         },
         {
           "id": "statpearls-36086",
           "loc": "Structure and Function (table); Physiologic Variants"
         }
       ],
-      "checksum": "6d3c7db7c9c4bdaadb454b581c8b11ebd12b6f4a73f0503dcb2acec01cfb0b51"
+      "checksum": "1613e968d1c85799dddf3d9fe3d73d10d237801c70538d977c82ba62ecef4f3f"
     },
     {
       "id": "bx-biceps-femoris-short-head-origin",
@@ -969,7 +969,7 @@
       "structure": "erector-spinae",
       "field": "actions",
       "certainty": "established-descriptive-fact",
-      "text": "Holds the spine upright and controls forward bending of the trunk.",
+      "text": "Holds the spine upright.",
       "sources": [
         {
           "id": "gray-1918",
@@ -980,7 +980,8 @@
           "loc": "Muscles (Erector Spinae, Action)"
         }
       ],
-      "checksum": "73a07fccccec001f70656e056ca2b9bc5571b93080c8d56801fa7d148f57b707"
+      "qualifier": "StatPearls describes its role as controlling forward bending of the trunk under gravity.",
+      "checksum": "cfa3bf2e8b37b43860dc702ac5b6ed0eed4d16fd8259e8642165c0bd7044cfef"
     },
     {
       "id": "bx-erector-spinae-innervation",
@@ -1313,7 +1314,7 @@
       "structure": "extensor-digitorum-longus",
       "field": "origin",
       "certainty": "established-descriptive-fact",
-      "text": "Lateral condyle of the tibia, the front of the fibula and the interosseous membrane.",
+      "text": "Lateral condyle of the tibia, the fibula and the interosseous membrane.",
       "sources": [
         {
           "id": "gray-1918",
@@ -1324,7 +1325,7 @@
           "loc": "Structure and Function"
         }
       ],
-      "checksum": "80b3b3829dfef10c8689e7fd016bc28b0cb07671a17eb06c74ef63ed33cbe761"
+      "checksum": "f3de9c1719aa6a0f7188738bfe50a4b0115976588ec7c79298e04970eacc16f1"
     },
     {
       "id": "bx-extensor-digitorum-origin",
@@ -1446,7 +1447,7 @@
       "structure": "extensor-indicis",
       "field": "origin",
       "certainty": "established-descriptive-fact",
-      "text": "Posterior surface of the ulna.",
+      "text": "Ulna.",
       "sources": [
         {
           "id": "gray-1918",
@@ -1457,7 +1458,8 @@
           "loc": "Muscles"
         }
       ],
-      "checksum": "69e0b399cc2c4164c494c1455ca2fa048bca59a5f7e9a719060aa1358d972341"
+      "qualifier": "Gray (1918) specifies its posterior surface and the interosseous membrane.",
+      "checksum": "5b4fd72bc2c99c16a9d4ad1fad78a17bacac065eb15d2b76337986b2a20c88ed"
     },
     {
       "id": "bx-extensor-pollicis-brevis-insertion",
@@ -1579,7 +1581,7 @@
       "structure": "external-oblique",
       "field": "origin",
       "certainty": "established-descriptive-fact",
-      "text": "Outer surfaces of the lower seven or eight ribs.",
+      "text": "Lower seven or eight ribs.",
       "sources": [
         {
           "id": "gray-1918",
@@ -1591,7 +1593,7 @@
         }
       ],
       "qualifier": "Gray (1918) gives eight ribs, StatPearls seven.",
-      "checksum": "8f5fbbc8fb46066dbb6e13382d51db0b4c1ba1b9b29c67f900cfa518b22818e5"
+      "checksum": "8a908716c8357bba55d94b76d656b95e84ed8ee460f5bcd106c7d289a7af83aa"
     },
     {
       "id": "bx-fibularis-brevis-actions",
@@ -2038,7 +2040,7 @@
       "structure": "flexor-digitorum-profundus",
       "field": "innervation",
       "certainty": "established-descriptive-fact",
-      "text": "Ulnar nerve to the part for the ring and little fingers; anterior interosseous branch of the median nerve to the rest.",
+      "text": "Ulnar nerve and the anterior interosseous branch of the median nerve.",
       "sources": [
         {
           "id": "gray-1918",
@@ -2049,7 +2051,8 @@
           "loc": "Nerves"
         }
       ],
-      "checksum": "7cce6ea2fd3331a68f7e9f65aff7114258b5862b6172944d66aa65e4aa2cb97a"
+      "qualifier": "StatPearls assigns the ulnar part to the ring and little fingers.",
+      "checksum": "80f2731fe15393837bddd4a5a565d225fd86ef436f442a48ea35d379a33ef3ed"
     },
     {
       "id": "bx-flexor-digitorum-profundus-insertion",
@@ -2370,10 +2373,10 @@
         },
         {
           "id": "statpearls-22091",
-          "loc": "Introduction"
+          "loc": "Introduction; Structure and Function"
         }
       ],
-      "checksum": "e883971810a27141d500ed37b2d92d35a492b38eefdeb253463fa325ce65c991"
+      "checksum": "a1dee0d9b049f62deeab38eddd8743c736faae88fa43f276ca21b40b98f5b6c2"
     },
     {
       "id": "bx-gastrocnemius-lateral-head-origin",
@@ -2903,10 +2906,10 @@
         },
         {
           "id": "statpearls-23522",
-          "loc": "Muscles"
+          "loc": "Muscles; Structure and Function"
         }
       ],
-      "checksum": "83a5cb96a845a3cc7735ef893b1aeaedfeca3f42e45abb941595af51d8dd0ace"
+      "checksum": "a9b64cf3864ec4f1248396ce5ba02948f942439b7a0be9e76f3c565d195079f9"
     },
     {
       "id": "bx-infraspinatus-innervation",
@@ -3278,7 +3281,7 @@
       "structure": "multifidus",
       "field": "insertion",
       "certainty": "established-descriptive-fact",
-      "text": "Spinous processes two to four segments above each origin.",
+      "text": "Spinous processes of vertebrae a few segments higher.",
       "sources": [
         {
           "id": "gray-1918",
@@ -3289,7 +3292,8 @@
           "loc": "Muscles (Multifidus)"
         }
       ],
-      "checksum": "26875c428c2cfa305517fdc7c0452e6d94406882520b92cf82b052a24c2e512a"
+      "qualifier": "StatPearls gives two to four segments; Gray (1918) adds that the deepest fasciculi join neighbouring vertebrae.",
+      "checksum": "e5e0d0dc4151f2af162737e86deae21f13da1e1fc3ec66eca39656737350b0ab"
     },
     {
       "id": "bx-multifidus-origin",
@@ -3356,7 +3360,7 @@
       "structure": "obturator-externus",
       "field": "insertion",
       "certainty": "established-descriptive-fact",
-      "text": "Femur, behind the femoral neck at the greater trochanter.",
+      "text": "Femur, at the greater trochanter.",
       "sources": [
         {
           "id": "gray-1918",
@@ -3368,7 +3372,7 @@
         }
       ],
       "qualifier": "Gray (1918) names the trochanteric fossa.",
-      "checksum": "8c5bbcec4f43fbc34c045820acf212a025bf4bed3a87234794d8c5e613f63956"
+      "checksum": "f7d649e7d4da56d4730ef66dbe06e7cf998041ae366ef0ad5cf8e1bb2c6eabd6"
     },
     {
       "id": "bx-obturator-externus-origin",
@@ -3376,7 +3380,7 @@
       "structure": "obturator-externus",
       "field": "origin",
       "certainty": "established-descriptive-fact",
-      "text": "Outer surface of the bone around the obturator foramen and the outer obturator membrane.",
+      "text": "Margin of the obturator foramen and the obturator membrane.",
       "sources": [
         {
           "id": "gray-1918",
@@ -3387,7 +3391,7 @@
           "loc": "Structure and Function"
         }
       ],
-      "checksum": "e8d72efc641ffaef753160f676eeafe0d4c692aef3aa036410e6a4a18275f2b9"
+      "checksum": "36cd6dcfdaad1c5225e30939fd0d43b486e7e7e8bd8cd0d60e62c4b930d990d8"
     },
     {
       "id": "bx-obturator-internus-innervation",
@@ -3572,7 +3576,7 @@
       "structure": "pectoralis-major",
       "field": "actions",
       "certainty": "established-descriptive-fact",
-      "text": "Adducts and medially rotates the humerus. The clavicular head flexes the shoulder; the sternocostal fibres pull a raised arm back down toward the trunk.",
+      "text": "Adducts and medially rotates the humerus.",
       "sources": [
         {
           "id": "gray-1918",
@@ -3583,26 +3587,7 @@
           "loc": "Structure and Function"
         }
       ],
-      "checksum": "6f610a1916ff5e3c7aa8c6c68d18424d8aab6f4306d905bf918ad14cee9d00e4"
-    },
-    {
-      "id": "bx-pectoralis-major-clavicular-actions",
-      "kind": "fact",
-      "structure": "pectoralis-major-clavicular",
-      "field": "actions",
-      "certainty": "established-descriptive-fact",
-      "text": "Flexes the shoulder (raises the arm forward).",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 439, Actions"
-        },
-        {
-          "id": "statpearls-26785",
-          "loc": "Structure and Function"
-        }
-      ],
-      "checksum": "aca814037ba50bbc68da331a510a895055df532489bdd5f2f556f394f10682f6"
+      "checksum": "0db5a9cbf1d5d2b57d75c82b7a3e1b3f22be84a9b55a9e92309ea179e9eab4e8"
     },
     {
       "id": "bx-pectoralis-major-clavicular-origin",
@@ -4173,7 +4158,7 @@
       "structure": "quadratus-lumborum",
       "field": "actions",
       "certainty": "established-descriptive-fact",
-      "text": "Tilts the lumbar spine and pelvis to the same side and assists inspiration.",
+      "text": "Anatomy texts describe it as bending the lumbar spine to the side and assisting inspiration.",
       "sources": [
         {
           "id": "gray-1918",
@@ -4184,7 +4169,8 @@
           "loc": "Structure and Function (Function)"
         }
       ],
-      "checksum": "033bbbd2f146d171ac01310d5c5bc43e4b59183671aa0be1a5b1c67b1867940a"
+      "qualifier": "StatPearls reports that its measured forces are small and questions these conventional roles, favouring a force-transfer account.",
+      "checksum": "577d673a212158621b404b24c202d038b2c92b7a92467331090b1c79da1cc6b9"
     },
     {
       "id": "bx-quadratus-lumborum-insertion",
@@ -4728,7 +4714,7 @@
       "structure": "semispinalis",
       "field": "insertion",
       "certainty": "established-descriptive-fact",
-      "text": "Spinous processes of the upper thoracic and cervical vertebrae, four to six segments higher (the capitis part, not shown in this model, reaches the occipital bone).",
+      "text": "Spinous processes of the upper thoracic and cervical vertebrae, several segments higher.",
       "sources": [
         {
           "id": "gray-1918",
@@ -4739,7 +4725,8 @@
           "loc": "Muscles (Semispinalis)"
         }
       ],
-      "checksum": "5b4844c3313d6d19624cda25ba709a49f50ac261d4b79a8926d4944a968f79a3"
+      "qualifier": "StatPearls gives a span of four to six segments.",
+      "checksum": "1402e1b1ee1735224a971c39aa86c9f1796025c41dbc81a319487fcafc0520b4"
     },
     {
       "id": "bx-semispinalis-origin",
@@ -5803,14 +5790,14 @@
       "sources": [
         {
           "id": "gray-1918",
-          "loc": "p. 485, Tibialis posterior"
+          "loc": "pp. 485–486, Tibialis posterior"
         },
         {
           "id": "statpearls-30185",
           "loc": "Introduction; Structure and Function"
         }
       ],
-      "checksum": "e350664f1d6d6a573020b419e1c9b9b21c5a1244ae687e0a02eaf67baa3835f0"
+      "checksum": "ce3e638b6e991aafc9ac61529d87250b64ceed9f9f3eff125b81099d4f3f9597"
     },
     {
       "id": "bx-transversus-abdominis-innervation",
@@ -5837,7 +5824,7 @@
       "structure": "transversus-abdominis",
       "field": "insertion",
       "certainty": "established-descriptive-fact",
-      "text": "Linea alba through its aponeurosis, and, with the internal oblique, the conjoint tendon.",
+      "text": "Its aponeurosis joins the rectus sheath, and with the internal oblique it forms the conjoint tendon.",
       "sources": [
         {
           "id": "gray-1918",
@@ -5848,7 +5835,7 @@
           "loc": "Muscles"
         }
       ],
-      "checksum": "a4551794410d051ab9495eda8a07c3365fc7ef35115520bf475d5cb674ab6354"
+      "checksum": "f6d0278de0820cfa8db0f0966d6d1106c30b894f63941f47f994729897eb9283"
     },
     {
       "id": "bx-transversus-abdominis-origin",

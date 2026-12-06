@@ -16,7 +16,7 @@
         ]
       },
       "actions": {
-        "text": "Holds the spine upright and controls forward bending of the trunk.",
+        "text": "Holds the spine upright.",
         "sources": [
           {
             "id": "gray-1918",
@@ -26,7 +26,8 @@
             "id": "statpearls-34466",
             "loc": "Muscles (Erector Spinae, Action)"
           }
-        ]
+        ],
+        "qualifier": "StatPearls describes its role as controlling forward bending of the trunk under gravity."
       }
     },
     "iliocostalis": {
@@ -90,7 +91,7 @@
         "qualifier": "Gray (1918) names the lumbar mamillary and thoracic transverse processes; StatPearls gives the transverse processes of T1–L5 and the articular processes of C4–C7."
       },
       "insertion": {
-        "text": "Spinous processes two to four segments above each origin.",
+        "text": "Spinous processes of vertebrae a few segments higher.",
         "sources": [
           {
             "id": "gray-1918",
@@ -100,7 +101,8 @@
             "id": "statpearls-34466",
             "loc": "Muscles (Multifidus)"
           }
-        ]
+        ],
+        "qualifier": "StatPearls gives two to four segments; Gray (1918) adds that the deepest fasciculi join neighbouring vertebrae."
       },
       "innervation": {
         "text": "Dorsal (posterior) rami of the spinal nerves.",
@@ -131,7 +133,7 @@
         ]
       },
       "insertion": {
-        "text": "Spinous processes of the upper thoracic and cervical vertebrae, four to six segments higher (the capitis part, not shown in this model, reaches the occipital bone).",
+        "text": "Spinous processes of the upper thoracic and cervical vertebrae, several segments higher.",
         "sources": [
           {
             "id": "gray-1918",
@@ -141,7 +143,8 @@
             "id": "statpearls-34466",
             "loc": "Muscles (Semispinalis)"
           }
-        ]
+        ],
+        "qualifier": "StatPearls gives a span of four to six segments."
       },
       "innervation": {
         "text": "Dorsal (posterior) rami of the spinal nerves.",
