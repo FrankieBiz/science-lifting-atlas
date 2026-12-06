@@ -464,3 +464,63 @@ asked for the retraction to be resolved here.
   lane.
 - **Result:** `evidence:status` passes (67 sources). Locally all gates pass
   except `assets:spike` (Z-Anatomy licence inventory, left red on purpose).
+
+## Open-source licensing (2026-12-06, Orca task `task_2b980d5b4f55`)
+
+Owner decision: open-source the app under a licence compatible with
+Z-Anatomy's terms.
+
+**Sources read on 2026-12-06, with SHA-256 of each fetch:**
+
+| Source                                                                                                                    | SHA-256     | What it says                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Z-Anatomy model licence document (Google Doc, `export?format=txt`)                                                        | `7cbb1130…` | "All the code and content shared by 'Z-Anatomy' is under CC-BY-SA 4.0 license." "ShareAlike: Derivative works must be shared under CC-BY-SA 4.0." "(FAQ: Yes, the integration of (a part of) the model inside an app made to read it requires sharing the modified model and the code of this app. Exported pictures and videos are also derivative works)." |
+| CC compatible licences page (<https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/>) | `58caaf86…` | "GPLv3: The GNU General Public License version 3 was declared a 'BY-SA–Compatible License' for version 4.0 on 8 October 2015 … compatibility with the GPLv3 is one-way only."                                                                                                                                                                                |
+| CC wiki, "ShareAlike compatibility: GPLv3" (last edited 2015-09-29)                                                       | `5bab527e…` | "You must specify version 3 of the GPL when redistributing a GPL project into which BY-SA 4.0 content is adapted." It suggests the section 14 proxy (Creative Commons) for later GPL versions.                                                                                                                                                               |
+
+**Choice: GPL-3.0-only, not -or-later.** CC's analysis limits compatibility
+to version 3 and asks adapters to specify it. "Or later" would let recipients
+choose a GPL version that CC has not declared compatible. `NOTICE.md` names
+Creative Commons as the section 14 proxy. This preserves the owner's intent
+(GPL with an upgrade path) without breaking BY-SA.
+
+**Dependencies:**
+
+- Shipped browser code is only MIT: three.js, camera-controls and Astro
+  helpers. All are compatible.
+- Build-only tools (Blender GPL-2.0-or-later, sharp/libvips LGPL, axe MPL and
+  others) are not distributed.
+- No fonts are shipped.
+- No conflicts found.
+
+**Separation:**
+
+- Code (`src/`, `scripts/`, `tests/`, configuration) is GPL-3.0-only.
+- Z-Anatomy-derived models, posters and catalog/TA2 data are CC BY-SA 4.0
+  (`LICENSE-ASSETS.md`).
+- The BodyParts3D sample and benchmark mesh are CC BY 4.0, with the historical
+  notice preserved.
+- Editorial and evidence content (`content/`, `content-drafts/`, `research/`,
+  `reviews/`, `docs/`, `public/data/`, `drafts.json`) is not relicensed: it is
+  all rights reserved pending an **owner decision**.
+
+**Residual points for a lawyer, not resolved here:**
+
+- Z-Anatomy's own summary names only CC BY-SA 4.0 for derivatives. GPL
+  reaches the code only through BY-SA 4.0's compatible-licence clause.
+  Dual-licensing the code as `GPL-3.0-only OR CC-BY-SA-4.0` would match
+  Z-Anatomy's wording literally if the owner wants extra margin.
+- CC says the GPL route is meant for content "melded" with code. Here the
+  models stay separate CC BY-SA files and the code is published because
+  Z-Anatomy asks for it.
+- Selling or relicensing the app commercially needs a lawyer first.
+
+**Inventory:**
+
+- The accepted licence records are hash-pinned by the scorecard, so they were
+  left byte-identical.
+- Dated `reverification` entries (method, SHA-256s, unchanged facts, new facts)
+  were added, and `reverifyBy` moved to 2027-03-06.
+- `assets:spike` and `assets:decision` pass.
+- Z-Anatomy's score (3) and ineligibility are unchanged asset-selection facts.
+  The ADR for the explorer's use of Z-Anatomy is still open.
