@@ -1,0 +1,192 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Each field is one atomic claim: original wording, two authoritative sources with locators. Not public until an independent citation review passes it.",
+  "structures": {
+    "erector-spinae": {
+      "origin": {
+        "text": "A broad common tendon on the sacrum, the lumbar and lower thoracic spinous processes and the back of the iliac crest; the muscle then divides into three columns.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 399, Sacrospinalis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Erector Spinae)" }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the spinal nerves, segment by segment.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 403, Nerves" },
+          { "id": "statpearls-34466", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Extends the spine and holds it upright, controlling forward bending of the trunk; one side alone bends the trunk to that side.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 403, Actions" },
+          { "id": "statpearls-34466", "loc": "Muscles (Erector Spinae, Action)" }
+        ]
+      }
+    },
+    "iliocostalis": {
+      "insertion": {
+        "text": "Lateral column: runs from the iliac crest and the angles of the ribs to the angles of higher ribs and the transverse processes of the lower cervical vertebrae.",
+        "sources": [
+          { "id": "gray-1918", "loc": "pp. 399–400, Iliocostalis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Iliocostalis)" }
+        ]
+      }
+    },
+    "longissimus": {
+      "insertion": {
+        "text": "Intermediate column: runs from lower to higher transverse processes, with slips to the ribs and, as longissimus capitis, to the mastoid process.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 400, Longissimus" },
+          { "id": "statpearls-34466", "loc": "Muscles (Longissimus)" }
+        ]
+      }
+    },
+    "spinalis": {
+      "insertion": {
+        "text": "Medial column: runs from lower to higher spinous processes, mainly in the thoracic region.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 400, Spinalis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Spinalis)" }
+        ]
+      }
+    },
+    "multifidus": {
+      "origin": {
+        "text": "Back of the sacrum and the iliac spine, the lumbar mamillary processes, the thoracic transverse processes and the lower cervical articular processes.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 401, Multifidus" },
+          { "id": "statpearls-34466", "loc": "Muscles (Multifidus)" }
+        ]
+      },
+      "insertion": {
+        "text": "Spinous processes two to four segments above each origin, up to the axis.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 401, Multifidus" },
+          { "id": "statpearls-34466", "loc": "Muscles (Multifidus)" }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the spinal nerves.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 403, Nerves" },
+          { "id": "statpearls-34466", "loc": "Nerves (transversospinalis group)" }
+        ]
+      }
+    },
+    "semispinalis": {
+      "origin": {
+        "text": "Transverse processes of the thoracic vertebrae.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 401, Semispinalis dorsi; Semispinalis cervicis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Semispinalis)" }
+        ]
+      },
+      "insertion": {
+        "text": "Spinous processes of the upper thoracic and cervical vertebrae, four to six segments higher (the capitis part, not shown in this model, reaches the occipital bone).",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 401, Semispinalis dorsi; Semispinalis cervicis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Semispinalis)" }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the spinal nerves.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 403, Nerves" },
+          { "id": "statpearls-34466", "loc": "Nerves (transversospinalis group)" }
+        ]
+      }
+    },
+    "splenius": {
+      "origin": {
+        "text": "Lower ligamentum nuchae and the spinous processes of C7 to about T6.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 398, Splenius capitis; Splenius cervicis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Splenius Capitis; Splenius Cervicis)" }
+        ]
+      },
+      "insertion": {
+        "text": "Splenius capitis: the mastoid process and the lateral superior nuchal line. Splenius cervicis: transverse processes of the upper two or three cervical vertebrae.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 398, Splenius capitis; Splenius cervicis" },
+          { "id": "statpearls-34466", "loc": "Muscles (Splenius Capitis; Splenius Cervicis)" }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the middle and lower cervical nerves.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 398, Nerves" },
+          { "id": "statpearls-34466", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Both sides together extend the head and neck; one side turns the head to the same side.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 398, Actions" },
+          { "id": "statpearls-34466", "loc": "Muscles (Splenius Capitis, Action)" }
+        ]
+      }
+    },
+    "sternocleidomastoid": {
+      "origin": {
+        "text": "Two heads: the front of the manubrium and the medial part of the clavicle.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 391, Sternocleidomastoideus" },
+          { "id": "statpearls-32320", "loc": "Structure and Function" }
+        ]
+      },
+      "insertion": {
+        "text": "Mastoid process and the lateral superior nuchal line.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 391, Sternocleidomastoideus" },
+          { "id": "statpearls-32320", "loc": "Introduction" }
+        ]
+      },
+      "innervation": {
+        "text": "Accessory nerve (cranial nerve XI), with branches from C2–C3.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 392, Nerves" },
+          { "id": "statpearls-32320", "loc": "Nerves" }
+        ],
+        "qualifier": "StatPearls names the accessory nerve; the C2–C3 branches are from Gray (1918)."
+      },
+      "actions": {
+        "text": "One side bends the neck to the same side and turns the face to the opposite side; both sides together flex the neck and can assist forced inspiration.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 392, Actions" },
+          { "id": "statpearls-32320", "loc": "Introduction; Function" }
+        ]
+      }
+    },
+    "scalenes": {
+      "origin": {
+        "text": "Transverse processes of the cervical vertebrae (anterior scalene C3–C6; middle scalene the lower six; posterior scalene the lower two or three).",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 397, Scaleni" },
+          { "id": "statpearls-36139", "loc": "Structure and Function" }
+        ]
+      },
+      "insertion": {
+        "text": "Anterior and middle scalenes to the first rib; posterior scalene to the second rib.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 397, Scaleni" },
+          { "id": "statpearls-36139", "loc": "Structure and Function" }
+        ]
+      },
+      "innervation": {
+        "text": "Ventral rami of the cervical nerves (roughly C3–C8).",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 397, Nerves (C2–C7)" },
+          { "id": "statpearls-36139", "loc": "Nerves (C3–C8)" }
+        ]
+      },
+      "actions": {
+        "text": "Raise the first two ribs in forced inspiration.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 397, Actions" },
+          { "id": "statpearls-36139", "loc": "Introduction; Function" }
+        ]
+      }
+    }
+  }
+}

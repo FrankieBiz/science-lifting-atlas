@@ -1,0 +1,258 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Each field is one atomic claim: original wording, two authoritative sources with locators. Not public until an independent citation review passes it.",
+  "structures": {
+    "quadriceps": {
+      "insertion": {
+        "text": "Base of the patella through the common quadriceps tendon, continuing as the patellar ligament to the tibial tuberosity.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Vastus intermedius (Quadriceps tendon)" },
+          { "id": "statpearls-28132", "loc": "Structure and Function" }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve (L2–L4).",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Nerves" },
+          { "id": "statpearls-28132", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Extends the knee. Rectus femoris, which crosses the hip as well, also flexes the hip.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Actions" },
+          { "id": "statpearls-28132", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "rectus-femoris": {
+      "origin": {
+        "text": "Two tendons: the straight head from the anterior inferior iliac spine and the reflected head from the groove above the acetabulum.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 471, Rectus femoris" },
+          { "id": "statpearls-28132", "loc": "Structure and Function" }
+        ]
+      },
+      "actions": {
+        "text": "Extends the knee and flexes the hip.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Actions" },
+          { "id": "statpearls-28274", "loc": "Structure and Function (Function of the Rectus Femoris)" }
+        ]
+      }
+    },
+    "vastus-lateralis": {
+      "origin": {
+        "text": "Upper intertrochanteric line, greater trochanter, gluteal tuberosity and the lateral lip of the linea aspera.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 471, Vastus lateralis" },
+          { "id": "statpearls-28132", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "vastus-medialis": {
+      "origin": {
+        "text": "Lower intertrochanteric line and the medial lip of the linea aspera.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Vastus medialis" },
+          { "id": "statpearls-32250", "loc": "Structure and Function" }
+        ]
+      },
+      "insertion": {
+        "text": "Medial border of the patella and the quadriceps tendon.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Vastus medialis" },
+          { "id": "statpearls-28132", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "vastus-intermedius": {
+      "origin": {
+        "text": "Front and lateral surfaces of the upper two-thirds to three-quarters of the femoral shaft.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Vastus intermedius" },
+          { "id": "statpearls-28132", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "sartorius": {
+      "origin": {
+        "text": "Anterior superior iliac spine.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 471, Sartorius" },
+          { "id": "statpearls-28724", "loc": "Structure and Function" }
+        ]
+      },
+      "insertion": {
+        "text": "Upper medial surface of the tibia, at the pes anserinus.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 471, Sartorius" },
+          { "id": "statpearls-28724", "loc": "Structure and Function" }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve (L2–L4).",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Nerves" },
+          { "id": "statpearls-28724", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the hip and the knee and laterally rotates the hip.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Actions" },
+          { "id": "statpearls-28724", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "adductor-longus": {
+      "origin": {
+        "text": "Front of the body of the pubis, near the pubic crest and symphysis.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 473, Adductor longus" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "insertion": {
+        "text": "Middle third of the linea aspera.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 473, Adductor longus" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve, anterior branch.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Nerves (obturator nerve, L3–L4)" },
+          { "id": "statpearls-32251", "loc": "Nerves (anterior branch to the superficial medial thigh muscles, L2–L4)" }
+        ]
+      },
+      "actions": {
+        "text": "Adducts the hip and assists hip flexion.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Actions" },
+          { "id": "statpearls-28724", "loc": "Structure and Function (list of hip flexors)" }
+        ]
+      }
+    },
+    "adductor-brevis": {
+      "origin": {
+        "text": "Body and inferior ramus of the pubis.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 474, Adductor brevis" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "insertion": {
+        "text": "Line from the lesser trochanter to the linea aspera, and the upper linea aspera.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 474, Adductor brevis" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Nerves" },
+          { "id": "statpearls-32251", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Adducts the hip and assists hip flexion.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Actions" },
+          { "id": "statpearls-28724", "loc": "Structure and Function (list of hip flexors)" }
+        ]
+      }
+    },
+    "adductor-magnus": {
+      "origin": {
+        "text": "Inferior pubic ramus, ischial ramus and ischial tuberosity.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 474, Adductor magnus" },
+          { "id": "statpearls-17186", "loc": "Structure and Function" }
+        ]
+      },
+      "insertion": {
+        "text": "Linea aspera along most of the femur, and the adductor tubercle on the medial femoral condyle.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 474, Adductor magnus" },
+          { "id": "statpearls-17186", "loc": "Structure and Function" }
+        ]
+      },
+      "innervation": {
+        "text": "Two nerves: the obturator nerve to the adductor part and the tibial part of the sciatic nerve to the part from the ischial tuberosity.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Nerves" },
+          { "id": "statpearls-17186", "loc": "Structure and Function; Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Adducts the hip.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Actions" },
+          { "id": "statpearls-32251", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "gracilis": {
+      "origin": {
+        "text": "Body and inferior ramus of the pubis, beside the symphysis.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Gracilis" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "insertion": {
+        "text": "Upper medial surface of the tibia, at the pes anserinus.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 472, Gracilis" },
+          { "id": "statpearls-22380", "loc": "Structure and Function" }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Nerves" },
+          { "id": "statpearls-32251", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Adducts the hip, flexes the knee and medially rotates the leg.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Actions" },
+          { "id": "statpearls-22380", "loc": "Structure and Function" }
+        ]
+      }
+    },
+    "pectineus": {
+      "origin": {
+        "text": "Pectineal line of the pubis.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 473, Pectineus" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "insertion": {
+        "text": "Back of the upper femur, on the line from the lesser trochanter to the linea aspera.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 473, Pectineus" },
+          { "id": "statpearls-32251", "loc": "Muscles" }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve, sometimes with an obturator nerve branch.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Nerves" },
+          { "id": "statpearls-28724", "loc": "Nerves" }
+        ]
+      },
+      "actions": {
+        "text": "Adducts and flexes the hip.",
+        "sources": [
+          { "id": "gray-1918", "loc": "p. 475, Actions" },
+          { "id": "statpearls-28724", "loc": "Structure and Function (list of hip flexors)" }
+        ]
+      }
+    }
+  }
+}

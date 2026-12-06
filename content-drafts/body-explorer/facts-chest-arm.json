@@ -1,0 +1,611 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Each field is one atomic claim: original wording, two authoritative sources with locators. Not public until an independent citation review passes it.",
+  "structures": {
+    "pectoralis-major": {
+      "origin": {
+        "text": "Medial half of the clavicle, the front of the sternum, the costal cartilages of the true ribs and the aponeurosis of the external oblique.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 436–437, Pectoralis major"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Introduction; Other Issues (summary)"
+          }
+        ],
+        "qualifier": "StatPearls lists cartilages 1–7 and the sternal end of rib 6; Gray (1918) notes that the first or seventh cartilage, or both, are frequently omitted."
+      },
+      "insertion": {
+        "text": "Lateral lip of the intertubercular groove (crest of the greater tubercle) of the humerus, by a two-layered tendon.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 437, Pectoralis major"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lateral and medial pectoral nerves, which together carry fibres from all roots of the brachial plexus (C5–T1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Nerves (medial and lateral anterior thoracic nerves)"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "Dissection studies report that the branching pattern varies, including a third pectoral nerve and an intercostal contribution; see the atlas claim on pectoralis major innervation."
+      },
+      "actions": {
+        "text": "Adducts and medially rotates the humerus. The clavicular head flexes the shoulder; the sternocostal fibres pull a raised arm back down toward the trunk.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "pectoralis-major-clavicular": {
+      "origin": {
+        "text": "Anterior surface of the medial (sternal) half of the clavicle.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 436, Pectoralis major"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Introduction; Other Issues (summary)"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the shoulder (raises the arm forward) and adducts it across the chest.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "pectoralis-major-sternocostal": {
+      "origin": {
+        "text": "Anterior surface of the sternum and the costal cartilages of the true ribs.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 436–437, Pectoralis major"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Introduction; Other Issues (summary)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Medial pectoral nerve (C8–T1) supplies its lower part.",
+        "sources": [
+          {
+            "id": "statpearls-26785",
+            "loc": "Nerves"
+          },
+          {
+            "id": "statpearls-24833",
+            "loc": "Introduction"
+          }
+        ],
+        "qualifier": "A simplification: dissection studies report that the nerve pattern varies between people."
+      },
+      "actions": {
+        "text": "Adducts and medially rotates the humerus and draws a raised arm down toward the trunk.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "pectoralis-major-abdominal": {
+      "origin": {
+        "text": "Aponeurosis of the external oblique, below the sternocostal fibres.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 437, Pectoralis major"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Structure and Function"
+          }
+        ],
+        "qualifier": "TA2 lists the abdominal part in parentheses (2304), meaning it is not always present as a distinct part."
+      }
+    },
+    "pectoralis-minor": {
+      "origin": {
+        "text": "Third, fourth and fifth ribs near their costal cartilages.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 438, Pectoralis minor"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Structure and Function; Physiologic Variants"
+          }
+        ],
+        "qualifier": "The second rib is sometimes included."
+      },
+      "insertion": {
+        "text": "Medial border and upper surface of the coracoid process of the scapula.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 438, Pectoralis minor"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Medial pectoral nerve (C8–T1), with a contribution from the lateral pectoral nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Nerves (medial anterior thoracic nerve)"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Nerves"
+          },
+          {
+            "id": "statpearls-24833",
+            "loc": "Introduction"
+          }
+        ],
+        "qualifier": "Gray (1918) names only the medial nerve; StatPearls names both."
+      }
+    },
+    "serratus-anterior": {
+      "origin": {
+        "text": "Outer surfaces of the upper eight or nine ribs, by separate digitations.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Serratus anterior"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Costal (front) surface of the medial border of the scapula, from the superior angle to the inferior angle.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Serratus anterior"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Long thoracic nerve (C5–C7).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Nerves"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Protracts the scapula around the chest wall, as in pushing or punching, and with the trapezius rotates it upward so the arm can be raised overhead.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "subclavius": {
+      "origin": {
+        "text": "First rib at its junction with its costal cartilage.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Subclavius"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Groove on the underside of the clavicle.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Subclavius"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Physiologic Variants (insertion into the clavicle, occasionally the coracoid)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Nerve to subclavius (C5–C6).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Nerves"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Nerves"
+          }
+        ]
+      }
+    },
+    "biceps-brachii": {
+      "insertion": {
+        "text": "Radial tuberosity, with the bicipital aponeurosis spreading into the forearm fascia.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Biceps brachii"
+          },
+          {
+            "id": "statpearls-18251",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Musculocutaneous nerve (C5–C6).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Nerves"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Nerves (musculocutaneous nerve, C5–C7)"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the elbow and supinates the forearm, most powerfully as a supinator when the elbow is bent. It also weakly assists shoulder flexion.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Actions"
+          },
+          {
+            "id": "statpearls-18251",
+            "loc": "Structure and Function; Biomechanics"
+          }
+        ],
+        "qualifier": "How much the biceps contributes to elbow flexion compared with brachialis depends on forearm position; sources weigh it differently."
+      }
+    },
+    "biceps-long-head": {
+      "origin": {
+        "text": "Supraglenoid tubercle of the scapula and the glenoid labrum; its tendon runs inside the shoulder joint and down the intertubercular groove.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Biceps brachii"
+          },
+          {
+            "id": "statpearls-18251",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "biceps-short-head": {
+      "origin": {
+        "text": "Apex of the coracoid process, together with coracobrachialis.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Biceps brachii"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "brachialis": {
+      "origin": {
+        "text": "Lower half of the front of the humerus.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Brachialis"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Tuberosity of the ulna and the front of the coronoid process.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Brachialis"
+          },
+          {
+            "id": "statpearls-18501",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Musculocutaneous nerve, usually with a small branch from the radial nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Nerves"
+          },
+          {
+            "id": "statpearls-18501",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the elbow in every forearm position.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Actions"
+          },
+          {
+            "id": "statpearls-18501",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "coracobrachialis": {
+      "origin": {
+        "text": "Apex of the coracoid process, with the short head of biceps.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Coracobrachialis"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Middle of the medial surface of the humeral shaft.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Coracobrachialis"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Musculocutaneous nerve, which pierces the muscle.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 444–445, Coracobrachialis; Nerves"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Nerves; Muscles"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the arm forward and weakly adducts it.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Actions"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "triceps-brachii": {
+      "insertion": {
+        "text": "Olecranon of the ulna, by a common tendon.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve (C6–C8).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Nerves (C7–C8 through the radial nerve)"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Nerves (C6–C8)"
+          }
+        ],
+        "qualifier": "Gray (1918) gives C7–C8. Cadaver studies cited by StatPearls report occasional ulnar or axillary branches to individual heads."
+      },
+      "actions": {
+        "text": "Extends the elbow. The long head also helps extend and adduct the arm at the shoulder.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Actions"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "triceps-long-head": {
+      "origin": {
+        "text": "Infraglenoid tubercle of the scapula.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Introduction; Muscles"
+          }
+        ]
+      }
+    },
+    "triceps-lateral-head": {
+      "origin": {
+        "text": "Posterior surface of the humerus above the radial (spiral) groove.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "triceps-medial-head": {
+      "origin": {
+        "text": "Posterior surface of the humerus below the radial (spiral) groove; it lies mostly under the other two heads.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "anconeus": {
+      "origin": {
+        "text": "Back of the lateral epicondyle of the humerus.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Anconaeus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lateral side of the olecranon and the upper posterior shaft of the ulna.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Anconaeus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve (branch given off in the arm).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Assists triceps in extending the elbow.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "StatPearls (Forearm Muscles) lists anconeus among the superficial extensors without stating its action in the section cited; support from the second source is partial."
+      }
+    }
+  }
+}

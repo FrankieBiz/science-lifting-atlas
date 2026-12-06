@@ -1,0 +1,526 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Each field is one atomic claim: original wording, two authoritative sources with locators. Not public until an independent citation review passes it.",
+  "structures": {
+    "gluteus-maximus": {
+      "origin": {
+        "text": "Outer ilium behind the posterior gluteal line, the back of the sacrum and coccyx, the sacrotuberous ligament and the thoracolumbar (erector spinae) aponeurosis.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Glutaeus maximus"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Mostly into the iliotibial tract; the deeper lower fibres attach to the gluteal tuberosity of the femur.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Glutaeus maximus"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Structure and Function; Physiologic Variants"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Inferior gluteal nerve (L5–S2).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Extends the hip and laterally rotates the thigh.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Actions"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Structure and Function; Function"
+          }
+        ]
+      }
+    },
+    "gluteus-medius": {
+      "origin": {
+        "text": "Outer surface of the ilium between the anterior and posterior gluteal lines, below the iliac crest.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Glutaeus medius"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lateral surface of the greater trochanter.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Glutaeus medius"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superior gluteal nerve (L4–S1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Abducts the hip and holds the pelvis level when standing on one leg; its anterior fibres medially rotate the thigh.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Actions"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "gluteus-minimus": {
+      "origin": {
+        "text": "Outer surface of the ilium between the anterior and inferior gluteal lines.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Glutaeus minimus"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Anterior border of the greater trochanter.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Glutaeus minimus"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superior gluteal nerve (L4–S1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Abducts and medially rotates the hip and steadies the pelvis in single-leg stance.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Actions"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "tensor-fasciae-latae": {
+      "origin": {
+        "text": "Anterior outer lip of the iliac crest and the anterior superior iliac spine.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Tensor fasciae latae"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Into the iliotibial tract, in the upper third of the thigh.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Tensor fasciae latae"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superior gluteal nerve (L4–S1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Tenses the fascia lata and helps abduct and medially rotate the hip; through the iliotibial tract it steadies the extended knee and the pelvis.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 479–480, Actions"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "iliotibial-tract": {
+      "insertion": {
+        "text": "A thickened band of the fascia lata, not a muscle, that receives tensor fasciae latae and most of gluteus maximus.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 475, 477, Glutaeus maximus; Tensor fasciae latae"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "piriformis": {
+      "origin": {
+        "text": "Front (pelvic surface) of the sacrum; it leaves the pelvis through the greater sciatic foramen.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Piriformis"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Upper border of the greater trochanter.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Piriformis"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Branches of the sacral plexus (S1–S2).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "StatPearls cites a cadaveric study in which the superior gluteal nerve supplied piriformis in most specimens, so the supply varies."
+      },
+      "actions": {
+        "text": "Laterally rotates the extended thigh.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "deep-hip-rotators": {
+      "actions": {
+        "text": "Laterally rotate the hip.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "obturator-internus": {
+      "origin": {
+        "text": "Inner surface of the obturator membrane and the surrounding hip bone.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Obturator internus"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Medial surface of the greater trochanter, after its tendon turns around the ischium and exits through the lesser sciatic foramen.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Obturator internus"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Nerve to obturator internus (sacral plexus).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Nerves"
+          }
+        ]
+      }
+    },
+    "gemelli": {
+      "origin": {
+        "text": "Superior gemellus from the ischial spine; inferior gemellus from the upper ischial tuberosity.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Gemelli"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "With the obturator internus tendon into the medial surface of the greater trochanter.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Gemelli"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Assist lateral rotation of the thigh.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "obturator-externus": {
+      "origin": {
+        "text": "Outer surface of the bone around the obturator foramen and the outer obturator membrane.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Obturator externus"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Trochanteric fossa of the femur, its tendon passing behind the femoral neck.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Obturator externus"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve (L3–L4), posterior branch.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Nerves"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Laterally rotates the hip.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Function"
+          }
+        ]
+      }
+    },
+    "iliopsoas": {
+      "insertion": {
+        "text": "Lesser trochanter of the femur, by a common tendon.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Psoas major; Iliacus"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "The main flexor of the hip. With the thigh fixed, it flexes the trunk and pelvis forward, as when sitting up from lying.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 468, Actions"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Function"
+          }
+        ]
+      }
+    },
+    "psoas-major": {
+      "origin": {
+        "text": "Bodies and transverse processes of T12 and the lumbar vertebrae, and the intervening discs.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Psoas major"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Direct branches of the lumbar plexus (L1–L3).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 468, Nerves (L2–L3)"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Nerves (L1–L3)"
+          }
+        ]
+      }
+    },
+    "iliacus": {
+      "origin": {
+        "text": "Upper two-thirds of the iliac fossa and the inner lip of the iliac crest.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 468, Iliacus"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve (L2–L3).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 468, Nerves"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Nerves"
+          }
+        ]
+      }
+    }
+  }
+}

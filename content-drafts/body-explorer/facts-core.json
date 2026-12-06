@@ -1,0 +1,268 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Each field is one atomic claim: original wording, two authoritative sources with locators. Not public until an independent citation review passes it.",
+  "structures": {
+    "rectus-abdominis": {
+      "innervation": {
+        "text": "Lower intercostal (thoracoabdominal) nerves T7–T11 and the subcostal nerve (T12).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Nerves (lower intercostal nerves)"
+          },
+          {
+            "id": "statpearls-28277",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the trunk (bends the thorax toward the pelvis) and, with the other abdominal muscles, compresses the abdomen.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Actions"
+          },
+          {
+            "id": "statpearls-32105",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "StatPearls (Anterolateral Abdominal Wall Muscles) states the compression role for rectus abdominis and the flexion role for the flat muscles; Gray (1918) gives trunk flexion for the abdominal muscles together."
+      }
+    },
+    "external-oblique": {
+      "origin": {
+        "text": "Outer surfaces of the lower seven or eight ribs, interdigitating with serratus anterior and latissimus dorsi.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 410, Obliquus externus abdominis"
+          },
+          {
+            "id": "statpearls-32104",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) gives eight ribs, StatPearls seven."
+      },
+      "insertion": {
+        "text": "Anterior half of the iliac crest, and through its aponeurosis into the linea alba; its lower border forms the inguinal ligament.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 410–411, Obliquus externus abdominis"
+          },
+          {
+            "id": "statpearls-32104",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lower intercostal (thoracoabdominal) nerves.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Nerves"
+          },
+          {
+            "id": "statpearls-32106",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes and rotates the trunk, bends it to the side, and compresses the abdomen.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Actions"
+          },
+          {
+            "id": "statpearls-32123",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "internal-oblique": {
+      "origin": {
+        "text": "Thoracolumbar fascia, the iliac crest and the lateral part of the inguinal ligament.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 414, Obliquus internus abdominis"
+          },
+          {
+            "id": "statpearls-28742",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Cartilages of the lower ribs, the linea alba through its aponeurosis, and the pubic crest through the conjoint tendon.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 414, Obliquus internus abdominis"
+          },
+          {
+            "id": "statpearls-28742",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) gives the lower three rib cartilages; StatPearls (Anterolateral Abdominal Wall) gives five."
+      },
+      "innervation": {
+        "text": "Lower intercostal nerves, with branches of the iliohypogastric and ilioinguinal nerves (T7–L1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Nerves"
+          },
+          {
+            "id": "statpearls-32106",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes and rotates the trunk, bends it to the side, and compresses the abdomen.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Actions"
+          },
+          {
+            "id": "statpearls-32123",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "transversus-abdominis": {
+      "origin": {
+        "text": "Inner surfaces of the lower six costal cartilages, the thoracolumbar fascia, the inner lip of the iliac crest and the lateral inguinal ligament.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 415, Transversus abdominis"
+          },
+          {
+            "id": "statpearls-32104",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Linea alba through its aponeurosis, and the pubic crest through the conjoint tendon.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 415, Transversus abdominis"
+          },
+          {
+            "id": "statpearls-32104",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lower intercostal nerves, with branches of the iliohypogastric and ilioinguinal nerves (T7–L1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Nerves"
+          },
+          {
+            "id": "statpearls-32106",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Compresses the abdominal contents.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 418, Actions"
+          },
+          {
+            "id": "statpearls-32105",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "intercostals": {
+      "origin": {
+        "text": "Each layer runs from the lower border of one rib to the upper border of the rib below; the external and internal layers run at right angles to each other.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 404, Intercostales"
+          },
+          {
+            "id": "statpearls-26786",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Intercostal nerves.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 405, Nerves"
+          },
+          {
+            "id": "statpearls-26786",
+            "loc": "Nerves"
+          }
+        ]
+      }
+    },
+    "quadratus-lumborum": {
+      "origin": {
+        "text": "Iliolumbar ligament and the adjacent iliac crest.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 421, Quadratus lumborum"
+          },
+          {
+            "id": "statpearls-28131",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lower border of the twelfth rib and the transverse processes of L1–L4.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 421, Quadratus lumborum"
+          },
+          {
+            "id": "statpearls-28131",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Bends the lumbar spine to the same side (or hitches the pelvis up on that side) and steadies the twelfth rib.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 421, Actions"
+          },
+          {
+            "id": "statpearls-28131",
+            "loc": "Structure and Function (Function)"
+          }
+        ],
+        "qualifier": "StatPearls notes that its measured extension and side-bending forces are small compared with the erector spinae and multifidus."
+      }
+    }
+  }
+}

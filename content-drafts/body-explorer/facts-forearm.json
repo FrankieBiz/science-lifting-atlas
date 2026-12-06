@@ -1,0 +1,837 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Each field is one atomic claim: original wording, two authoritative sources with locators. Not public until an independent citation review passes it.",
+  "structures": {
+    "brachioradialis": {
+      "origin": {
+        "text": "Upper two-thirds of the lateral supracondylar ridge of the humerus.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Brachioradialis"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lateral side of the base of the radial styloid process.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Brachioradialis"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve (C5–C6).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the elbow, mainly once flexion has started.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Function"
+          }
+        ]
+      }
+    },
+    "pronator-teres": {
+      "origin": {
+        "text": "Two heads: the medial epicondyle of the humerus (common flexor origin) and the coronoid process of the ulna.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 447, Pronator teres"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Rough area at the middle of the lateral surface of the radius.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 447, Pronator teres"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Median nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Pronates the forearm (turns the palm down) and assists elbow flexion.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Introduction; Function"
+          }
+        ]
+      }
+    },
+    "flexor-carpi-radialis": {
+      "origin": {
+        "text": "Medial epicondyle of the humerus (common flexor origin).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 447, Flexor carpi radialis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the second metacarpal, with a slip to the third.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 447, Flexor carpi radialis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Median nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the wrist and bends it toward the thumb side (radial deviation).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-31415",
+            "loc": "Structure and Function"
+          }
+        ],
+        "qualifier": "Second source support pending a locator check; see review notes."
+      }
+    },
+    "palmaris-longus": {
+      "origin": {
+        "text": "Medial epicondyle of the humerus (common flexor origin).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 447, Palmaris longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Flexor retinaculum and the palmar aponeurosis.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 447, Palmaris longus"
+          },
+          {
+            "id": "statpearls-26549",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Weakly flexes the wrist. It is absent in some people.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-26549",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "flexor-carpi-ulnaris": {
+      "origin": {
+        "text": "Two heads: the medial epicondyle of the humerus and the olecranon and posterior border of the ulna.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 448, Flexor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Pisiform, continuing to the hook of the hamate and the base of the fifth metacarpal.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Ulnar nerve (C8–T1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Introduction; Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the wrist and bends it toward the little-finger side (ulnar deviation).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "flexor-digitorum-superficialis": {
+      "origin": {
+        "text": "Medial epicondyle of the humerus, the coronoid process of the ulna and the front of the radius.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor digitorum sublimis"
+          },
+          {
+            "id": "statpearls-21819",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Sides of the middle phalanges of the four fingers; each tendon splits to let the deep flexor tendon through.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor digitorum sublimis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Median nerve (C7–T1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-21819",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the fingers at the middle (proximal interphalangeal) joints and then the knuckles; assists wrist flexion.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-21819",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "flexor-digitorum-profundus": {
+      "origin": {
+        "text": "Upper three-quarters of the front and medial surfaces of the ulna and the interosseous membrane.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor digitorum profundus"
+          },
+          {
+            "id": "statpearls-21818",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Bases of the distal phalanges of the four fingers.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Flexor digitorum profundus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Two nerves: the ulnar nerve to the part for the ring and little fingers and the anterior interosseous branch of the median nerve to the rest (C8–T1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the fingertips (distal interphalangeal joints) and then the other finger joints; assists wrist flexion.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-21818",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "flexor-pollicis-longus": {
+      "origin": {
+        "text": "Front of the radius and the adjacent interosseous membrane.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Flexor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the distal phalanx of the thumb.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Flexor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Anterior interosseous branch of the median nerve (C8–T1).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Flexes the thumb, including its tip.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-36137",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "pronator-quadratus": {
+      "origin": {
+        "text": "Lower quarter of the front of the ulna.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Pronator quadratus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lower quarter of the front and lateral border of the radius.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Pronator quadratus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Anterior interosseous branch of the median nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Pronates the forearm.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Actions"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "extensor-carpi-radialis-longus": {
+      "origin": {
+        "text": "Lower lateral supracondylar ridge of the humerus.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 453, Extensor carpi radialis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Dorsal base of the second metacarpal.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 453, Extensor carpi radialis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Extends the wrist and bends it toward the thumb side.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "extensor-carpi-radialis-brevis": {
+      "origin": {
+        "text": "Lateral epicondyle of the humerus (common extensor origin).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 453, Extensor carpi radialis brevis"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Dorsal base of the third metacarpal.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 453, Extensor carpi radialis brevis"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve (deep branch).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Extends the wrist and helps bend it toward the thumb side.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "extensor-digitorum": {
+      "origin": {
+        "text": "Lateral epicondyle of the humerus (common extensor origin).",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 453, Extensor digitorum communis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Through the extensor expansions to the middle and distal phalanges of the four fingers.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 453, Extensor digitorum communis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Posterior interosseous (deep radial) nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Extends the fingers, mainly at the knuckles, and assists wrist extension.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-31415",
+            "loc": "Structure and Function"
+          }
+        ],
+        "qualifier": "Second source support pending a locator check; see review notes."
+      }
+    },
+    "extensor-carpi-ulnaris": {
+      "origin": {
+        "text": "Lateral epicondyle of the humerus (common extensor origin) and the posterior border of the ulna.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Extensor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Tubercle on the ulnar side of the base of the fifth metacarpal.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Extensor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Posterior interosseous (deep radial) nerve.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Extends the wrist and bends it toward the little-finger side.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "supinator": {
+      "origin": {
+        "text": "Lateral epicondyle of the humerus, the radial collateral and annular ligaments, and the supinator crest of the ulna.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Supinator"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "StatPearls (Forearm Muscles) words the second attachment as the radius; Gray (1918) gives the ulna. The ulnar attachment is used here."
+      },
+      "insertion": {
+        "text": "Upper third of the radius, around its lateral surface down to the pronator teres attachment.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Supinator"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Posterior interosseous (deep radial) nerve, which passes through it.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Nerves; p. 455"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "actions": {
+        "text": "Supinates the forearm, assisting biceps.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Actions"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "abductor-pollicis-longus": {
+      "insertion": {
+        "text": "Base of the first metacarpal.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Abductor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "extensor-pollicis-brevis": {
+      "insertion": {
+        "text": "Base of the proximal phalanx of the thumb.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Extensor pollicis brevis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "extensor-pollicis-longus": {
+      "origin": {
+        "text": "Middle third of the back of the ulna and the interosseous membrane.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Extensor pollicis longus"
+          },
+          {
+            "id": "statpearls-36135",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the distal phalanx of the thumb, after turning around the dorsal tubercle of the radius.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Extensor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "extensor-indicis": {
+      "origin": {
+        "text": "Back of the lower ulna and the interosseous membrane.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Extensor indicis proprius"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Joins the extensor expansion of the index finger.",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 457, Extensor indicis proprius"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    }
+  }
+}

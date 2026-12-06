@@ -1,0 +1,368 @@
+{
+  "$comment": "Claude Research draft (task ATLAS-A). Movement lens: which muscles the cited studies measured as working hardest in eight classic lifts, and what anatomy alone suggests. Roles are this atlas's classification, stated per item with its basis. Surface EMG amplitude shows how strongly a muscle is excited, not how much force it contributes, and every study measured only some muscles. Not public until an independent review passes it.",
+  "roleDefinitions": {
+    "prime": "Prime mover: produces the main joint movement of the lift and was among the most active muscles measured.",
+    "synergist": "Synergist: helps the main movement, or was measured as active at a lower level.",
+    "stabilizer": "Stabilizer: mainly holds a joint or the trunk still while others move it."
+  },
+  "certaintyDefinitions": {
+    "moderate": "Supported by a systematic review of several EMG studies.",
+    "low": "Supported by one or two EMG studies (abstract-level reading), or by a review whose individual studies vary in method.",
+    "inference": "Not measured in the cited studies. Inferred from the muscle's anatomical action; treat as a hypothesis."
+  },
+  "lifts": [
+    {
+      "id": "back-squat",
+      "name": "Barbell back squat",
+      "jointActions": "Rising: hip and knee extension.",
+      "items": [
+        {
+          "structure": "quadriceps",
+          "role": "prime",
+          "certainty": "low",
+          "note": "Vastus lateralis and medialis were measured as highly active in both cited studies.",
+          "sources": [
+            { "id": "pmid-12173958", "loc": "Abstract" },
+            { "id": "pmid-33477561", "loc": "Abstract" }
+          ]
+        },
+        {
+          "structure": "gluteus-maximus",
+          "role": "prime",
+          "certainty": "low",
+          "note": "Its share of activity in the rising phase grew as squat depth increased.",
+          "sources": [
+            { "id": "pmid-12173958", "loc": "Abstract" },
+            { "id": "pmid-32132843", "loc": "Abstract (belt squat and split squat among very high activation exercises)" }
+          ]
+        },
+        {
+          "structure": "adductor-longus",
+          "role": "synergist",
+          "certainty": "low",
+          "note": "More active with a wide (sumo) stance.",
+          "sources": [{ "id": "pmid-33477561", "loc": "Abstract" }]
+        },
+        {
+          "structure": "biceps-femoris",
+          "role": "synergist",
+          "certainty": "low",
+          "note": "Measured; its relative contribution did not change with depth.",
+          "sources": [{ "id": "pmid-12173958", "loc": "Abstract" }]
+        },
+        {
+          "structure": "erector-spinae",
+          "role": "stabilizer",
+          "certainty": "low",
+          "note": "Longissimus and iliocostalis were measured; iliocostalis was more active in the front squat.",
+          "sources": [{ "id": "pmid-33477561", "loc": "Abstract" }]
+        }
+      ],
+      "phaseNote": "The cited study recorded the lowering and rising phases separately; per-phase rankings are not shown because they vary with stance and bar position.",
+      "summarySources": [{ "id": "pmid-22373894", "loc": "Abstract (prime mover activity rises with load; stance width and front squat did not significantly change activation)" }]
+    },
+    {
+      "id": "deadlift",
+      "name": "Conventional deadlift",
+      "jointActions": "Lifting: hip and knee extension while the spine is held still.",
+      "items": [
+        {
+          "structure": "erector-spinae",
+          "role": "prime",
+          "certainty": "moderate",
+          "note": "Among the most active muscles measured, together with the quadriceps. Its job is mostly to keep the spine from bending.",
+          "sources": [{ "id": "pmid-32107499", "loc": "Abstract, results and conclusion 2" }]
+        },
+        {
+          "structure": "quadriceps",
+          "role": "prime",
+          "certainty": "moderate",
+          "note": "More active than gluteus maximus and the hamstrings in the deadlift.",
+          "sources": [{ "id": "pmid-32107499", "loc": "Abstract, results" }]
+        },
+        {
+          "structure": "gluteus-maximus",
+          "role": "prime",
+          "certainty": "moderate",
+          "note": "Classed as very highly active in the conventional and hex-bar deadlift.",
+          "sources": [
+            { "id": "pmid-32132843", "loc": "Abstract" },
+            { "id": "pmid-32107499", "loc": "Abstract" }
+          ]
+        },
+        {
+          "structure": "semitendinosus",
+          "role": "synergist",
+          "certainty": "moderate",
+          "note": "Slightly more active than biceps femoris within the hamstrings.",
+          "sources": [{ "id": "pmid-32107499", "loc": "Abstract, conclusion 3" }]
+        },
+        {
+          "structure": "biceps-femoris",
+          "role": "synergist",
+          "certainty": "moderate",
+          "note": "The most studied muscle; less active than the erector spinae and quadriceps.",
+          "sources": [{ "id": "pmid-32107499", "loc": "Abstract" }]
+        }
+      ],
+      "phaseNote": "The cited review does not separate phases."
+    },
+    {
+      "id": "bench-press",
+      "name": "Barbell bench press",
+      "jointActions": "Pressing: shoulder horizontal adduction and flexion, elbow extension.",
+      "items": [
+        {
+          "structure": "pectoralis-major",
+          "role": "prime",
+          "certainty": "moderate",
+          "note": "Activity similar to triceps and higher than the anterior deltoid.",
+          "sources": [{ "id": "pmid-28170449", "loc": "Abstract, results and conclusions" }]
+        },
+        {
+          "structure": "triceps-brachii",
+          "role": "prime",
+          "certainty": "moderate",
+          "note": "The muscle whose activity changed most with intensity, speed, fatigue and stability.",
+          "sources": [{ "id": "pmid-28170449", "loc": "Abstract, results" }]
+        },
+        {
+          "structure": "deltoid-clavicular",
+          "role": "synergist",
+          "certainty": "moderate",
+          "note": "Less active than pectoralis major and triceps; more active with a narrow grip.",
+          "sources": [
+            { "id": "pmid-28170449", "loc": "Abstract" },
+            { "id": "pmid-33555823", "loc": "Abstract" }
+          ]
+        }
+      ],
+      "phaseNote": "The review notes that activity changes with movement phase but the summary does not give a per-phase ranking."
+    },
+    {
+      "id": "overhead-press",
+      "name": "Standing barbell overhead press",
+      "jointActions": "Pressing: shoulder flexion and abduction with upward rotation of the scapula, elbow extension.",
+      "items": [
+        {
+          "structure": "deltoid",
+          "role": "prime",
+          "certainty": "low",
+          "note": "All three parts were measured; activity was higher standing than seated.",
+          "sources": [{ "id": "pmid-23096062", "loc": "Abstract" }]
+        },
+        {
+          "structure": "triceps-brachii",
+          "role": "prime",
+          "certainty": "low",
+          "note": "Measured; more active with a barbell than with dumbbells when standing.",
+          "sources": [{ "id": "pmid-23096062", "loc": "Abstract" }]
+        },
+        {
+          "structure": "trapezius",
+          "role": "synergist",
+          "certainty": "inference",
+          "note": "Not measured in the cited study. Upward rotation of the scapula, which pressing overhead needs, is an action of the trapezius and serratus anterior.",
+          "sources": [
+            { "id": "gray-1918", "loc": "p. 440, Actions (Serratus anterior with Trapezius raise the arm overhead)" },
+            { "id": "statpearls-28922", "loc": "Structure and Function" }
+          ]
+        },
+        {
+          "structure": "serratus-anterior",
+          "role": "synergist",
+          "certainty": "inference",
+          "note": "Not measured in the cited study; see trapezius.",
+          "sources": [
+            { "id": "gray-1918", "loc": "p. 440, Actions" },
+            { "id": "statpearls-28922", "loc": "Structure and Function" }
+          ]
+        }
+      ],
+      "phaseNote": "No per-phase data in the cited study."
+    },
+    {
+      "id": "barbell-row",
+      "name": "Bent-over barbell row",
+      "jointActions": "Pulling: shoulder extension, scapular retraction, elbow flexion, with the trunk held bent forward.",
+      "items": [
+        {
+          "structure": "latissimus-dorsi",
+          "role": "prime",
+          "certainty": "low",
+          "note": "Measured; the bent-over row activated the back broadly from upper to lower.",
+          "sources": [{ "id": "pmid-19620925", "loc": "Abstract" }]
+        },
+        {
+          "structure": "erector-spinae",
+          "role": "stabilizer",
+          "certainty": "low",
+          "note": "Highly active holding the trunk bent forward; this row produced the largest lumbar spine load of the three rows compared.",
+          "sources": [{ "id": "pmid-19620925", "loc": "Abstract" }]
+        },
+        {
+          "structure": "rhomboids",
+          "role": "synergist",
+          "certainty": "inference",
+          "note": "Not reported separately in the cited study. Scapular retraction is an action of the rhomboids and the middle trapezius.",
+          "sources": [
+            { "id": "gray-1918", "loc": "p. 436, Actions" },
+            { "id": "statpearls-28567", "loc": "Structure and Function" }
+          ]
+        },
+        {
+          "structure": "biceps-brachii",
+          "role": "synergist",
+          "certainty": "inference",
+          "note": "Not measured in the cited study; flexes the elbow.",
+          "sources": [
+            { "id": "gray-1918", "loc": "p. 445, Actions" },
+            { "id": "statpearls-18251", "loc": "Structure and Function" }
+          ]
+        }
+      ],
+      "phaseNote": "No per-phase data in the cited study."
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-up (overhand)",
+      "jointActions": "Pulling up: shoulder adduction and extension, scapular depression, elbow flexion.",
+      "items": [
+        {
+          "structure": "latissimus-dorsi",
+          "role": "prime",
+          "certainty": "low",
+          "note": "The most active muscle measured (about 117–130% of a maximal isometric effort). Its peak came late in the pull.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        },
+        {
+          "structure": "biceps-brachii",
+          "role": "synergist",
+          "certainty": "low",
+          "note": "About 78–96%; more active in the chin-up than the pull-up. Peak late in the pull.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        },
+        {
+          "structure": "infraspinatus",
+          "role": "stabilizer",
+          "certainty": "low",
+          "note": "About 71–79%.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        },
+        {
+          "structure": "trapezius-ascending",
+          "role": "synergist",
+          "certainty": "low",
+          "note": "About 45–56%; more active in the pull-up than the chin-up. Peak early in the pull.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        },
+        {
+          "structure": "pectoralis-major",
+          "role": "synergist",
+          "certainty": "low",
+          "note": "About 44–57%; more active in the chin-up. Peak early in the pull.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        },
+        {
+          "structure": "erector-spinae",
+          "role": "stabilizer",
+          "certainty": "low",
+          "note": "About 39–41%.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        },
+        {
+          "structure": "external-oblique",
+          "role": "stabilizer",
+          "certainty": "low",
+          "note": "About 31–35%.",
+          "sources": [{ "id": "pmid-21068680", "loc": "Abstract" }]
+        }
+      ],
+      "phaseNote": "One study (25 adults) timed the peaks: lower trapezius and pectoralis major early, biceps and latissimus dorsi late."
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Barbell hip thrust",
+      "jointActions": "Lifting: hip extension, with the knees bent and roughly fixed.",
+      "items": [
+        {
+          "structure": "gluteus-maximus",
+          "role": "prime",
+          "certainty": "moderate",
+          "note": "More active than in the squat, and first in the excitation sequence.",
+          "sources": [
+            { "id": "pmid-31191088", "loc": "Abstract, results 1–2" },
+            { "id": "pmid-32132843", "loc": "Abstract" }
+          ]
+        },
+        {
+          "structure": "biceps-femoris",
+          "role": "synergist",
+          "certainty": "moderate",
+          "note": "More active than in the squat but less than in the straight-bar deadlift.",
+          "sources": [{ "id": "pmid-31191088", "loc": "Abstract, result 1" }]
+        },
+        {
+          "structure": "erector-spinae",
+          "role": "stabilizer",
+          "certainty": "moderate",
+          "note": "Second in the excitation sequence.",
+          "sources": [{ "id": "pmid-31191088", "loc": "Abstract, result 2" }]
+        },
+        {
+          "structure": "quadriceps",
+          "role": "synergist",
+          "certainty": "moderate",
+          "note": "Vastus lateralis, vastus medialis and rectus femoris come late in the sequence.",
+          "sources": [{ "id": "pmid-31191088", "loc": "Abstract, result 2" }]
+        }
+      ],
+      "phaseNote": "The review reports an excitation order, not separate phases."
+    },
+    {
+      "id": "biceps-curl",
+      "name": "Biceps curl",
+      "jointActions": "Lifting: elbow flexion.",
+      "items": [
+        {
+          "structure": "biceps-brachii",
+          "role": "prime",
+          "certainty": "low",
+          "note": "Most active with the palms up (supinated) grip.",
+          "sources": [
+            { "id": "pmid-36976950", "loc": "Abstract" },
+            { "id": "pmid-30013836", "loc": "Abstract" }
+          ]
+        },
+        {
+          "structure": "brachioradialis",
+          "role": "synergist",
+          "certainty": "low",
+          "note": "Measured in both studies; its activity changed with grip and bar type.",
+          "sources": [
+            { "id": "pmid-36976950", "loc": "Abstract" },
+            { "id": "pmid-30013836", "loc": "Abstract" }
+          ]
+        },
+        {
+          "structure": "brachialis",
+          "role": "prime",
+          "certainty": "inference",
+          "note": "Not measured by the surface electrodes in these studies. Anatomically it flexes the elbow in every forearm position.",
+          "sources": [
+            { "id": "gray-1918", "loc": "p. 445, Actions" },
+            { "id": "statpearls-18501", "loc": "Introduction; Structure and Function" }
+          ]
+        },
+        {
+          "structure": "deltoid-clavicular",
+          "role": "stabilizer",
+          "certainty": "low",
+          "note": "More active with pronated and neutral grips, where the authors interpret it as stabilising the humeral head.",
+          "sources": [{ "id": "pmid-36976950", "loc": "Abstract" }]
+        }
+      ],
+      "phaseNote": "The cited studies measured the lifting and lowering phases separately; differences between grips were mainly in the lifting phase."
+    }
+  ]
+}
