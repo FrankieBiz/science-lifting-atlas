@@ -96,16 +96,22 @@ export class Stage {
     this.camera.position.set(0, 1.15, 5.2);
 
     this.scene.environment = createStudioEnvironment(this.renderer);
-    this.scene.environmentIntensity = 0.45;
+    this.scene.environmentIntensity = 0.5;
 
     this.lights = createStudioLights();
     this.camera.add(
-      this.lights.key,
-      this.lights.key.target,
+      this.lights.front,
+      this.lights.front.target,
       this.lights.rim,
       this.lights.rim.target,
     );
-    this.scene.add(this.camera, this.lights.fill, this.lights.contact);
+    this.scene.add(
+      this.camera,
+      this.lights.key,
+      this.lights.key.target,
+      this.lights.fill,
+      this.lights.contact,
+    );
     this.scene.add(this.root);
 
     this.controls = new CameraControls(this.camera, canvas);
@@ -180,8 +186,6 @@ export class Stage {
     for (const ticker of this.tickers) {
       if (ticker(delta)) keepGoing = true;
     }
-    // Keep reflections consistent with the camera-relative lights.
-    this.scene.environmentRotation.y = this.controls.azimuthAngle;
     const start = performance.now();
     this.renderer.render(this.scene, this.camera);
     this.frameListener?.(performance.now() - start);
@@ -193,7 +197,6 @@ export class Stage {
   /** Render synchronously, e.g. for a deterministic screenshot. */
   renderNow(): void {
     this.controls.update(0);
-    this.scene.environmentRotation.y = this.controls.azimuthAngle;
     this.renderer.render(this.scene, this.camera);
   }
 

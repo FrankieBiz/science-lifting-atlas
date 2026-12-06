@@ -63,6 +63,9 @@ export interface TissueUniforms {
   uFiberFrequency: { value: number };
   uMottle: { value: number };
   uEdgeLift: { value: number };
+  /** Isolation dimming, applied after the tendon/cartilage blend. */
+  uDim: { value: number };
+  uDimColor: { value: Color };
 }
 
 export type TissueMaterial = MeshPhysicalMaterial & {
@@ -141,6 +144,8 @@ export function createTissueMaterial(options: TissueOptions): TissueMaterial {
     uFiberFrequency: { value: options.fiberFrequency ?? 300 },
     uMottle: { value: options.mottle ?? 0 },
     uEdgeLift: { value: options.edgeLift ?? 0 },
+    uDim: { value: 0 },
+    uDimColor: { value: new Color(0x2a2a2c) },
   };
   material.userData = { tissue: uniforms };
 
@@ -178,6 +183,8 @@ uniform float uFiberHeight;
 uniform float uFiberFrequency;
 uniform float uMottle;
 uniform float uEdgeLift;
+uniform float uDim;
+uniform vec3 uDimColor;
 ${NOISE}`,
       )
       .replace(
@@ -189,7 +196,8 @@ if ( uMottle > 0.0 ) {
 	float mottle = bxNoise( vBodyPos * 34.0 );
 	diffuseColor.rgb *= 1.0 + ( mottle - 0.5 ) * uMottle;
 }
-diffuseColor.rgb *= 1.0 + uEdgeLift * ( vTissue.g - 0.6 );
+diffuseColor.rgb *= 1.0 + uEdgeLift * ( 1.0 - uDim ) * ( vTissue.g - 0.6 );
+diffuseColor.rgb = mix( diffuseColor.rgb, uDimColor, uDim );
 diffuseColor.rgb = mix( diffuseColor.rgb, uTint, uTintAmount );`,
       )
       .replace(
@@ -223,17 +231,18 @@ if ( uFiberHeight > 0.0 ) {
       .replace(
         '#include <aomap_fragment>',
         /* glsl */ `#include <aomap_fragment>
-float bakedAo = mix( 1.0, vTissue.g, uAoStrength );
+float aoTerm = max( vTissue.g, 0.32 );
+float bakedAo = mix( 1.0, aoTerm, uAoStrength );
 reflectedLight.indirectDiffuse *= bakedAo;
 reflectedLight.indirectSpecular *= bakedAo * bakedAo;
 #ifdef USE_SHEEN
 sheenSpecularIndirect *= bakedAo;
 #endif
-float cavity = mix( 1.0, vTissue.g * vTissue.g, uCavityStrength );
+float cavity = mix( 1.0, aoTerm * aoTerm, uCavityStrength );
 reflectedLight.directDiffuse *= cavity;
 reflectedLight.directSpecular *= cavity;`,
       );
   };
-  material.customProgramCacheKey = () => 'sbla-tissue-v2';
+  material.customProgramCacheKey = () => 'sbla-tissue-v3';
   return material;
 }

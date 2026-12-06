@@ -23,6 +23,8 @@ interface MuscleRecord {
   parts?: PartRecord[];
   exerciseIds?: string[];
   context?: boolean;
+  /** Preferred camera azimuth (radians) for muscles that wrap the body. */
+  azimuth?: number;
 }
 
 interface Ta2Record {
@@ -63,6 +65,7 @@ export interface Muscle {
   common: string;
   region: string;
   structureIds: string[];
+  azimuth: number | null;
 }
 
 export interface Region {
@@ -93,6 +96,7 @@ for (const record of catalogJson.muscles as MuscleRecord[]) {
     common: record.common,
     region: record.region,
     structureIds: siblings,
+    azimuth: record.azimuth ?? null,
   });
   for (const unit of units) {
     const isPart = Boolean(record.parts);

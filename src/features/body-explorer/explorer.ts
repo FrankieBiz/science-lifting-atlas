@@ -23,6 +23,8 @@ const HERO = { azimuth: 0.42, polar: Math.PI / 2 + 0.05 };
 /** Chrome that the figure must clear: top bar and layer scrubber, in px. */
 const CHROME = { top: 64, bottom: 104 };
 const HEADLINE_MIN_WIDTH = 1100;
+/** Below this width the inspector is a bottom sheet, not a side panel. */
+const SIDE_PANEL_MIN_WIDTH = 1024;
 const BODY_TARGET = new Vector3(0, 0.9, 0);
 
 interface Selection {
@@ -103,8 +105,6 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   let stage: Stage | null = null;
   let body: BodyModel | null = null;
   let lastStop = 1;
-  // `?static` (screenshots, poster capture) starts with the drift disabled.
-  let interacted = new URLSearchParams(location.search).has('static');
 
   const announce = (text: string) => {
     statusText.textContent = text;
@@ -254,6 +254,22 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     renderSheet();
     recenter.hidden = true;
     closeTools();
+    hideHover();
+    syncInert();
+    // Never isolate something the current layer hides: move to the nearest
+    // layer at which every selected structure is drawn.
+    if (selection) {
+      const layers = new Set(
+        selection.ids.map((id) => catalog.get(id)?.layer ?? 'superficial'),
+      );
+      const needsDeep = !layers.has('superficial');
+      if (lastStop === 0 || (lastStop === 2 && !needsDeep)) {
+        setLayerStop(1, { announce: false });
+      } else if (lastStop === 3) {
+        setLayerStop(needsDeep ? 2 : 1, { announce: false });
+      }
+    }
+    layoutSheet(false);
     const hash = selection
       ? `#${selection.part?.id ?? selection.muscle.id}`
       : '';
@@ -333,7 +349,10 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   const freeArea = () => {
     const width = root.clientWidth;
     const height = root.clientHeight;
-    const top = CHROME.top / height;
+    // Below the headline breakpoint the onboarding chips sit under the top
+    // bar until something is selected.
+    const onboarding = width < HEADLINE_MIN_WIDTH && !selection ? 52 : 0;
+    const top = (CHROME.top + onboarding) / height;
     const bottom = CHROME.bottom / height;
     if (!selection || sheet.hidden) {
       // Hero: clear the chrome; on wide screens leave the left third to the
@@ -346,8 +365,8 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         dy: (bottom - top) / 2,
       };
     }
-    const rect = sheet.getBoundingClientRect();
-    if (width >= 721) {
+    if (width >= SIDE_PANEL_MIN_WIDTH) {
+      const rect = sheet.getBoundingClientRect();
       const covered = Math.min(0.6, (width - rect.left + 16) / width);
       return {
         w: 1 - covered,
@@ -356,7 +375,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         dy: (bottom - top) / 2,
       };
     }
-    const covered = Math.min(0.7, (height - rect.top) / height);
+    // Bottom sheet: use the detent's resting height (state, not the rect,
+    // which is mid-transition when this runs).
+    const covered = Math.min(0.7, sheetVisibleHeight() / height);
     return { w: 1, h: 1 - covered - top, dx: 0, dy: (covered - top) / 2 };
   };
 
@@ -425,15 +446,26 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     const tanHalf = Math.tan((camera.fov * Math.PI) / 360);
     const area = freeArea();
     const radius = Math.max(focus.sphere.radius, 0.12);
-    // Fit the sphere into the free area, whichever dimension is tighter.
+    // Fit the sphere into the free area, whichever dimension is tighter,
+    // with enough room that neighbouring anatomy orients the eye.
     const fit = Math.min(area.h, camera.aspect * area.w);
-    const distance = Math.min(6, Math.max(0.9, (radius * 1.1) / tanHalf / fit));
+    const distance = Math.min(
+      6,
+      Math.max(1.0, (radius * 1.32) / tanHalf / fit),
+    );
     let azimuth = stage.controls.azimuthAngle;
-    if (focus.facing !== 0) {
+    const preferred = selection?.part
+      ? null
+      : (selection?.muscle.azimuth ?? null);
+    if (focus.facing !== 0 && preferred === null) {
       azimuth = nearestAngle(
         azimuth,
         focus.facing > 0 ? HERO.azimuth * 0.7 : Math.PI - HERO.azimuth * 0.7,
       );
+    } else if (preferred !== null) {
+      azimuth = nearestAngle(azimuth, preferred);
+    } else if (selection?.part && selection.muscle.azimuth !== null) {
+      azimuth = nearestAngle(azimuth, selection.muscle.azimuth);
     }
     // A slower, more cinematic ease for the move to an isolated muscle.
     if (!instant()) stage.controls.smoothTime = 0.42;
@@ -447,22 +479,32 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   };
 
   // --------------------------------------------------------------- layers --
-  const trackGeometry = () => {
-    const first = stops[0]!.getBoundingClientRect();
-    const last = stops[stops.length - 1]!.getBoundingClientRect();
-    const start = first.left + first.width / 2;
-    const end = last.left + last.width / 2;
-    return { start, end };
-  };
+  /** Stop centres and widths in the track's padding-box coordinates. */
+  const stopGeometry = () =>
+    stops.map((stop) => ({
+      center: stop.offsetLeft + stop.offsetWidth / 2,
+      width: stop.offsetWidth,
+    }));
 
+  /**
+   * Piecewise-linear between the real stop centres (the labels differ in
+   * width), so the pill lands exactly on each label and its width morphs
+   * continuously between neighbours instead of jumping at .5.
+   */
   const renderLayerThumb = (value: number) => {
-    const { start, end } = trackGeometry();
-    const trackLeft = track.getBoundingClientRect().left;
-    const x = start + ((end - start) * value) / 3 - trackLeft;
-    const nearest = Math.round(value);
-    const stopRect = stops[nearest]!.getBoundingClientRect();
-    thumb.style.transform = `translateX(${x - stopRect.width / 2}px)`;
-    thumb.style.width = `${stopRect.width}px`;
+    const geometry = stopGeometry();
+    const i = Math.max(0, Math.min(2, Math.floor(value)));
+    const t = value - i;
+    const a = geometry[i]!;
+    const b = geometry[i + 1]!;
+    const center = a.center + (b.center - a.center) * t;
+    const width = Math.max(
+      24,
+      a.width + (b.width - a.width) * Math.max(0, Math.min(1, t)),
+    );
+    thumb.style.transform = `translateX(${center - width / 2}px)`;
+    thumb.style.width = `${width}px`;
+    const nearest = Math.max(0, Math.min(3, Math.round(value)));
     stops.forEach((stop, index) =>
       stop.toggleAttribute('data-active', index === nearest),
     );
@@ -481,10 +523,13 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       `Human body, ${LAYER_TEXT[clamped]!.toLowerCase()} layer. Use arrow keys to turn, plus and minus to zoom, 1 to 4 to change layer.`,
     );
     root.dataset.layer = LAYER_STOPS[clamped];
-    if (clamped !== lastStop) {
+    if (clamped !== lastStop && options.announce !== false) {
       haptic();
-      if (options.announce !== false) announce(`${LAYER_TEXT[clamped]}.`);
+      announce(`${LAYER_TEXT[clamped]}.`);
     }
+    // A hover label for a muscle that is about to disappear would go stale.
+    hoverLabel.hidden = true;
+    body?.setHover(null);
     lastStop = clamped;
     if (!body) renderLayerThumb(clamped);
     stage?.invalidate();
@@ -497,8 +542,14 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     velocity: number;
   } | null = null;
   const rawValueAt = (clientX: number) => {
-    const { start, end } = trackGeometry();
-    return ((clientX - start) / (end - start)) * 3;
+    const geometry = stopGeometry();
+    const x = clientX - track.getBoundingClientRect().left - track.clientLeft;
+    for (let i = 0; i < 3; i += 1) {
+      const a = geometry[i]!.center;
+      const b = geometry[i + 1]!.center;
+      if (x <= b || i === 2) return i + (x - a) / (b - a);
+    }
+    return 3;
   };
   const valueAt = (clientX: number) =>
     Math.max(0, Math.min(3, rawValueAt(clientX)));
@@ -532,9 +583,8 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       root.dataset.scrubbing = 'true';
     }
     const dt = Math.max(1, event.timeStamp - drag.lastT) / 1000;
-    const { start, end } = trackGeometry();
-    const unitsPerPx = 3 / (end - start);
-    const instantVelocity = ((event.clientX - drag.lastX) * unitsPerPx) / dt;
+    const instantVelocity =
+      (rawValueAt(event.clientX) - rawValueAt(drag.lastX)) / dt;
     drag.velocity = drag.velocity * 0.6 + instantVelocity * 0.4;
     drag.lastX = event.clientX;
     drag.lastT = event.timeStamp;
@@ -675,6 +725,18 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   // ----------------------------------------------------- view & sheet ----
   const toolsToggle = $(root, '.bx-viewtools__toggle');
   const recenter = $(root, '.bx-recenter');
+  const hero = $(root, '.bx-hero');
+  const viewtools = $(root, '.bx-viewtools');
+  /** Hidden controls leave the tab order and the accessibility tree. */
+  const syncInert = () => {
+    const selected = Boolean(selection);
+    hero.inert = selected;
+    viewtools.inert = selected && root.clientWidth < SIDE_PANEL_MIN_WIDTH;
+  };
+  const hideHover = () => {
+    hoverLabel.hidden = true;
+    body?.setHover(null);
+  };
   const closeTools = () => toolsToggle.setAttribute('aria-expanded', 'false');
 
   /**
@@ -682,7 +744,36 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
    * "full" shows everything. Drag the grabber or header; a flick projects to
    * the next detent, and a firm pull down past peek clears the selection.
    */
-  const setSheetDetent = (detent: 'peek' | 'full') => {
+  /** Height of the sheet's peek detent: grabber, title block and parts. */
+  const peekHeight = () => {
+    const grabber = $(sheet, '.bx-sheet__grabber').offsetHeight;
+    const header = $(sheet, '.bx-sheet__header').offsetHeight;
+    const parts = $(sheet, '.bx-parts');
+    const partsHeight = parts.hidden ? 0 : parts.offsetHeight + 12;
+    // The layer control floats over the sheet's bottom padding.
+    const reserved = parseFloat(getComputedStyle(sheet).paddingBottom) || 0;
+    return grabber + header + partsHeight + 12 + reserved;
+  };
+  /** Visible sheet height at rest for the current detent (bottom mode). */
+  function sheetVisibleHeight(): number {
+    if (sheet.hidden) return 0;
+    const full = sheet.offsetHeight;
+    return root.dataset.sheet === 'full' ? full : Math.min(full, peekHeight());
+  }
+  /** Re-lay out the sheet for its detent and re-frame the camera to match. */
+  const layoutSheet = (refocus: boolean) => {
+    if (sheet.hidden || root.clientWidth >= SIDE_PANEL_MIN_WIDTH) {
+      sheet.style.removeProperty('--bx-sheet-offset');
+    } else {
+      const offset = Math.max(0, sheet.offsetHeight - sheetVisibleHeight());
+      sheet.style.setProperty('--bx-sheet-offset', `${offset}px`);
+      // Only offer a second detent when there is more to show.
+      $(sheet, '.bx-sheet__grabber').hidden =
+        sheet.offsetHeight - peekHeight() < 24;
+    }
+    if (refocus && selection) focusCamera(selection.ids);
+  };
+  const setSheetDetent = (detent: 'peek' | 'full', refocus = true) => {
     root.dataset.sheet = detent;
     sheet.style.removeProperty('--bx-sheet-drag');
     const grabber = $(sheet, '.bx-sheet__grabber');
@@ -691,6 +782,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       'aria-label',
       detent === 'full' ? 'Show fewer details' : 'Show more details',
     );
+    layoutSheet(refocus);
   };
   let sheetDrag: {
     id: number;
@@ -702,7 +794,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   const sheetHandle = (target: EventTarget | null) =>
     (target as HTMLElement).closest('.bx-sheet__grabber, .bx-sheet__header') &&
     !(target as HTMLElement).closest('.bx-sheet__close') &&
-    root.clientWidth < 721;
+    root.clientWidth < SIDE_PANEL_MIN_WIDTH;
   sheet.addEventListener('pointerdown', (event) => {
     if (!sheetHandle(event.target)) return;
     sheetDrag = {
@@ -751,11 +843,10 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     } else if (projected < -60) setSheetDetent('full');
     else if (projected > 60) setSheetDetent('peek');
     else setSheetDetent(full ? 'full' : 'peek');
-    if (selection) focusCamera(selection.ids);
   };
   sheet.addEventListener('pointerup', endSheetDrag);
   sheet.addEventListener('pointercancel', endSheetDrag);
-  setSheetDetent('peek');
+  setSheetDetent('peek', false);
 
   // -------------------------------------------------------------- actions --
   root.addEventListener('click', (event) => {
@@ -943,49 +1034,22 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     }
     return moving;
   });
-  window.addEventListener('resize', () => renderLayerThumb(model.layerValue));
-
-  // Idle drift: a slow sway around the hero angle while nobody interacts.
-  // Stops for good on the first interaction; never runs with reduced motion.
-  let drifting = false;
-  let driftTime = 0;
-  let driftBase = HERO.azimuth;
-  function startDrift() {
-    if (instant() || selection || drifting || interacted) return;
-    drifting = true;
-    driftTime = 0;
-    driftBase = liveStage.controls.azimuthAngle;
-  }
-  function stopDrift() {
-    drifting = false;
-  }
-  liveStage.addTicker((dt) => {
-    if (!drifting) return false;
-    driftTime += dt;
-    if (driftTime > 120) {
-      stopDrift();
-      return false;
-    }
-    // Ease in over the first seconds, then a 28 s sway of about ±10°.
-    const ease = Math.min(1, driftTime / 4);
-    const angle =
-      driftBase + Math.sin((driftTime / 28) * Math.PI * 2) * 0.17 * ease;
-    void liveStage.controls.rotateTo(
-      angle,
-      liveStage.controls.polarAngle,
-      false,
-    );
-    return true;
+  window.addEventListener('resize', () => {
+    renderLayerThumb(model.layerValue);
+    syncInert();
+    layoutSheet(false);
   });
+
   liveStage.controls.addEventListener('controlstart', () => {
     liveStage.controls.smoothTime = instant() ? 0.04 : 0.28;
   });
   liveStage.controls.addEventListener('controlend', () => {
     if (!selection) recenter.hidden = false;
   });
+  // A static specimen: no idle motion. Any interaction restores the normal
+  // orbit smoothing after a slower isolate ease.
   const noteInteraction = () => {
-    interacted = true;
-    stopDrift();
+    root.dataset.interacted = 'true';
     liveStage.controls.smoothTime = instant() ? 0.04 : 0.28;
   };
   for (const type of [
@@ -998,7 +1062,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   }
 
   // First frame is the hero framing itself, so the poster hands over to the
-  // live canvas without a jump; motion then comes from the idle drift.
+  // live canvas without a jump.
   {
     const distance = heroDistance();
     const area = freeArea();
@@ -1039,7 +1103,6 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   root.dataset.state = 'ready';
   announce(`Body loaded. ${LAYER_TEXT[lastStop]}.`);
   if (selection) applySelection({ from: 'load' });
-  else startDrift();
   liveStage.invalidate();
 
   const loadDeep = async () => {
@@ -1120,7 +1183,15 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
           : structure.name;
         hoverLabel.hidden = false;
         const rect = root.getBoundingClientRect();
-        hoverLabel.style.transform = `translate(${event.clientX - rect.left + 14}px, ${event.clientY - rect.top + 16}px)`;
+        const x = Math.min(
+          event.clientX - rect.left + 14,
+          rect.width - hoverLabel.offsetWidth - 12,
+        );
+        const y = Math.min(
+          event.clientY - rect.top + 16,
+          rect.height - hoverLabel.offsetHeight - 12,
+        );
+        hoverLabel.style.transform = `translate(${x}px, ${y}px)`;
       } else {
         hoverLabel.hidden = true;
       }
@@ -1187,8 +1258,14 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       setLayer: (index: number) => setLayerStop(index),
       /** Render one frame and return it as a WebP data URL (poster capture). */
       poster(quality = 0.86) {
+        // No floor in the poster: its edges would show as a seam where the
+        // image meets the CSS stage.
+        liveStage.lights.contact.visible = false;
         liveStage.renderNow();
-        return canvas.toDataURL('image/webp', quality);
+        const url = canvas.toDataURL('image/webp', quality);
+        liveStage.lights.contact.visible = true;
+        liveStage.renderNow();
+        return url;
       },
     };
   }

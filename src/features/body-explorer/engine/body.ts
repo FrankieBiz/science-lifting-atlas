@@ -35,28 +35,28 @@ export interface Palette {
 /** Warm satin-matte ecorche palette (see DESIGN.md, Body explorer). */
 export const PALETTE: Palette = {
   muscle: {
-    color: '#83382f',
-    secondaryColor: '#ece2d4',
-    roughness: 0.48,
-    secondaryRoughness: 0.36,
-    sheen: 0.42,
-    sheenColor: '#d98e7e',
-    sheenRoughness: 0.48,
-    scatterColor: '#a83a2c',
-    scatterWrap: 0.4,
+    color: '#8a3d36',
+    secondaryColor: '#e9e4dc',
+    roughness: 0.58,
+    secondaryRoughness: 0.34,
+    sheen: 0.2,
+    sheenColor: '#e0aa9e',
+    sheenRoughness: 0.55,
+    scatterColor: '#a5473a',
+    scatterWrap: 0.3,
     aoStrength: 1,
-    cavityStrength: 0.6,
-    fiberHeight: 0.00022,
-    fiberFrequency: 170,
+    cavityStrength: 0.55,
+    fiberHeight: 0.00012,
+    fiberFrequency: 260,
   },
   bone: {
-    color: '#cbbca5',
-    secondaryColor: '#ddd6ca',
+    color: '#cec5b6',
+    secondaryColor: '#ddd8cf',
     roughness: 0.58,
     secondaryRoughness: 0.42,
     sheen: 0.22,
     sheenColor: '#fff6ea',
-    scatterColor: '#e89a72',
+    scatterColor: '#e0a27e',
     scatterWrap: 0.3,
     aoStrength: 1,
     cavityStrength: 0.6,
@@ -64,22 +64,22 @@ export const PALETTE: Palette = {
     edgeLift: 0.14,
   },
   skin: {
-    color: '#d6c9b7',
-    secondaryColor: '#d6c9b7',
-    roughness: 0.6,
-    sheen: 0.3,
-    sheenColor: '#f6e6d6',
-    sheenRoughness: 0.5,
-    scatterColor: '#d9684a',
-    scatterWrap: 0.45,
+    color: '#cfc9c0',
+    secondaryColor: '#cfc9c0',
+    roughness: 0.7,
+    sheen: 0.14,
+    sheenColor: '#f2ece4',
+    sheenRoughness: 0.6,
+    scatterColor: '#b5a89c',
+    scatterWrap: 0.22,
     aoStrength: 1,
     cavityStrength: 0.45,
-    mottle: 0.03,
+    mottle: 0.02,
   },
-  ghost: { color: '#b3a594', opacity: 0.085 },
-  boneDim: { color: '#3a332d', amount: 0.7 },
-  selected: { color: '#d4643f', amount: 0.32 },
-  hover: { color: '#d68a70', amount: 0.22 },
+  ghost: { color: '#a9a6a1', opacity: 0.08 },
+  boneDim: { color: '#2b2b2d', amount: 0.68 },
+  selected: { color: '#c9573f', amount: 0.24 },
+  hover: { color: '#d07a64', amount: 0.2 },
 };
 
 type Kind = 'muscle' | 'bone' | 'skin';
@@ -111,7 +111,6 @@ export interface BodyModelOptions {
 }
 
 const ghostColor = new Color();
-const boneDimColor = new Color();
 const tintColor = new Color();
 
 export class BodyModel {
@@ -125,7 +124,6 @@ export class BodyModel {
   constructor(private readonly options: BodyModelOptions) {
     this.reducedMotion = options.reducedMotion;
     ghostColor.set(PALETTE.ghost.color);
-    boneDimColor.set(PALETTE.boneDim.color);
   }
 
   setReducedMotion(reduced: boolean): void {
@@ -150,6 +148,7 @@ export class BodyModel {
             ? 'skin'
             : 'muscle';
       const material = createTissueMaterial(PALETTE[kind]);
+      material.userData.tissue.uDimColor.value.set(PALETTE.boneDim.color);
       mesh.material = material;
       mesh.matrixAutoUpdate = false;
       mesh.updateMatrixWorld(true);
@@ -256,9 +255,19 @@ export class BodyModel {
         continue;
       }
       entry.highlight.target = highlight;
+      if (isSelected) {
+        // The selection is solid from the first frame; only context fades.
+        entry.ghost.snap(0);
+        entry.ghostPending = null;
+        continue;
+      }
+      // Already heading there (or already queued): leave it alone, so rapid
+      // re-selection never restarts a delay.
+      if ((entry.ghostPending?.target ?? entry.ghost.target) === ghost)
+        continue;
       const distance = focus ? entry.sphere.center.distanceTo(focus) : 0.4;
-      const delay = Math.min(1, distance / 1.1) * 0.16;
-      if (delay < 0.01 || entry.ghost.target === ghost) {
+      const delay = Math.min(1, distance / 1.1) * 0.12;
+      if (delay < 0.01) {
         entry.ghost.target = ghost;
         entry.ghostPending = null;
       } else {
@@ -306,7 +315,9 @@ export class BodyModel {
    */
   layerOpacity(layer: Layer, value = this.layer.value, stagger = 0.5): number {
     const clamp = (x: number) => Math.min(1, Math.max(0, x));
-    const peel = (k: number) => 1 - clamp((value - k) * 1.5 - stagger * 0.5);
+    // Each mesh dissolves over a third of the step, staggered by height, so
+    // only a narrow band of the body is ever partially visible.
+    const peel = (k: number) => 1 - clamp((value - k) * 3 - stagger * 2);
     switch (layer) {
       case 'skin':
         return peel(0);
@@ -329,21 +340,14 @@ export class BodyModel {
         this.layerOpacity(entry.layer, this.layer.value, entry.stagger) *
         entry.reveal.value;
       if (entry.solid) {
-        // Bones (and the porcelain head, hands, feet) never ghost: they dim,
-        // so attachments stay readable and the skull stays covered.
-        entry.mesh.visible = layerOpacity > 0.004;
-        const dim =
-          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.74) *
+        // Bones (and the porcelain head, hands, feet) never ghost: they dim
+        // (after the cartilage blend, so cartilage dims too), keeping
+        // attachments readable and the skull covered.
+        uniforms.uDim.value =
+          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.7) *
           entry.ghost.value;
-        material.opacity = Math.min(1, layerOpacity);
-        const transparent = layerOpacity < 0.995;
-        if (material.transparent !== transparent) {
-          material.transparent = transparent;
-          material.needsUpdate = true;
-        }
-        material.color.copy(entry.baseColor).lerp(boneDimColor, dim);
-        material.sheen = (PALETTE[entry.kind].sheen ?? 0) * (1 - dim) + 0.02;
         uniforms.uTintAmount.value = 0;
+        this.setVisibility(entry, layerOpacity, false);
         continue;
       }
       const ghost = entry.ghost.value;
@@ -355,14 +359,7 @@ export class BodyModel {
       // Fibre relief only on surfaces that are actually read (not ghosts).
       uniforms.uFiberHeight.value =
         (PALETTE[entry.kind].fiberHeight ?? 0) * Math.max(0, 1 - ghost * 1.5);
-      entry.mesh.visible = opacity > 0.004;
-      material.opacity = Math.min(1, opacity);
-      const transparent = opacity < 0.995;
-      if (material.transparent !== transparent) {
-        material.transparent = transparent;
-        material.needsUpdate = true;
-      }
-      material.depthWrite = !transparent || ghost < 0.5;
+      this.setVisibility(entry, opacity, ghost > 0.02);
       // Ghosts lose their colour and tendon contrast so the selection reads first.
       material.color.copy(entry.baseColor).lerp(ghostColor, ghost);
       const highlight = entry.highlight.value;
@@ -377,6 +374,28 @@ export class BodyModel {
         uniforms.uTintAmount.value = 0;
       }
     }
+  }
+
+  /**
+   * Two kinds of partial visibility. Layer peeling dissolves surfaces with
+   * hashed alpha (opaque, depth-correct: no intersecting translucent veils).
+   * Isolation ghosts blend as quiet translucent context without writing
+   * depth, drawn in a fixed outer-to-inner order.
+   */
+  private setVisibility(entry: Entry, opacity: number, ghosted: boolean): void {
+    const { material } = entry;
+    entry.mesh.visible = opacity > 0.004;
+    entry.mesh.renderOrder = RENDER_ORDER[entry.layer];
+    material.opacity = Math.min(1, opacity);
+    const partial = opacity < 0.995;
+    const blend = partial && ghosted;
+    const hashed = partial && !ghosted;
+    if (material.transparent !== blend || material.alphaHash !== hashed) {
+      material.transparent = blend;
+      material.alphaHash = hashed;
+      material.needsUpdate = true;
+    }
+    material.depthWrite = !blend;
   }
 
   /**
@@ -431,6 +450,15 @@ export class BodyModel {
     return { sphere, facing };
   }
 }
+
+/** Draw order: inner layers first, so translucent outer context blends last. */
+const RENDER_ORDER: Record<Layer, number> = {
+  skeleton: 0,
+  deep: 1,
+  superficial: 2,
+  head: 3,
+  skin: 4,
+};
 
 /** Selectable structures that sit inside the porcelain hands and feet. */
 const EXTREMITY_MUSCLES = new Set(['hand-muscles', 'foot-muscles']);

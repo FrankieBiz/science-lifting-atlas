@@ -5,8 +5,8 @@
 //
 // For every layer the plan gives a triangle budget; each mesh receives a
 // share proportional to its surface area, so triangle density is even across
-// the body. Simplification uses meshoptimizer with locked borders (muscle
-// outlines and tendon ends keep their silhouette). Output files are grouped
+// the body. Simplification uses meshoptimizer with unlocked borders so the
+// source's serrated sheet outlines relax. Output files are grouped
 // by plan node `file` (core, deep) and meshopt-compressed.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -97,8 +97,10 @@ for (const node of meshNodes) {
       simplifyPrimitive(prim, {
         simplifier: MeshoptSimplifier,
         ratio: target / before,
-        error: 0.02,
-        lockBorder: true,
+        error: 0.01,
+        // Open borders (aponeurosis sheets) may move, so ragged source
+        // outlines simplify into cleaner edges instead of being preserved.
+        lockBorder: false,
       });
     }
     report.push({

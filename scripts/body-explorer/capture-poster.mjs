@@ -5,7 +5,7 @@
 //
 // The page must be served (pnpm dev or pnpm preview). Posters come from the
 // same camera, lights and materials as the live view: `poster.webp` from a
-// narrow portrait canvas (shown with object-fit: contain) and
+// 390×844 phone canvas (shown with object-fit: contain) and
 // `poster-wide.webp` from a 16:10 canvas with the desktop headline offset
 // (shown with object-fit: cover), so the first live frame lines up.
 import { writeFile } from 'node:fs/promises';
@@ -22,7 +22,7 @@ const browser = await chromium.launch({
   args: ['--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist'],
 });
 for (const [name, viewport, scale, quality] of /** @type {const} */ ([
-  ['poster.webp', { width: 540, height: 1200 }, 1.5, 0.82],
+  ['poster.webp', { width: 390, height: 844 }, 2, 0.82],
   ['poster-wide.webp', { width: 1440, height: 900 }, 1, 0.8],
 ])) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: scale });

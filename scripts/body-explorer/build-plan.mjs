@@ -21,7 +21,8 @@ const FORBIDDEN =
  * @typedef {{ collection: string, include?: string, exclude?: string }} Select
  * @typedef {{ id: string, kind: string, layer: string, file: string, bakeLayer: number,
  *   subdivide: number, sources?: string[], select?: Select, extraSelect?: Select,
- *   useModifiers?: boolean, weld?: number, relax?: number }} PlanNode
+ *   useModifiers?: boolean, weld?: number, relax?: number, relaxBorder?: number,
+ *   capHoles?: boolean }} PlanNode
  * @typedef {{ id: number, term: string, latin: string }} Ta2
  * @typedef {{ id: string, name: string, common: string, sources: string[], layer?: string,
  *   ta2Term?: string }} Part
@@ -93,7 +94,8 @@ for (const muscle of /** @type {MuscleRecord[]} */ (catalog.muscles)) {
       file: LAYER_FILE[layer] ?? 'core',
       bakeLayer: LAYER_BAKE[layer] ?? 1,
       subdivide: 1,
-      relax: 3,
+      relax: 4,
+      relaxBorder: 0.75,
       sources: unit.sources,
     });
     if (muscle.parts) {
@@ -134,7 +136,8 @@ for (const skin of catalog.skin) {
     bakeLayer: LAYER_BAKE[skin.layer] ?? 0,
     subdivide: 1,
     useModifiers: false,
-    weld: 0.0006,
+    weld: skin.weld ?? 0.0006,
+    capHoles: Boolean(skin.capHoles),
     sources: skin.sources,
     select: skin.select,
   });

@@ -25,7 +25,7 @@ export function createStudioEnvironment(renderer: WebGLRenderer): Texture {
   const room = new Scene();
   const shell = new Mesh(
     new BoxGeometry(1, 1, 1),
-    new MeshBasicMaterial({ color: new Color(0x16130f), side: BackSide }),
+    new MeshBasicMaterial({ color: new Color(0x131416), side: BackSide }),
   );
   shell.scale.set(14, 9, 14);
   shell.position.y = 3.5;
@@ -43,7 +43,7 @@ export function createStudioEnvironment(renderer: WebGLRenderer): Texture {
   };
 
   // Overhead key softbox, slightly in front of the subject.
-  const key = softbox(5, 3.2, 6, 0xfff1e2);
+  const key = softbox(5, 3.2, 6, 0xfbf6f0);
   key.position.set(-1.2, 7.8, 2.6);
   key.lookAt(0, 1, 0);
   room.add(key);
@@ -55,13 +55,13 @@ export function createStudioEnvironment(renderer: WebGLRenderer): Texture {
   room.add(strip);
 
   // Low frontal card: a gentle fill so the face of the body never goes flat black.
-  const card = softbox(6, 1.6, 0.9, 0xffe7d1);
+  const card = softbox(6, 1.6, 0.9, 0xf2ede6);
   card.position.set(1.5, 0.9, 6.5);
   card.lookAt(0, 1, 0);
   room.add(card);
 
   // Warm floor bounce.
-  const floor = softbox(14, 14, 0.18, 0xc79a78);
+  const floor = softbox(14, 14, 0.16, 0x9c8f84);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.98;
   room.add(floor);
@@ -80,6 +80,7 @@ export function createStudioEnvironment(renderer: WebGLRenderer): Texture {
 
 export interface StudioLights {
   key: DirectionalLight;
+  front: DirectionalLight;
   rim: DirectionalLight;
   fill: HemisphereLight;
   contact: Mesh;
@@ -92,15 +93,24 @@ export interface StudioLights {
  * there is no realtime shadow map to re-render as the camera moves.
  */
 export function createStudioLights(): StudioLights {
-  const key = new DirectionalLight(0xffe1c2, 2.75);
-  key.position.set(-2.2, 2.6, 1.2);
-  key.target.position.set(0, 0, -5);
+  // World-space key: broad, near-neutral, about 40° above and 35° to the
+  // body's right. Orbiting rolls highlights across the forms instead of
+  // carrying a fixed pre-lit look around with the camera.
+  const key = new DirectionalLight(0xfff0e2, 2.3);
+  key.position.set(-1.7, 3.3, 2.5);
+  key.target.position.set(0, 1.0, 0);
 
-  const rim = new DirectionalLight(0xe4ebf5, 1.6);
-  rim.position.set(3.2, 2.2, -10);
+  // Camera-attached: a weak frontal fill so no angle goes dead, and a
+  // restrained cool rim from behind for silhouette.
+  const front = new DirectionalLight(0xf3eee8, 0.55);
+  front.position.set(0.6, 0.8, 1.0);
+  front.target.position.set(0, 0, -5);
+
+  const rim = new DirectionalLight(0xdde6f2, 1.05);
+  rim.position.set(3.0, 2.0, -10);
   rim.target.position.set(0, 0, -5);
 
-  const fill = new HemisphereLight(0xfff3e6, 0x3a2a22, 0.3);
+  const fill = new HemisphereLight(0xf4f1ec, 0x26262a, 0.32);
 
   // Floor: a warm, glow-free pool of light with soft contact shadows under
   // the feet, baked into one small texture (no shadow map, no post pass).
@@ -117,7 +127,7 @@ export function createStudioLights(): StudioLights {
   contact.position.y = 0.002;
   contact.renderOrder = -1;
 
-  return { key, rim, fill, contact };
+  return { key, front, rim, fill, contact };
 }
 function floorTexture(): CanvasTexture {
   const size = 512;
@@ -129,9 +139,9 @@ function floorTexture(): CanvasTexture {
     const c = size / 2;
     // Pool of light: barely lighter than the cyclorama, warm, no hot spot.
     const pool = context.createRadialGradient(c, c, 0, c, c, c);
-    pool.addColorStop(0, 'rgba(255, 228, 200, 0.075)');
-    pool.addColorStop(0.45, 'rgba(255, 228, 200, 0.04)');
-    pool.addColorStop(1, 'rgba(255, 228, 200, 0)');
+    pool.addColorStop(0, 'rgba(236, 232, 226, 0.06)');
+    pool.addColorStop(0.45, 'rgba(236, 232, 226, 0.032)');
+    pool.addColorStop(1, 'rgba(236, 232, 226, 0)');
     context.fillStyle = pool;
     context.fillRect(0, 0, size, size);
     // Broad soft occlusion around the stance, then tighter shadows per foot.
@@ -147,9 +157,9 @@ function floorTexture(): CanvasTexture {
       context.translate(c + x * metre, c + z * metre);
       context.scale(1, rz / rx);
       const g = context.createRadialGradient(0, 0, 0, 0, 0, rx * metre);
-      g.addColorStop(0, `rgba(10, 7, 5, ${alpha})`);
-      g.addColorStop(0.5, `rgba(10, 7, 5, ${alpha * 0.45})`);
-      g.addColorStop(1, 'rgba(10, 7, 5, 0)');
+      g.addColorStop(0, `rgba(6, 6, 7, ${alpha})`);
+      g.addColorStop(0.5, `rgba(6, 6, 7, ${alpha * 0.45})`);
+      g.addColorStop(1, 'rgba(6, 6, 7, 0)');
       context.fillStyle = g;
       context.beginPath();
       context.arc(0, 0, rx * metre, 0, Math.PI * 2);

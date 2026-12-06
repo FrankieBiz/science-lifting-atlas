@@ -195,6 +195,19 @@ for node in plan["nodes"]:
             bm.free()
             continue
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=node.get("weld", 0.00005))
+        if node.get("capHoles"):
+            # Close every open boundary (wrist and neck cuffs, ear and eye
+            # openings, patch seams the weld did not catch) so the porcelain
+            # head, hands and feet read as closed sculpted forms, not shells.
+            filled = bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0)["faces"]
+            # Dome each cap slightly outward so subdivision rounds it into a
+            # sculpted end (eyelids, wrist, neck) instead of a flat cut.
+            for face in filled:
+                normal = face.normal.copy()
+                radius = face.calc_area() ** 0.5
+                poked = bmesh.ops.poke(bm, faces=[face])
+                for vert in poked["verts"]:
+                    vert.co += normal * radius * 0.22
         mesh = bpy.data.meshes.new(node["id"])
         bm.to_mesh(mesh)
         bm.free()
@@ -274,6 +287,21 @@ for node, obj in outputs:
                 values[vertex_index] += value
                 counts[vertex_index] += 1
         mesh.attributes.remove(tissue)
+    # Feather the tendon/aponeurosis mask over two neighbour-averaging passes
+    # so its edge follows the surface instead of the source triangle zig-zag.
+    mask = [values[i] / counts[i] if counts[i] else 0.0 for i in range(len(mesh.vertices))]
+    neighbours = [[] for _ in range(len(mesh.vertices))]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        neighbours[a].append(b)
+        neighbours[b].append(a)
+    for _ in range(2):
+        mask = [
+            (mask[i] + sum(mask[j] for j in neighbours[i])) / (1 + len(neighbours[i]))
+            for i in range(len(mask))
+        ]
+    values = mask
+    counts = [1] * len(mask)
     # Copy AO out first: adding an attribute invalidates existing references.
     ao_values = [item.color[0] for item in mesh.color_attributes["AO"].data]
     col = mesh.color_attributes.new("Col", "FLOAT_COLOR", "POINT")

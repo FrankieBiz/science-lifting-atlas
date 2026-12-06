@@ -139,11 +139,41 @@ test('phone sheet has detents and the view tools stay out of the way', async ({
   await page.keyboard.press('Escape');
   await expect(page.locator('.bx-sheet')).toBeHidden();
 
-  const toggle = page.getByRole('button', { name: 'View controls' });
+  const toggle = page.getByRole('button', { name: 'View', exact: true });
   await expect(page.getByRole('button', { name: 'Turn left' })).toBeHidden();
   await toggle.click();
   await page.getByRole('button', { name: 'Turn left' }).click();
   await expect(
     page.getByRole('button', { name: 'Reset view' }).first(),
   ).toBeVisible();
+});
+
+test('selecting a hidden muscle moves to a layer that shows it', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openExplorer(page);
+  const slider = page.getByRole('slider', { name: 'Layer' });
+  await slider.focus();
+  await page.keyboard.press('Home');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Skin');
+  await page.keyboard.press('/');
+  await page.keyboard.type('pectoralis minor');
+  await page.keyboard.press('Enter');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Superficial muscles');
+
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Skeleton');
+  await page.keyboard.press('/');
+  await page.keyboard.type('multifidus');
+  await page.keyboard.press('Enter');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Deep muscles');
+
+  await page.getByRole('button', { name: /about this model/i }).click();
+  const about = page.getByRole('dialog', { name: 'About this body' });
+  await expect(about).toContainText('from Z-Anatomy — The libre');
+  await expect(about).toContainText('licensed CC BY-SA 4.0');
+  await expect(about).toContainText('from BodyParts3D');
 });

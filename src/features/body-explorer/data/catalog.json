@@ -3,18 +3,6 @@
   "schemaVersion": 1,
   "regions": [
     {
-      "id": "head",
-      "name": "Head"
-    },
-    {
-      "id": "neck",
-      "name": "Neck"
-    },
-    {
-      "id": "shoulder",
-      "name": "Shoulder"
-    },
-    {
       "id": "chest",
       "name": "Chest"
     },
@@ -23,8 +11,8 @@
       "name": "Back"
     },
     {
-      "id": "core",
-      "name": "Core"
+      "id": "shoulder",
+      "name": "Shoulder"
     },
     {
       "id": "arm",
@@ -33,6 +21,10 @@
     {
       "id": "forearm",
       "name": "Forearm and hand"
+    },
+    {
+      "id": "core",
+      "name": "Core"
     },
     {
       "id": "hip",
@@ -45,6 +37,14 @@
     {
       "id": "leg",
       "name": "Lower leg and foot"
+    },
+    {
+      "id": "neck",
+      "name": "Neck"
+    },
+    {
+      "id": "head",
+      "name": "Head"
     }
   ],
   "muscles": [
@@ -111,6 +111,7 @@
       "common": "Delts",
       "region": "shoulder",
       "layer": "superficial",
+      "azimuth": 0.95,
       "parts": [
         {
           "id": "deltoid-clavicular",
@@ -964,7 +965,7 @@
       "name": "Plantaris",
       "common": "Plantaris",
       "region": "leg",
-      "layer": "deep",
+      "layer": "superficial",
       "group": "Calves",
       "sources": ["Plantaris muscle"]
     },
@@ -1134,16 +1135,18 @@
       "layer": "skin",
       "select": {
         "collection": "9: Regions of human body",
-        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body|^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule)|^(Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$)"
+        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body|^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule)|^(Anterior region of wrist|Posterior region of wrist|Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$)"
       }
     },
     {
       "id": "skin-extremities",
       "name": "Hands and feet",
       "layer": "head",
+      "capHoles": true,
+      "weld": 0.0012,
       "select": {
         "collection": "9: Regions of human body",
-        "include": "^(Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$",
+        "include": "^(Anterior region of wrist|Posterior region of wrist|Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$",
         "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body)"
       }
     },
@@ -1151,7 +1154,8 @@
       "id": "skin-head",
       "name": "Head",
       "layer": "head",
-      "sources": ["Sclera", "Cornea"],
+      "capHoles": true,
+      "weld": 0.0012,
       "select": {
         "collection": "9: Regions of human body",
         "include": "^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule)",

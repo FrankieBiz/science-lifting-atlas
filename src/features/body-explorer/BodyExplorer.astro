@@ -62,40 +62,6 @@ const byRegion = catalog.regions
   data-review={review ? 'true' : 'false'}
   data-review-json={reviewData ? JSON.stringify(reviewData) : undefined}
 >
-  <div class="bx-stage">
-    <picture class="bx-poster">
-      <source
-        media="(min-width: 1100px)"
-        srcset={`${assetBase}poster-wide.webp`}
-        type="image/webp"
-      />
-      <img
-        class="bx-poster__img"
-        src={`${assetBase}poster.webp`}
-        alt=""
-        width="810"
-        height="1800"
-        decoding="async"
-        fetchpriority="high"
-      />
-    </picture>
-    <canvas
-      class="bx-canvas"
-      tabindex="0"
-      role="img"
-      aria-roledescription="3D viewer"
-      aria-label="Human body, superficial muscle layer. Use arrow keys to turn, plus and minus to zoom, 1 to 4 to change layer."
-      aria-describedby="bx-keys-hint"></canvas>
-    <p class="bx-visually-hidden" id="bx-keys-hint">
-      Tab to the muscle search or the layer control to choose a muscle without a
-      pointer. Escape clears the selection.
-    </p>
-    <div class="bx-hover-label" aria-hidden="true" hidden></div>
-    <p class="bx-status" role="status" aria-live="polite">
-      <span class="bx-status__text">Loading the body…</span>
-    </p>
-  </div>
-
   <header class="bx-topbar">
     <a class="bx-back" href={baseUrl} aria-label="Back to the atlas">
       <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
@@ -139,13 +105,11 @@ const byRegion = catalog.regions
   </header>
 
   <section class="bx-hero" aria-labelledby="bx-hero-title">
-    <p class="bx-hero__eyebrow">Science-Based Lifting Atlas</p>
     <h2 class="bx-hero__title" id="bx-hero-title">
-      Every muscle<br />you train.
+      The anatomy<br />of lifting.
     </h2>
     <p class="bx-hero__lede">
-      {muscleCount} muscles, layer by layer. Tap one to isolate it, or slide down
-      through the layers.
+      Rotate the body. Select a muscle. Explore four layers.
     </p>
     <ul class="bx-hero__chips" aria-label="Start with a region">
       {
@@ -160,6 +124,43 @@ const byRegion = catalog.regions
     </ul>
   </section>
 
+  <div class="bx-stage">
+    <picture class="bx-poster">
+      <source
+        media="(min-width: 1100px)"
+        srcset={`${assetBase}poster-wide.webp`}
+        type="image/webp"
+      />
+      <img
+        class="bx-poster__img"
+        src={`${assetBase}poster.webp`}
+        alt=""
+        width="780"
+        height="1688"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    <canvas
+      class="bx-canvas"
+      tabindex="0"
+      role="img"
+      aria-roledescription="3D viewer"
+      aria-label="Human body, superficial muscle layer. Use arrow keys to turn, plus and minus to zoom, 1 to 4 to change layer."
+      aria-describedby="bx-keys-hint"></canvas>
+    <p class="bx-focus-hint" aria-hidden="true">
+      Viewer · arrows turn · + − zoom
+    </p>
+    <p class="bx-visually-hidden" id="bx-keys-hint">
+      Tab to the muscle search or the layer control to choose a muscle without a
+      pointer. Escape clears the selection.
+    </p>
+    <div class="bx-hover-label" aria-hidden="true" hidden></div>
+    <p class="bx-status" role="status" aria-live="polite">
+      <span class="bx-status__text">Loading the body…</span>
+    </p>
+  </div>
+
   <div class="bx-viewtools">
     <button type="button" class="bx-recenter" data-action="reset" hidden>
       <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
@@ -170,16 +171,12 @@ const byRegion = catalog.regions
     </button>
     <button
       type="button"
-      class="bx-tool bx-viewtools__toggle"
+      class="bx-viewtools__toggle"
       data-action="toggle-tools"
       aria-expanded="false"
       aria-controls="bx-viewtools-items"
-      aria-label="View controls"
     >
-      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
-        ><ellipse cx="10" cy="10" rx="7" ry="3"></ellipse><path d="M10 3v14"
-        ></path><path d="m14.6 6.2 1.4-.9.3 1.6"></path></svg
-      >
+      View
     </button>
     <div
       class="bx-viewtools__items"
@@ -195,8 +192,8 @@ const byRegion = catalog.regions
         aria-keyshortcuts="ArrowLeft"
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
-          ><path d="M8 5.5 3.5 10 8 14.5"></path><path
-            d="M4 10h8.5a4 4 0 0 1 4 4v1"></path></svg
+          ><path d="M15.2 7.2A6 6 0 1 0 16 11"></path><path d="M15.5 3.5v4h-4"
+          ></path></svg
         >
       </button>
       <button
@@ -207,8 +204,8 @@ const byRegion = catalog.regions
         aria-keyshortcuts="ArrowRight"
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
-          ><path d="m12 5.5 4.5 4.5-4.5 4.5"></path><path
-            d="M16 10H7.5a4 4 0 0 0-4 4v1"></path></svg
+          ><path d="M4.8 7.2A6 6 0 1 1 4 11"></path><path d="M4.5 3.5v4h4"
+          ></path></svg
         >
       </button>
       <button
@@ -315,8 +312,7 @@ const byRegion = catalog.regions
         <ul class="bx-links"></ul>
       </section>
       <p class="bx-sheet__note" data-public-note hidden>
-        Function and training notes are in evidence review and appear here once
-        they are published.
+        What it does and how to train it: in evidence review.
       </p>
     </div>
     <footer class="bx-sheet__footer">
@@ -431,16 +427,16 @@ const byRegion = catalog.regions
       </p>
       <h3>Model credits</h3>
       <p>
-        3D anatomy from
+        3D anatomy from{' '}
         <a
           href="https://github.com/Z-Anatomy/Models-of-human-anatomy"
           rel="noopener">Z-Anatomy — The libre 3D atlas of anatomy</a
-        >
-        by Gauthier Kervyn and contributors, licensed
+        >{' '}
+        by Gauthier Kervyn and contributors, licensed{' '}
         <a
           href="https://creativecommons.org/licenses/by-sa/4.0/"
           rel="license noopener">CC BY-SA 4.0</a
-        >. Z-Anatomy's models derive in part from
+        >. Z-Anatomy's models derive in part from{' '}
         <a
           href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/"
           rel="noopener">BodyParts3D</a
@@ -451,8 +447,8 @@ const byRegion = catalog.regions
         Changes: only the musculoskeletal system and skin were kept; left and
         right sides were joined, surfaces smoothed, ambient occlusion baked, and
         meshes simplified and compressed. No anatomy was added or generated. The
-        adapted model files are themselves licensed CC BY-SA 4.0:
-        <a href={`${assetBase}models/LICENSE.md`}>licence and notice</a>,
+        adapted model files are themselves licensed CC BY-SA 4.0:{' '}
+        <a href={`${assetBase}models/LICENSE.md`}>licence and notice</a>,{' '}
         <a href={`${assetBase}models/manifest.json`}>build manifest</a>.
       </p>
       <p class="bx-about__fine">
