@@ -3,11 +3,11 @@
   "structures": {
     "trapezius": {
       "origin": {
-        "text": "External occipital protuberance and medial superior nuchal line, the ligamentum nuchae, and the spinous processes of C7 and all thoracic vertebrae.",
+        "text": "External occipital protuberance and superior nuchal line, the ligamentum nuchae, and the spinous processes of C7 and the thoracic vertebrae.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 433, Trapezius"
+            "loc": "p. 432, Trapezius"
           },
           {
             "id": "statpearls-30528",
@@ -20,7 +20,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 433, Trapezius"
+            "loc": "p. 432, Trapezius"
           },
           {
             "id": "statpearls-30528",
@@ -33,7 +33,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 435, Nerves"
+            "loc": "p. 434, Nerves"
           },
           {
             "id": "statpearls-30528",
@@ -43,11 +43,11 @@
         "qualifier": "StatPearls describes the C3–C4 branches as sensory and the accessory nerve as the motor supply; Gray (1918) lists both without that distinction."
       },
       "actions": {
-        "text": "Moves and stabilises the scapula: retracts it as a whole, and rotates it so the acromion rises (upward rotation). With the shoulders fixed, both sides extend the head and one side bends it to the same side.",
+        "text": "Moves and stabilises the scapula: retracts it and rotates it so the acromion rises (upward rotation). With the shoulders fixed it extends the head.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-30528",
@@ -58,11 +58,11 @@
     },
     "trapezius-descending": {
       "origin": {
-        "text": "Occipital bone (external occipital protuberance, medial superior nuchal line) and the ligamentum nuchae.",
+        "text": "Occipital bone (external occipital protuberance and superior nuchal line) and the ligamentum nuchae.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 433, Trapezius (superior fibres)"
+            "loc": "p. 432, Trapezius"
           },
           {
             "id": "statpearls-30528",
@@ -70,25 +70,12 @@
           }
         ]
       },
-      "insertion": {
-        "text": "Posterior border of the lateral third of the clavicle.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 433, Trapezius (superior fibres)"
-          },
-          {
-            "id": "statpearls-30528",
-            "loc": "Structure and Function"
-          }
-        ]
-      },
       "actions": {
-        "text": "Elevates the scapula and the point of the shoulder and helps rotate the scapula upward; with the shoulder fixed it extends the head and neck.",
+        "text": "Elevates the scapula and the point of the shoulder.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-30528",
@@ -103,7 +90,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 433, Trapezius (middle fibres; aponeurosis C6–T3)"
+            "loc": "p. 432, Trapezius (middle fibres; aponeurosis C6–T3)"
           },
           {
             "id": "statpearls-30528",
@@ -112,25 +99,12 @@
         ],
         "qualifier": "The boundaries between the three parts are not sharp; sources assign the vertebral levels differently."
       },
-      "insertion": {
-        "text": "Medial margin of the acromion and the upper lip of the spine of the scapula.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 433, Trapezius (middle fibres)"
-          },
-          {
-            "id": "statpearls-30528",
-            "loc": "Structure and Function"
-          }
-        ]
-      },
       "actions": {
         "text": "Retracts the scapula (draws it toward the spine).",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-30528",
@@ -145,7 +119,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 433, Trapezius (inferior fibres)"
+            "loc": "p. 432, Trapezius (inferior fibres)"
           },
           {
             "id": "statpearls-30528",
@@ -153,26 +127,12 @@
           }
         ]
       },
-      "insertion": {
-        "text": "By an aponeurosis to a tubercle at the medial end of the spine of the scapula.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 433, Trapezius (inferior fibres)"
-          },
-          {
-            "id": "statpearls-30528",
-            "loc": "Structure and Function"
-          }
-        ],
-        "qualifier": "StatPearls names the scapular spine as an insertion without placing the inferior fibres on it specifically."
-      },
       "actions": {
         "text": "Depresses the scapula and helps rotate it upward.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-30528",
@@ -187,7 +147,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "pp. 433–434, Latissimus dorsi"
+            "loc": "pp. 432–434, Latissimus dorsi"
           },
           {
             "id": "statpearls-24113",
@@ -213,7 +173,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 435, Nerves"
+            "loc": "p. 434, Nerves"
           },
           {
             "id": "statpearls-24113",
@@ -226,7 +186,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-24113",
@@ -241,7 +201,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Nerves"
+            "loc": "p. 435, Nerves"
           },
           {
             "id": "statpearls-28567",
@@ -250,11 +210,11 @@
         ]
       },
       "actions": {
-        "text": "Retract the scapula toward the spine and lift its inferior angle, slightly rotating the scapula.",
+        "text": "Retract the scapula toward the spine and rotate it.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-28567",
@@ -265,11 +225,11 @@
     },
     "rhomboid-major": {
       "origin": {
-        "text": "Spinous processes of T2–T5 and the supraspinous ligament.",
+        "text": "Spinous processes of T2–T5.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 435, Rhomboideus major"
+            "loc": "p. 434, Rhomboideus major"
           },
           {
             "id": "statpearls-28567",
@@ -278,11 +238,11 @@
         ]
       },
       "insertion": {
-        "text": "Medial (vertebral) border of the scapula, between the root of the spine and the inferior angle.",
+        "text": "Medial border of the scapula, below rhomboid minor.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 435, Rhomboideus major"
+            "loc": "p. 434, Rhomboideus major"
           },
           {
             "id": "statpearls-28567",
@@ -293,11 +253,11 @@
     },
     "rhomboid-minor": {
       "origin": {
-        "text": "Lower ligamentum nuchae and the spinous processes of C7 and T1.",
+        "text": "Ligamentum nuchae and the spinous processes of C7 and T1.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 435, Rhomboideus minor"
+            "loc": "p. 434, Rhomboideus minor"
           },
           {
             "id": "statpearls-28567",
@@ -310,7 +270,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 435, Rhomboideus minor"
+            "loc": "p. 434, Rhomboideus minor"
           },
           {
             "id": "statpearls-28567",
@@ -325,7 +285,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Levator scapulae"
+            "loc": "p. 435, Levator scapulae"
           },
           {
             "id": "statpearls-24227",
@@ -338,7 +298,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Levator scapulae"
+            "loc": "p. 435, Levator scapulae"
           },
           {
             "id": "statpearls-24227",
@@ -351,7 +311,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Nerves"
+            "loc": "p. 435, Nerves"
           },
           {
             "id": "statpearls-24227",
@@ -365,7 +325,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 436, Actions"
+            "loc": "p. 435, Actions"
           },
           {
             "id": "statpearls-24227",
@@ -406,7 +366,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Nerves"
+            "loc": "p. 440, Nerves"
           },
           {
             "id": "statpearls-20331",
@@ -419,7 +379,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Actions"
+            "loc": "p. 440, Actions"
           },
           {
             "id": "statpearls-20331",
@@ -430,11 +390,11 @@
     },
     "deltoid-clavicular": {
       "origin": {
-        "text": "Anterior border and upper surface of the lateral third of the clavicle.",
+        "text": "Lateral third of the clavicle.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 440, Deltoideus"
+            "loc": "pp. 439–440, Deltoideus"
           },
           {
             "id": "statpearls-20331",
@@ -447,7 +407,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Actions"
+            "loc": "p. 440, Actions"
           },
           {
             "id": "statpearls-20331",
@@ -458,11 +418,11 @@
     },
     "deltoid-acromial": {
       "origin": {
-        "text": "Lateral margin and upper surface of the acromion.",
+        "text": "Upper surface of the acromion.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 440, Deltoideus"
+            "loc": "pp. 439–440, Deltoideus"
           },
           {
             "id": "statpearls-20331",
@@ -475,7 +435,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Actions"
+            "loc": "p. 440, Actions"
           },
           {
             "id": "statpearls-20331",
@@ -486,11 +446,11 @@
     },
     "deltoid-spinal": {
       "origin": {
-        "text": "Lower lip of the spine of the scapula.",
+        "text": "Spine of the scapula.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 440, Deltoideus"
+            "loc": "pp. 439–440, Deltoideus"
           },
           {
             "id": "statpearls-20331",
@@ -499,11 +459,11 @@
         ]
       },
       "actions": {
-        "text": "Extends the shoulder (draws the arm backward), working with latissimus dorsi and teres major.",
+        "text": "Extends the shoulder (draws the arm backward), working with latissimus dorsi.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Actions"
+            "loc": "p. 440, Actions"
           },
           {
             "id": "statpearls-20331",
@@ -518,7 +478,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Supraspinatus"
+            "loc": "p. 440, Supraspinatus"
           },
           {
             "id": "statpearls-29751",
@@ -544,7 +504,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Nerves"
+            "loc": "p. 442, Nerves"
           },
           {
             "id": "statpearls-29751",
@@ -557,7 +517,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Actions"
+            "loc": "p. 442, Actions"
           },
           {
             "id": "statpearls-29751",
@@ -572,7 +532,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 442, Infraspinatus"
+            "loc": "p. 441, Infraspinatus"
           },
           {
             "id": "statpearls-23522",
@@ -581,24 +541,25 @@
         ]
       },
       "insertion": {
-        "text": "Middle facet of the greater tubercle of the humerus.",
+        "text": "Greater tubercle of the humerus.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 442, Infraspinatus"
+            "loc": "p. 441, Infraspinatus"
           },
           {
             "id": "statpearls-23522",
             "loc": "Muscles"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) places it on the middle of the tubercle's three facets."
       },
       "innervation": {
         "text": "Suprascapular nerve (C5–C6).",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Nerves"
+            "loc": "p. 442, Nerves"
           },
           {
             "id": "statpearls-23522",
@@ -611,7 +572,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Actions"
+            "loc": "p. 442, Actions"
           },
           {
             "id": "statpearls-23522",
@@ -622,11 +583,11 @@
     },
     "teres-minor": {
       "origin": {
-        "text": "Upper two-thirds of the lateral (axillary) border of the scapula, on its dorsal surface.",
+        "text": "Upper part of the lateral border of the scapula, on its dorsal surface.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 442, Teres minor"
+            "loc": "p. 441, Teres minor"
           },
           {
             "id": "statpearls-29968",
@@ -635,24 +596,25 @@
         ]
       },
       "insertion": {
-        "text": "Lowest facet of the greater tubercle of the humerus.",
+        "text": "Greater tubercle of the humerus.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 442, Teres minor"
+            "loc": "p. 441, Teres minor"
           },
           {
             "id": "statpearls-29968",
             "loc": "Introduction; Structure and Function"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) places it on the lowest of the three facets."
       },
       "innervation": {
         "text": "Axillary nerve (C5, with C6 in some accounts).",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Nerves"
+            "loc": "p. 442, Nerves"
           },
           {
             "id": "statpearls-29968",
@@ -665,7 +627,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Actions"
+            "loc": "p. 442, Actions"
           },
           {
             "id": "statpearls-29968",
@@ -680,7 +642,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Subscapularis"
+            "loc": "p. 440, Subscapularis"
           },
           {
             "id": "statpearls-29638",
@@ -693,7 +655,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Subscapularis"
+            "loc": "p. 440, Subscapularis"
           },
           {
             "id": "statpearls-29638",
@@ -706,7 +668,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Nerves"
+            "loc": "p. 440, Nerves"
           },
           {
             "id": "statpearls-29638",
@@ -719,7 +681,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 441, Actions"
+            "loc": "p. 440, Actions"
           },
           {
             "id": "statpearls-29638",
@@ -734,7 +696,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Teres major"
+            "loc": "p. 442, Teres major"
           },
           {
             "id": "statpearls-144658",
@@ -743,11 +705,11 @@
         ]
       },
       "insertion": {
-        "text": "Medial lip of the intertubercular groove (crest of the lesser tubercle) of the humerus, just behind the latissimus dorsi tendon.",
+        "text": "Medial lip of the intertubercular groove of the humerus.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Teres major"
+            "loc": "p. 442, Teres major"
           },
           {
             "id": "statpearls-144658",
@@ -756,11 +718,11 @@
         ]
       },
       "innervation": {
-        "text": "Lower subscapular nerve (C5–C6).",
+        "text": "Lower subscapular nerve.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Nerves"
+            "loc": "p. 442, Nerves"
           },
           {
             "id": "statpearls-29638",
@@ -773,7 +735,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 443, Actions"
+            "loc": "p. 442, Actions"
           },
           {
             "id": "statpearls-144658",

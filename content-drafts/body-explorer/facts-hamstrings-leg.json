@@ -20,7 +20,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Nerves"
+            "loc": "p. 480, Nerves"
           },
           {
             "id": "statpearls-36086",
@@ -33,7 +33,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Actions"
+            "loc": "p. 480, Actions"
           },
           {
             "id": "statpearls-36086",
@@ -44,11 +44,11 @@
     },
     "biceps-femoris-long-head": {
       "origin": {
-        "text": "Ischial tuberosity, by a tendon shared with semitendinosus, and the sacrotuberous ligament.",
+        "text": "Ischial tuberosity, by a tendon shared with semitendinosus.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Biceps femoris"
+            "loc": "p. 478, Biceps femoris"
           },
           {
             "id": "statpearls-36086",
@@ -78,7 +78,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Semitendinosus"
+            "loc": "p. 479, Semitendinosus"
           },
           {
             "id": "statpearls-36086",
@@ -91,7 +91,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Semitendinosus"
+            "loc": "p. 479, Semitendinosus"
           },
           {
             "id": "statpearls-36086",
@@ -104,7 +104,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Nerves"
+            "loc": "p. 480, Nerves"
           },
           {
             "id": "statpearls-36086",
@@ -117,7 +117,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Actions"
+            "loc": "p. 480, Actions"
           },
           {
             "id": "statpearls-36086",
@@ -128,11 +128,11 @@
     },
     "semimembranosus": {
       "origin": {
-        "text": "Upper outer impression on the ischial tuberosity.",
+        "text": "Ischial tuberosity.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Semimembranosus"
+            "loc": "p. 479, Semimembranosus"
           },
           {
             "id": "statpearls-36086",
@@ -141,11 +141,11 @@
         ]
       },
       "insertion": {
-        "text": "Back of the medial condyle of the tibia.",
+        "text": "Medial condyle of the tibia.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Semimembranosus"
+            "loc": "p. 479, Semimembranosus"
           },
           {
             "id": "statpearls-36086",
@@ -158,7 +158,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Nerves"
+            "loc": "p. 480, Nerves"
           },
           {
             "id": "statpearls-36086",
@@ -171,7 +171,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Actions"
+            "loc": "p. 480, Actions"
           },
           {
             "id": "statpearls-36086",
@@ -186,7 +186,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Tendo calcaneus"
+            "loc": "p. 483, Tendo calcaneus"
           },
           {
             "id": "statpearls-22091",
@@ -199,7 +199,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Nerves"
+            "loc": "p. 483, Nerves"
           },
           {
             "id": "statpearls-17084",
@@ -212,7 +212,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Actions"
+            "loc": "p. 483, Actions"
           },
           {
             "id": "statpearls-22091",
@@ -227,7 +227,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Gastrocnemius"
+            "loc": "p. 482, Gastrocnemius"
           },
           {
             "id": "statpearls-22091",
@@ -242,7 +242,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Gastrocnemius"
+            "loc": "p. 482, Gastrocnemius"
           },
           {
             "id": "statpearls-22091",
@@ -257,7 +257,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Tendo calcaneus"
+            "loc": "p. 483, Tendo calcaneus"
           },
           {
             "id": "statpearls-17084",
@@ -268,11 +268,11 @@
     },
     "soleus": {
       "origin": {
-        "text": "Back of the head and upper shaft of the fibula, the soleal line and medial border of the tibia.",
+        "text": "Back of the head and upper shaft of the fibula, and the soleal line of the tibia.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Soleus"
+            "loc": "p. 483, Soleus"
           },
           {
             "id": "statpearls-36325",
@@ -285,7 +285,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Tendo calcaneus"
+            "loc": "p. 483, Tendo calcaneus"
           },
           {
             "id": "statpearls-17084",
@@ -298,7 +298,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Nerves (S1–S2)"
+            "loc": "p. 483, Nerves (S1–S2)"
           },
           {
             "id": "statpearls-17084",
@@ -308,11 +308,11 @@
         "qualifier": "Sources disagree on the root levels: Gray (1918) gives S1–S2, StatPearls L4–S2."
       },
       "actions": {
-        "text": "Plantarflexes the ankle whatever the knee angle.",
+        "text": "Plantarflexes the ankle.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Actions"
+            "loc": "p. 483, Actions"
           },
           {
             "id": "statpearls-36325",
@@ -323,24 +323,25 @@
     },
     "plantaris": {
       "origin": {
-        "text": "Lower lateral supracondylar line of the femur and the oblique popliteal ligament.",
+        "text": "Lateral supracondylar line of the femur.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Plantaris"
+            "loc": "p. 483, Plantaris"
           },
           {
             "id": "statpearls-36325",
             "loc": "Muscles"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) adds the oblique popliteal ligament."
       },
       "insertion": {
-        "text": "Back of the calcaneus, alongside the calcaneal tendon, by a long thin tendon.",
+        "text": "Back of the calcaneus, beside the calcaneal tendon.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Plantaris"
+            "loc": "p. 483, Plantaris"
           },
           {
             "id": "statpearls-36325",
@@ -353,7 +354,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 484, Actions"
+            "loc": "p. 483, Actions"
           },
           {
             "id": "statpearls-36325",
@@ -368,7 +369,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Tibialis anterior"
+            "loc": "p. 480, Tibialis anterior"
           },
           {
             "id": "statpearls-30184",
@@ -381,7 +382,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 481, Tibialis anterior"
+            "loc": "p. 480, Tibialis anterior"
           },
           {
             "id": "statpearls-30184",
@@ -394,7 +395,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Nerves"
+            "loc": "p. 482, Nerves"
           },
           {
             "id": "statpearls-30184",
@@ -407,7 +408,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Actions"
+            "loc": "p. 482, Actions"
           },
           {
             "id": "statpearls-30184",
@@ -418,11 +419,11 @@
     },
     "extensor-digitorum-longus": {
       "origin": {
-        "text": "Lateral condyle of the tibia, the upper three-quarters of the front of the fibula and the interosseous membrane.",
+        "text": "Lateral condyle of the tibia, the front of the fibula and the interosseous membrane.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 482, Extensor digitorum longus"
+            "loc": "p. 481, Extensor digitorum longus"
           },
           {
             "id": "statpearls-32230",
@@ -448,7 +449,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Nerves"
+            "loc": "p. 482, Nerves"
           },
           {
             "id": "statpearls-34034",
@@ -461,7 +462,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Actions"
+            "loc": "p. 482, Actions"
           },
           {
             "id": "statpearls-32230",
@@ -476,7 +477,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 482, Extensor hallucis longus"
+            "loc": "p. 481, Extensor hallucis longus"
           },
           {
             "id": "statpearls-21466",
@@ -489,7 +490,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 482, Extensor hallucis longus"
+            "loc": "p. 481, Extensor hallucis longus"
           },
           {
             "id": "statpearls-21466",
@@ -502,7 +503,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Nerves"
+            "loc": "p. 482, Nerves"
           },
           {
             "id": "statpearls-21466",
@@ -515,7 +516,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Actions"
+            "loc": "p. 482, Actions"
           },
           {
             "id": "statpearls-21466",
@@ -530,7 +531,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Peronaeus tertius"
+            "loc": "p. 482, Peronaeus tertius"
           },
           {
             "id": "statpearls-34034",
@@ -543,7 +544,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Peronaeus tertius"
+            "loc": "p. 482, Peronaeus tertius"
           },
           {
             "id": "statpearls-32240",
@@ -557,7 +558,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 483, Actions"
+            "loc": "p. 482, Actions"
           },
           {
             "id": "statpearls-34034",
@@ -568,11 +569,11 @@
     },
     "fibularis-longus": {
       "origin": {
-        "text": "Head and upper two-thirds of the lateral surface of the fibula.",
+        "text": "Head and upper lateral surface of the fibula.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Peronaeus longus"
+            "loc": "p. 486, Peronaeus longus"
           },
           {
             "id": "statpearls-27041",
@@ -585,7 +586,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Peronaeus longus"
+            "loc": "pp. 486–487, Peronaeus longus"
           },
           {
             "id": "statpearls-27041",
@@ -598,7 +599,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 488, Nerves"
+            "loc": "p. 487, Nerves"
           },
           {
             "id": "statpearls-27041",
@@ -607,11 +608,11 @@
         ]
       },
       "actions": {
-        "text": "Everts the foot and plantarflexes the ankle; its tendon helps support the transverse arch.",
+        "text": "Everts the foot and plantarflexes the ankle.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 488, Actions"
+            "loc": "p. 482, Actions (Peronaei evert with Peronaeus tertius); p. 488, Actions"
           },
           {
             "id": "statpearls-27041",
@@ -626,7 +627,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 488, Peronaeus brevis"
+            "loc": "p. 487, Peronaeus brevis"
           },
           {
             "id": "statpearls-27042",
@@ -639,7 +640,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 488, Peronaeus brevis"
+            "loc": "p. 487, Peronaeus brevis"
           },
           {
             "id": "statpearls-27042",
@@ -652,7 +653,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 488, Nerves"
+            "loc": "p. 487, Nerves"
           },
           {
             "id": "statpearls-27042",
@@ -665,7 +666,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 488, Actions"
+            "loc": "p. 482, Actions (Peronaei evert with Peronaeus tertius); p. 488, Actions"
           },
           {
             "id": "statpearls-27042",
@@ -680,11 +681,11 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 486, Tibialis posterior"
+            "loc": "p. 485, Tibialis posterior"
           },
           {
             "id": "statpearls-30185",
-            "loc": "Introduction"
+            "loc": "Introduction; Structure and Function"
           }
         ]
       },
@@ -693,7 +694,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Nerves"
+            "loc": "p. 486, Nerves"
           },
           {
             "id": "statpearls-30185",
@@ -706,7 +707,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Actions"
+            "loc": "p. 486, Actions"
           },
           {
             "id": "statpearls-30185",
@@ -721,7 +722,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 486, Flexor digitorum longus"
+            "loc": "p. 485, Flexor digitorum longus"
           },
           {
             "id": "statpearls-32230",
@@ -734,7 +735,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 486, Flexor digitorum longus"
+            "loc": "p. 485, Flexor digitorum longus"
           },
           {
             "id": "statpearls-32230",
@@ -747,7 +748,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Nerves"
+            "loc": "p. 486, Nerves"
           },
           {
             "id": "statpearls-32230",
@@ -760,7 +761,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Actions"
+            "loc": "p. 486, Actions"
           },
           {
             "id": "statpearls-32230",
@@ -771,24 +772,25 @@
     },
     "flexor-hallucis-longus": {
       "origin": {
-        "text": "Lower two-thirds of the posterior surface of the fibula.",
+        "text": "Posterior surface of the fibula.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 486, Flexor hallucis longus"
+            "loc": "p. 485, Flexor hallucis longus"
           },
           {
             "id": "statpearls-35887",
             "loc": "Introduction"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) specifies its lower two-thirds."
       },
       "insertion": {
         "text": "Base of the distal phalanx of the big toe.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 486, Flexor hallucis longus"
+            "loc": "p. 485, Flexor hallucis longus"
           },
           {
             "id": "statpearls-35887",
@@ -801,7 +803,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Nerves"
+            "loc": "p. 486, Nerves"
           },
           {
             "id": "statpearls-35887",
@@ -814,7 +816,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Actions"
+            "loc": "p. 486, Actions"
           },
           {
             "id": "statpearls-35887",
@@ -855,7 +857,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Nerves"
+            "loc": "p. 486, Nerves"
           },
           {
             "id": "statpearls-27434",
@@ -868,7 +870,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 487, Actions"
+            "loc": "p. 486, Actions"
           },
           {
             "id": "statpearls-27434",

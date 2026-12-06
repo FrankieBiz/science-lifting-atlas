@@ -3,11 +3,11 @@
   "structures": {
     "gluteus-maximus": {
       "origin": {
-        "text": "Outer ilium behind the posterior gluteal line, the back of the sacrum and coccyx, the sacrotuberous ligament and the thoracolumbar (erector spinae) aponeurosis.",
+        "text": "Back of the ilium behind the posterior gluteal line, the sacrum and the sacrotuberous ligament.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 475, Glutaeus maximus"
+            "loc": "p. 474, Glutaeus maximus"
           },
           {
             "id": "statpearls-22325",
@@ -16,11 +16,11 @@
         ]
       },
       "insertion": {
-        "text": "Mostly into the iliotibial tract; the deeper lower fibres attach to the gluteal tuberosity of the femur.",
+        "text": "Iliotibial tract and the gluteal tuberosity of the femur.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 475, Glutaeus maximus"
+            "loc": "p. 474, Glutaeus maximus"
           },
           {
             "id": "statpearls-22325",
@@ -33,7 +33,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-22325",
@@ -46,7 +46,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-22325",
@@ -74,7 +74,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 476, Glutaeus medius"
+            "loc": "p. 475, Glutaeus medius"
           },
           {
             "id": "statpearls-22326",
@@ -87,7 +87,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-22326",
@@ -100,7 +100,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-22326",
@@ -115,7 +115,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 476, Glutaeus minimus"
+            "loc": "p. 475, Glutaeus minimus"
           },
           {
             "id": "statpearls-22327",
@@ -128,7 +128,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 476, Glutaeus minimus"
+            "loc": "p. 475, Glutaeus minimus"
           },
           {
             "id": "statpearls-22327",
@@ -141,7 +141,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-22327",
@@ -154,7 +154,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-22327",
@@ -165,11 +165,11 @@
     },
     "tensor-fasciae-latae": {
       "origin": {
-        "text": "Anterior outer lip of the iliac crest and the anterior superior iliac spine.",
+        "text": "Anterior iliac crest and the anterior superior iliac spine.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 477, Tensor fasciae latae"
+            "loc": "p. 476, Tensor fasciae latae"
           },
           {
             "id": "statpearls-29956",
@@ -178,11 +178,11 @@
         ]
       },
       "insertion": {
-        "text": "Into the iliotibial tract, in the upper third of the thigh.",
+        "text": "Iliotibial tract.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 477, Tensor fasciae latae"
+            "loc": "p. 476, Tensor fasciae latae"
           },
           {
             "id": "statpearls-29956",
@@ -195,7 +195,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-29956",
@@ -208,7 +208,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "pp. 479–480, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-29956",
@@ -219,11 +219,11 @@
     },
     "iliotibial-tract": {
       "insertion": {
-        "text": "A thickened band of the fascia lata, not a muscle, that receives tensor fasciae latae and most of gluteus maximus.",
+        "text": "A band of the fascia lata, not a muscle; tensor fasciae latae and gluteus maximus both insert into it.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "pp. 475, 477, Glutaeus maximus; Tensor fasciae latae"
+            "loc": "pp. 474–476, Glutaeus maximus; Tensor fasciae latae"
           },
           {
             "id": "statpearls-29956",
@@ -238,7 +238,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 477, Piriformis"
+            "loc": "p. 476, Piriformis"
           },
           {
             "id": "statpearls-27239",
@@ -251,7 +251,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 477, Piriformis"
+            "loc": "p. 476, Piriformis"
           },
           {
             "id": "statpearls-27239",
@@ -264,7 +264,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-27239",
@@ -274,11 +274,11 @@
         "qualifier": "StatPearls cites a cadaveric study in which the superior gluteal nerve supplied piriformis in most specimens, so the supply varies."
       },
       "actions": {
-        "text": "Laterally rotates the extended thigh.",
+        "text": "Laterally rotates the hip.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-27239",
@@ -293,11 +293,11 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Actions"
+            "loc": "p. 478, Actions"
           },
           {
-            "id": "statpearls-151268",
-            "loc": "Structure and Function"
+            "id": "statpearls-35961",
+            "loc": "Introduction (short external rotators)"
           }
         ]
       }
@@ -308,7 +308,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Obturator internus"
+            "loc": "p. 477, Obturator internus"
           },
           {
             "id": "statpearls-151268",
@@ -317,11 +317,11 @@
         ]
       },
       "insertion": {
-        "text": "Medial surface of the greater trochanter, after its tendon turns around the ischium and exits through the lesser sciatic foramen.",
+        "text": "Medial surface of the greater trochanter, with the gemelli.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Obturator internus"
+            "loc": "pp. 476–477, Obturator internus"
           },
           {
             "id": "statpearls-35961",
@@ -330,26 +330,27 @@
         ]
       },
       "innervation": {
-        "text": "Nerve to obturator internus (sacral plexus).",
+        "text": "A branch of the sacral plexus (the nerve to obturator internus).",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-151268",
             "loc": "Nerves"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) gives its roots (S1–S3) without naming the nerve."
       }
     },
     "gemelli": {
       "origin": {
-        "text": "Superior gemellus from the ischial spine; inferior gemellus from the upper ischial tuberosity.",
+        "text": "Superior gemellus from the ischial spine; inferior gemellus from the ischial tuberosity.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Gemelli"
+            "loc": "p. 477, Gemelli"
           },
           {
             "id": "statpearls-35961",
@@ -362,7 +363,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Gemelli"
+            "loc": "p. 477, Gemelli"
           },
           {
             "id": "statpearls-35961",
@@ -375,7 +376,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-35961",
@@ -390,7 +391,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Obturator externus"
+            "loc": "p. 477, Obturator externus"
           },
           {
             "id": "statpearls-151268",
@@ -399,37 +400,39 @@
         ]
       },
       "insertion": {
-        "text": "Trochanteric fossa of the femur, its tendon passing behind the femoral neck.",
+        "text": "Femur, behind the femoral neck at the greater trochanter.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 478, Obturator externus"
+            "loc": "p. 477, Obturator externus"
           },
           {
             "id": "statpearls-151268",
             "loc": "Introduction; Structure and Function"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) names the trochanteric fossa."
       },
       "innervation": {
-        "text": "Obturator nerve (L3–L4), posterior branch.",
+        "text": "Obturator nerve.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 479, Nerves"
+            "loc": "p. 478, Nerves"
           },
           {
             "id": "statpearls-151268",
             "loc": "Nerves"
           }
-        ]
+        ],
+        "qualifier": "StatPearls specifies its posterior branch."
       },
       "actions": {
         "text": "Laterally rotates the hip.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 480, Actions"
+            "loc": "p. 478, Actions"
           },
           {
             "id": "statpearls-151268",
@@ -457,7 +460,7 @@
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 468, Actions"
+            "loc": "p. 467, Actions"
           },
           {
             "id": "statpearls-23367",
@@ -468,7 +471,7 @@
     },
     "psoas-major": {
       "origin": {
-        "text": "Bodies and transverse processes of T12 and the lumbar vertebrae, and the intervening discs.",
+        "text": "Sides of the vertebral bodies from T12 down the lumbar spine, and the lumbar transverse processes.",
         "sources": [
           {
             "id": "gray-1918",
@@ -478,29 +481,31 @@
             "id": "statpearls-23367",
             "loc": "Structure and Function"
           }
-        ]
+        ],
+        "qualifier": "StatPearls lists L1–L4 and adds the T12 transverse process; Gray (1918) includes all lumbar vertebrae."
       },
       "innervation": {
-        "text": "Direct branches of the lumbar plexus (L1–L3).",
+        "text": "Direct branches of the lumbar plexus.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 468, Nerves (L2–L3)"
+            "loc": "p. 467, Nerves (L2–L3)"
           },
           {
             "id": "statpearls-23367",
             "loc": "Nerves (L1–L3)"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) gives L2–L3; StatPearls gives L1–L3."
       }
     },
     "iliacus": {
       "origin": {
-        "text": "Upper two-thirds of the iliac fossa and the inner lip of the iliac crest.",
+        "text": "Iliac fossa.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 468, Iliacus"
+            "loc": "p. 467, Iliacus"
           },
           {
             "id": "statpearls-23367",
@@ -509,17 +514,18 @@
         ]
       },
       "innervation": {
-        "text": "Femoral nerve (L2–L3).",
+        "text": "Femoral nerve.",
         "sources": [
           {
             "id": "gray-1918",
-            "loc": "p. 468, Nerves"
+            "loc": "p. 467, Nerves"
           },
           {
             "id": "statpearls-23367",
             "loc": "Nerves"
           }
-        ]
+        ],
+        "qualifier": "Gray (1918) gives L2–L3; StatPearls gives L1–L4 for the femoral nerve as a whole."
       }
     }
   }
