@@ -435,3 +435,32 @@ Re-fetched 2026-12-06:
 Claude Research). After that, `assets:spike` (Z-Anatomy licence document,
 owner/lawyer). Everything before and between them passes locally, including
 `pnpm test` at 389/389.
+
+## Retracted source resolved (2026-12-06, Orca task `task_f814361b0ec8`)
+
+Owner delegated content decisions for this tool to the coordinator, who
+asked for the retraction to be resolved here.
+
+- **Cited by:** one claim only, `claim-bench-press-inclination-shifts-regional-activation`
+  (a `qualifies` link). The source still appears in the SBLA-009 research
+  history (packet, screening, extraction G1928), which stays as history.
+- **Decision:** withdraw, no replacement. Puffin already ran the full
+  evidence process for this: PLAN-004 Research decision, independent review
+  R1 (science FAIL, 1 Important) and R2 (PASS, 0 Critical, 0 Important).
+  R2 accepts an exact claim edit: drop the retracted link and the
+  beginners-only qualifier and population phrase that rested on it, and correct
+  six remaining locators from full texts. Statement, certainty (low) and
+  direction (mixed) are unchanged. The edit applied here reproduces that
+  reviewed draft byte for byte (canonical checksum `9a8908bb…`, the value puffin
+  binds), and the review records are imported unchanged (`f4c198b`).
+- **Applied:** `e6e6ef4`. Claim draft, regenerated claim, source record removed,
+  graph recompiled (93 nodes, 119 edges); review dates bound to the reviewed
+  checksum in `promote-sbla-009.mjs`; overlay tests use puffin's
+  `source-pmid-33049982` fixture.
+- **Not applied:** the separately accepted M1 metadata fix for
+  `source-pmid-26464884` (authors; PMCID PMC4590897 instead of PMC4234661). It
+  needs puffin's reviewed identifier bridge or a fresh receipt on a later day,
+  and the 2026-12-06 receipt echoed the old PMCID. Follow-up for the Evidence
+  lane.
+- **Result:** `evidence:status` passes (67 sources). Locally all gates pass
+  except `assets:spike` (Z-Anatomy licence inventory, left red on purpose).
