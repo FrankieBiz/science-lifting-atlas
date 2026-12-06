@@ -15,12 +15,12 @@
   },
   "projectSummary": "The trial supports the statement that eight weeks of low-load bench press training increases pectoralis major thickness in untrained young men, and reports no detectable difference against a push-up. The identical printed pectoralis values make the between-group pectoralis comparison unusable as a numeric estimate; the within-group direction is still legible because both arms increased.",
   "publication": {
-    "nextStatusCheckAt": "2026-11-13",
+    "nextStatusCheckAt": "2027-01-05",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-10-14",
+    "statusCheckedAt": "2026-12-06",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-12-06; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",

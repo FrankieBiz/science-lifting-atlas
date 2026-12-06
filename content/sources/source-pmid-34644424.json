@@ -15,12 +15,12 @@
   },
   "projectSummary": "The same research group that mapped innervation-zone shift states here, in print, that the inclination literature is contradictory and that measurement artefact is the likely reason. This is the anchor of the contradiction map for tier-4 bench press evidence.",
   "publication": {
-    "nextStatusCheckAt": "2026-11-13",
+    "nextStatusCheckAt": "2027-01-05",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-10-14",
+    "statusCheckedAt": "2026-12-06",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-12-06; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",

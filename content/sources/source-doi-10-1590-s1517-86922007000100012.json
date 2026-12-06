@@ -15,12 +15,12 @@
   },
   "projectSummary": "Within-participant acute surface-EMG comparison of the barbell bench press and the machine fly (pec deck) at 10-repetition maximum in 13 trained men.",
   "publication": {
-    "nextStatusCheckAt": "2026-11-13",
+    "nextStatusCheckAt": "2027-01-05",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-10-14",
+    "statusCheckedAt": "2026-12-06",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter and the Crossref Retraction Watch CSV export on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter and the Crossref Retraction Watch CSV export on 2026-12-06; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",
