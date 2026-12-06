@@ -18,8 +18,12 @@ const LAYER_NAME: Record<string, string> = {
   superficial: 'Superficial',
   deep: 'Deep',
 };
-const HERO = { azimuth: 0.32, polar: Math.PI / 2 - 0.06 };
-const BODY_TARGET = new Vector3(0, 0.93, 0);
+// Hero: a gentle three-quarter turn from slightly below chest height.
+const HERO = { azimuth: 0.42, polar: Math.PI / 2 + 0.05 };
+/** Chrome that the figure must clear: top bar and layer scrubber, in px. */
+const CHROME = { top: 64, bottom: 104 };
+const HEADLINE_MIN_WIDTH = 1100;
+const BODY_TARGET = new Vector3(0, 0.9, 0);
 
 interface Selection {
   /** Mesh ids that are isolated. */
@@ -99,6 +103,8 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   let stage: Stage | null = null;
   let body: BodyModel | null = null;
   let lastStop = 1;
+  // `?static` (screenshots, poster capture) starts with the drift disabled.
+  let interacted = new URLSearchParams(location.search).has('static');
 
   const announce = (text: string) => {
     statusText.textContent = text;
@@ -119,6 +125,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     if (!selection) {
       sheet.hidden = true;
       root.dataset.selected = 'false';
+      root.dataset.sheet = 'peek';
       return;
     }
     const { muscle, part } = selection;
@@ -171,19 +178,25 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
 
     const facts = $(sheet, '.bx-facts');
     facts.replaceChildren();
-    const fact = (term: string, value: string) => {
+    const fact = (term: string, value: string, meta?: string) => {
       const row = document.createElement('div');
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
       dt.textContent = term;
       dd.textContent = value;
+      if (meta) {
+        const small = document.createElement('span');
+        small.className = 'bx-facts__meta';
+        small.textContent = meta;
+        dd.append(small);
+      }
       row.append(dt, dd);
       facts.append(row);
     };
     const ta2 = part ? (part.ta2 ?? part.muscleTa2) : first.muscleTa2;
-    if (ta2) fact('TA2 name', `${ta2.term} (TA2 ${ta2.id})`);
+    if (ta2) fact('TA2 name', ta2.term, `TA2 ${ta2.id}`);
     if (part?.ta2 && first.muscleTa2 && part.ta2.id !== first.muscleTa2.id) {
-      fact('Part of', `${first.muscleTa2.term} (TA2 ${first.muscleTa2.id})`);
+      fact('Part of', first.muscleTa2.term, `TA2 ${first.muscleTa2.id}`);
     }
 
     const draft = $(sheet, '.bx-draft');
@@ -239,6 +252,8 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   // ------------------------------------------------------------ selection --
   const applySelection = (options: { from: string; focus?: boolean }) => {
     renderSheet();
+    recenter.hidden = true;
+    closeTools();
     const hash = selection
       ? `#${selection.part?.id ?? selection.muscle.id}`
       : '';
@@ -318,48 +333,88 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   const freeArea = () => {
     const width = root.clientWidth;
     const height = root.clientHeight;
-    if (!selection || sheet.hidden) return { w: 1, h: 1, dx: 0, dy: 0 };
+    const top = CHROME.top / height;
+    const bottom = CHROME.bottom / height;
+    if (!selection || sheet.hidden) {
+      // Hero: clear the chrome; on wide screens leave the left third to the
+      // headline so the composition is asymmetric, not a figure in a void.
+      const left = width >= HEADLINE_MIN_WIDTH ? 0.34 : 0;
+      return {
+        w: 1 - left,
+        h: 1 - top - bottom,
+        dx: left / 2,
+        dy: (bottom - top) / 2,
+      };
+    }
     const rect = sheet.getBoundingClientRect();
     if (width >= 721) {
       const covered = Math.min(0.6, (width - rect.left + 16) / width);
-      return { w: 1 - covered, h: 1, dx: -covered / 2, dy: 0 };
+      return {
+        w: 1 - covered,
+        h: 1 - top - bottom,
+        dx: -covered / 2,
+        dy: (bottom - top) / 2,
+      };
     }
-    const covered = Math.min(0.6, (height - rect.top) / height);
-    return { w: 1, h: 1 - covered, dx: 0, dy: covered / 2 };
+    const covered = Math.min(0.7, (height - rect.top) / height);
+    return { w: 1, h: 1 - covered - top, dx: 0, dy: (covered - top) / 2 };
   };
 
   const instant = () => reducedMotionQuery.matches;
 
+  /**
+   * Place the camera at `distance` from `target` and slide it (focal offset)
+   * so the target lands in the centre of the free area.
+   */
+  const compose = (
+    target: Vector3,
+    distance: number,
+    polar: number,
+    azimuth: number,
+    area: ReturnType<typeof freeArea>,
+  ) => {
+    if (!stage) return;
+    const position = new Vector3()
+      .setFromSphericalCoords(distance, polar, azimuth)
+      .add(target);
+    void stage.controls.setLookAt(
+      position.x,
+      position.y,
+      position.z,
+      target.x,
+      target.y,
+      target.z,
+      !instant(),
+    );
+    const tanHalf = Math.tan((stage.camera.fov * Math.PI) / 360);
+    const visibleHeight = 2 * distance * tanHalf;
+    const visibleWidth = visibleHeight * stage.camera.aspect;
+    // camera-controls' focal offset moves the view: +x shifts the subject
+    // left, +y shifts it up.
+    void stage.controls.setFocalOffset(
+      -area.dx * visibleWidth,
+      area.dy * visibleHeight,
+      0,
+      !instant(),
+    );
+  };
+
   const heroDistance = () => {
     if (!stage) return 4.6;
-    const fov = (stage.camera.fov * Math.PI) / 180;
-    const aspect = stage.camera.aspect;
-    const height = 2.32;
-    const byHeight = height / 2 / Math.tan(fov / 2);
-    const byWidth = 0.98 / 2 / (Math.tan(fov / 2) * aspect);
+    const tanHalf = Math.tan((stage.camera.fov * Math.PI) / 360);
+    const area = freeArea();
+    const byHeight = 1.8 / 2 / tanHalf / area.h;
+    const byWidth = 0.92 / 2 / (tanHalf * stage.camera.aspect * area.w);
     return Math.max(byHeight, byWidth);
   };
 
   const resetCamera = (options: { azimuth?: number } = {}) => {
     if (!stage) return;
-    const distance = heroDistance();
     const azimuth = nearestAngle(
       stage.controls.azimuthAngle,
       options.azimuth ?? HERO.azimuth,
     );
-    const position = new Vector3()
-      .setFromSphericalCoords(distance, HERO.polar, azimuth)
-      .add(BODY_TARGET);
-    void stage.controls.setFocalOffset(0, 0, 0, !instant());
-    void stage.controls.setLookAt(
-      position.x,
-      position.y,
-      position.z,
-      BODY_TARGET.x,
-      BODY_TARGET.y,
-      BODY_TARGET.z,
-      !instant(),
-    );
+    compose(BODY_TARGET, heroDistance(), HERO.polar, azimuth, freeArea());
   };
 
   const focusCamera = (ids: string[]) => {
@@ -372,39 +427,22 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     const radius = Math.max(focus.sphere.radius, 0.12);
     // Fit the sphere into the free area, whichever dimension is tighter.
     const fit = Math.min(area.h, camera.aspect * area.w);
-    const distance = Math.min(
-      6,
-      Math.max(0.9, (radius * 1.15) / tanHalf / fit),
-    );
+    const distance = Math.min(6, Math.max(0.9, (radius * 1.1) / tanHalf / fit));
     let azimuth = stage.controls.azimuthAngle;
     if (focus.facing !== 0) {
       azimuth = nearestAngle(
         azimuth,
-        focus.facing > 0 ? HERO.azimuth * 0.6 : Math.PI - HERO.azimuth * 0.6,
+        focus.facing > 0 ? HERO.azimuth * 0.7 : Math.PI - HERO.azimuth * 0.7,
       );
     }
-    const target = focus.sphere.center;
-    const position = new Vector3()
-      .setFromSphericalCoords(distance, Math.PI / 2 - 0.08, azimuth)
-      .add(target);
-    void stage.controls.setLookAt(
-      position.x,
-      position.y,
-      position.z,
-      target.x,
-      target.y,
-      target.z,
-      !instant(),
-    );
-    // Slide the camera so the subject centres in the free area.
-    const visibleHeight = 2 * distance * tanHalf;
-    const visibleWidth = visibleHeight * camera.aspect;
-    void stage.controls.setFocalOffset(
-      -area.dx * visibleWidth,
-      // camera-controls' focal offset y moves the view, not the camera.
-      area.dy * visibleHeight,
-      0,
-      !instant(),
+    // A slower, more cinematic ease for the move to an isolated muscle.
+    if (!instant()) stage.controls.smoothTime = 0.42;
+    compose(
+      focus.sphere.center.clone(),
+      distance,
+      Math.PI / 2 - 0.06,
+      azimuth,
+      area,
     );
   };
 
@@ -458,26 +496,41 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     lastT: number;
     velocity: number;
   } | null = null;
-  const valueAt = (clientX: number) => {
+  const rawValueAt = (clientX: number) => {
     const { start, end } = trackGeometry();
-    return Math.max(0, Math.min(3, ((clientX - start) / (end - start)) * 3));
+    return ((clientX - start) / (end - start)) * 3;
   };
+  const valueAt = (clientX: number) =>
+    Math.max(0, Math.min(3, rawValueAt(clientX)));
+  /** Thumb position while dragging: rubber-bands past either end. */
+  let thumbOverride: number | null = null;
+  const rubberBand = (raw: number) => {
+    const clamped = Math.max(0, Math.min(3, raw));
+    const over = raw - clamped;
+    return (
+      clamped + Math.sign(over) * 0.28 * (1 - 1 / (1 + Math.abs(over) * 2.2))
+    );
+  };
+  let pressX = 0;
   track.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
     track.setPointerCapture(event.pointerId);
+    pressX = event.clientX;
     drag = {
       id: event.pointerId,
       lastX: event.clientX,
       lastT: event.timeStamp,
       velocity: 0,
     };
-    body?.setLayer(valueAt(event.clientX), { immediate: true });
-    root.dataset.scrubbing = 'true';
-    stage?.invalidate();
     event.preventDefault();
   });
   track.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.id) return;
+    // A press only becomes a scrub after a few pixels; a tap animates.
+    if (root.dataset.scrubbing !== 'true') {
+      if (Math.abs(event.clientX - pressX) < 5) return;
+      root.dataset.scrubbing = 'true';
+    }
     const dt = Math.max(1, event.timeStamp - drag.lastT) / 1000;
     const { start, end } = trackGeometry();
     const unitsPerPx = 3 / (end - start);
@@ -486,16 +539,28 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     drag.lastX = event.clientX;
     drag.lastT = event.timeStamp;
     body?.setLayer(valueAt(event.clientX), { immediate: true });
+    thumbOverride = rubberBand(rawValueAt(event.clientX));
+    renderLayerThumb(thumbOverride);
     stage?.invalidate();
   });
   const endDrag = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.id) return;
+    const scrubbing = root.dataset.scrubbing === 'true';
     const value = valueAt(event.clientX);
     const resting = value + project(drag.velocity, 0.99);
+    const velocity = drag.velocity;
     drag = null;
+    thumbOverride = null;
     root.dataset.scrubbing = 'false';
+    if (!scrubbing) {
+      // A tap: animate to the stop under the finger.
+      setLayerStop(Math.round(value));
+      return;
+    }
     setLayerStop(Math.round(Math.max(0, Math.min(3, resting))), {
-      velocity: reducedMotionQuery.matches ? 0 : undefined,
+      velocity: reducedMotionQuery.matches
+        ? 0
+        : Math.max(-6, Math.min(6, velocity)),
     });
   };
   track.addEventListener('pointerup', endDrag);
@@ -607,16 +672,103 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     if (event.target === aboutDialog) aboutDialog.close();
   });
 
+  // ----------------------------------------------------- view & sheet ----
+  const toolsToggle = $(root, '.bx-viewtools__toggle');
+  const recenter = $(root, '.bx-recenter');
+  const closeTools = () => toolsToggle.setAttribute('aria-expanded', 'false');
+
+  /**
+   * Phone bottom sheet detents: "peek" shows the name, parts and key fact;
+   * "full" shows everything. Drag the grabber or header; a flick projects to
+   * the next detent, and a firm pull down past peek clears the selection.
+   */
+  const setSheetDetent = (detent: 'peek' | 'full') => {
+    root.dataset.sheet = detent;
+    sheet.style.removeProperty('--bx-sheet-drag');
+    const grabber = $(sheet, '.bx-sheet__grabber');
+    grabber.setAttribute('aria-expanded', String(detent === 'full'));
+    grabber.setAttribute(
+      'aria-label',
+      detent === 'full' ? 'Show fewer details' : 'Show more details',
+    );
+  };
+  let sheetDrag: {
+    id: number;
+    startY: number;
+    lastY: number;
+    lastT: number;
+    v: number;
+  } | null = null;
+  const sheetHandle = (target: EventTarget | null) =>
+    (target as HTMLElement).closest('.bx-sheet__grabber, .bx-sheet__header') &&
+    !(target as HTMLElement).closest('.bx-sheet__close') &&
+    root.clientWidth < 721;
+  sheet.addEventListener('pointerdown', (event) => {
+    if (!sheetHandle(event.target)) return;
+    sheetDrag = {
+      id: event.pointerId,
+      startY: event.clientY,
+      lastY: event.clientY,
+      lastT: event.timeStamp,
+      v: 0,
+    };
+  });
+  sheet.addEventListener('pointermove', (event) => {
+    if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+    // Capture only once this is a drag, so taps still click the grabber.
+    if (root.dataset.sheetDragging !== 'true') {
+      if (Math.abs(event.clientY - sheetDrag.startY) < 6) return;
+      sheet.setPointerCapture(event.pointerId);
+      root.dataset.sheetDragging = 'true';
+    }
+    const dt = Math.max(1, event.timeStamp - sheetDrag.lastT);
+    sheetDrag.v =
+      sheetDrag.v * 0.6 + ((event.clientY - sheetDrag.lastY) / dt) * 0.4;
+    sheetDrag.lastY = event.clientY;
+    sheetDrag.lastT = event.timeStamp;
+    let dy = event.clientY - sheetDrag.startY;
+    // Rubber-band past the top detent.
+    if (root.dataset.sheet === 'full' && dy < 0) dy *= 0.25;
+    if (root.dataset.sheet !== 'full' && dy < -sheet.clientHeight)
+      dy = -sheet.clientHeight;
+    sheet.style.setProperty('--bx-sheet-drag', `${dy}px`);
+  });
+  const endSheetDrag = (event: PointerEvent) => {
+    if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+    const moved = event.clientY - sheetDrag.startY;
+    const projected = moved + project(sheetDrag.v * 1000, 0.99);
+    const wasDrag = Math.abs(moved) > 6;
+    sheetDrag = null;
+    root.dataset.sheetDragging = 'false';
+    if (!wasDrag) {
+      sheet.style.removeProperty('--bx-sheet-drag');
+      return;
+    }
+    const full = root.dataset.sheet === 'full';
+    if (!full && projected > 140) {
+      sheet.style.removeProperty('--bx-sheet-drag');
+      clearSelection();
+    } else if (projected < -60) setSheetDetent('full');
+    else if (projected > 60) setSheetDetent('peek');
+    else setSheetDetent(full ? 'full' : 'peek');
+    if (selection) focusCamera(selection.ids);
+  };
+  sheet.addEventListener('pointerup', endSheetDrag);
+  sheet.addEventListener('pointercancel', endSheetDrag);
+  setSheetDetent('peek');
+
   // -------------------------------------------------------------- actions --
   root.addEventListener('click', (event) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>(
       '[data-action]',
     );
     if (!button) {
-      const stop = (event.target as HTMLElement).closest<HTMLElement>(
-        '[data-layer-index]',
+      const quick = (event.target as HTMLElement).closest<HTMLElement>(
+        '[data-select]',
       );
-      if (stop && !drag) setLayerStop(Number(stop.dataset.layerIndex));
+      if (quick?.dataset.select)
+        selectMuscle(quick.dataset.select, { from: 'pointer' });
+      if (!(event.target as HTMLElement).closest('.bx-viewtools')) closeTools();
       return;
     }
     switch (button.dataset.action) {
@@ -656,6 +808,13 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         button.setAttribute('aria-expanded', String(!expanded));
         break;
       }
+      case 'sheet-toggle':
+        setSheetDetent(root.dataset.sheet === 'full' ? 'peek' : 'full');
+        break;
+    }
+    if (button.dataset.action === 'reset') recenter.hidden = true;
+    else if (/^(turn|zoom)-/.test(button.dataset.action ?? '') && !selection) {
+      recenter.hidden = false;
     }
     // Instant (reduced-motion) camera moves emit no update event of their own.
     stage?.invalidate();
@@ -681,6 +840,11 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         openSearch();
         return;
       case 'Escape':
+        if (toolsToggle.getAttribute('aria-expanded') === 'true') {
+          closeTools();
+          toolsToggle.focus();
+          return;
+        }
         if (selection) {
           event.preventDefault();
           clearSelection();
@@ -770,7 +934,10 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   let thumbValue = -1;
   liveStage.addTicker((dt) => {
     const moving = model.tick(dt);
-    if (Math.abs(model.layerValue - thumbValue) > 0.0005) {
+    if (
+      thumbOverride === null &&
+      Math.abs(model.layerValue - thumbValue) > 0.0005
+    ) {
       thumbValue = model.layerValue;
       renderLayerThumb(thumbValue);
     }
@@ -778,24 +945,84 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   });
   window.addEventListener('resize', () => renderLayerThumb(model.layerValue));
 
-  // Intro: start a little wider and turned, settle into the hero angle.
-  const startDistance = heroDistance() * (instant() ? 1 : 1.12);
-  const startPosition = new Vector3()
-    .setFromSphericalCoords(
-      startDistance,
-      HERO.polar,
-      instant() ? HERO.azimuth : -0.35,
-    )
-    .add(BODY_TARGET);
-  await liveStage.controls.setLookAt(
-    startPosition.x,
-    startPosition.y,
-    startPosition.z,
-    BODY_TARGET.x,
-    BODY_TARGET.y,
-    BODY_TARGET.z,
-    false,
-  );
+  // Idle drift: a slow sway around the hero angle while nobody interacts.
+  // Stops for good on the first interaction; never runs with reduced motion.
+  let drifting = false;
+  let driftTime = 0;
+  let driftBase = HERO.azimuth;
+  function startDrift() {
+    if (instant() || selection || drifting || interacted) return;
+    drifting = true;
+    driftTime = 0;
+    driftBase = liveStage.controls.azimuthAngle;
+  }
+  function stopDrift() {
+    drifting = false;
+  }
+  liveStage.addTicker((dt) => {
+    if (!drifting) return false;
+    driftTime += dt;
+    if (driftTime > 120) {
+      stopDrift();
+      return false;
+    }
+    // Ease in over the first seconds, then a 28 s sway of about ±10°.
+    const ease = Math.min(1, driftTime / 4);
+    const angle =
+      driftBase + Math.sin((driftTime / 28) * Math.PI * 2) * 0.17 * ease;
+    void liveStage.controls.rotateTo(
+      angle,
+      liveStage.controls.polarAngle,
+      false,
+    );
+    return true;
+  });
+  liveStage.controls.addEventListener('controlstart', () => {
+    liveStage.controls.smoothTime = instant() ? 0.04 : 0.28;
+  });
+  liveStage.controls.addEventListener('controlend', () => {
+    if (!selection) recenter.hidden = false;
+  });
+  const noteInteraction = () => {
+    interacted = true;
+    stopDrift();
+    liveStage.controls.smoothTime = instant() ? 0.04 : 0.28;
+  };
+  for (const type of [
+    'pointerdown',
+    'wheel',
+    'keydown',
+    'touchstart',
+  ] as const) {
+    root.addEventListener(type, noteInteraction, { passive: true });
+  }
+
+  // First frame is the hero framing itself, so the poster hands over to the
+  // live canvas without a jump; motion then comes from the idle drift.
+  {
+    const distance = heroDistance();
+    const area = freeArea();
+    const start = new Vector3()
+      .setFromSphericalCoords(distance, HERO.polar, HERO.azimuth)
+      .add(BODY_TARGET);
+    await liveStage.controls.setLookAt(
+      start.x,
+      start.y,
+      start.z,
+      BODY_TARGET.x,
+      BODY_TARGET.y,
+      BODY_TARGET.z,
+      false,
+    );
+    const tanHalf = Math.tan((liveStage.camera.fov * Math.PI) / 360);
+    const visibleHeight = 2 * distance * tanHalf;
+    await liveStage.controls.setFocalOffset(
+      -area.dx * visibleHeight * liveStage.camera.aspect,
+      area.dy * visibleHeight,
+      0,
+      false,
+    );
+  }
 
   try {
     model.add(await liveStage.load(`${assetBase}models/body-core.glb`));
@@ -812,12 +1039,14 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   root.dataset.state = 'ready';
   announce(`Body loaded. ${LAYER_TEXT[lastStop]}.`);
   if (selection) applySelection({ from: 'load' });
-  else resetCamera();
+  else startDrift();
   liveStage.invalidate();
 
   const loadDeep = async () => {
     try {
-      model.add(await liveStage.load(`${assetBase}models/body-deep.glb`));
+      model.add(await liveStage.load(`${assetBase}models/body-deep.glb`), {
+        reveal: true,
+      });
       root.dataset.deep = 'ready';
       if (selection) focusCamera(selection.ids);
       liveStage.invalidate();

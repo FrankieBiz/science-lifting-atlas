@@ -199,6 +199,17 @@ for node in plan["nodes"]:
         bm.to_mesh(mesh)
         bm.free()
         obj = link_new_object(node["id"], mesh)
+    relax = node.get("relax", 0)
+    if relax:
+        # Relax the zig-zag outlines of the low-poly source shells before the
+        # AO bake and subdivision (volume-preserving, so muscles keep shape).
+        smooth = obj.modifiers.new("relax", "LAPLACIANSMOOTH")
+        smooth.iterations = relax
+        smooth.lambda_factor = node.get("relaxLambda", 0.35)
+        smooth.lambda_border = node.get("relaxBorder", 0.35)
+        smooth.use_volume_preserve = True
+        smooth.use_normalized = True
+        apply_modifier_stack(obj)
     mesh = obj.data
     for poly in mesh.polygons:
         poly.use_smooth = True

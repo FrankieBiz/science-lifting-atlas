@@ -2,6 +2,7 @@ import {
   Color,
   Raycaster,
   Sphere,
+  Vector3,
   type Vector2,
   type BufferGeometry,
   type Camera,
@@ -34,44 +35,49 @@ export interface Palette {
 /** Warm satin-matte ecorche palette (see DESIGN.md, Body explorer). */
 export const PALETTE: Palette = {
   muscle: {
-    color: '#8e3f33',
-    secondaryColor: '#e4d9ca',
+    color: '#83382f',
+    secondaryColor: '#ece2d4',
     roughness: 0.48,
     secondaryRoughness: 0.36,
     sheen: 0.42,
-    sheenColor: '#e39a86',
+    sheenColor: '#d98e7e',
     sheenRoughness: 0.48,
-    scatterColor: '#b8452f',
+    scatterColor: '#a83a2c',
     scatterWrap: 0.4,
     aoStrength: 1,
-    cavityStrength: 0.55,
+    cavityStrength: 0.6,
+    fiberHeight: 0.00022,
+    fiberFrequency: 170,
   },
   bone: {
-    color: '#cdbfa9',
-    secondaryColor: '#d9d3c8',
-    roughness: 0.62,
-    secondaryRoughness: 0.45,
-    sheen: 0.2,
-    sheenColor: '#ffffff',
-    scatterColor: '#ffb08a',
+    color: '#cbbca5',
+    secondaryColor: '#ddd6ca',
+    roughness: 0.58,
+    secondaryRoughness: 0.42,
+    sheen: 0.22,
+    sheenColor: '#fff6ea',
+    scatterColor: '#e89a72',
     scatterWrap: 0.3,
     aoStrength: 1,
-    cavityStrength: 0.5,
+    cavityStrength: 0.6,
+    mottle: 0.09,
+    edgeLift: 0.14,
   },
   skin: {
-    color: '#d4c6b4',
-    secondaryColor: '#d4c6b4',
-    roughness: 0.58,
+    color: '#d6c9b7',
+    secondaryColor: '#d6c9b7',
+    roughness: 0.6,
     sheen: 0.3,
     sheenColor: '#f6e6d6',
     sheenRoughness: 0.5,
     scatterColor: '#d9684a',
     scatterWrap: 0.45,
     aoStrength: 1,
-    cavityStrength: 0.35,
+    cavityStrength: 0.45,
+    mottle: 0.03,
   },
-  ghost: { color: '#b9aa99', opacity: 0.1 },
-  boneDim: { color: '#3d3630', amount: 0.62 },
+  ghost: { color: '#b3a594', opacity: 0.085 },
+  boneDim: { color: '#3a332d', amount: 0.7 },
   selected: { color: '#d4643f', amount: 0.32 },
   hover: { color: '#d68a70', amount: 0.22 },
 };
@@ -88,7 +94,15 @@ interface Entry {
   ghost: Spring;
   highlight: Spring;
   hover: Spring;
+  /** Fades newly streamed meshes in instead of popping them. */
+  reveal: Spring;
   sphere: Sphere;
+  /** 0 at the top of the body, 1 at the feet: drives the peel wave. */
+  stagger: number;
+  /** Pending ghost target and the delay before it applies (ripple). */
+  ghostPending: { target: number; delay: number } | null;
+  /** Dims instead of ghosting while something else is isolated. */
+  solid: boolean;
 }
 
 export interface BodyModelOptions {
@@ -118,8 +132,14 @@ export class BodyModel {
     this.reducedMotion = reduced;
   }
 
-  /** Register meshes from a loaded file. Unknown meshes are ignored. */
-  add(meshes: Array<{ id: string; mesh: Mesh }>): void {
+  /**
+   * Register meshes from a loaded file. Unknown meshes are ignored. Pass
+   * `reveal` for files that stream in after first paint: their meshes fade in.
+   */
+  add(
+    meshes: Array<{ id: string; mesh: Mesh }>,
+    options: { reveal?: boolean } = {},
+  ): void {
     for (const { id, mesh } of meshes) {
       const layer = this.options.layerOf(id);
       if (!layer) continue;
@@ -138,6 +158,23 @@ export class BodyModel {
       const sphere = geometry
         .boundingSphere!.clone()
         .applyMatrix4(mesh.matrixWorld);
+      if (kind === 'muscle') {
+        // Quiet tonal variation per muscle, deterministic from its id; deep
+        // muscles sit a touch darker so depth reads even in a still frame.
+        const h = hash(id);
+        material.color.offsetHSL(
+          (h - 0.5) * 0.014,
+          (hash(`${id}s`) - 0.5) * 0.08,
+          (hash(`${id}l`) - 0.5) * 0.05 - (layer === 'deep' ? 0.025 : 0),
+        );
+        material.userData.tissue.uFiberAxis.value.copy(principalAxis(mesh));
+      }
+      const reveal = new Spring(
+        options.reveal && !this.reducedMotion ? 0 : 1,
+        0.6,
+        1,
+      );
+      reveal.target = 1;
       const entry: Entry = {
         id,
         mesh,
@@ -145,10 +182,14 @@ export class BodyModel {
         baseColor: material.color.clone(),
         kind,
         layer,
-        ghost: new Spring(0, 0.38, 1),
-        highlight: new Spring(0, 0.3, 1),
+        ghost: new Spring(0, 0.4, 1),
+        highlight: new Spring(0, 0.32, 1),
         hover: new Spring(0, 0.18, 1),
+        reveal,
         sphere,
+        stagger: Math.min(1, Math.max(0, (1.86 - sphere.center.y) / 1.8)),
+        ghostPending: null,
+        solid: kind === 'bone' || layer === 'head',
       };
       if (this.selected.size > 0) {
         const isSelected = this.selected.has(id);
@@ -188,20 +229,40 @@ export class BodyModel {
     this.apply();
   }
 
-  /** Isolate these structures (ids may belong to a file not loaded yet). */
+  /**
+   * Isolate these structures (ids may belong to a file not loaded yet).
+   * Context fades as a ripple outward from the selection; a new call
+   * re-targets every spring from wherever it is, so rapid changes interrupt
+   * cleanly instead of queueing.
+   */
   select(ids: readonly string[]): void {
     this.selected = new Set(ids);
     const any = this.selected.size > 0;
+    const focus = any ? this.focusOf(ids)?.sphere.center : undefined;
+    // The porcelain head, hands and feet stay solid (a ghosted head would
+    // expose the skull), except when the selection lies inside them.
+    const insideExtremities = ids.some((id) => EXTREMITY_MUSCLES.has(id));
     for (const entry of this.entries.values()) {
       const isSelected = this.selected.has(entry.id);
+      if (entry.layer === 'head') {
+        entry.solid = !(insideExtremities && entry.id === 'skin-extremities');
+      }
       const ghost = any && !isSelected ? 1 : 0;
       const highlight = isSelected ? 1 : 0;
       if (this.reducedMotion) {
         entry.ghost.snap(ghost);
         entry.highlight.snap(highlight);
-      } else {
+        entry.ghostPending = null;
+        continue;
+      }
+      entry.highlight.target = highlight;
+      const distance = focus ? entry.sphere.center.distanceTo(focus) : 0.4;
+      const delay = Math.min(1, distance / 1.1) * 0.16;
+      if (delay < 0.01 || entry.ghost.target === ghost) {
         entry.ghost.target = ghost;
-        entry.highlight.target = highlight;
+        entry.ghostPending = null;
+      } else {
+        entry.ghostPending = { target: ghost, delay };
       }
     }
     this.apply();
@@ -221,6 +282,15 @@ export class BodyModel {
   tick(dt: number): boolean {
     let moving = this.layer.step(dt);
     for (const entry of this.entries.values()) {
+      if (entry.ghostPending) {
+        entry.ghostPending.delay -= dt;
+        if (entry.ghostPending.delay <= 0) {
+          entry.ghost.target = entry.ghostPending.target;
+          entry.ghostPending = null;
+        }
+        moving = true;
+      }
+      if (entry.reveal.step(dt)) moving = true;
       if (entry.ghost.step(dt)) moving = true;
       if (entry.highlight.step(dt)) moving = true;
       if (entry.hover.step(dt)) moving = true;
@@ -229,18 +299,23 @@ export class BodyModel {
     return moving;
   }
 
-  /** Effective layer visibility (0..1) at the current peel position. */
-  layerOpacity(layer: Layer, value = this.layer.value): number {
+  /**
+   * Effective layer visibility (0..1) at the current peel position. `stagger`
+   * (0 = top of the body, 1 = feet) offsets each mesh so a peel travels down
+   * the body as a wave instead of a uniform cross-fade.
+   */
+  layerOpacity(layer: Layer, value = this.layer.value, stagger = 0.5): number {
     const clamp = (x: number) => Math.min(1, Math.max(0, x));
+    const peel = (k: number) => 1 - clamp((value - k) * 1.5 - stagger * 0.5);
     switch (layer) {
       case 'skin':
-        return 1 - clamp(value);
+        return peel(0);
       case 'superficial':
-        return 1 - clamp(value - 1);
+        return peel(1);
       case 'deep':
-        return value < 0.97 ? 0 : 1 - clamp(value - 2);
+        return value < 0.97 ? 0 : peel(2);
       case 'head':
-        return 1 - clamp(value - 2);
+        return peel(2);
       case 'skeleton':
         return value < 0.97 ? 0 : 1;
     }
@@ -250,19 +325,36 @@ export class BodyModel {
     for (const entry of this.entries.values()) {
       const { material } = entry;
       const uniforms = material.userData.tissue;
-      const layerOpacity = this.layerOpacity(entry.layer);
-      if (entry.kind === 'bone') {
-        // Bones never ghost: they dim, so attachments stay readable.
+      const layerOpacity =
+        this.layerOpacity(entry.layer, this.layer.value, entry.stagger) *
+        entry.reveal.value;
+      if (entry.solid) {
+        // Bones (and the porcelain head, hands, feet) never ghost: they dim,
+        // so attachments stay readable and the skull stays covered.
         entry.mesh.visible = layerOpacity > 0.004;
-        const dim = PALETTE.boneDim.amount * entry.ghost.value;
+        const dim =
+          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.74) *
+          entry.ghost.value;
+        material.opacity = Math.min(1, layerOpacity);
+        const transparent = layerOpacity < 0.995;
+        if (material.transparent !== transparent) {
+          material.transparent = transparent;
+          material.needsUpdate = true;
+        }
         material.color.copy(entry.baseColor).lerp(boneDimColor, dim);
-        material.sheen = (PALETTE.bone.sheen ?? 0) * (1 - dim) + 0.02;
+        material.sheen = (PALETTE[entry.kind].sheen ?? 0) * (1 - dim) + 0.02;
         uniforms.uTintAmount.value = 0;
         continue;
       }
       const ghost = entry.ghost.value;
-      const ghostOpacity = PALETTE.ghost.opacity;
+      // Ghost only the outermost visible muscle layer: deep muscles behind a
+      // superficial ghost add overdraw and clutter, not context.
+      const buried = entry.layer === 'deep' && this.layer.value < 1.6;
+      const ghostOpacity = buried ? 0 : PALETTE.ghost.opacity;
       const opacity = layerOpacity * (1 - ghost + ghost * ghostOpacity);
+      // Fibre relief only on surfaces that are actually read (not ghosts).
+      uniforms.uFiberHeight.value =
+        (PALETTE[entry.kind].fiberHeight ?? 0) * Math.max(0, 1 - ghost * 1.5);
       entry.mesh.visible = opacity > 0.004;
       material.opacity = Math.min(1, opacity);
       const transparent = opacity < 0.995;
@@ -338,4 +430,64 @@ export class BodyModel {
     const facing = Math.abs(depth) < 0.025 ? 0 : Math.sign(depth);
     return { sphere, facing };
   }
+}
+
+/** Selectable structures that sit inside the porcelain hands and feet. */
+const EXTREMITY_MUSCLES = new Set(['hand-muscles', 'foot-muscles']);
+
+/** Deterministic 0..1 hash of a string (FNV-1a). */
+function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 10000) / 10000;
+}
+
+/**
+ * Principal axis of a muscle's right-hand half (world space): a proxy for its
+ * fibre direction. Power iteration on the covariance of sampled vertices.
+ */
+function principalAxis(mesh: Mesh): Vector3 {
+  const position = (mesh.geometry as BufferGeometry).getAttribute('position');
+  const v = new Vector3();
+  const points: Vector3[] = [];
+  const step = Math.max(1, Math.floor(position.count / 2500));
+  for (let i = 0; i < position.count; i += step) {
+    v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+    if (v.x > 0) points.push(v.clone());
+  }
+  if (points.length < 12) return new Vector3(0, 1, 0);
+  const mean = new Vector3();
+  for (const p of points) mean.add(p);
+  mean.divideScalar(points.length);
+  let xx = 0,
+    xy = 0,
+    xz = 0,
+    yy = 0,
+    yz = 0,
+    zz = 0;
+  for (const p of points) {
+    const x = p.x - mean.x;
+    const y = p.y - mean.y;
+    const z = p.z - mean.z;
+    xx += x * x;
+    xy += x * y;
+    xz += x * z;
+    yy += y * y;
+    yz += y * z;
+    zz += z * z;
+  }
+  const axis = new Vector3(0.1, 1, 0.05).normalize();
+  for (let i = 0; i < 24; i += 1) {
+    axis
+      .set(
+        xx * axis.x + xy * axis.y + xz * axis.z,
+        xy * axis.x + yy * axis.y + yz * axis.z,
+        xz * axis.x + yz * axis.y + zz * axis.z,
+      )
+      .normalize();
+  }
+  return axis;
 }

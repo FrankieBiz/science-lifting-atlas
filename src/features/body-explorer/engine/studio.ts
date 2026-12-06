@@ -102,41 +102,63 @@ export function createStudioLights(): StudioLights {
 
   const fill = new HemisphereLight(0xfff3e6, 0x3a2a22, 0.3);
 
+  // Floor: a warm, glow-free pool of light with soft contact shadows under
+  // the feet, baked into one small texture (no shadow map, no post pass).
   const contact = new Mesh(
-    new PlaneGeometry(1.1, 1.1),
+    new PlaneGeometry(3.2, 3.2),
     new MeshBasicMaterial({
-      map: radialShadowTexture(),
+      map: floorTexture(),
       transparent: true,
       depthWrite: false,
-      opacity: 0.7,
+      toneMapped: false,
     }),
   );
   contact.rotation.x = -Math.PI / 2;
-  contact.position.y = 0.001;
+  contact.position.y = 0.002;
   contact.renderOrder = -1;
 
   return { key, rim, fill, contact };
 }
-function radialShadowTexture(): CanvasTexture {
-  const size = 128;
+function floorTexture(): CanvasTexture {
+  const size = 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const context = canvas.getContext('2d');
   if (context) {
-    const gradient = context.createRadialGradient(
-      size / 2,
-      size / 2,
-      0,
-      size / 2,
-      size / 2,
-      size / 2,
-    );
-    gradient.addColorStop(0, 'rgba(8,6,4,0.85)');
-    gradient.addColorStop(0.35, 'rgba(8,6,4,0.4)');
-    gradient.addColorStop(1, 'rgba(8,6,4,0)');
-    context.fillStyle = gradient;
+    const c = size / 2;
+    // Pool of light: barely lighter than the cyclorama, warm, no hot spot.
+    const pool = context.createRadialGradient(c, c, 0, c, c, c);
+    pool.addColorStop(0, 'rgba(255, 228, 200, 0.075)');
+    pool.addColorStop(0.45, 'rgba(255, 228, 200, 0.04)');
+    pool.addColorStop(1, 'rgba(255, 228, 200, 0)');
+    context.fillStyle = pool;
     context.fillRect(0, 0, size, size);
+    // Broad soft occlusion around the stance, then tighter shadows per foot.
+    const metre = size / 3.2;
+    const shadow = (
+      x: number,
+      z: number,
+      rx: number,
+      rz: number,
+      alpha: number,
+    ) => {
+      context.save();
+      context.translate(c + x * metre, c + z * metre);
+      context.scale(1, rz / rx);
+      const g = context.createRadialGradient(0, 0, 0, 0, 0, rx * metre);
+      g.addColorStop(0, `rgba(10, 7, 5, ${alpha})`);
+      g.addColorStop(0.5, `rgba(10, 7, 5, ${alpha * 0.45})`);
+      g.addColorStop(1, 'rgba(10, 7, 5, 0)');
+      context.fillStyle = g;
+      context.beginPath();
+      context.arc(0, 0, rx * metre, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    };
+    shadow(0, 0.01, 0.42, 0.26, 0.42);
+    shadow(-0.1, 0.03, 0.12, 0.16, 0.55);
+    shadow(0.1, 0.03, 0.12, 0.16, 0.55);
   }
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;

@@ -94,12 +94,13 @@ test('tapping the body selects the muscle under the pointer', async ({
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await openExplorer(page);
+  await openExplorer(page, '?static');
   await page.waitForTimeout(1500);
   const canvas = page.locator('.bx-canvas');
   const box = (await canvas.boundingBox())!;
-  // Centre of the chest at the default framing.
-  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.36);
+  // Centre of the chest at the default desktop framing (figure sits right of
+  // the headline).
+  await page.mouse.click(box.x + box.width * 0.665, box.y + box.height * 0.34);
   await expect(page.locator('.bx-sheet')).toBeVisible();
   await expect(page.locator('.bx-sheet h2')).not.toHaveText('Muscle');
 });
@@ -121,4 +122,28 @@ test('the public build ships no draft function text', async () => {
       expect(text.includes(phrase), `${file} contains draft text`).toBe(false);
     }
   }
+});
+
+test('phone sheet has detents and the view tools stay out of the way', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openExplorer(page, '?static#gluteus-maximus');
+  const grabber = page.getByRole('button', { name: 'Show more details' });
+  await expect(grabber).toHaveAttribute('aria-expanded', 'false');
+  await grabber.click();
+  await expect(
+    page.getByRole('button', { name: 'Show fewer details' }),
+  ).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.bx-sheet')).toBeHidden();
+
+  const toggle = page.getByRole('button', { name: 'View controls' });
+  await expect(page.getByRole('button', { name: 'Turn left' })).toBeHidden();
+  await toggle.click();
+  await page.getByRole('button', { name: 'Turn left' }).click();
+  await expect(
+    page.getByRole('button', { name: 'Reset view' }).first(),
+  ).toBeVisible();
 });

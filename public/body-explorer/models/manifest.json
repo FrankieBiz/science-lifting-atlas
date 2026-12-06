@@ -20,24 +20,24 @@
   "excluded": "Only musculoskeletal structures, skin regions and the outer eye surfaces (sclera, cornea) are included; the catalog is an allowlist. All NonCommercial or unclear components of Z-Anatomy (inner ear, kidney, white matter) and every other system are excluded.",
   "files": {
     "body-core.glb": {
-      "bytes": 2015524,
-      "sha256": "cb05b33bcf2648c64d8e20b2e3857794629ffe8af25f4b8870e557f76b79c528"
+      "bytes": 2007976,
+      "sha256": "c2b22c5b278c2ae39351fce7c2aa5622f02957f53158302206e0995541da2e08"
     },
     "body-deep.glb": {
-      "bytes": 771416,
-      "sha256": "7f421e27aeeef73aa304eee1953a8d11da51c002830071a80ff1ea0228a41460"
+      "bytes": 771472,
+      "sha256": "41acc2a11bc586bc37fd3dcdf141d1d6de2d7784443667b235065b43bfcb4331"
     }
   },
   "summary": {
     "core": {
-      "bytes": 2015524,
-      "meshes": 69,
-      "triangles": 366105
+      "bytes": 2007976,
+      "meshes": 70,
+      "triangles": 366126
     },
     "deep": {
-      "bytes": 771416,
+      "bytes": 771472,
       "meshes": 44,
-      "triangles": 136102
+      "triangles": 136130
     }
   },
   "structures": [
@@ -45,7 +45,7 @@
       "id": "sternocleidomastoid",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1370,
+      "triangles": 1374,
       "sourceObjects": [
         "Sternocleidomastoid muscle.l",
         "Sternocleidomastoid muscle.r"
@@ -55,7 +55,7 @@
       "id": "splenius",
       "layer": "deep",
       "file": "deep",
-      "triangles": 3564,
+      "triangles": 3566,
       "sourceObjects": [
         "Splenius capitis muscle.l",
         "Splenius capitis muscle.r",
@@ -67,7 +67,7 @@
       "id": "scalenes",
       "layer": "deep",
       "file": "deep",
-      "triangles": 992,
+      "triangles": 994,
       "sourceObjects": [
         "Scalenus anterior muscle.l",
         "Scalenus anterior muscle.r",
@@ -116,7 +116,7 @@
       "id": "deltoid-clavicular",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1804,
+      "triangles": 1802,
       "sourceObjects": [
         "Clavicular part of deltoid muscle.l",
         "Clavicular part of deltoid muscle.r"
@@ -126,7 +126,7 @@
       "id": "deltoid-acromial",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1872,
+      "triangles": 1874,
       "sourceObjects": [
         "Acromial part of deltoid muscle.l",
         "Acromial part of deltoid muscle.r"
@@ -136,7 +136,7 @@
       "id": "deltoid-spinal",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2828,
+      "triangles": 2826,
       "sourceObjects": [
         "Scapular spinal part of deltoid muscle.l",
         "Scapular spinal part of deltoid muscle.r"
@@ -146,7 +146,7 @@
       "id": "supraspinatus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 1246,
+      "triangles": 1252,
       "sourceObjects": ["Supraspinatus muscle.l", "Supraspinatus muscle.r"]
     },
     {
@@ -167,7 +167,7 @@
       "id": "subscapularis",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2562,
+      "triangles": 2590,
       "sourceObjects": ["Subscapularis muscle.l", "Subscapularis muscle.r"]
     },
     {
@@ -181,7 +181,7 @@
       "id": "pectoralis-major-clavicular",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1484,
+      "triangles": 1486,
       "sourceObjects": [
         "Clavicular head of pectoralis major muscle.l",
         "Clavicular head of pectoralis major muscle.r"
@@ -191,7 +191,7 @@
       "id": "pectoralis-major-sternocostal",
       "layer": "superficial",
       "file": "core",
-      "triangles": 5748,
+      "triangles": 5732,
       "sourceObjects": [
         "Sternocostal head of pectoralis major muscle.l",
         "Sternocostal head of pectoralis major muscle.r"
@@ -201,7 +201,7 @@
       "id": "pectoralis-major-abdominal",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1286,
+      "triangles": 1288,
       "sourceObjects": [
         "(Abdominal part of pectoralis major muscle).l",
         "(Abdominal part of pectoralis major muscle).r"
@@ -211,7 +211,7 @@
       "id": "pectoralis-minor",
       "layer": "deep",
       "file": "deep",
-      "triangles": 1598,
+      "triangles": 1604,
       "sourceObjects": [
         "Pectoralis minor muscle.l",
         "Pectoralis minor muscle.r"
@@ -238,7 +238,7 @@
       "id": "trapezius-descending",
       "layer": "superficial",
       "file": "core",
-      "triangles": 4494,
+      "triangles": 4500,
       "sourceObjects": [
         "Descending part of trapezius muscle.l",
         "Descending part of trapezius muscle.r"
@@ -248,7 +248,7 @@
       "id": "trapezius-transverse",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1924,
+      "triangles": 1918,
       "sourceObjects": [
         "Transverse part of trapezius muscle.l",
         "Transverse part of trapezius muscle.r"
@@ -268,7 +268,7 @@
       "id": "latissimus-dorsi",
       "layer": "superficial",
       "file": "core",
-      "triangles": 13874,
+      "triangles": 13878,
       "sourceObjects": [
         "Latissimus dorsi muscle.l",
         "Latissimus dorsi muscle.r"
@@ -292,7 +292,7 @@
       "id": "iliocostalis",
       "layer": "deep",
       "file": "deep",
-      "triangles": 6542,
+      "triangles": 6544,
       "sourceObjects": [
         "Iliocostalis colli muscle",
         "Iliocostalis colli muscle.r",
@@ -306,7 +306,7 @@
       "id": "longissimus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 6986,
+      "triangles": 6988,
       "sourceObjects": [
         "Longissimus capitis muscle.l",
         "Longissimus capitis muscle.r",
@@ -320,7 +320,7 @@
       "id": "spinalis",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2378,
+      "triangles": 2372,
       "sourceObjects": [
         "Spinalis capitis muscle.l",
         "Spinalis capitis muscle.r",
@@ -360,7 +360,7 @@
       "id": "quadratus-lumborum",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2336,
+      "triangles": 2338,
       "sourceObjects": [
         "Quadratus lumborum muscle.l",
         "Quadratus lumborum muscle.r"
@@ -382,7 +382,7 @@
       "id": "external-oblique",
       "layer": "superficial",
       "file": "core",
-      "triangles": 15016,
+      "triangles": 15026,
       "sourceObjects": [
         "External abdominal oblique muscle.l",
         "External abdominal oblique muscle.r"
@@ -392,7 +392,7 @@
       "id": "internal-oblique",
       "layer": "deep",
       "file": "deep",
-      "triangles": 15987,
+      "triangles": 15994,
       "sourceObjects": [
         "Internal abdominal oblique muscle.l",
         "Internal abdominal oblique muscle.r"
@@ -402,7 +402,7 @@
       "id": "transversus-abdominis",
       "layer": "deep",
       "file": "deep",
-      "triangles": 16000,
+      "triangles": 15998,
       "sourceObjects": [
         "Transversus abdominis muscle.l",
         "Transversus abdominis muscle.r"
@@ -412,7 +412,7 @@
       "id": "intercostals",
       "layer": "deep",
       "file": "deep",
-      "triangles": 15931,
+      "triangles": 15940,
       "sourceObjects": [
         "External intercostal muscles.l",
         "External intercostal muscles.r",
@@ -424,21 +424,21 @@
       "id": "psoas-major",
       "layer": "deep",
       "file": "deep",
-      "triangles": 4752,
+      "triangles": 4758,
       "sourceObjects": ["Psoas major.l", "Psoas major.r"]
     },
     {
       "id": "iliacus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 3792,
+      "triangles": 3810,
       "sourceObjects": ["Iliacus muscle.l", "Iliacus muscle.r"]
     },
     {
       "id": "biceps-long-head",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2102,
+      "triangles": 2104,
       "sourceObjects": [
         "Long head of biceps brachii.l",
         "Long head of biceps brachii.r"
@@ -448,7 +448,7 @@
       "id": "biceps-short-head",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1820,
+      "triangles": 1814,
       "sourceObjects": [
         "Short head of biceps brachii.l",
         "Short head of biceps brachii.r"
@@ -458,7 +458,7 @@
       "id": "brachialis",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2304,
+      "triangles": 2278,
       "sourceObjects": ["Brachialis muscle.l", "Brachialis muscle.r"]
     },
     {
@@ -485,7 +485,7 @@
       "id": "triceps-lateral-head",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2364,
+      "triangles": 2360,
       "sourceObjects": [
         "Lateral head of triceps brachii.l",
         "Lateral head of triceps brachii.r"
@@ -495,7 +495,7 @@
       "id": "triceps-medial-head",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2484,
+      "triangles": 2474,
       "sourceObjects": [
         "Medial head of triceps brachii.l",
         "Medial head of triceps brachii.r"
@@ -512,7 +512,7 @@
       "id": "brachioradialis",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2112,
+      "triangles": 2110,
       "sourceObjects": ["Brachioradialis muscle.l", "Brachioradialis muscle.r"]
     },
     {
@@ -538,7 +538,7 @@
       "id": "palmaris-longus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1230,
+      "triangles": 1232,
       "sourceObjects": ["Palmaris longus muscle.l", "Palmaris longus muscle.r"]
     },
     {
@@ -579,7 +579,7 @@
       "id": "flexor-pollicis-longus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 730,
+      "triangles": 722,
       "sourceObjects": ["Flexor pollicis longus.l", "Flexor pollicis longus.r"]
     },
     {
@@ -627,7 +627,7 @@
       "id": "extensor-carpi-ulnaris",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1228,
+      "triangles": 1280,
       "sourceObjects": [
         "Humeral head of extensor carpi ulnaris.l",
         "Humeral head of extensor carpi ulnaris.r",
@@ -683,7 +683,7 @@
       "id": "hand-muscles",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2175,
+      "triangles": 2176,
       "sourceObjects": [
         "Abductor digiti minimi of hand.l",
         "Abductor digiti minimi of hand.r",
@@ -715,21 +715,21 @@
       "id": "gluteus-maximus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 5874,
+      "triangles": 5882,
       "sourceObjects": ["Gluteus maximus muscle.l", "Gluteus maximus muscle.r"]
     },
     {
       "id": "gluteus-medius",
       "layer": "superficial",
       "file": "core",
-      "triangles": 3208,
+      "triangles": 3210,
       "sourceObjects": ["Gluteus medius muscle.l", "Gluteus medius muscle.r"]
     },
     {
       "id": "gluteus-minimus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2424,
+      "triangles": 2426,
       "sourceObjects": ["Gluteus minimus muscle.l", "Gluteus minimus muscle.r"]
     },
     {
@@ -743,7 +743,7 @@
       "id": "iliotibial-tract",
       "layer": "superficial",
       "file": "core",
-      "triangles": 7630,
+      "triangles": 7638,
       "sourceObjects": ["Iliotibial tract.l", "Iliotibial tract.r"]
     },
     {
@@ -764,7 +764,7 @@
       "id": "gemelli",
       "layer": "deep",
       "file": "deep",
-      "triangles": 718,
+      "triangles": 724,
       "sourceObjects": [
         "Inferior gemellus muscle.l",
         "Inferior gemellus muscle.r",
@@ -786,21 +786,21 @@
       "id": "obturator-externus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 964,
+      "triangles": 966,
       "sourceObjects": ["Obturator externus.l", "Obturator externus.r"]
     },
     {
       "id": "rectus-femoris",
       "layer": "superficial",
       "file": "core",
-      "triangles": 5504,
+      "triangles": 5506,
       "sourceObjects": ["Rectus femoris muscle.l", "Rectus femoris muscle.r"]
     },
     {
       "id": "vastus-lateralis",
       "layer": "superficial",
       "file": "core",
-      "triangles": 6242,
+      "triangles": 6236,
       "sourceObjects": [
         "Vastus lateralis muscle.l",
         "Vastus lateralis muscle.r"
@@ -810,14 +810,14 @@
       "id": "vastus-medialis",
       "layer": "superficial",
       "file": "core",
-      "triangles": 4232,
+      "triangles": 4228,
       "sourceObjects": ["Vastus medialis muscle.l", "Vastus medialis muscle.r"]
     },
     {
       "id": "vastus-intermedius",
       "layer": "deep",
       "file": "deep",
-      "triangles": 5660,
+      "triangles": 5622,
       "sourceObjects": [
         "Vastus intermedius muscle.l",
         "Vastus intermedius muscle.r"
@@ -827,28 +827,28 @@
       "id": "sartorius",
       "layer": "superficial",
       "file": "core",
-      "triangles": 3452,
+      "triangles": 3454,
       "sourceObjects": ["Sartorius muscle.l", "Sartorius muscle.r"]
     },
     {
       "id": "adductor-longus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2514,
+      "triangles": 2510,
       "sourceObjects": ["Adductor longus.l", "Adductor longus.r"]
     },
     {
       "id": "adductor-brevis",
       "layer": "deep",
       "file": "deep",
-      "triangles": 1866,
+      "triangles": 1872,
       "sourceObjects": ["Adductor brevis.l", "Adductor brevis.r"]
     },
     {
       "id": "adductor-magnus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 6202,
+      "triangles": 6200,
       "sourceObjects": [
         "(Adductor minimus).l",
         "(Adductor minimus).r",
@@ -860,21 +860,21 @@
       "id": "gracilis",
       "layer": "superficial",
       "file": "core",
-      "triangles": 3178,
+      "triangles": 3174,
       "sourceObjects": ["Gracilis muscle.l", "Gracilis muscle.r"]
     },
     {
       "id": "pectineus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1292,
+      "triangles": 1294,
       "sourceObjects": ["Pectineus muscle.l", "Pectineus muscle.r"]
     },
     {
       "id": "biceps-femoris-long-head",
       "layer": "superficial",
       "file": "core",
-      "triangles": 4746,
+      "triangles": 4738,
       "sourceObjects": [
         "Long head of biceps femoris.l",
         "Long head of biceps femoris.r"
@@ -884,7 +884,7 @@
       "id": "biceps-femoris-short-head",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2254,
+      "triangles": 2248,
       "sourceObjects": [
         "Short head of biceps femoris.l",
         "Short head of biceps femoris.r"
@@ -894,7 +894,7 @@
       "id": "semitendinosus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2856,
+      "triangles": 2858,
       "sourceObjects": ["Semitendinosus muscle.l", "Semitendinosus muscle.r"]
     },
     {
@@ -908,7 +908,7 @@
       "id": "gastrocnemius-medial-head",
       "layer": "superficial",
       "file": "core",
-      "triangles": 4090,
+      "triangles": 4096,
       "sourceObjects": [
         "Medial head of gastrocnemius.l",
         "Medial head of gastrocnemius.r"
@@ -918,7 +918,7 @@
       "id": "gastrocnemius-lateral-head",
       "layer": "superficial",
       "file": "core",
-      "triangles": 3268,
+      "triangles": 3264,
       "sourceObjects": [
         "Lateral head of gastrocnemius.l",
         "Lateral head of gastrocnemius.r"
@@ -928,14 +928,14 @@
       "id": "calcaneal-tendon",
       "layer": "superficial",
       "file": "core",
-      "triangles": 1354,
+      "triangles": 1356,
       "sourceObjects": ["Calcaneal tendon.l", "Calcaneal tendon.r"]
     },
     {
       "id": "soleus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 4410,
+      "triangles": 4418,
       "sourceObjects": ["Soleus muscle.l", "Soleus muscle.r"]
     },
     {
@@ -949,7 +949,7 @@
       "id": "tibialis-anterior",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2322,
+      "triangles": 2306,
       "sourceObjects": [
         "Tibialis anterior muscle.l",
         "Tibialis anterior muscle.r"
@@ -971,7 +971,7 @@
       "id": "extensor-hallucis-longus",
       "layer": "superficial",
       "file": "core",
-      "triangles": 654,
+      "triangles": 658,
       "sourceObjects": [
         "Extensor hallucis longus.l",
         "Extensor hallucis longus.r"
@@ -991,7 +991,7 @@
       "id": "fibularis-brevis",
       "layer": "superficial",
       "file": "core",
-      "triangles": 988,
+      "triangles": 986,
       "sourceObjects": [
         "Fibularis brevis muscle.l",
         "Fibularis brevis muscle.r"
@@ -1011,7 +1011,7 @@
       "id": "tibialis-posterior",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2392,
+      "triangles": 2388,
       "sourceObjects": [
         "Tibialis posterior muscle.l",
         "Tibialis posterior muscle.r"
@@ -1021,7 +1021,7 @@
       "id": "flexor-digitorum-longus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2700,
+      "triangles": 2698,
       "sourceObjects": [
         "Flexor digitorum longus.l",
         "Flexor digitorum longus.r"
@@ -1031,7 +1031,7 @@
       "id": "flexor-hallucis-longus",
       "layer": "deep",
       "file": "deep",
-      "triangles": 2398,
+      "triangles": 2396,
       "sourceObjects": ["Flexor hallucis longus.l", "Flexor hallucis longus.r"]
     },
     {
@@ -1394,7 +1394,7 @@
       "id": "skin",
       "layer": "skin",
       "file": "core",
-      "triangles": 49996,
+      "triangles": 50000,
       "sourceObjects": [
         "Anal region.l",
         "Anal region.r",
@@ -1432,16 +1432,6 @@
         "Deltoid region.r",
         "Deltopectoral triangle.l",
         "Deltopectoral triangle.r",
-        "Distal transverse arch of foot.l",
-        "Distal transverse arch of foot.r",
-        "Dorsal surfaces of digits of foot.l",
-        "Dorsal surfaces of digits of foot.r",
-        "Dorsal surfaces of digits of hand.l",
-        "Dorsal surfaces of digits of hand.r",
-        "Dorsum of foot.l",
-        "Dorsum of foot.r",
-        "Dorsum of hand.l",
-        "Dorsum of hand.r",
         "Epigastric region.l",
         "Epigastric region.r",
         "Femoral triangle.l",
@@ -1452,10 +1442,6 @@
         "Gluteal region.r",
         "Greater supraclavicular fossa.l",
         "Greater supraclavicular fossa.r",
-        "Hallucial eminence.l",
-        "Hallucial eminence.r",
-        "Heel region.l",
-        "Heel region.r",
         "Hip region.l",
         "Hip region.r",
         "Hypochondriac region.l",
@@ -1474,14 +1460,10 @@
         "Interscapular region.r",
         "Lateral bicipital groove.l",
         "Lateral bicipital groove.r",
-        "Lateral border of foot.l",
-        "Lateral border of foot.r",
         "Lateral border of forearm.l",
         "Lateral border of forearm.r",
         "Lateral malleolus.l",
         "Lateral malleolus.r",
-        "Lateral part of longitudinal arch of foot.l",
-        "Lateral part of longitudinal arch of foot.r",
         "Lateral region of abdomen.l",
         "Lateral region of abdomen.r",
         "Lateral region of neck.l",
@@ -1498,36 +1480,20 @@
         "Mammary region.r",
         "Medial bicipital groove.l",
         "Medial bicipital groove.r",
-        "Medial border of foot.l",
-        "Medial border of foot.r",
         "Medial border of forearm.l",
         "Medial border of forearm.r",
         "Medial malleolus.l",
         "Medial malleolus.r",
-        "Medial part of longitudinal arch of foot.l",
-        "Medial part of longitudinal arch of foot.r",
         "Medial retromalleolar region.l",
         "Medial retromalleolar region.r",
-        "Metatarsal region.l",
-        "Metatarsal region.r",
         "Muscular triangle.l",
         "Muscular triangle.r",
         "Nail plate (foot).l",
         "Nail plate (foot).r",
-        "Nail plate.l",
-        "Nail plate.r",
-        "Palm.l",
-        "Palm.r",
-        "Palmar surfaces of digits of hand.l",
-        "Palmar surfaces of digits of hand.r",
         "Pectoral region.l",
         "Pectoral region.r",
         "Perionyx (foot).l",
         "Perionyx (foot).r",
-        "Perionyx.l",
-        "Perionyx.r",
-        "Plantar surfaces of digits of foot.l",
-        "Plantar surfaces of digits of foot.r",
         "Popliteal fossa.l",
         "Popliteal fossa.r",
         "Posterior region of arm.l",
@@ -1548,16 +1514,12 @@
         "Posterior region of wrist.r",
         "Presternal region.l",
         "Presternal region.r",
-        "Proximal transverse arch of foot.l",
-        "Proximal transverse arch of foot.r",
         "Radial foveola.l",
         "Radial foveola.r",
         "Sacral region.l",
         "Sacral region.r",
         "Scapular region.l",
         "Scapular region.r",
-        "Sole.l",
-        "Sole.r",
         "Sternocleidomastoid region.l",
         "Sternocleidomastoid region.r",
         "Triangle of auscultation.l",
@@ -1573,10 +1535,56 @@
       ]
     },
     {
+      "id": "skin-extremities",
+      "layer": "head",
+      "file": "core",
+      "triangles": 9684,
+      "sourceObjects": [
+        "Distal transverse arch of foot.l",
+        "Distal transverse arch of foot.r",
+        "Dorsal surfaces of digits of foot.l",
+        "Dorsal surfaces of digits of foot.r",
+        "Dorsal surfaces of digits of hand.l",
+        "Dorsal surfaces of digits of hand.r",
+        "Dorsum of foot.l",
+        "Dorsum of foot.r",
+        "Dorsum of hand.l",
+        "Dorsum of hand.r",
+        "Hallucial eminence.l",
+        "Hallucial eminence.r",
+        "Heel region.l",
+        "Heel region.r",
+        "Lateral border of foot.l",
+        "Lateral border of foot.r",
+        "Lateral part of longitudinal arch of foot.l",
+        "Lateral part of longitudinal arch of foot.r",
+        "Medial border of foot.l",
+        "Medial border of foot.r",
+        "Medial part of longitudinal arch of foot.l",
+        "Medial part of longitudinal arch of foot.r",
+        "Metatarsal region.l",
+        "Metatarsal region.r",
+        "Nail plate.l",
+        "Nail plate.r",
+        "Palm.l",
+        "Palm.r",
+        "Palmar surfaces of digits of hand.l",
+        "Palmar surfaces of digits of hand.r",
+        "Perionyx.l",
+        "Perionyx.r",
+        "Plantar surfaces of digits of foot.l",
+        "Plantar surfaces of digits of foot.r",
+        "Proximal transverse arch of foot.l",
+        "Proximal transverse arch of foot.r",
+        "Sole.l",
+        "Sole.r"
+      ]
+    },
+    {
       "id": "skin-head",
       "layer": "head",
       "file": "core",
-      "triangles": 16000,
+      "triangles": 6314,
       "sourceObjects": [
         "Angle of mouth.l",
         "Angle of mouth.r",

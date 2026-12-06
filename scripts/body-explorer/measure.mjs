@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Headless frame-time proxy for the explorer (not a phone measurement).
 //
-//   node scripts/body-explorer/measure.mjs <explore-url> [hardware|swiftshader]
+//   node scripts/body-explorer/measure.mjs <explore-url> [hardware|uncapped|swiftshader]
 import { chromium } from '@playwright/test';
 
 const [url, gl = 'hardware'] = process.argv.slice(2);
@@ -9,10 +9,18 @@ if (!url) {
   console.error('usage: measure.mjs <explore-url> [hardware|swiftshader]');
   process.exit(2);
 }
+// `uncapped` disables vsync so the frame interval shows real GPU+CPU cost.
 const args =
   gl === 'swiftshader'
     ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
-    : ['--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist'];
+    : [
+        '--use-angle=gl',
+        '--enable-gpu',
+        '--ignore-gpu-blocklist',
+        ...(gl === 'uncapped'
+          ? ['--disable-gpu-vsync', '--disable-frame-rate-limit']
+          : []),
+      ];
 const browser = await chromium.launch({ args });
 /** @type {Record<string, unknown>} */
 const results = {};
@@ -22,7 +30,7 @@ for (const [name, viewport, scale] of /** @type {const} */ ([
 ])) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: scale });
   const started = Date.now();
-  await page.goto(`${url}?perf`);
+  await page.goto(`${url}?perf&static`);
   await page.waitForFunction(
     () => document.querySelector('.bx')?.getAttribute('data-state') === 'ready',
     null,
@@ -35,12 +43,46 @@ for (const [name, viewport, scale] of /** @type {const} */ ([
     { timeout: 120_000 },
   );
   await page.waitForTimeout(1500);
+  // The loop lives here (not in the page) so older builds measure identically.
   const measure = (/** @type {string} */ hash) =>
     page.evaluate(async (target) => {
       const perf = /** @type {any} */ (window).bxPerf;
       if (target) perf.selectMuscle(target);
-      await new Promise((resolve) => setTimeout(resolve, 1200));
-      return perf.measure(150);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const stage = perf.stage;
+      const gl = stage.renderer.getContext();
+      const pixel = new Uint8Array(4);
+      /** @type {number[]} */
+      const cpu = [];
+      /** @type {number[]} */
+      const interval = [];
+      stage.frameListener = (/** @type {number} */ ms) => {
+        cpu.push(ms);
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      };
+      let last = performance.now();
+      for (let i = 0; i < 150; i += 1) {
+        void stage.controls.rotate((Math.PI * 2) / 150, 0, false);
+        stage.invalidate();
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const now = performance.now();
+        interval.push(now - last);
+        last = now;
+      }
+      stage.frameListener = null;
+      const stat = (/** @type {number[]} */ values) => {
+        const sorted = [...values].sort((a, b) => a - b);
+        return {
+          median: sorted[Math.floor(sorted.length / 2)],
+          p95: sorted[Math.floor(sorted.length * 0.95)],
+        };
+      };
+      return {
+        cpuRenderMs: stat(cpu),
+        frameIntervalMs: stat(interval.slice(5)),
+        drawCalls: stage.renderer.info.render.calls,
+        triangles: stage.renderer.info.render.triangles,
+      };
     }, hash);
   results[name] = {
     firstFrameMs,

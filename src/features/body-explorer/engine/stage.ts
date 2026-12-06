@@ -92,7 +92,7 @@ export class Stage {
       Math.min(window.devicePixelRatio || 1, maxRatio),
     );
 
-    this.camera = new PerspectiveCamera(28, 1, 0.05, 30);
+    this.camera = new PerspectiveCamera(27, 1, 0.05, 30);
     this.camera.position.set(0, 1.15, 5.2);
 
     this.scene.environment = createStudioEnvironment(this.renderer);

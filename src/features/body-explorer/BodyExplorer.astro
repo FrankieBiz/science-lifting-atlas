@@ -39,6 +39,13 @@ const reviewData = review
       ),
     }
   : null;
+const quickStarts = [
+  { id: 'pectoralis-major', label: 'Chest' },
+  { id: 'latissimus-dorsi', label: 'Back' },
+  { id: 'deltoid', label: 'Shoulders' },
+  { id: 'rectus-abdominis', label: 'Core' },
+  { id: 'quadriceps', label: 'Legs' },
+];
 const byRegion = catalog.regions
   .map((region) => ({
     ...region,
@@ -56,15 +63,22 @@ const byRegion = catalog.regions
   data-review-json={reviewData ? JSON.stringify(reviewData) : undefined}
 >
   <div class="bx-stage">
-    <img
-      class="bx-poster"
-      src={`${assetBase}poster.webp`}
-      alt=""
-      width="1200"
-      height="1600"
-      decoding="async"
-      fetchpriority="high"
-    />
+    <picture class="bx-poster">
+      <source
+        media="(min-width: 1100px)"
+        srcset={`${assetBase}poster-wide.webp`}
+        type="image/webp"
+      />
+      <img
+        class="bx-poster__img"
+        src={`${assetBase}poster.webp`}
+        alt=""
+        width="810"
+        height="1800"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
     <canvas
       class="bx-canvas"
       tabindex="0"
@@ -124,7 +138,36 @@ const byRegion = catalog.regions
     </div>
   </header>
 
+  <section class="bx-hero" aria-labelledby="bx-hero-title">
+    <p class="bx-hero__eyebrow">Science-Based Lifting Atlas</p>
+    <h2 class="bx-hero__title" id="bx-hero-title">
+      Every muscle<br />you train.
+    </h2>
+    <p class="bx-hero__lede">
+      {muscleCount} muscles, layer by layer. Tap one to isolate it, or slide down
+      through the layers.
+    </p>
+    <ul class="bx-hero__chips" aria-label="Start with a region">
+      {
+        quickStarts.map((item) => (
+          <li>
+            <button type="button" class="bx-chip" data-select={item.id}>
+              {item.label}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <div class="bx-viewtools">
+    <button type="button" class="bx-recenter" data-action="reset" hidden>
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+        ><path d="M4.5 10a5.5 5.5 0 1 0 1.6-3.9"></path><path d="M4.5 3.5v3h3"
+        ></path></svg
+      >
+      <span>Reset view</span>
+    </button>
     <button
       type="button"
       class="bx-tool bx-viewtools__toggle"
@@ -134,8 +177,8 @@ const byRegion = catalog.regions
       aria-label="View controls"
     >
       <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
-        ><circle cx="10" cy="10" r="2.2"></circle><path
-          d="M10 2.8v2.4M10 14.8v2.4M2.8 10h2.4M14.8 10h2.4"></path></svg
+        ><ellipse cx="10" cy="10" rx="7" ry="3"></ellipse><path d="M10 3v14"
+        ></path><path d="m14.6 6.2 1.4-.9.3 1.6"></path></svg
       >
     </button>
     <div
@@ -143,7 +186,6 @@ const byRegion = catalog.regions
       id="bx-viewtools-items"
       role="toolbar"
       aria-label="View"
-      aria-orientation="vertical"
     >
       <button
         type="button"
@@ -233,7 +275,12 @@ const byRegion = catalog.regions
   </div>
 
   <aside class="bx-sheet" aria-labelledby="bx-sheet-title" hidden>
-    <div class="bx-sheet__grabber" aria-hidden="true"></div>
+    <button
+      type="button"
+      class="bx-sheet__grabber"
+      data-action="sheet-toggle"
+      aria-label="Show more details"
+      aria-expanded="false"></button>
     <header class="bx-sheet__header">
       <p class="bx-sheet__eyebrow"></p>
       <h2 class="bx-sheet__title" id="bx-sheet-title" tabindex="-1">Muscle</h2>
