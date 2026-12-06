@@ -109,9 +109,17 @@ test('the public build ships no draft function text', async () => {
   const drafts = JSON.parse(
     await readFile('src/features/body-explorer/data/drafts.json', 'utf8'),
   ) as { entries: Record<string, { action?: string }> };
+  // A few short draft sentences ("Extends the knee.") are word-for-word the
+  // same as independently reviewed claims, which may ship. Only drafts that
+  // are not contained in reviewed claim text must stay out of the build.
+  const reviewed = await readFile(
+    'src/features/body-explorer/data/evidence.generated.json',
+    'utf8',
+  );
   const phrases = Object.values(drafts.entries)
     .map((entry) => entry.action)
-    .filter((text): text is string => Boolean(text));
+    .filter((text): text is string => Boolean(text))
+    .filter((text) => !reviewed.includes(text));
   expect(phrases.length).toBeGreaterThan(50);
   const files = (await readdir('dist', { recursive: true })).filter((name) =>
     /\.(html|js|json)$/.test(name),
@@ -187,10 +195,77 @@ test('the credits state the licences and link to the source', async ({
   const about = page.getByRole('dialog', { name: 'About this body' });
   await expect(about).toContainText('GNU GPL version 3');
   await expect(about).toContainText('CC BY-SA 4.0');
-  await expect(about.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+  await expect(
+    about.getByRole('link', { name: 'GitHub', exact: true }),
+  ).toHaveAttribute(
     'href',
     'https://github.com/FrankieBiz/science-lifting-atlas',
   );
+});
+
+test('the public build ships only independently reviewed anatomy claims', async () => {
+  const manifest = JSON.parse(
+    await readFile('research/body-explorer/claims-manifest.json', 'utf8'),
+  ) as { claims: Array<{ id: string; text: string }> };
+  const payload = JSON.parse(
+    await readFile(
+      'src/features/body-explorer/data/evidence.generated.json',
+      'utf8',
+    ),
+  ) as {
+    draft: boolean;
+    structures: Record<string, Record<string, { text: string }>>;
+    lifts: Array<{ items: Array<{ text: string }> }>;
+  };
+  expect(payload.draft).toBe(false);
+  const published = new Set([
+    ...Object.values(payload.structures).flatMap((fields) =>
+      Object.values(fields).map((fact) => fact.text),
+    ),
+    ...payload.lifts.flatMap((lift) => lift.items.map((item) => item.text)),
+  ]);
+  // Withheld claims long enough to be distinctive, and not identical to a
+  // published sentence (e.g. "Tibial nerve." recurs across muscles).
+  const withheld = manifest.claims
+    .map((claim) => claim.text)
+    .filter((text) => text.length > 40 && !published.has(text));
+  const files = (await readdir('dist', { recursive: true })).filter((name) =>
+    /\.(html|js|json)$/.test(name),
+  );
+  for (const file of files) {
+    const text = await readFile(join('dist', file), 'utf8');
+    for (const phrase of withheld) {
+      expect(text.includes(phrase), `${file} contains unreviewed text`).toBe(
+        false,
+      );
+    }
+  }
+});
+
+test('sources and corrections are reachable from the credits and each card', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openExplorer(page, '#latissimus-dorsi');
+  const report = page.getByRole('link', {
+    name: 'Report an error in this card',
+  });
+  await expect(report).toHaveAttribute(
+    'href',
+    /github\.com\/FrankieBiz\/science-lifting-atlas\/issues\/new\?.*latissimus-dorsi/,
+  );
+  await page.getByRole('button', { name: /about this model/i }).click();
+  const about = page.getByRole('dialog', { name: 'About this body' });
+  await expect(
+    about.getByRole('heading', { name: 'Sources and corrections' }),
+  ).toBeVisible();
+  await expect(
+    about.getByRole('link', { name: 'open an issue on GitHub' }),
+  ).toHaveAttribute(
+    'href',
+    'https://github.com/FrankieBiz/science-lifting-atlas/issues/new',
+  );
+  await expect(about).toContainText('This is not peer review.');
 });
 
 test('the guided tour runs from the keyboard and a presentation remote', async ({

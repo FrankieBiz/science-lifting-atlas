@@ -5,7 +5,13 @@
  * the canvas hydrates on top of a matching poster.
  */
 import drafts from './data/drafts.json';
+import evidence from './data/evidence.generated.json';
+import claimsManifest from '../../../research/body-explorer/claims-manifest.json';
+import sourceRecords from '../../../research/body-explorer/sources.json';
+import movementLens from '../../../content-drafts/body-explorer/movement-lens.json';
+import { publicPayload } from '../../../scripts/body-explorer/evidence/lib.mjs';
 import { catalog } from './catalog';
+import { CERTAINTY_LABELS, ISSUE_URL } from './evidence';
 import './explorer.css';
 
 interface Props {
@@ -40,6 +46,20 @@ const reviewData = review
       ),
     }
   : null;
+// Public builds embed only independently reviewed claims. Local owner-review
+// builds embed every draft instead, marked as such on screen.
+const evidencePayload = review
+  ? publicPayload({
+      claims: claimsManifest.claims as never,
+      verdicts: null,
+      sources: sourceRecords.sources,
+      lens: movementLens,
+      draft: true,
+    })
+  : evidence;
+const evidenceSources = Object.entries(evidence.sources) as Array<
+  [string, { label: string; citation: string; url: string }]
+>;
 const quickStarts = [
   { id: 'pectoralis-major', label: 'Chest' },
   { id: 'latissimus-dorsi', label: 'Back' },
@@ -62,6 +82,7 @@ const byRegion = catalog.regions
   data-site-base={baseUrl}
   data-review={review ? 'true' : 'false'}
   data-review-json={reviewData ? JSON.stringify(reviewData) : undefined}
+  data-evidence={JSON.stringify(evidencePayload)}
 >
   <header class="bx-topbar">
     <a class="bx-back" href={baseUrl} aria-label="Back to the atlas">
@@ -75,6 +96,20 @@ const byRegion = catalog.regions
       {review && <span class="bx-review-tag">Owner review · draft text</span>}
     </div>
     <div class="bx-topbar__actions">
+      <button
+        type="button"
+        class="bx-button bx-button--lens"
+        data-action="lens"
+        aria-haspopup="dialog"
+        aria-label="Lifts"
+        hidden={evidencePayload.lifts.length === 0}
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M2.5 10h15M4.5 7v6M6.5 5.5v9M13.5 5.5v9M15.5 7v6"
+          ></path></svg
+        >
+        <span class="bx-button__label bx-lens-label">Lifts</span>
+      </button>
       <button
         type="button"
         class="bx-button bx-button--search"
@@ -375,6 +410,23 @@ const byRegion = catalog.regions
     <div class="bx-sheet__body">
       <div class="bx-parts" role="group" aria-label="Parts" hidden></div>
       <dl class="bx-facts"></dl>
+      <section class="bx-anatomy" hidden>
+        <h3 class="bx-sheet__heading">
+          Anatomy
+          {
+            review && (
+              <span class="bx-draft__tag">
+                Draft · not yet independently checked
+              </span>
+            )
+          }
+        </h3>
+        <dl class="bx-facts bx-anatomy__facts"></dl>
+      </section>
+      <section class="bx-lifts" hidden>
+        <h3 class="bx-sheet__heading">In the movement lens</h3>
+        <ul class="bx-links bx-lifts__list"></ul>
+      </section>
       <section class="bx-draft" hidden>
         <h3 class="bx-sheet__heading">
           What it does <span class="bx-draft__tag"
@@ -389,8 +441,10 @@ const byRegion = catalog.regions
         <h3 class="bx-sheet__heading">In the atlas</h3>
         <ul class="bx-links"></ul>
       </section>
-      <p class="bx-sheet__note" data-public-note hidden>
-        What it does and how to train it: in evidence review.
+      <p class="bx-sheet__note bx-report">
+        <a class="bx-report__link" href={ISSUE_URL} rel="noopener"
+          >Report an error in this card</a
+        >
       </p>
     </div>
     <footer class="bx-sheet__footer">
@@ -484,6 +538,70 @@ const byRegion = catalog.regions
     <p class="bx-search__empty" hidden>No muscle matches that.</p>
   </dialog>
 
+  <dialog class="bx-dialog bx-about bx-lens" aria-labelledby="bx-lens-title">
+    <form method="dialog" class="bx-about__inner">
+      <header class="bx-about__header">
+        <h2 id="bx-lens-title">Movement lens</h2>
+        <button
+          type="submit"
+          class="bx-button bx-button--icon"
+          aria-label="Close"
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"
+            ><path d="m5 5 10 10M15 5 5 15"></path></svg
+          >
+        </button>
+      </header>
+      {
+        review && (
+          <p class="bx-draft__tag">Draft · not yet independently checked</p>
+        )
+      }
+      <p class="bx-about__fine">
+        Which muscles do the work in classic lifts, as far as the cited studies
+        show. Surface EMG measures how strongly a muscle is excited, not how
+        much force it makes, and each study measured only some muscles. Select a
+        muscle to see it on the body.
+      </p>
+      <div class="bx-lens__picker" role="group" aria-label="Lift">
+        {
+          evidencePayload.lifts.map((lift, index) => (
+            <button
+              type="button"
+              class="bx-chip bx-lens__lift"
+              data-lift={lift.id}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {lift.name}
+            </button>
+          ))
+        }
+      </div>
+      <div class="bx-lens__body" aria-live="polite"></div>
+      <h3>How to read this</h3>
+      <dl class="bx-keys bx-lens__legend">
+        {
+          Object.entries(evidencePayload.roleDefinitions).map(([key, text]) => (
+            <div>
+              <dt>{key}</dt>
+              <dd>{String(text)}</dd>
+            </div>
+          ))
+        }
+        {
+          Object.entries(evidencePayload.certaintyDefinitions).map(
+            ([key, text]) => (
+              <div>
+                <dt>{CERTAINTY_LABELS[key] ?? key}</dt>
+                <dd>{String(text)}</dd>
+              </div>
+            ),
+          )
+        }
+      </dl>
+    </form>
+  </dialog>
+
   <dialog class="bx-dialog bx-about" aria-labelledby="bx-about-title">
     <form method="dialog" class="bx-about__inner">
       <header class="bx-about__header">
@@ -533,6 +651,48 @@ const byRegion = catalog.regions
         Muscle names follow Terminologia Anatomica 2 (TA2), from Z-Anatomy's TA2
         table.
       </p>
+      <h3 id="bx-sources">Sources and corrections</h3>
+      <p>
+        Each origin, insertion, nerve supply and action in the muscle cards
+        cites two references: Gray's <cite>Anatomy of the Human Body</cite>{
+          ' '
+        }(20th edition, 1918, public domain) and a StatPearls anatomy chapter
+        (NCBI Bookshelf). The movement lens cites peer-reviewed EMG studies
+        found on PubMed. Statements are written in the atlas's own words, and a
+        statement appears only after a second AI system has independently
+        checked it against the cited pages. This is not peer review.
+      </p>
+      <p class="bx-about__fine">
+        {
+          evidence.counts.published === 0
+            ? `None of the ${evidence.counts.drafted} drafted statements has passed that check yet, so cards show names and TA2 terms only.`
+            : evidence.counts.withheld === 0
+              ? `All ${evidence.counts.published} statements shown have passed that check. Statements that did not pass were withdrawn, so some cards show fewer rows than others.`
+              : `${evidence.counts.published} of ${evidence.counts.drafted} drafted statements have passed that check and are shown; ${evidence.counts.withheld} are held back until they do.`
+        }
+      </p>
+      <p>
+        Found an error? Every card has a <em>Report an error</em> link, or
+        <a href={ISSUE_URL} rel="noopener">open an issue on GitHub</a> with the structure,
+        what is wrong and a source. Corrections are checked against the sources before
+        they change the card.
+      </p>
+      {
+        evidenceSources.length > 0 && (
+          <details class="bx-sources">
+            <summary>All {evidenceSources.length} cited sources</summary>
+            <ul class="bx-sources__list">
+              {evidenceSources.map(([, source]) => (
+                <li>
+                  <a href={source.url} rel="noopener">
+                    {source.citation}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
       <h3>Licences and source</h3>
       <p>
         The model files are CC BY-SA 4.0. Z-Anatomy asks that an app built on

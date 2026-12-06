@@ -1,0 +1,1901 @@
+{
+  "$comment": "Source records for the body explorer evidence set (task ATLAS-A). Retrieval receipts pin exact files by SHA-256 so a reviewer can fetch the same text.",
+  "sources": {
+    "gray-1918": {
+      "kind": "textbook",
+      "shortLabel": "Gray 1918",
+      "citation": "Gray H. Anatomy of the Human Body. 20th ed., rev. and ed. by Lewis WH. Philadelphia: Lea & Febiger; 1918.",
+      "licence": "Public domain (published 1918)",
+      "access": "full-text-open",
+      "url": "https://archive.org/details/anatomyofhumanbo1918gray",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "Internet Archive item anatomyofhumanbo1918gray: OCR text and page-number map; page locators are printed page numbers.",
+        "files": {
+          "anatomyofhumanbo1918gray_hocr_searchtext.txt.gz (decompressed)": "e8417edd6fe7d5dd0ed4340689268494907d4e4e70af1a7ebf41e3b34dfa7b6b",
+          "anatomyofhumanbo1918gray_hocr_pageindex.json.gz (decompressed)": "99c45f4274e064754e3352bf029c88564dc2e3c0c352c318b3267446b8bd690f",
+          "anatomyofhumanbo1918gray_page_numbers.json": "1894f1862635c90c028725941669138c287d98833bef67352867f1fba23a0ced"
+        }
+      },
+      "notes": [
+        "Historical nomenclature (for example Glutaeus, Peronaeus, anterior thoracic nerves) is translated to current TA2 terms in the claims.",
+        "Segmental nerve levels in a 1918 text can differ from current references; claims state ranges both sources support or record the difference."
+      ]
+    },
+    "statpearls-144658": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Teres Major Muscle",
+      "citation": "Syros A, Rizzo MG. Anatomy, Shoulder and Upper Limb, Teres Major Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-17.",
+      "title": "Anatomy, Shoulder and Upper Limb, Teres Major Muscle",
+      "authors": ["Syros A", "Rizzo MG"],
+      "updated": "2023-04-17",
+      "pmid": "35593812",
+      "nbk": "NBK580487",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK580487/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-144658.nxml",
+        "fileSha256": "7735bfa85ddcad0d5a5e4db2caab2b8aa425e089f72274513b428b4d98859b2a"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-145103": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Pronator Teres",
+      "citation": "Luxenburg D, Rizzo MG. Anatomy, Shoulder and Upper Limb, Pronator Teres. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-01.",
+      "title": "Anatomy, Shoulder and Upper Limb, Pronator Teres",
+      "authors": ["Luxenburg D", "Rizzo MG"],
+      "updated": "2023-05-01",
+      "pmid": "35593871",
+      "nbk": "NBK580564",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK580564/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-145103.nxml",
+        "fileSha256": "18108e03f361caea26fef134715f5484d06131afe64a70cc238331afa1fc6ba6"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-151268": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Obturator Muscles",
+      "citation": "Larson MR, Ryan W. Anatomy, Abdomen and Pelvis, Obturator Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-01-17.",
+      "title": "Anatomy, Abdomen and Pelvis, Obturator Muscles",
+      "authors": ["Larson MR", "Ryan W"],
+      "updated": "2023-01-17",
+      "pmid": "36943954",
+      "nbk": "NBK589636",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK589636/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-151268.nxml",
+        "fileSha256": "e29b0f0bb5e898a7467a717d8f4b948b24fe11c9a886c8ae98729e4a77a7ad3f"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-17084": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Achilles Tendon",
+      "citation": "Wong M, Jardaly AH, Kiel J. Anatomy, Bony Pelvis and Lower Limb: Achilles Tendon. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-08.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Achilles Tendon",
+      "authors": ["Wong M", "Jardaly AH", "Kiel J"],
+      "updated": "2023-08-08",
+      "pmid": "29763092",
+      "nbk": "NBK499917",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499917/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-17084.nxml",
+        "fileSha256": "c7e0f4cb914fd19898c98b569ec9a92cd6a630648334ae80973d6331a2083fb8"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-17186": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Thigh Adductor Magnus Muscle",
+      "citation": "Jeno SH, Launico MV, Schindler GS. Anatomy, Bony Pelvis and Lower Limb: Thigh Adductor Magnus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-10-24.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Adductor Magnus Muscle",
+      "authors": ["Jeno SH", "Launico MV", "Schindler GS"],
+      "updated": "2023-10-24",
+      "pmid": "30521263",
+      "nbk": "NBK534842",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534842/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-17186.nxml",
+        "fileSha256": "93c65ab43b08dd713b48d174309b3c7ee6ae6d7faf164f64c96485c81f6f3bb5"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-18251": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Biceps Muscle",
+      "citation": "Tiwana MS, Charlick M, Varacallo MA. Anatomy, Shoulder and Upper Limb, Biceps Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
+      "title": "Anatomy, Shoulder and Upper Limb, Biceps Muscle",
+      "authors": ["Tiwana MS", "Charlick M", "Varacallo MA"],
+      "updated": "2024-01-30",
+      "pmid": "30137823",
+      "nbk": "NBK519538",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519538/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-18251.nxml",
+        "fileSha256": "9bc58ec2f2a07a360c620a6eb00952396f3838b16fbf9178669038578885a3b3"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-18501": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Brachialis Muscle",
+      "citation": "Plantz MA, Bordoni B. Anatomy, Shoulder and Upper Limb, Brachialis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-02-21.",
+      "title": "Anatomy, Shoulder and Upper Limb, Brachialis Muscle",
+      "authors": ["Plantz MA", "Bordoni B"],
+      "updated": "2023-02-21",
+      "pmid": "31869094",
+      "nbk": "NBK551630",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK551630/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-18501.nxml",
+        "fileSha256": "add34651e7656826e7b97d022f4f13e8e820f5081cf473b5ac009e61085188bd"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-18504": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Forearm Brachioradialis Muscle",
+      "citation": "Lung BE, Ekblad J, Bisogno M. Anatomy, Shoulder and Upper Limb, Forearm Brachioradialis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
+      "title": "Anatomy, Shoulder and Upper Limb, Forearm Brachioradialis Muscle",
+      "authors": ["Lung BE", "Ekblad J", "Bisogno M"],
+      "updated": "2024-01-30",
+      "pmid": "30252366",
+      "nbk": "NBK526110",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526110/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-18504.nxml",
+        "fileSha256": "39d6632c878b888fc726c2c6a9261acff7660af476352748dbf35f5551919b7a"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-20331": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Deltoid Muscle",
+      "citation": "Elzanie A, Varacallo MA. Anatomy, Shoulder and Upper Limb, Deltoid Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
+      "title": "Anatomy, Shoulder and Upper Limb, Deltoid Muscle",
+      "authors": ["Elzanie A", "Varacallo MA"],
+      "updated": "2024-01-30",
+      "pmid": "30725741",
+      "nbk": "NBK537056",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-20331.nxml",
+        "fileSha256": "d315f28246c27d512905b007f652c6b0d2c4faad1cfbe8df54685d6d44e0cb6a"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-21466": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Extensor Hallucis Longus Muscle",
+      "citation": "Lezak B, Launico MV. Anatomy, Bony Pelvis and Lower Limb: Extensor Hallucis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Extensor Hallucis Longus Muscle",
+      "authors": ["Lezak B", "Launico MV"],
+      "updated": "2026-05-13",
+      "pmid": "30969697",
+      "nbk": "NBK539875",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539875/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-21466.nxml",
+        "fileSha256": "1252d256e8bf840375809368b235be337d9645f728b32de391983664ed29bfc9"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-21817": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Forearm Flexor Carpi Ulnaris Muscle",
+      "citation": "Lung BE, Siwiec RM. Anatomy, Shoulder and Upper Limb, Forearm Flexor Carpi Ulnaris Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
+      "title": "Anatomy, Shoulder and Upper Limb, Forearm Flexor Carpi Ulnaris Muscle",
+      "authors": ["Lung BE", "Siwiec RM"],
+      "updated": "2024-01-30",
+      "pmid": "30252307",
+      "nbk": "NBK526051",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526051/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-21817.nxml",
+        "fileSha256": "63685c3f89462a84f99c9897e99d9c7d6cc2d6da2b2459e4a2082ee687bdbd30"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-21818": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Hand Flexor Digitorum Profundus Muscle",
+      "citation": "Lung BE, Burns B. Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Profundus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-11-13.",
+      "title": "Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Profundus Muscle",
+      "authors": ["Lung BE", "Burns B"],
+      "updated": "2023-11-13",
+      "pmid": "30252302",
+      "nbk": "NBK526046",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526046/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-21818.nxml",
+        "fileSha256": "5d157f23aca990e1f812515f380a5d1d6744a3869334527224d4e9ca66cf9443"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-21819": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Hand Flexor Digitorum Superficialis Muscle",
+      "citation": "Okafor L, Varacallo MA. Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Superficialis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2022-10-17.",
+      "title": "Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Superficialis Muscle",
+      "authors": ["Okafor L", "Varacallo MA"],
+      "updated": "2022-10-17",
+      "pmid": "30969545",
+      "nbk": "NBK539723",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539723/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-21819.nxml",
+        "fileSha256": "3dc955fd241f580f17fc80395ee2c04f1a01b817bdf35db158972a69bb7bacbb"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-22091": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Gastrocnemius Muscle",
+      "citation": "Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Gastrocnemius Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-04-11.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Gastrocnemius Muscle",
+      "authors": ["Bordoni B", "Varacallo MA"],
+      "updated": "2026-04-11",
+      "pmid": "30422541",
+      "nbk": "NBK532946",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532946/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-22091.nxml",
+        "fileSha256": "f87cf9005fced6e04129000eabc927ea3d93b138b88270811ec9667fc526762f"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-22325": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Gluteus Maximus Muscle",
+      "citation": "Elzanie A, Borger J. Anatomy, Bony Pelvis and Lower Limb, Gluteus Maximus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-01.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Gluteus Maximus Muscle",
+      "authors": ["Elzanie A", "Borger J"],
+      "updated": "2023-04-01",
+      "pmid": "30855781",
+      "nbk": "NBK538193",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538193/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-22325.nxml",
+        "fileSha256": "a877972dc24d0abc15888bb04ec02ba87fac8491bcd6534d9ba047890dd64760"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-22326": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Gluteus Medius Muscle",
+      "citation": "Shah A, Bordoni B. Anatomy, Bony Pelvis and Lower Limb, Gluteus Medius Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-02-17.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Gluteus Medius Muscle",
+      "authors": ["Shah A", "Bordoni B"],
+      "updated": "2023-02-17",
+      "pmid": "32491441",
+      "nbk": "NBK557509",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557509/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-22326.nxml",
+        "fileSha256": "b3560ae461cc584fea4344a1cfd04bcd3e8b08b7360e8138ce641f8a826f0b82"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-22327": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Gluteus Minimus Muscle",
+      "citation": "Greco AJ, Vilella RC. Anatomy, Bony Pelvis and Lower Limb, Gluteus Minimus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-22.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Gluteus Minimus Muscle",
+      "authors": ["Greco AJ", "Vilella RC"],
+      "updated": "2023-05-22",
+      "pmid": "32310604",
+      "nbk": "NBK556144",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556144/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-22327.nxml",
+        "fileSha256": "24b59f7a1277a265f7aea02e1c9f10deac2570b733b6e0b0fe5dd6ae98db84ad"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-22380": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Thigh Gracilis Muscle",
+      "citation": "Khan IA, Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Gracilis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-04.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Gracilis Muscle",
+      "authors": ["Khan IA", "Bordoni B", "Varacallo MA"],
+      "updated": "2023-04-04",
+      "pmid": "30855817",
+      "nbk": "NBK538229",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538229/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-22380.nxml",
+        "fileSha256": "0fde79f5fe20d2889c05ec2f1689c091232a7fa7c3543b76f9377749e36c1aac"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-23367": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Iliopsoas Muscle",
+      "citation": "Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Iliopsoas Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-06-08.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Iliopsoas Muscle",
+      "authors": ["Bordoni B", "Varacallo MA"],
+      "updated": "2026-06-08",
+      "pmid": "30285403",
+      "nbk": "NBK531508",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK531508/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-23367.nxml",
+        "fileSha256": "494e977a7554715445f6b04057365e0bcab095bf8214a07b2897fc027c606b69"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-23522": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Infraspinatus Muscle",
+      "citation": "Williams JM, Sinkler MA, Obremskey W. Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-08.",
+      "title": "Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle",
+      "authors": ["Williams JM", "Sinkler MA", "Obremskey W"],
+      "updated": "2023-08-08",
+      "pmid": "30020627",
+      "nbk": "NBK513255",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513255/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-23522.nxml",
+        "fileSha256": "57efc8d897a3b2fda41ad1fd9e12d29fd6081b36d49b193e7cc85ce144aa0eaa"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-24113": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Latissimus Dorsi",
+      "citation": "Jeno SH, Varacallo MA. Anatomy, Back, Latissimus Dorsi. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-03-05.",
+      "title": "Anatomy, Back, Latissimus Dorsi",
+      "authors": ["Jeno SH", "Varacallo MA"],
+      "updated": "2023-03-05",
+      "pmid": "28846224",
+      "nbk": "NBK448120",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK448120/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-24113.nxml",
+        "fileSha256": "e42a002293590a38a5d8e267bdfa0abc55a8f11cd0fc4803e498b03b2fbde69a"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-24227": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Levator Scapulae Muscles",
+      "citation": "Henry JP, Munakomi S. Anatomy, Head and Neck, Levator Scapulae Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Head and Neck, Levator Scapulae Muscles",
+      "authors": ["Henry JP", "Munakomi S"],
+      "updated": "2023-08-28",
+      "pmid": "31971759",
+      "nbk": "NBK553120",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553120/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-24227.nxml",
+        "fileSha256": "fdb4358b2f4a83fd0fad90188038f92ac70e9746f6c3194b079d2244c4364159"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-24833": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Medial Pectoral Nerves",
+      "citation": "Maldonado KA, Tadi P. Anatomy, Thorax, Medial Pectoral Nerves. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Thorax, Medial Pectoral Nerves",
+      "authors": ["Maldonado KA", "Tadi P"],
+      "updated": "2023-08-28",
+      "pmid": "32310519",
+      "nbk": "NBK556059",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556059/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-24833.nxml",
+        "fileSha256": "185ad0f059b0029fdbf1fac6d3bb37b784386e1fbfd7e02e9ac49283e40b00fb"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-26549": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Hand Palmaris Tendon",
+      "citation": "Cooper DW, Burns B. Anatomy, Shoulder and Upper Limb, Hand Palmaris Tendon. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Hand Palmaris Tendon",
+      "authors": ["Cooper DW", "Burns B"],
+      "updated": "2023-08-28",
+      "pmid": "30137801",
+      "nbk": "NBK519516",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519516/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-26549.nxml",
+        "fileSha256": "fd0960ebeed23f1c2e4ec6f166df881f76f79adfffc17f4c2a43fcbb2df49239"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-26785": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Pectoralis Major Major",
+      "citation": "Solari F, Burns B. Anatomy, Thorax, Pectoralis Major Major. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Thorax, Pectoralis Major Major",
+      "authors": ["Solari F", "Burns B"],
+      "updated": "2023-07-24",
+      "pmid": "30252247",
+      "nbk": "NBK525991",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK525991/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-26785.nxml",
+        "fileSha256": "fcf88166493c9d049b654a38d98d880cc67bad3c3c09f9b283d4f5d540348f93"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-26786": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Muscles",
+      "citation": "Tang A, Bordoni B. Anatomy, Thorax, Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Thorax, Muscles",
+      "authors": ["Tang A", "Bordoni B"],
+      "updated": "2023-07-24",
+      "pmid": "30855905",
+      "nbk": "NBK538321",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538321/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-26786.nxml",
+        "fileSha256": "303ca09d9d9f2ad8de4372f9afe44a2c59ce13f356fb861020dfa03f72f239c4"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-27041": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Calf Peroneus Longus Muscle",
+      "citation": "Lezak B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Calf Peroneus Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Calf Peroneus Longus Muscle",
+      "authors": ["Lezak B", "Varacallo MA"],
+      "updated": "2026-05-13",
+      "pmid": "31536256",
+      "nbk": "NBK546650",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK546650/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-27041.nxml",
+        "fileSha256": "cc040b9d7c31f827d70c620ea4a8331fd88ecfe7e28eab18dc5a1ecdd4d3cd74"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-27042": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Foot Peroneus Brevis Muscle",
+      "citation": "Basit H, Shah J, Siccardi MA. Anatomy, Bony Pelvis and Lower Limb, Foot Peroneus Brevis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-04.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Foot Peroneus Brevis Muscle",
+      "authors": ["Basit H", "Shah J", "Siccardi MA"],
+      "updated": "2023-04-04",
+      "pmid": "30571048",
+      "nbk": "NBK535427",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535427/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-27042.nxml",
+        "fileSha256": "fe0e08e8faeae02e26183ec997078077811afe62ad3a8d8cbce9312aa83ed13e"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-27239": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Piriformis Muscle",
+      "citation": "Jeno SH, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Piriformis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-10-25.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Piriformis Muscle",
+      "authors": ["Jeno SH", "Varacallo MA"],
+      "updated": "2026-10-25",
+      "pmid": "30137781",
+      "nbk": "NBK519497",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519497/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-27239.nxml",
+        "fileSha256": "81cca7e5cb58ecf6ed30970cb9dc255b86a2a2e0b62f26a536ed271833a07dd5"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-27434": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Popliteus Muscle",
+      "citation": "Hyland S, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Popliteus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-06-05.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Popliteus Muscle",
+      "authors": ["Hyland S", "Varacallo MA"],
+      "updated": "2023-06-05",
+      "pmid": "30252340",
+      "nbk": "NBK526084",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526084/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-27434.nxml",
+        "fileSha256": "ec33acdb44b0d1aa435db1a040837e2d0407908df72b64f79ac3f7a74a38e9d7"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28131": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Quadratus Lumborum",
+      "citation": "Bordoni B, Sina RE, Varacallo MA. Anatomy, Abdomen and Pelvis, Quadratus Lumborum. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-07-17.",
+      "title": "Anatomy, Abdomen and Pelvis, Quadratus Lumborum",
+      "authors": ["Bordoni B", "Sina RE", "Varacallo MA"],
+      "updated": "2024-07-17",
+      "pmid": "30571028",
+      "nbk": "NBK535407",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535407/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28131.nxml",
+        "fileSha256": "f79e12a237a788e2af14185be388f76bbf11deff8c7167bc7976352bbff8321b"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28132": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Thigh Quadriceps Muscle",
+      "citation": "Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Quadriceps Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-08.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Quadriceps Muscle",
+      "authors": ["Bordoni B", "Varacallo MA"],
+      "updated": "2023-05-08",
+      "pmid": "30020706",
+      "nbk": "NBK513334",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513334/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28132.nxml",
+        "fileSha256": "55a158a888b295f2da53383c727b92e6b81da59552091309178e7af10a869076"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28274": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Rectus Femoris Muscle",
+      "citation": "Murdock CJ, Mudreac A, Agyeman K. Anatomy, Abdomen and Pelvis, Rectus Femoris Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-11-13.",
+      "title": "Anatomy, Abdomen and Pelvis, Rectus Femoris Muscle",
+      "authors": ["Murdock CJ", "Mudreac A", "Agyeman K"],
+      "updated": "2023-11-13",
+      "pmid": "30969719",
+      "nbk": "NBK539897",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539897/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28274.nxml",
+        "fileSha256": "5b4daa7b735a13946b859727b32c86b1ebc66038b9c1d4e9fa12c8499e3ecc53"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28277": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Rectus Sheath",
+      "citation": "Sevensma KE, Leavitt L, Pihl KD. Anatomy, Abdomen and Pelvis, Rectus Sheath. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Abdomen and Pelvis, Rectus Sheath",
+      "authors": ["Sevensma KE", "Leavitt L", "Pihl KD"],
+      "updated": "2023-07-24",
+      "pmid": "30725838",
+      "nbk": "NBK537153",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537153/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28277.nxml",
+        "fileSha256": "c3f7486693535c9bce00779d5c208908aa587b2b7dd6af07a98cb1305f7238d8"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28567": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Rhomboid Muscles",
+      "citation": "Farrell C, Kiel J. Anatomy, Back, Rhomboid Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-16.",
+      "title": "Anatomy, Back, Rhomboid Muscles",
+      "authors": ["Farrell C", "Kiel J"],
+      "updated": "2023-05-16",
+      "pmid": "30521277",
+      "nbk": "NBK534856",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534856/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28567.nxml",
+        "fileSha256": "3658a1154d1b9dd36fc33e61c5d19e4313a114051202b5eb0151371e610ec4f5"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28724": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Thigh Sartorius Muscle",
+      "citation": "Walters BB, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Sartorius Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Sartorius Muscle",
+      "authors": ["Walters BB", "Varacallo MA"],
+      "updated": "2023-08-28",
+      "pmid": "30422484",
+      "nbk": "NBK532889",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532889/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28724.nxml",
+        "fileSha256": "3a019295a9f1cb8221da42e1be2c7080ee4cbe29e22954d9cedab75d9c5d9d9b"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28742": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Scarpa Fascia",
+      "citation": "Joshi R, La Rose J. Anatomy, Abdomen and Pelvis: Scarpa Fascia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-04-06.",
+      "title": "Anatomy, Abdomen and Pelvis: Scarpa Fascia",
+      "authors": ["Joshi R", "La Rose J"],
+      "updated": "2026-04-06",
+      "pmid": "31985930",
+      "nbk": "NBK553137",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553137/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28742.nxml",
+        "fileSha256": "dc141051783834774257daeea5032523ddd94899d76851e1e25b4c25fbda3f11"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-28922": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Serratus Anterior Muscles",
+      "citation": "Lung K, St Lucia K, Lui F. Anatomy, Thorax, Serratus Anterior Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-09-10.",
+      "title": "Anatomy, Thorax, Serratus Anterior Muscles",
+      "authors": ["Lung K", "St Lucia K", "Lui F"],
+      "updated": "2024-09-10",
+      "pmid": "30285352",
+      "nbk": "NBK531457",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK531457/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-28922.nxml",
+        "fileSha256": "2f0c5e295236709a599d542ee4814c0e8fbcb6682ac77f9aaa1099b6ee3c6465"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-29638": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Subscapularis Muscle",
+      "citation": "Aguirre K, Mudreac A, Kiel J. Anatomy, Shoulder and Upper Limb, Subscapularis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Subscapularis Muscle",
+      "authors": ["Aguirre K", "Mudreac A", "Kiel J"],
+      "updated": "2023-08-28",
+      "pmid": "30020716",
+      "nbk": "NBK513344",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513344/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-29638.nxml",
+        "fileSha256": "4278de152b022d3cf4a087f39df5ac562987dc6cb49d913c4fcdf397f60991bf"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-29751": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Arm Supraspinatus Muscle",
+      "citation": "Jeno SH, Munjal A, Schindler GS. Anatomy, Shoulder and Upper Limb, Arm Supraspinatus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Arm Supraspinatus Muscle",
+      "authors": ["Jeno SH", "Munjal A", "Schindler GS"],
+      "updated": "2023-08-28",
+      "pmid": "30725887",
+      "nbk": "NBK537202",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537202/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-29751.nxml",
+        "fileSha256": "febbed91daa00d3fe93ab5c909cac26e851a3afc3a733a0fb94ae4f746652eb3"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-29956": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Tensor Fasciae Latae Muscle",
+      "citation": "Trammell AP, Nahian A, Pilson H. Anatomy, Bony Pelvis and Lower Limb: Tensor Fasciae Latae Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-17.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Tensor Fasciae Latae Muscle",
+      "authors": ["Trammell AP", "Nahian A", "Pilson H"],
+      "updated": "2023-08-17",
+      "pmid": "29763045",
+      "nbk": "NBK499870",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499870/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-29956.nxml",
+        "fileSha256": "652b8829f82dd895e052a0b7efd76365794aa191ac3f8ac594360cf0a2cd6f1c"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-29968": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Teres Minor Muscle",
+      "citation": "Juneja P, Hubbard JB. Anatomy, Shoulder and Upper Limb, Teres Minor Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-08.",
+      "title": "Anatomy, Shoulder and Upper Limb, Teres Minor Muscle",
+      "authors": ["Juneja P", "Hubbard JB"],
+      "updated": "2023-05-08",
+      "pmid": "30020696",
+      "nbk": "NBK513324",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513324/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-29968.nxml",
+        "fileSha256": "5aa3117f72550028fed3f109e422137b3d2bc8d2fb21bde3e634efb77e027193"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-30184": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Tibialis Anterior Muscles",
+      "citation": "Juneja P, Hubbard JB. Anatomy, Bony Pelvis and Lower Limb: Tibialis Anterior Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Tibialis Anterior Muscles",
+      "authors": ["Juneja P", "Hubbard JB"],
+      "updated": "2023-08-28",
+      "pmid": "30020676",
+      "nbk": "NBK513304",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513304/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-30184.nxml",
+        "fileSha256": "c7a668aeb52489b4a4031d7d5d1147f0b993ba56d5f573456b72af718359c2f4"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-30185": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Tibialis Posterior Muscle",
+      "citation": "Corcoran NM, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle",
+      "authors": ["Corcoran NM", "Varacallo MA"],
+      "updated": "2023-08-28",
+      "pmid": "30969735",
+      "nbk": "NBK539913",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539913/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-30185.nxml",
+        "fileSha256": "46935dd21ed83b1bd910c84ee113cf0eaefa588108cf5888c756c5d1219dcded"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-30528": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Trapezius",
+      "citation": "Ourieff J, Scheckel B, Agarwal A. Anatomy, Back, Trapezius. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-03-11.",
+      "title": "Anatomy, Back, Trapezius",
+      "authors": ["Ourieff J", "Scheckel B", "Agarwal A"],
+      "updated": "2023-03-11",
+      "pmid": "30085536",
+      "nbk": "NBK518994",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK518994/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-30528.nxml",
+        "fileSha256": "f1e19ce56bfa138ab45d25da8aa8e11e986bffcbc54a2bb30fbcb80cf7246baf"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-30580": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Triceps Muscle",
+      "citation": "Tiwana MS, Sinkler MA, Bordoni B. Anatomy, Shoulder and Upper Limb, Triceps Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Triceps Muscle",
+      "authors": ["Tiwana MS", "Sinkler MA", "Bordoni B"],
+      "updated": "2023-08-28",
+      "pmid": "30725681",
+      "nbk": "NBK536996",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK536996/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-30580.nxml",
+        "fileSha256": "407e5aa79762389954f37d71cab9cc125be72c3ca21d7cb18757f8151c4a6645"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-31415": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Wrist Extensor Muscles",
+      "citation": "Reeves N, Crow T, Varacallo MA. Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-06-04.",
+      "title": "Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles",
+      "authors": ["Reeves N", "Crow T", "Varacallo MA"],
+      "updated": "2026-06-04",
+      "pmid": "30521226",
+      "nbk": "NBK534805",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534805/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-31415.nxml",
+        "fileSha256": "cf87c2f500148a12b65d903006c57ca3967644575f44eb67c42f815bfe7464ca"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32104": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Anterolateral Abdominal Wall",
+      "citation": "Seeras K, Qasawa RN, Ju R, Prakash S. Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall",
+      "authors": ["Seeras K", "Qasawa RN", "Ju R", "Prakash S"],
+      "updated": "2023-07-24",
+      "pmid": "30247850",
+      "nbk": "NBK525975",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK525975/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32104.nxml",
+        "fileSha256": "f42a0b685225537ca32084f212bfdc348e1d62e7002c816bb7394c5462631195"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32105": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Anterolateral Abdominal Wall Muscles",
+      "citation": "Varacallo MA, Scharbach S, Al-Dhahir MA. Anatomy, Anterolateral Abdominal Wall Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Anterolateral Abdominal Wall Muscles",
+      "authors": ["Varacallo MA", "Scharbach S", "Al-Dhahir MA"],
+      "updated": "2023-07-24",
+      "pmid": "29262084",
+      "nbk": "NBK470334",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470334/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32105.nxml",
+        "fileSha256": "243673e3d045eb444c51f431645b6f05996d9ff86bc24ee6da5a9f6f9e99c312"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32106": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Anterolateral Abdominal Wall Nerves",
+      "citation": "Kudzinskas A, Cunha B. Anatomy, Anterolateral Abdominal Wall Nerves. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-01-01.",
+      "title": "Anatomy, Anterolateral Abdominal Wall Nerves",
+      "authors": ["Kudzinskas A", "Cunha B"],
+      "updated": "2023-01-01",
+      "pmid": "32310494",
+      "nbk": "NBK556034",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556034/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32106.nxml",
+        "fileSha256": "fc781f1c5d6dd74a2b5e6569544114951eb29cc1a8405146689ab83fd1ab1d0d"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32123": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Abdominal Wall",
+      "citation": "Flynn W, Vickerton P. Anatomy, Abdomen and Pelvis: Abdominal Wall. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Abdomen and Pelvis: Abdominal Wall",
+      "authors": ["Flynn W", "Vickerton P"],
+      "updated": "2023-07-24",
+      "pmid": "31869113",
+      "nbk": "NBK551649",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK551649/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32123.nxml",
+        "fileSha256": "78c8a3b41771d95a281dd44698d179a7e92684286e89738fd0ff7d2cba6bf88e"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32230": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Foot Muscles",
+      "citation": "Card RK, Bordoni B. Anatomy, Bony Pelvis and Lower Limb, Foot Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2025-12-09.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Foot Muscles",
+      "authors": ["Card RK", "Bordoni B"],
+      "updated": "2025-12-09",
+      "pmid": "30969527",
+      "nbk": "NBK539705",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539705/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32230.nxml",
+        "fileSha256": "7a1221316fa996fff6d0b9e8b05512407a84b6f038bfb14ac69e84f1e57f6d93"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32240": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Leg Lateral Compartment",
+      "citation": "Khan IA, Mahabadi N, D'Abarno A, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Leg Lateral Compartment. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-14.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Leg Lateral Compartment",
+      "authors": ["Khan IA", "Mahabadi N", "D'Abarno A", "Varacallo MA"],
+      "updated": "2023-08-14",
+      "pmid": "30137811",
+      "nbk": "NBK519526",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519526/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32240.nxml",
+        "fileSha256": "a294debfd55aca782954a96b3b4717125b9bb0c97ff739ad1ffc4f8e43cb7a1f"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32250": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Anterior Thigh Muscles",
+      "citation": "Khan A, Arain A. Anatomy, Bony Pelvis and Lower Limb: Anterior Thigh Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-03-17.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Anterior Thigh Muscles",
+      "authors": ["Khan A", "Arain A"],
+      "updated": "2023-03-17",
+      "pmid": "30860696",
+      "nbk": "NBK538425",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538425/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32250.nxml",
+        "fileSha256": "af3fca4c75d5c8aead3592f201e76d2c422c7e6d1c43ebb8780ecb2cf74b5a31"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32251": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Medial Thigh Muscles",
+      "citation": "Ramage JL, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Medial Thigh Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-21.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Medial Thigh Muscles",
+      "authors": ["Ramage JL", "Varacallo MA"],
+      "updated": "2023-08-21",
+      "pmid": "30521196",
+      "nbk": "NBK534775",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534775/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32251.nxml",
+        "fileSha256": "9183e31e544973896db1797cb68837cf9ed2974cc6be7531d0baed454ed09d57"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32320": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Sternocleidomastoid Muscle",
+      "citation": "Bordoni B, Jozsa F, Varacallo MA. Anatomy, Head and Neck: Sternocleidomastoid Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-04-06.",
+      "title": "Anatomy, Head and Neck: Sternocleidomastoid Muscle",
+      "authors": ["Bordoni B", "Jozsa F", "Varacallo MA"],
+      "updated": "2026-04-06",
+      "pmid": "30422476",
+      "nbk": "NBK532881",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532881/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32320.nxml",
+        "fileSha256": "e9fef53576f667724d2ab37c384dd800c157e4f273512230413f675ad3d9cbe3"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32383": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Arm Muscles",
+      "citation": "Alshammari SM, Bordoni B. Anatomy, Shoulder and Upper Limb, Arm Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Shoulder and Upper Limb, Arm Muscles",
+      "authors": ["Alshammari SM", "Bordoni B"],
+      "updated": "2023-07-24",
+      "pmid": "32119307",
+      "nbk": "NBK554420",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554420/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32383.nxml",
+        "fileSha256": "fc7b0278829791e5040a41637a68bbca8edc5a5344a7c652a38268d2a9c5d61f"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32406": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Forearm Muscles",
+      "citation": "Mitchell B, Whited L. Anatomy, Shoulder and Upper Limb, Forearm Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-06-05.",
+      "title": "Anatomy, Shoulder and Upper Limb, Forearm Muscles",
+      "authors": ["Mitchell B", "Whited L"],
+      "updated": "2023-06-05",
+      "pmid": "30725660",
+      "nbk": "NBK536975",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK536975/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32406.nxml",
+        "fileSha256": "db24ed99ede7abf8d9ad91597f47ee0839d0baa2b4c9d8ba6a4d3539ef5a00de"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-32427": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Pectoral Muscles",
+      "citation": "Baig MA, Bordoni B. Anatomy, Shoulder and Upper Limb, Pectoral Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Pectoral Muscles",
+      "authors": ["Baig MA", "Bordoni B"],
+      "updated": "2023-08-28",
+      "pmid": "31424825",
+      "nbk": "NBK545241",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-32427.nxml",
+        "fileSha256": "14e9e77fe7a7bd6e8f239cf7cb27868c5a3defffb85d35e41b11de9461cb6525"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-34034": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Leg Anterior Compartment",
+      "citation": "Lezak B, Launico MV. Anatomy, Bony Pelvis and Lower Limb: Leg Anterior Compartment. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-06-08.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Leg Anterior Compartment",
+      "authors": ["Lezak B", "Launico MV"],
+      "updated": "2026-06-08",
+      "pmid": "30969547",
+      "nbk": "NBK539725",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539725/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-34034.nxml",
+        "fileSha256": "bfff7c79a216ba0a6c478db6117173666a4892ef6cea67f04dcae89f0f490ea7"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-34466": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Muscles",
+      "citation": "Henson B, Kadiyala B, Edens MA. Anatomy, Back, Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-14.",
+      "title": "Anatomy, Back, Muscles",
+      "authors": ["Henson B", "Kadiyala B", "Edens MA"],
+      "updated": "2023-08-14",
+      "pmid": "30725759",
+      "nbk": "NBK537074",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537074/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-34466.nxml",
+        "fileSha256": "938f7c5e1e75d79975cada952700c374dece34b98f5038d63fcf30692b93a6a8"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-35887": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Calf Flexor Hallucis Longus Muscle",
+      "citation": "Murdock CJ, Munjal A, Agyeman K. Anatomy, Bony Pelvis and Lower Limb: Calf Flexor Hallucis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-14.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Calf Flexor Hallucis Longus Muscle",
+      "authors": ["Murdock CJ", "Munjal A", "Agyeman K"],
+      "updated": "2023-08-14",
+      "pmid": "30969598",
+      "nbk": "NBK539776",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539776/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-35887.nxml",
+        "fileSha256": "ed1aaf02ef890a4c62b2fcb116e28c09ef3adfdefad08c37547457e1611a70a2"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-35961": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Gemelli Muscles",
+      "citation": "Lezak B, Massel DH. Anatomy, Bony Pelvis and Lower Limb, Gemelli Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Gemelli Muscles",
+      "authors": ["Lezak B", "Massel DH"],
+      "updated": "2026-05-13",
+      "pmid": "32491352",
+      "nbk": "NBK557420",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557420/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-35961.nxml",
+        "fileSha256": "12609750586de33206a746e8ed8e2bc78a5fcde97e28b9034fcfadfdc99b2c8f"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36086": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Hamstring Muscle",
+      "citation": "Hu Y, Raja A. Anatomy, Bony Pelvis and Lower Limb, Hamstring Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-01-31.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Hamstring Muscle",
+      "authors": ["Hu Y", "Raja A"],
+      "updated": "2026-01-31",
+      "pmid": "31536294",
+      "nbk": "NBK546688",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK546688/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36086.nxml",
+        "fileSha256": "3a0f428c5810567c8725e6b2516da7a2986ad2eae9976a476251c58c31c5f3fb"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36089": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Forearm Extensor Carpi Radialis Brevis Muscle",
+      "citation": "Walkowski AD, Goldman EM. Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Radialis Brevis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Radialis Brevis Muscle",
+      "authors": ["Walkowski AD", "Goldman EM"],
+      "updated": "2023-08-28",
+      "pmid": "30969541",
+      "nbk": "NBK539719",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539719/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36089.nxml",
+        "fileSha256": "fcbefc940895847a71693c4868e0e5363742929618d964e904a0517b44f6a373"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36135": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Hand Extensor Pollicis Longus Muscle",
+      "citation": "Khan IA, Launico MV. Anatomy, Shoulder and Upper Limb, Hand Extensor Pollicis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "title": "Anatomy, Shoulder and Upper Limb, Hand Extensor Pollicis Longus Muscle",
+      "authors": ["Khan IA", "Launico MV"],
+      "updated": "2026-05-13",
+      "pmid": "31335014",
+      "nbk": "NBK544294",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544294/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36135.nxml",
+        "fileSha256": "e24fd1b82a52ee05ea31431825d316da66f3558da1fa3b4b8b7200a287faa263"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36137": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Hand Flexor Pollicis Longus Muscle",
+      "citation": "Benson DC, Miao KH, Varacallo MA. Anatomy, Shoulder and Upper Limb, Hand Flexor Pollicis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "title": "Anatomy, Shoulder and Upper Limb, Hand Flexor Pollicis Longus Muscle",
+      "authors": ["Benson DC", "Miao KH", "Varacallo MA"],
+      "updated": "2023-07-24",
+      "pmid": "30860725",
+      "nbk": "NBK538490",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538490/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36137.nxml",
+        "fileSha256": "4ca7a721aac9897203fe30c33235a1fb68700d27d95d7eddf3c1e08930d19f96"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36139": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Scalenus Muscle",
+      "citation": "Bordoni B, Jozsa F, Varacallo MA. Anatomy, Head and Neck, Scalenus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2025-03-25.",
+      "title": "Anatomy, Head and Neck, Scalenus Muscle",
+      "authors": ["Bordoni B", "Jozsa F", "Varacallo MA"],
+      "updated": "2025-03-25",
+      "pmid": "30085600",
+      "nbk": "NBK519058",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519058/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36139.nxml",
+        "fileSha256": "b7d713cb779b84228db6f26e15087e91ef70ec1e0a6d9dcb41293cf06856998e"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36165": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Forearm Extensor Carpi Ulnaris Muscle",
+      "citation": "Sawyer E, Sajjad H, Tadi P. Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Ulnaris Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "title": "Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Ulnaris Muscle",
+      "authors": ["Sawyer E", "Sajjad H", "Tadi P"],
+      "updated": "2023-08-28",
+      "pmid": "30969582",
+      "nbk": "NBK539760",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539760/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36165.nxml",
+        "fileSha256": "c3b76b0bf2bf3acad360e27c1027368d455ce7c89e52674df03509bfe27c79d8"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "statpearls-36325": {
+      "kind": "reference-chapter",
+      "shortLabel": "StatPearls: Leg Posterior Compartment",
+      "citation": "Abuqubo R, Graefe SB, La Rose J. Anatomy, Bony Pelvis and Lower Limb: Leg Posterior Compartment. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Leg Posterior Compartment",
+      "authors": ["Abuqubo R", "Graefe SB", "La Rose J"],
+      "updated": "2026-05-13",
+      "pmid": "30726025",
+      "nbk": "NBK537340",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)",
+      "access": "full-text-open",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537340/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "NCBI Literature Archive open-access bulk export (the Bookshelf web page served a CAPTCHA to this client).",
+        "archive": "https://ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz",
+        "archiveSha256": "ae8a112041ddaba8265fcd16cf4dcf6f4fbfaef779cc4e0e5d709eb3b969166f",
+        "file": "statpearls_NBK430685/article-36325.nxml",
+        "fileSha256": "2a0d83410ef45e5e6e70604fdf0f0c36abc024f0b56023cdfe681f5f19ec6e5e"
+      },
+      "notes": [
+        "Tertiary review chapter. StatPearls states it is not a source of the knowledge base of medicine and asks readers to verify in several references; every claim here pairs it with a second source."
+      ]
+    },
+    "pmid-32107499": {
+      "kind": "journal-article",
+      "shortLabel": "Martín-Fuentes et al. 2020",
+      "citation": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM. Electromyographic activity in deadlift exercise and its variants. A systematic review. PLoS One. 2020;15(2):e0229507.",
+      "pmid": "32107499",
+      "doi": "10.1371/journal.pone.0229507",
+      "pmcid": "PMC7046193",
+      "design": "systematic review",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32107499/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-28170449": {
+      "kind": "journal-article",
+      "shortLabel": "Stastny et al. 2017",
+      "citation": "Stastny P, Gołaś A, Blazek D, et al. A systematic review of surface electromyography analyses of the bench press movement task. PLoS One. 2017;12(2):e0171632.",
+      "pmid": "28170449",
+      "doi": "10.1371/journal.pone.0171632",
+      "pmcid": "PMC5295722",
+      "design": "systematic review",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28170449/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-31191088": {
+      "kind": "journal-article",
+      "shortLabel": "Neto et al. 2019",
+      "citation": "Neto WK, Vieira TL, Gama EF. Barbell hip thrust, muscular activation and performance: a systematic review. J Sports Sci Med. 2019;18(2):198-206.",
+      "pmid": "31191088",
+      "doi": null,
+      "pmcid": "PMC6544005",
+      "design": "systematic review",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31191088/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-32132843": {
+      "kind": "journal-article",
+      "shortLabel": "Neto et al. 2020",
+      "citation": "Neto WK, Soares EG, Vieira TL, et al. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. J Sports Sci Med. 2020;19(1):195-203.",
+      "pmid": "32132843",
+      "doi": null,
+      "pmcid": "PMC7039033",
+      "design": "systematic review",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-22373894": {
+      "kind": "journal-article",
+      "shortLabel": "Clark et al. 2012",
+      "citation": "Clark DR, Lambert MI, Hunter AM. Muscle activation in the loaded free barbell squat: a brief review. J Strength Cond Res. 2012;26(4):1169-78.",
+      "pmid": "22373894",
+      "doi": "10.1519/JSC.0b013e31822d533d",
+      "pmcid": null,
+      "design": "narrative review",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22373894/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-12173958": {
+      "kind": "journal-article",
+      "shortLabel": "Caterisano et al. 2002",
+      "citation": "Caterisano A, Moss RF, Pellinger TK, et al. The effect of back squat depth on the EMG activity of 4 superficial hip and thigh muscles. J Strength Cond Res. 2002;16(3):428-32.",
+      "pmid": "12173958",
+      "doi": null,
+      "pmcid": null,
+      "design": "cross-sectional EMG study",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12173958/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-33477561": {
+      "kind": "journal-article",
+      "shortLabel": "Coratella et al. 2021",
+      "citation": "Coratella G, Tornatore G, Caccavale F, et al. The activation of gluteal, thigh, and lower back muscles in different squat variations performed by competitive bodybuilders. Int J Environ Res Public Health. 2021;18(2):772.",
+      "pmid": "33477561",
+      "doi": "10.3390/ijerph18020772",
+      "pmcid": "PMC7831128",
+      "design": "cross-sectional EMG study",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-33555823": {
+      "kind": "journal-article",
+      "shortLabel": "Mausehund et al. 2022",
+      "citation": "Mausehund L, Werkhausen A, Bartsch J, Krosshaug T. Understanding bench press biomechanics: the necessity of measuring lateral barbell forces. J Strength Cond Res. 2022;36(10):2685-2695.",
+      "pmid": "33555823",
+      "doi": "10.1519/JSC.0000000000003948",
+      "pmcid": null,
+      "design": "cross-sectional EMG and joint-moment study",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33555823/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-23096062": {
+      "kind": "journal-article",
+      "shortLabel": "Saeterbakken and Fimland 2013",
+      "citation": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-31.",
+      "pmid": "23096062",
+      "doi": "10.1519/JSC.0b013e318276b873",
+      "pmcid": null,
+      "design": "cross-sectional EMG study",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-19620925": {
+      "kind": "journal-article",
+      "shortLabel": "Fenwick et al. 2009",
+      "citation": "Fenwick CMJ, Brown SHM, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res. 2009;23(5):1408-17.",
+      "pmid": "19620925",
+      "doi": "10.1519/JSC.0b013e3181b07334",
+      "pmcid": null,
+      "design": "cross-sectional EMG study (n = 7)",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19620925/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-21068680": {
+      "kind": "journal-article",
+      "shortLabel": "Youdas et al. 2010",
+      "citation": "Youdas JW, Amundson CL, Cicero KS, et al. Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res. 2010;24(12):3404-14.",
+      "pmid": "21068680",
+      "doi": "10.1519/JSC.0b013e3181f1598c",
+      "pmcid": null,
+      "design": "cross-sectional EMG study (n = 25)",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-36976950": {
+      "kind": "journal-article",
+      "shortLabel": "Coratella et al. 2023",
+      "citation": "Coratella G, Tornatore G, Longo S, et al. Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel). 2023;11(3):64.",
+      "pmid": "36976950",
+      "doi": "10.3390/sports11030064",
+      "pmcid": "PMC10054060",
+      "design": "cross-sectional EMG study (n = 10)",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    },
+    "pmid-30013836": {
+      "kind": "journal-article",
+      "shortLabel": "Marcolin et al. 2018",
+      "citation": "Marcolin G, Panizzolo FA, Petrone N, et al. Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl. PeerJ. 2018;6:e5165.",
+      "pmid": "30013836",
+      "doi": "10.7717/peerj.5165",
+      "pmcid": "PMC6047503",
+      "design": "cross-sectional EMG study (n = 12)",
+      "access": "abstract-read",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/",
+      "retrieval": {
+        "retrievedAt": "2026-12-06",
+        "method": "PubMed record and abstract (NCBI). Statements in the movement lens are limited to what the abstract reports."
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$comment": "Builder self-check from scripts/body-explorer/evidence/check-citations.mjs. Mechanical only: it confirms locators point at real pages and sections; it does not judge support.",
+  "claims": 334,
+  "links": 653,
+  "integrity": [],
+  "issues": [
+    {
+      "claim": "bx-flexor-pollicis-longus-actions",
+      "source": "gray-1918",
+      "loc": "p. 451, Actions",
+      "problem": "\"Actions\" not found on the cited pages"
+    },
+    {
+      "claim": "bx-gluteus-maximus-insertion",
+      "source": "gray-1918",
+      "loc": "p. 474, Glutaeus maximus",
+      "problem": "\"Glutaeus maximus\" not found on the cited pages"
+    },
+    {
+      "claim": "bx-gluteus-maximus-origin",
+      "source": "gray-1918",
+      "loc": "p. 474, Glutaeus maximus",
+      "problem": "\"Glutaeus maximus\" not found on the cited pages"
+    },
+    {
+      "claim": "bx-pronator-quadratus-actions",
+      "source": "gray-1918",
+      "loc": "p. 451, Actions",
+      "problem": "\"Actions\" not found on the cited pages"
+    },
+    {
+      "claim": "bx-supraspinatus-insertion",
+      "source": "gray-1918",
+      "loc": "p. 441, Supraspinatus",
+      "problem": "\"Supraspinatus\" not found on the cited pages"
+    }
+  ]
+}

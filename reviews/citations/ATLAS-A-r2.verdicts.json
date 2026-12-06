@@ -1,0 +1,1819 @@
+{
+  "reviewer": "Codex Review; Orca Codex account f76ead91-8f3d-41b7-9d28-d5c5dd263af5; session 918c4891-8e41-4ef9-bce3-9f601b24877a (independent of the Claude Research author)",
+  "independent": true,
+  "reviewedAt": "2026-12-06",
+  "reviewedCommit": "4c46f3f1d115961418d689a2e8f3f1d7230a5021",
+  "report": "reviews/citations/ATLAS-A-r2.md",
+  "claims": {
+    "bx-abductor-pollicis-longus-insertion": {
+      "checksum": "b69b54fb40634f5098eead0b764d9f001ccb13f0cbb7f29b72e7ccfcfea22705",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 455, Abductor pollicis longus; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-adductor-brevis-actions": {
+      "checksum": "55823d9d87724cf60e4a8d198b412e57bf39183fb181ba11de555ced5e4743f2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Actions; statpearls-32251 Introduction (medial thigh muscles adduct); statpearls-28724 Structure and Function (list of hip flexors) corroborate the narrowed actions statement."
+    },
+    "bx-adductor-brevis-innervation": {
+      "checksum": "eb9df6d7446e4b235d080bac0407c90381dc9f62af480795dca62fdeb7356330",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Nerves; statpearls-32251 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-adductor-brevis-insertion": {
+      "checksum": "0b34bb3f03fd02a387fcd3be3ac61b2061d5bc70adaedfbfb56bb5513a4dc769",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Medial Thigh Muscles gives upper linea aspera/proximal posterior femur, not the asserted line from the lesser trochanter; correcting Gray to p. 473 does not corroborate that extra detail."
+    },
+    "bx-adductor-brevis-origin": {
+      "checksum": "ae9aa71596e5343e0c72f3579de4e66f95bad57ce4e7cfa9122860a01ec53aaa",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 473, Adductor brevis; statpearls-32251 Muscles corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-adductor-longus-actions": {
+      "checksum": "46aef55fc793fb0386b316b455f80019dfc8b940f0defd6d9a4d978427160167",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Actions; statpearls-32251 Introduction (medial thigh muscles adduct); statpearls-28724 Structure and Function (list of hip flexors) corroborate the narrowed actions statement."
+    },
+    "bx-adductor-longus-innervation": {
+      "checksum": "6f7faaadb744faa56df3168d17220a70dc468d7763130e75558948efca866ddd",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Nerves (obturator nerve, L3–L4); statpearls-32251 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-adductor-longus-insertion": {
+      "checksum": "e59dd8045b6b66ce35716e8dbfa35733461bed6b9ac032bf567f4b23241c0d1b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 473, Adductor longus; statpearls-32251 Muscles corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-adductor-longus-origin": {
+      "checksum": "09470e015897b57143ece91db692e1b46ee9a1ce5f4b5778d3c6dc57394f6757",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 472, Adductor longus; statpearls-32251 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-adductor-magnus-actions": {
+      "checksum": "5676135a0a515982d90c7b2a78ef26170ba35466ee55ca5183fad6c55a11f0e7",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Actions; statpearls-32251 Introduction (medial thigh muscles adduct) corroborate the narrowed actions statement."
+    },
+    "bx-adductor-magnus-innervation": {
+      "checksum": "5a833d61571ed2db9941af4c3bbc6c747f434a4f23b4a3d26dff8bfcc8ccd23a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Nerves; statpearls-17186 Structure and Function; Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-adductor-magnus-insertion": {
+      "checksum": "8b49ce399bf79a9b36e28ba523b8a5ef1f144df1427993a52b60a1d3c3f6b008",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 473, Adductor magnus; statpearls-17186 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-adductor-magnus-origin": {
+      "checksum": "9f43f56a0c6f97ca4a5bed1d8d741ab2fd1a71590dced24af7f636153cef5f95",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 473, Adductor magnus; statpearls-17186 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-anconeus-innervation": {
+      "checksum": "36ceb2315cafbb531da99224c17cb1f2303e62621146ab5036c088c7d852b852",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-32383 Nerves (muscular branches to triceps and anconeus) corroborate the narrowed innervation statement."
+    },
+    "bx-anconeus-insertion": {
+      "checksum": "e2c9a29dd4b0033afeedea9c709328e39a51906f719ef0c25a9ef82b0b500312",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Muscles supports lateral olecranon/upper ulna but does not specify the posterior ulnar shaft; that surface detail remains supported only by Gray p. 454."
+    },
+    "bx-anconeus-origin": {
+      "checksum": "6ee9270cee3284006f558ea4acc004a3bf29e126a16950a9f981448f0bef2d5c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 454, Anconaeus; statpearls-32406 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-biceps-brachii-actions": {
+      "checksum": "bc3e86da2f04499b3eea452f026329119c9be63dd7f10d98671b9b03c394212c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Actions; statpearls-18251 Introduction; Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-biceps-brachii-innervation": {
+      "checksum": "3d0882a74859d9a2ae602cdc9a5ad8fbea0fe5ea0839fb6d7804e681af7b9cdf",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Nerves; statpearls-32383 Nerves (musculocutaneous nerve, C5–C7) corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-biceps-brachii-insertion": {
+      "checksum": "e2ba3f855fe5caaea9ce8cc4e986b77b513e431677b2e6c522cf49fbe1a62b20",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 444 and StatPearls Introduction/S&F support radial tuberosity plus forearm fascial aponeurosis."
+    },
+    "bx-biceps-femoris-actions": {
+      "checksum": "19e61880bede99815a15ce5b16551fdd04e13dc66442e0c8bf46a52795bb28f8",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Actions; statpearls-36086 Structure and Function (table) corroborate the narrowed actions statement."
+    },
+    "bx-biceps-femoris-innervation": {
+      "checksum": "81d2462da65419ee969cf60684752c6614b3196e39ccafa8628d2dc35f03a327",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Nerves; statpearls-36086 Structure and Function (table) corroborate the narrowed innervation statement."
+    },
+    "bx-biceps-femoris-insertion": {
+      "checksum": "cc7eb0d990b145e73a7436144ab9f0e984aa465a50f6b479f0d2077f8974c535",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 479 and the StatPearls hamstring table support fibular head and lateral tibial condyle attachments."
+    },
+    "bx-biceps-femoris-long-head-origin": {
+      "checksum": "6d3c7db7c9c4bdaadb454b581c8b11ebd12b6f4a73f0503dcb2acec01cfb0b51",
+      "verdict": "fail",
+      "note": "Needs-change: Gray p. 478 ends before the conjoint-tendon description; the shared origin with semitendinosus is on printed p. 479, which is not cited."
+    },
+    "bx-biceps-femoris-short-head-origin": {
+      "checksum": "59c63a9401aa24f1ed352c45c55ec0fde0778d285683bf8b1d92a78686bad8d5",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 479 and StatPearls table/S&F support linea aspera origin and an origin below the hip."
+    },
+    "bx-biceps-long-head-origin": {
+      "checksum": "1c2102219930f4b35543510a9eae9c4b9244a2096c08aab7d03ba078455e350f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 443, Biceps brachii; statpearls-18251 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-biceps-short-head-origin": {
+      "checksum": "3b0579a4d40dff8a3061ed212d5595d13c5cc27f098c70febd791c4a19edb41b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 443, Biceps brachii; statpearls-32383 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-brachialis-actions": {
+      "checksum": "26507e2f80a006847c90483edf143e8af0994f26f5b74c4fb24063b8da77d37f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Actions; statpearls-18501 Introduction; Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-brachialis-innervation": {
+      "checksum": "4b56c1518d1e9b3d7f4cfc21273e983dfaba3b3f80cf8b0edd12feab6a7e9f47",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Nerves; statpearls-18501 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-brachialis-insertion": {
+      "checksum": "3753dd1076dee5b8646b6b4a7be3f6db3f6db528498cb95a53a3380fe352ab8e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Brachialis; statpearls-18501 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-brachialis-origin": {
+      "checksum": "57dd89c7b3d81225df9941cc4f4246966aaf6d7a220268dcfb3a5138f19be350",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 444 and StatPearls Arm Muscles both give lower anterior humerus origin."
+    },
+    "bx-brachioradialis-actions": {
+      "checksum": "d3677a208970d023ae7f41c6073b3bf63c3399fef2af1ca271de56dfcdb650ba",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Actions; statpearls-18504 Function corroborate the narrowed actions statement."
+    },
+    "bx-brachioradialis-innervation": {
+      "checksum": "a4c945590312c28f958530557e5ceae110afff7065a8045d86406c3713a4c10c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-18504 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-brachioradialis-insertion": {
+      "checksum": "2dfb91d268870188b0b1fdb4df96def340a1715b2c286fe742eac1e41a46db3d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 451, Brachioradialis; statpearls-18504 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-brachioradialis-origin": {
+      "checksum": "9e833c5a20d7304f237d9bb4eed81e2d26b6b36a5ff2ff449dbfa48c6fa43da3",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 451, Brachioradialis; statpearls-18504 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-calcaneal-tendon-insertion": {
+      "checksum": "6cd27fabfab7cf97e9d6c35ccacbd582d0fee65bcc3769ac06d5094d30ac4931",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Tendo calcaneus; statpearls-17084 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-coracobrachialis-actions": {
+      "checksum": "7f44fcada4bb0ede18b0092289fb7095c73176ff91e6022b3e16c6fee87dd5c0",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Actions; statpearls-32383 Muscles corroborate the narrowed actions statement."
+    },
+    "bx-coracobrachialis-innervation": {
+      "checksum": "2fb3583016db9239fe9845515701cd37f7ed9e55d14731c6ee8b0526f83ecd39",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 443–444, Coracobrachialis; Nerves; statpearls-32383 Nerves; Muscles corroborate the narrowed innervation statement."
+    },
+    "bx-coracobrachialis-insertion": {
+      "checksum": "a8bc43af8496d8b6383a722a231836f76d270163a16309731f1b5f0254f5363c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 443, Coracobrachialis; statpearls-32383 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-coracobrachialis-origin": {
+      "checksum": "4d3bf6757ed3c9e6031d9c6facef52674c6cbc2f2bed338d149af28213480cfb",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 443, Coracobrachialis; statpearls-32383 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-deep-hip-rotators-actions": {
+      "checksum": "d75aef0934d46111f860e113800fbe673073379184c1b5171252da2b4a12b3da",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-35961 Introduction (short external rotators) corroborate the narrowed actions statement."
+    },
+    "bx-deltoid-acromial-actions": {
+      "checksum": "77bb716bc976c25728e24e4fdfeb3218eff8ce6cc0341aab5d6a4e46a3147c35",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Actions; statpearls-20331 Function corroborate the narrowed actions statement."
+    },
+    "bx-deltoid-acromial-origin": {
+      "checksum": "35c2346924d4b8c57ae513bf6050b7cb05987748ffd31969877d2f4b6360cc71",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 439–440, Deltoideus; statpearls-20331 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-deltoid-actions": {
+      "checksum": "993b9c12c5f4e90317759dc5c67200598278c4c658e6c389a089fb5161dd6e20",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Actions; statpearls-20331 Function corroborate the narrowed actions statement."
+    },
+    "bx-deltoid-clavicular-actions": {
+      "checksum": "ce529847bf2d470eb602e6f4cd701d7ca93189177edb34a21349c72c872d4198",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Actions; statpearls-20331 Function corroborate the narrowed actions statement."
+    },
+    "bx-deltoid-clavicular-origin": {
+      "checksum": "030ccb0c10930b7cf3d2b18aa82825fb2921812bf11e6da728c7f1ff38482f13",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 439–440, Deltoideus; statpearls-20331 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-deltoid-innervation": {
+      "checksum": "5deca058057cf2cdc24ece80a24bdb180289f9af848789522577e3aead73afd8",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Nerves; statpearls-20331 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-deltoid-insertion": {
+      "checksum": "13545a6b9c87dd58edc75e1a82c2aa4cae2ff2567174f0814365f944b8c2234c",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 440 and StatPearls S&F support insertion on the deltoid tuberosity of the humerus."
+    },
+    "bx-deltoid-origin": {
+      "checksum": "803a0a1223e95a4a000c5919b900b221f836702b8a98f2135f00861eff39f076",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 440 and StatPearls S&F support clavicular, acromial and scapular-spine origins."
+    },
+    "bx-deltoid-spinal-actions": {
+      "checksum": "8840cd28aabbb11ead59e22e433d2758683ee1e96bd45cc02c7ff96a3d521cc1",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Actions; statpearls-20331 Function corroborate the narrowed actions statement."
+    },
+    "bx-deltoid-spinal-origin": {
+      "checksum": "0daae097f6ce8fc793b623367d633ecaf5bd213170f4798ea42930460757424b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 439–440, Deltoideus; statpearls-20331 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-erector-spinae-actions": {
+      "checksum": "73a07fccccec001f70656e056ca2b9bc5571b93080c8d56801fa7d148f57b707",
+      "verdict": "fail",
+      "note": "Fail: Gray p. 402 establishes erect spinal posture but not control of forward bending; the cited StatPearls erector Action establishes the latter, so the combined wording still lacks two-source support for every part."
+    },
+    "bx-erector-spinae-innervation": {
+      "checksum": "290f12e2892dc986224deff7c134be1047dbb2238463fea5fd4abdf1bd23d590",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 402, Nerves; statpearls-34466 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-extensor-carpi-radialis-brevis-actions": {
+      "checksum": "961f313453c6efb3e4fe523772c4609ca5ef8103eda545fd3aee813944381e15",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Actions; statpearls-36089 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-extensor-carpi-radialis-brevis-innervation": {
+      "checksum": "4ceea58a6b87fed661580505af7e097d38b8499e9f4c61194794e43138843edd",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-36089 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-extensor-carpi-radialis-brevis-insertion": {
+      "checksum": "5b93a5971900c474006146263d3e1456d186903939125dfd024dd13d5521ede6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 452, Extensor carpi radialis brevis; statpearls-36089 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-carpi-radialis-brevis-origin": {
+      "checksum": "8a6f04b0c146a3e644f65e3d953004b5d05da4a19fe44ef4d6c2481a925777ae",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 452, Extensor carpi radialis brevis; statpearls-36089 Introduction corroborate the narrowed origin statement."
+    },
+    "bx-extensor-carpi-radialis-longus-innervation": {
+      "checksum": "c1a847055b42576247e5c1ff057b6663042a3f4533ddcee7f296b4813b5cbcc1",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-32406 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-extensor-carpi-radialis-longus-insertion": {
+      "checksum": "088736905da85ee634764d31b0b4c87742b50f6624ce12b402536f4e4aaf3615",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 452, Extensor carpi radialis longus; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-carpi-radialis-longus-origin": {
+      "checksum": "ec887f295bf5c0ec27a721f7201461b1f505cf9b0488bbea8528fabf972ccc95",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 452, Extensor carpi radialis longus; statpearls-32406 Muscles corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-extensor-carpi-ulnaris-actions": {
+      "checksum": "41a98009848d2e22d4699ac79b1cbc7449abad170c2c10a15d7e58bc860b207f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Actions; statpearls-36165 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-extensor-carpi-ulnaris-innervation": {
+      "checksum": "54b916b2c8279b573b88944884e662dca12824b924b2dcd950490695dc67116d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-36165 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-extensor-carpi-ulnaris-insertion": {
+      "checksum": "1bd2ffeda0342da047b5d1626bc56a063f952c66d7b34ecdae112cb491ff4e79",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 454, Extensor carpi ulnaris; statpearls-36165 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-carpi-ulnaris-origin": {
+      "checksum": "ab691ae124c6fe28b82a70d481355a647f5766e6b0f807899a4c892d499e942b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 454, Extensor carpi ulnaris; statpearls-36165 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-extensor-digitorum-innervation": {
+      "checksum": "d693014071fb6352402da8755e60ac719d66c0a1d0c8fd1607fd963b57f0b0a5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-32406 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-extensor-digitorum-insertion": {
+      "checksum": "7a648c19f1d1b507b040d0507dd7fd96c98e6539e352547b2c433404f312858a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 452, Extensor digitorum communis; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-digitorum-longus-actions": {
+      "checksum": "b2281e3a93598d975be7e81df3b21ce5b3c5d53daa99c177ba16230b49650b6e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Actions; statpearls-32230 Structure and Function (table) corroborate the narrowed actions statement."
+    },
+    "bx-extensor-digitorum-longus-innervation": {
+      "checksum": "25f795cf7a1b6b9e8bf780976844cf77268270edfc55ae018c34ab16f44ae29b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Nerves; statpearls-34034 Introduction corroborate the narrowed innervation statement."
+    },
+    "bx-extensor-digitorum-longus-insertion": {
+      "checksum": "0f25a6d296fde4f2cbbdabad80aff44ace62bae8c490c68c60cc15f77a796081",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 482 continues the three-slip middle/distal phalanx insertion, supported by the StatPearls extrinsic-foot table."
+    },
+    "bx-extensor-digitorum-longus-origin": {
+      "checksum": "80b3b3829dfef10c8689e7fd016bc28b0cb07671a17eb06c74ef63ed33cbe761",
+      "verdict": "fail",
+      "note": "Fail: the cited StatPearls Foot Muscles table says superomedial fibula, not anterior fibula; anterior origin is explicit in a different, uncited chapter, so the surface detail is not corroborated here."
+    },
+    "bx-extensor-digitorum-origin": {
+      "checksum": "b787d65f0f594ac28da19f8a30616e1c81e217825639caf5970560b85864af3f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 452, Extensor digitorum communis; statpearls-32406 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-extensor-hallucis-longus-actions": {
+      "checksum": "495ad7d53f963f088cda01b11f0173759386330ff4085a43691dc33f04faac73",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Actions; statpearls-21466 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-extensor-hallucis-longus-innervation": {
+      "checksum": "b688a82695f1c55280c1c37b2ec82631dbd1629ec2adfca7369aeee5ad97f8ef",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Nerves; statpearls-21466 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-extensor-hallucis-longus-insertion": {
+      "checksum": "cd6f6417ff541d2543a742b50dcf2fdf9104334336f2926792b8208b1e62efdf",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 481, Extensor hallucis longus; statpearls-21466 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-hallucis-longus-origin": {
+      "checksum": "aad362a2bbfa6d5c2bb300f39a2e51515c7f38bb442a6b00b9bdc6ffb9f1da99",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 481, Extensor hallucis longus; statpearls-21466 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-extensor-indicis-insertion": {
+      "checksum": "eb6bb6e8a1dd248ff057c7ce49fdfd23b1c38d2c9a997f8f94330b9bf03e6481",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Extensor indicis proprius; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-indicis-origin": {
+      "checksum": "69e0b399cc2c4164c494c1455ca2fa048bca59a5f7e9a719060aa1358d972341",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Muscles still gives only an ulnar origin for extensor indicis, without a posterior-surface specification; Gray p. 456 alone supports that surface."
+    },
+    "bx-extensor-pollicis-brevis-insertion": {
+      "checksum": "04fcf014ce41fc92365e2759d8ceeed6134208aafeb17c067e4b558d6fc21b56",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 455, Extensor pollicis brevis; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-pollicis-longus-insertion": {
+      "checksum": "0fc8181b9bf8783b41a35b12a4eaebba9aff87f8c7464be5aa81c834c94cb455",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 455, Extensor pollicis longus; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-extensor-pollicis-longus-origin": {
+      "checksum": "031f4bce7626999295b28756af7becdcf631b6511c3e3a09f2750ea222f186bd",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 455, Extensor pollicis longus; statpearls-36135 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-external-oblique-actions": {
+      "checksum": "9201bd32120d89934d31673eea8be143113b9c929be04d26c6d4f6daa66e675e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Actions; statpearls-32123 Muscles corroborate the narrowed actions statement."
+    },
+    "bx-external-oblique-innervation": {
+      "checksum": "5bccfb70d3e6d39cbb456efb18a1710df8a7a4c81f58bf40eb983d9720181179",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Nerves; statpearls-32106 Structure and Function corroborate the narrowed innervation statement."
+    },
+    "bx-external-oblique-insertion": {
+      "checksum": "ab22f12990ea38242094a805bec174afc830b345ca42658fe014a5e98d9fa2bb",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed pp. 410-411 and StatPearls Muscles support iliac crest/linea alba attachment and inguinal ligament formation."
+    },
+    "bx-external-oblique-origin": {
+      "checksum": "8f5fbbc8fb46066dbb6e13382d51db0b4c1ba1b9b29c67f900cfa518b22818e5",
+      "verdict": "fail",
+      "note": "Fail: the seven/eight-rib qualifier is accurate, but StatPearls Anterolateral Wall Muscles does not specify the outer rib surfaces; that remaining surface detail has only Gray support."
+    },
+    "bx-fibularis-brevis-actions": {
+      "checksum": "2a95127b299861563e5c414bc048d78b5b27ad7a13e47d785b53fc3f1c64fa3a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Actions (Peronaei evert with Peronaeus tertius); p. 488, Actions; statpearls-27042 Function corroborate the narrowed actions statement."
+    },
+    "bx-fibularis-brevis-innervation": {
+      "checksum": "d9fec7f3a774e3ae4ff5f0a9daa03c79a0b95b9012585424519fa9e0f292385f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 487, Nerves; statpearls-27042 Introduction; Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-fibularis-brevis-insertion": {
+      "checksum": "f5e2748f348a5efe62b2f2501d32bd8b5cd62f6ed711cc0e929bdeb5adbd9909",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 487, Peronaeus brevis; statpearls-27042 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-fibularis-brevis-origin": {
+      "checksum": "c38d7599aae9f34dbdd42872c1fe801c1877b29ae13f354187bde5f862305d88",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 487, Peronaeus brevis; statpearls-27042 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-fibularis-longus-actions": {
+      "checksum": "4be92c5c2858529703b8a11fecac0c1afcfaf6794d05d85d6801271704ce305a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Actions (Peronaei evert with Peronaeus tertius); p. 488, Actions; statpearls-27041 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-fibularis-longus-innervation": {
+      "checksum": "e3683d1a69e7e03d5bfdbbfaa5aa4a3b422583d52273c9fbe9e6632394c1fac7",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 487, Nerves; statpearls-27041 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-fibularis-longus-insertion": {
+      "checksum": "e3b13223ca25394e30afbba4a58e109138acc9bad4104c1d202375f90fc4b2be",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 486–487, Peronaeus longus; statpearls-27041 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-fibularis-longus-origin": {
+      "checksum": "34e962b80ea0de95db155482c2f09fa0c0f3b828fc42e7be304658c62b7577b9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Peronaeus longus; statpearls-27041 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-fibularis-tertius-actions": {
+      "checksum": "df73e1e6963096e2e4481cab4d1a408245e99bd0926a9a4974565bb18ae750f1",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Actions; statpearls-34034 Structure and Function; Physiologic Variants corroborate the narrowed actions statement."
+    },
+    "bx-fibularis-tertius-insertion": {
+      "checksum": "6b0f8a915029432b0474b959b076610d470d32c87fa726815179a2fd4950b2a7",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Peronaeus tertius; statpearls-32240 Physiologic Variants corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-fibularis-tertius-origin": {
+      "checksum": "93771c02cd478169323d99bc51aa7537673a4976ace7480d30ea38079b58151f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Peronaeus tertius; statpearls-34034 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-flexor-carpi-radialis-innervation": {
+      "checksum": "fcabb48c242f4a5fbaf472378133fa6a881c5b50f088c7c4a4913bb6dc931e61",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Nerves; statpearls-32406 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-flexor-carpi-radialis-insertion": {
+      "checksum": "0396b2943bbf4fbf2661a501908fcc7f1629cf8e80a8521f4ad2ea1e4f060f0e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 446, Flexor carpi radialis; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-carpi-radialis-origin": {
+      "checksum": "bb17f3052507624a67330f717a9f78419fbcb2b4e47056ba3240b96b409c17ca",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 446, Flexor carpi radialis; statpearls-32406 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-flexor-carpi-ulnaris-actions": {
+      "checksum": "48f38fe3dd74d56d737675e94a32f3435ec5417d2e683b93f4c54c54fa13ee22",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Actions; statpearls-21817 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-flexor-carpi-ulnaris-innervation": {
+      "checksum": "23416a143014be772455ccddb81d40aef9e00038e090da27b55c9a3f0ceb7be6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Nerves; statpearls-21817 Introduction; Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-flexor-carpi-ulnaris-insertion": {
+      "checksum": "5d1cbde6c8f0a42aee8123eb60302242ecf822f215156fc5833ec0adc422b153",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 448, Flexor carpi ulnaris; statpearls-21817 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-carpi-ulnaris-origin": {
+      "checksum": "0bbb30fa5912cd96b382d5abb0141e6fc40a3565df15bedc28df33d84058960c",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 448 and StatPearls S&F support medial epicondyle, olecranon and posterior-ulnar heads."
+    },
+    "bx-flexor-digitorum-longus-actions": {
+      "checksum": "37d76f03cc82f766e21f9370a5e2c37455438069d08b0c5cf70f0579e005942e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Actions; statpearls-32230 Structure and Function (table) corroborate the narrowed actions statement."
+    },
+    "bx-flexor-digitorum-longus-innervation": {
+      "checksum": "8a58e6f8a7f666445c5241089b94501274af46f84a4e9780df8a741d9abb442b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Nerves; statpearls-32230 Structure and Function (table) corroborate the narrowed innervation statement."
+    },
+    "bx-flexor-digitorum-longus-insertion": {
+      "checksum": "00c702e00e1e196291707a78fb08a4847933bf4f7ad8d480088dffb02f99ed4f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 485, Flexor digitorum longus; statpearls-32230 Structure and Function (table) corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-digitorum-longus-origin": {
+      "checksum": "85e861100482e17293a8ef6e732b0deab7c2497a395bf6e31f75204d4a8f8a67",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 485, Flexor digitorum longus; statpearls-32230 Structure and Function (table) corroborate the narrowed origin statement."
+    },
+    "bx-flexor-digitorum-profundus-actions": {
+      "checksum": "db7216747e4edf3361a01fbbae0b8fd025a88c0f400f69b5f97809b671e04faa",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Actions; statpearls-21818 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-flexor-digitorum-profundus-innervation": {
+      "checksum": "7cce6ea2fd3331a68f7e9f65aff7114258b5862b6172944d66aa65e4aa2cb97a",
+      "verdict": "fail",
+      "note": "Fail: Gray p. 450 names ulnar and anterior interosseous supply without dividing it by ring/little versus other digits; StatPearls alone supplies the territorial detail."
+    },
+    "bx-flexor-digitorum-profundus-insertion": {
+      "checksum": "e7ffae8e14fc763b475947234bf6e4392e98402f7c23a74362d359e4f94dc937",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 449, Flexor digitorum profundus; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-digitorum-profundus-origin": {
+      "checksum": "c2b42b6687974835eea43ac47d795ec45705abc4c97ffd567ed055bab40b659c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 448, Flexor digitorum profundus; statpearls-21818 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-flexor-digitorum-superficialis-actions": {
+      "checksum": "55527eaabde247b9a6e89eb38a2052881e7c69c64dc827ac78be0cde847c6172",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Actions; statpearls-21819 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-flexor-digitorum-superficialis-innervation": {
+      "checksum": "865dd691daa2c04aeda9e75f7dbc59b72a8054ebacb74c95b8be98ff00f800b8",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Nerves; statpearls-21819 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-flexor-digitorum-superficialis-insertion": {
+      "checksum": "6b43db299c6275ef3c24f824b84534f23be1c6feb8b0e9b00db5aa6aa8cbf57e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 448, Flexor digitorum sublimis; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-digitorum-superficialis-origin": {
+      "checksum": "e60a28daa21f409f2a7861e58e7583aef37d9afe0787838f37781a069e6d533d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 448, Flexor digitorum sublimis; statpearls-21819 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-flexor-hallucis-longus-actions": {
+      "checksum": "63ed6ae229bf4e3d0dfb13db2da8e9add838597ae242bd97b527379e2a33c866",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Actions; statpearls-35887 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-flexor-hallucis-longus-innervation": {
+      "checksum": "d8fcaf5e8b8ab366bfafb2ed8663c6031a83655e3fb0539ada8958472d112c12",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Nerves; statpearls-35887 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-flexor-hallucis-longus-insertion": {
+      "checksum": "b526f2c42f4c31c18a286d8c7675345108c118a8908957595ce0662b28f38616",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 485, Flexor hallucis longus; statpearls-35887 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-hallucis-longus-origin": {
+      "checksum": "4ef0020bee306865f50f023a2e93ea21b88ebe6f9ac6344fe6cfe9cc315e467d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 485, Flexor hallucis longus; statpearls-35887 Introduction corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-flexor-pollicis-longus-actions": {
+      "checksum": "2edd08adf7ce97f41559ab6b81fdb92510351483497eb47925ef75cb34aaf39f",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 451 states thumb phalangeal flexion; StatPearls S&F explicitly supports MCP and IP flexion."
+    },
+    "bx-flexor-pollicis-longus-innervation": {
+      "checksum": "40f69d9a0a96f29c2a95120a946d69f504431baab61b2d577c73fe931c2888b4",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Nerves; statpearls-32406 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-flexor-pollicis-longus-insertion": {
+      "checksum": "8bc98c85762d546c9d36e83de0e4c1f9fb57429648935cbade1e8303ee49506f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 449, Flexor pollicis longus; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-flexor-pollicis-longus-origin": {
+      "checksum": "4c56c30160cd780838de03d8fbdf4716750dcf17ade9c48b05035edc5f822563",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 449, Flexor pollicis longus; statpearls-32406 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-gastrocnemius-actions": {
+      "checksum": "9ca0399aba0de0af44572c56bae76744b8d5a0badc793eb745522beedd1238df",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Actions; statpearls-22091 Introduction; Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-gastrocnemius-innervation": {
+      "checksum": "31c479bf37fd36d462d6794017f7f6651804ab5a186fbc54828a97f0f7ded115",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Nerves; statpearls-17084 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-gastrocnemius-insertion": {
+      "checksum": "e883971810a27141d500ed37b2d92d35a492b38eefdeb253463fa325ce65c991",
+      "verdict": "fail",
+      "note": "Needs-change: StatPearls Gastrocnemius Introduction does not explicitly establish the tendon shared with soleus; that detail is in Structure and Function, which this insertion claim does not cite."
+    },
+    "bx-gastrocnemius-lateral-head-origin": {
+      "checksum": "6f40b75fcd768df7010c3bb033cf60225e4882cdba3ef2b036107cf394365e98",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Gastrocnemius; statpearls-22091 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-gastrocnemius-medial-head-origin": {
+      "checksum": "906a6a77f0c77ab4d97be8a2b10663f79e97e370c595c04f6cdb0f440e243748",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Gastrocnemius; statpearls-22091 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-gemelli-actions": {
+      "checksum": "2a2ba7eade3b7db71977df8c5bb13fb906425077f423896c69295ea0297a7458",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-35961 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-gemelli-insertion": {
+      "checksum": "f6b59b83d0d8ff5869f7dc60fde777b3efb085e98fc63baf3a32218ae7ae89d2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 477, Gemelli; statpearls-35961 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-gemelli-origin": {
+      "checksum": "b1931008aa85a2c45817693cbb907e5d15e3c69a14e5ce266302679d968f06d8",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 477, Gemelli; statpearls-35961 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-gluteus-maximus-actions": {
+      "checksum": "7a389cf45098c36cfb50c89e1cba00a03dfe0530aca5d2ce2217e43d182d5a6b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-22325 Structure and Function; Function corroborate the narrowed actions statement."
+    },
+    "bx-gluteus-maximus-innervation": {
+      "checksum": "c879243c8d20bd5d13a5ec86f0304146856ade328c8d03975ec62d9db10bb449",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-22325 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-gluteus-maximus-insertion": {
+      "checksum": "fbba26b8ba0f0a55e1cce397429a91c11a582b478edeef8a410192baf0b26f0d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Glutaeus maximus; statpearls-22325 Structure and Function; Physiologic Variants corroborate the narrowed insertion statement."
+    },
+    "bx-gluteus-maximus-origin": {
+      "checksum": "d2053c1b3005d531b60e6f9176bbf722d0e56ac30c31222f79eefdcc79bf5b95",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Glutaeus maximus; statpearls-22325 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-gluteus-medius-actions": {
+      "checksum": "7112f13c67875f2e7282f76e74a0adb1ee4b1dfc59dd21d4881e7a29efd1814c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-22326 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-gluteus-medius-innervation": {
+      "checksum": "83ac15b9763dc541c111dab0350a4b02e1f0c3b8c6f9fef22e3cf1838cd9680f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-22326 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-gluteus-medius-insertion": {
+      "checksum": "6fc532f8e39240a8b0f5e0f86f6ced763c4791ba8f734fd7a04c46b2abf4dc4b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 475, Glutaeus medius; statpearls-22326 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-gluteus-medius-origin": {
+      "checksum": "ac53789e60655fb2c95d64e72e1311ebb11a0220fbb297de07c3c77724fd1465",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 475 and StatPearls S&F support the lateral ilium between anterior/posterior gluteal lines beneath the crest."
+    },
+    "bx-gluteus-minimus-actions": {
+      "checksum": "f4889dc09f4715d1127b06e8a0f584d44671e284a4835ed57d6bb2a0d2c2777d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-22327 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-gluteus-minimus-innervation": {
+      "checksum": "10cad70155a74264929cde3dc8b0a1f83f86ca82b57db7b71455df776f1958af",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-22327 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-gluteus-minimus-insertion": {
+      "checksum": "bc918c330b50841344cb5bb39d309bccfa8a97e0955252aae5ed58ba580c2601",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 475, Glutaeus minimus; statpearls-22327 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-gluteus-minimus-origin": {
+      "checksum": "b9b932e930decebe6c82601e7987bbfe184f5d53a0091a6cc4c9e74b47461be0",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 475, Glutaeus minimus; statpearls-22327 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-gracilis-actions": {
+      "checksum": "902c25a83a081c42b01c318eb7d34f53c8cd361eb373f17a13f5348255e08e2b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Actions; statpearls-22380 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-gracilis-innervation": {
+      "checksum": "58cd5df8ba807827502a4cce34840ecb31f9763cff66488d2ff709999e810231",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Nerves; statpearls-32251 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-gracilis-insertion": {
+      "checksum": "5440ae3b2ea0461bcd6e5e138f8fed73e1df7f7fb1f969866abdf8df9c14fb56",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 472 continues gracilis insertion on upper medial tibia with sartorius/semitendinosus; StatPearls explicitly names pes anserinus."
+    },
+    "bx-gracilis-origin": {
+      "checksum": "65a54312c90ef4ae1b9c86f7255291b42b6eac50e0f071aaf918a7bb3653e607",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Gracilis; statpearls-32251 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-iliacus-innervation": {
+      "checksum": "219607b779206fd43ba7051760923a43fb6020aca4fde49f19dcd7071bf5f358",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 467, Nerves; statpearls-23367 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-iliacus-origin": {
+      "checksum": "f1573059c570bb4cebb1ff6216a54c133585a3eaaf42c7a1659185429ca015a7",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 467, Iliacus; statpearls-23367 Introduction corroborate the narrowed origin statement."
+    },
+    "bx-iliocostalis-insertion": {
+      "checksum": "8f9347ae82b730965baadc69cd5b8da0273f8e38b6cf5b4c12a214464620f202",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed pp. 399-400 and StatPearls Iliocostalis descriptions support the rib-to-rib/lower-cervical course and iliac attachment."
+    },
+    "bx-iliopsoas-actions": {
+      "checksum": "5fea03fefe77460454c6af9d19408a1f4c0153add20382c1ed68d75db7296947",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 467, Actions; statpearls-23367 Function corroborate the narrowed actions statement."
+    },
+    "bx-iliopsoas-insertion": {
+      "checksum": "29a50cc2c71881c3d6ea8c3da9071a6286562cc2121847df5e8defd65f417372",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 467 and StatPearls Introduction/S&F support convergence through a common tendon to the lesser trochanter."
+    },
+    "bx-iliotibial-tract-insertion": {
+      "checksum": "4968a39c7c333c1c8ecb3bc4c2bf302d987ce49dd1545291e4070e4f9929fbea",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 474–476, Glutaeus maximus; Tensor fasciae latae; statpearls-29956 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-infraspinatus-actions": {
+      "checksum": "83a5cb96a845a3cc7735ef893b1aeaedfeca3f42e45abb941595af51d8dd0ace",
+      "verdict": "fail",
+      "note": "Needs-change: cited StatPearls Muscles supports rotation and general cuff stability, but the posterior-force/back-of-joint detail is in its uncited Structure and Function section."
+    },
+    "bx-infraspinatus-innervation": {
+      "checksum": "e1bb39d5e79efe9476a680c3805609d1b2b7b2f8727fd4b9d384a925181e9626",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Nerves; statpearls-23522 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-infraspinatus-insertion": {
+      "checksum": "bd4858a12ae31d28ad813b4af461f5bcbdd1452211e372a2321d1ab3133ffb5c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 441, Infraspinatus; statpearls-23522 Muscles corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-infraspinatus-origin": {
+      "checksum": "0f210650c1240cde696f5f6a05578623dea973ff740b1abf7bf6f4dd9b5891a5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 441, Infraspinatus; statpearls-23522 Structure and Function; Muscles corroborate the narrowed origin statement."
+    },
+    "bx-intercostals-innervation": {
+      "checksum": "81538a6bb8f5c4ead50f48fa376699adcca261fc7920ce66a5ad05c388a7a189",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 404, Nerves; statpearls-26786 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-intercostals-origin": {
+      "checksum": "7cc5a852a16cc70a6df4bfa938f7f15a9e9adb64824dda7e96b97e047d3570b2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 403, Intercostales; statpearls-26786 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-internal-oblique-actions": {
+      "checksum": "0e7eac71b5065a773a3d47a4f3fa9266eb629ad006f98d809edd0add9fb86ea9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Actions; statpearls-32123 Muscles corroborate the narrowed actions statement."
+    },
+    "bx-internal-oblique-innervation": {
+      "checksum": "c433b5309589f07343f3ccbc0909b4b57969da28a0261f5c2edacbc8925b9d82",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Nerves; statpearls-32106 Structure and Function corroborate the narrowed innervation statement."
+    },
+    "bx-internal-oblique-insertion": {
+      "checksum": "dc3bc8814de8d735acc275f5a9ce70515b1202013199a94e0b974215e0faabaa",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 413, Obliquus internus abdominis; statpearls-28742 Muscles corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-internal-oblique-origin": {
+      "checksum": "4ffe85d5e6ad6b07dfd97a4c47cbaf097d006cc9cd93a27b6e29a63c4f724274",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 413, Obliquus internus abdominis; statpearls-28742 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-latissimus-dorsi-actions": {
+      "checksum": "8938914471b5bb7021de893dc1e9ae9b08f53d918895cf0393f330c6d61946c4",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-24113 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-latissimus-dorsi-innervation": {
+      "checksum": "f27f012680979c4db8af3dea31aeca7115081aaedd9ee7f313996c1e19bf7a22",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 434, Nerves; statpearls-24113 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-latissimus-dorsi-insertion": {
+      "checksum": "c66702ef1677d7a7c8be0cecd1cd2a82d9e16cc41aa1d82f1a48c2573126ab48",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 434 and StatPearls S&F support the intertubercular-groove floor insertion."
+    },
+    "bx-latissimus-dorsi-origin": {
+      "checksum": "06ea131a296cd0922295c4ba87359e2883acaed412d911f55b5db6a749a37b4b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 432–434, Latissimus dorsi; statpearls-24113 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-levator-scapulae-actions": {
+      "checksum": "049d2c58167ccfe5bdb5e0b83534d094b4c04d881ffd4fcdcd6267abfa25f14a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-24227 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-levator-scapulae-innervation": {
+      "checksum": "1a690556d10b7f9935b2472777db29efbc38ef115a53769adb32dac5263119d6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Nerves; statpearls-24227 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-levator-scapulae-insertion": {
+      "checksum": "a87a92d7da8b119837d8cbf91a77260ce64b280efe16cb4c95bbb8827651fd77",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Levator scapulae; statpearls-24227 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-levator-scapulae-origin": {
+      "checksum": "fddce6e21223f85269c97f645bde16778071bf131fc2a69c2ff8612ded561846",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Levator scapulae; statpearls-24227 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-longissimus-insertion": {
+      "checksum": "bce26938812ce0e9110b43ed3e9389f84ae519b9b5258f818ac8ae33bf137d33",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 399, Longissimus; statpearls-34466 Muscles (Longissimus) corroborate the narrowed insertion statement."
+    },
+    "bx-multifidus-innervation": {
+      "checksum": "59a35ac36ac452e0a99823846d5ed663628497e08eaae479d10fdca7a4e7bf44",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 402, Nerves; statpearls-34466 Nerves (transversospinalis group) corroborate the narrowed innervation statement."
+    },
+    "bx-multifidus-insertion": {
+      "checksum": "26875c428c2cfa305517fdc7c0452e6d94406882520b92cf82b052a24c2e512a",
+      "verdict": "fail",
+      "note": "Fail: Gray p. 400 explicitly says the deepest multifidus fasciculi connect contiguous vertebrae; an unqualified two-to-four-level range still excludes those fibers."
+    },
+    "bx-multifidus-origin": {
+      "checksum": "c2634bcb3912b6536c0d884b1bfb8ea5af26c590f228671112882822c3186351",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 400, Multifidus; statpearls-34466 Muscles (Multifidus) corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-obturator-externus-actions": {
+      "checksum": "46b50e259a1b03374299a330dadab1050735eea54f67aabbdc73a9c354ffddc9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-151268 Function corroborate the narrowed actions statement."
+    },
+    "bx-obturator-externus-innervation": {
+      "checksum": "8f41e58961024f7e9bea96617753a5a88213aca8a934942dedf7b5fc23ce7fff",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-151268 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-obturator-externus-insertion": {
+      "checksum": "8c5bbcec4f43fbc34c045820acf212a025bf4bed3a87234794d8c5e613f63956",
+      "verdict": "fail",
+      "note": "Fail: the trochanteric-fossa detail is now attributed, but the main text retains 'behind the femoral neck', a tendon-route assertion not established by the cited StatPearls passages."
+    },
+    "bx-obturator-externus-origin": {
+      "checksum": "e8d72efc641ffaef753160f676eeafe0d4c692aef3aa036410e6a4a18275f2b9",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Obturator S&F gives the foramen's bony margin and some membrane fibers without specifying outer surfaces; both outer-surface assertions remain supported only by Gray."
+    },
+    "bx-obturator-internus-innervation": {
+      "checksum": "733ca7e5cbad546e26b404e75b36bfb6a8b0b7ba6061b68dcf0c9da3eb7e5ba6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-151268 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-obturator-internus-insertion": {
+      "checksum": "4bb72ec7198c33275ffda377c2e1057e55ed39f515abc6d10b198750116e08ea",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 476–477, Obturator internus; statpearls-35961 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-obturator-internus-origin": {
+      "checksum": "ca12a742836dc6c5d04643fdda1b16957e62a1a99cc64ae1261a5042564a15fc",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 477, Obturator internus; statpearls-151268 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-palmaris-longus-insertion": {
+      "checksum": "34cdf53a88f390ed0ba1b68d61ed0ca28c63ca514bc482bbfdf2a927aa4c290d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 446, Palmaris longus; statpearls-26549 Introduction; Structure and Function corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-palmaris-longus-origin": {
+      "checksum": "089bbc012c1d827c6f0030b4ec7537c028e8c069c4a9ed2719c33fc5bfdaea31",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 446, Palmaris longus; statpearls-32406 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-pectineus-actions": {
+      "checksum": "ff40a02185908bceb8626910c53e4d939d897d4a81707cc46335ad74da066d1f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Actions; statpearls-32251 Introduction (medial thigh muscles adduct); statpearls-28724 Structure and Function (list of hip flexors) corroborate the narrowed actions statement."
+    },
+    "bx-pectineus-innervation": {
+      "checksum": "0fd45dfa4418226914e3fb6feda19ac145a7a17abe89937d20e314d5edd400c8",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 474, Nerves; statpearls-28724 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-pectineus-insertion": {
+      "checksum": "beb6d2e07c82de19f846e24143e840ae51eff830feaeef10e51c0138d2561187",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 472, Pectineus; statpearls-32251 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-pectineus-origin": {
+      "checksum": "5bf061de8f9f1e55a7ffead9513cb324e229a53cff06d6972b17615572aeefe9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 472, Pectineus; statpearls-32251 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-pectoralis-major-actions": {
+      "checksum": "6f610a1916ff5e3c7aa8c6c68d18424d8aab6f4306d905bf918ad14cee9d00e4",
+      "verdict": "fail",
+      "note": "Fail: Gray p. 439 describes actions of the whole pectoralis, not clavicular versus sternocostal head functions; the head-specific clauses remain corroborated only by StatPearls and repeat the withdrawn sternocostal-action assertion."
+    },
+    "bx-pectoralis-major-clavicular-actions": {
+      "checksum": "aca814037ba50bbc68da331a510a895055df532489bdd5f2f556f394f10682f6",
+      "verdict": "fail",
+      "note": "Fail: Gray p. 439 does not assign flexion specifically to the clavicular head; removing horizontal adduction did not supply a second source for the remaining head-specific action."
+    },
+    "bx-pectoralis-major-clavicular-origin": {
+      "checksum": "bc1389499e8e06038f41cb5e01adb9c2b97f76d2475d5d60a770e5060930208a",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 436 and StatPearls Introduction support anterior medial-half clavicular origin."
+    },
+    "bx-pectoralis-major-innervation": {
+      "checksum": "2da388d46f7e683cf9957d9a722a0b0186bb8f0e58f3f820a314e7082d3443af",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Nerves (medial and lateral anterior thoracic nerves); statpearls-26785 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-pectoralis-major-insertion": {
+      "checksum": "77683a7a18b96948934c03b0587181a92aad8c9f1ccbef4fb9133815c714cdb0",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 437, Pectoralis major; statpearls-26785 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-pectoralis-major-origin": {
+      "checksum": "e49ec3f335154dc78cf6b9b1ad5a86102cca6249118f9f85deaf245fd90d5ec7",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed pp. 436-437 and StatPearls Introduction/Summary support the listed origins; the first/seventh-cartilage qualifier accurately reports the difference."
+    },
+    "bx-pectoralis-major-sternocostal-innervation": {
+      "checksum": "6cdc8552fcf9e27f13f66d5ae0f0d5cb62e0e9444a84e3ec8d2c0734a6a855e5",
+      "verdict": "pass",
+      "note": "Pass: statpearls-26785 Nerves; statpearls-24833 Introduction corroborate the narrowed innervation statement."
+    },
+    "bx-pectoralis-major-sternocostal-origin": {
+      "checksum": "af47b7fbd774e0a423678619071e8b67cc0caa036d190997ac31e88ce12e2eb9",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed pp. 436-437 and StatPearls Introduction/Summary support anterior sternum and true-rib costal-cartilage origins."
+    },
+    "bx-pectoralis-minor-innervation": {
+      "checksum": "8ca1f9e7d6684f7fd4ace1ec5fbf1b2afa507eb46fcfe6304c556473851c3584",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Nerves (medial anterior thoracic nerve); statpearls-32427 Nerves; statpearls-24833 Introduction corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-pectoralis-minor-insertion": {
+      "checksum": "0811016ad2e54bb2e98954990b3a758357f5f75fa13a32882f13b57dd0a4c646",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 438 and StatPearls Pectoral S&F support medial border/superior coracoid insertion."
+    },
+    "bx-pectoralis-minor-origin": {
+      "checksum": "27b22e48afb07cbcd652fa8f5d25027c7210ccf9cca5f73fcd5d74d9e556fdb1",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 438 and StatPearls S&F/Variants support ribs 3-5 and occasional rib 2."
+    },
+    "bx-piriformis-actions": {
+      "checksum": "137054ca52e0ebfdd007d5a11853f7d0a792e9da8b6ae0dc6d0627b54dd39099",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-27239 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-piriformis-innervation": {
+      "checksum": "6995903c9546fc23dd2541f9cbe2267c5fc9df03c29373d50fdf662dd85bbdaa",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-27239 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-piriformis-insertion": {
+      "checksum": "fb9bcfe97222b49e74313e155f37f5a5052017f397d1e161bc2cae6aae7b7087",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 476, Piriformis; statpearls-27239 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-piriformis-origin": {
+      "checksum": "5a9b451177b8d212fbd21eedaa5da5be027baeeccffa6578db64a036c014d026",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 476, Piriformis; statpearls-27239 Introduction corroborate the narrowed origin statement."
+    },
+    "bx-plantaris-actions": {
+      "checksum": "f43c9216aa0adb170d35f4ef18850f0f4e7f509dedfd2790d2493a6cd476fb07",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Actions; statpearls-36325 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-plantaris-insertion": {
+      "checksum": "45875cb7856665e6af374cdf113b7326d09f99b5b2dfbde2b4466f281dd611a1",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Plantaris; statpearls-36325 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-plantaris-origin": {
+      "checksum": "9653a447b5c7787ea51c0c0aaeec1da685ac648ff4667bc1c4096e11dabb2faf",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Plantaris; statpearls-36325 Muscles corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-popliteus-actions": {
+      "checksum": "280b9edcaa2663dc80ecf18fc364f4b9e2da82ac4eb7ceb1a5fdb41c3b0578eb",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Actions; statpearls-27434 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-popliteus-innervation": {
+      "checksum": "c8cc9f495acf5002c248d49efd02e1481fc81f58350dbd6aee6160b8ab39b5bc",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Nerves; statpearls-27434 Nerves (L5–S1) corroborate the narrowed innervation statement."
+    },
+    "bx-popliteus-insertion": {
+      "checksum": "b082a043118f3052b0ad4ed872a97b0f6ae112589e8a5c7467ee7cda4abcf8a9",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 485 and StatPearls S&F support posterior tibial insertion above the soleal line."
+    },
+    "bx-popliteus-origin": {
+      "checksum": "20b792cedcf55d37763edeed9501e6a2e0b87f51643894f7290b24912960c6bc",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 485 and StatPearls S&F support lateral femoral condyle origin."
+    },
+    "bx-pronator-quadratus-actions": {
+      "checksum": "3a96fd91e481dbf790860164bf5871d224ccd41307d79d61d029eda7e9e5e6d9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 451, Actions; statpearls-32406 Muscles corroborate the narrowed actions statement."
+    },
+    "bx-pronator-quadratus-insertion": {
+      "checksum": "6fdbb5df458edaa467f8672ec1ec3e9c3cf64fb6fd4f34ea2322afb6717f8f0f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Pronator quadratus; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-pronator-quadratus-origin": {
+      "checksum": "c23f7b15c02d6c7f86a159686bd4861921ca28583b691a85e03dcbb27eac2c2a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 449, Pronator quadratus; statpearls-32406 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-pronator-teres-actions": {
+      "checksum": "8e70f3056dd35395059b243d9550541727bb6f76f06513a3e3cf79dee9482137",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Actions; statpearls-145103 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-pronator-teres-innervation": {
+      "checksum": "975dfb20569c999ce8874c7c79e758cfc2d83e7ca0c4bcba462ec763ae3ab78d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 450, Nerves; statpearls-145103 Introduction corroborate the narrowed innervation statement."
+    },
+    "bx-pronator-teres-insertion": {
+      "checksum": "4cc7d4b1ca20adb38fb5ce2c001027e35f2249354fd4ea96de25f3b1a53c9870",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 446, Pronator teres; statpearls-145103 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-pronator-teres-origin": {
+      "checksum": "27562c597a30d518eba0aa6c4b21db81496ab1a00887c9bfd82700aea3a5c2ef",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 446, Pronator teres; statpearls-145103 Introduction; Structure and Function corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-psoas-major-innervation": {
+      "checksum": "977c44bb1f7a594c76a5a12b214a6b720497e1264739ace45d096d0b84d66d8e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 467, Nerves (L2–L3); statpearls-23367 Nerves (L1–L3) corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-psoas-major-origin": {
+      "checksum": "880b78043b63e72e028d16f5255b0eb796777c663e9769824a8fe842636711f6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 467, Psoas major; statpearls-23367 Structure and Function corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-quadratus-lumborum-actions": {
+      "checksum": "033bbbd2f146d171ac01310d5c5bc43e4b59183671aa0be1a5b1c67b1867940a",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Function expressly questions the conventional QL actions and favors a force-transfer/pivot account; the new categorical tilt/inspiration wording removes the prior caveat instead of resolving that conflict."
+    },
+    "bx-quadratus-lumborum-insertion": {
+      "checksum": "aa080f2d724239eca23fa87e8926f8a572ccf42c7669bc19f1f7561c68b90f0b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 420, Quadratus lumborum; statpearls-28131 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-quadratus-lumborum-origin": {
+      "checksum": "7cc7bcf2e4030d81f7f0855a9d5685458b1848251f201d98f2015ca2fe624c88",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 420, Quadratus lumborum; statpearls-28131 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-quadriceps-actions": {
+      "checksum": "bbd824ceeb6b3a369a32ec49996a8ecee434cf60bd7f8c947b27414c06d4e485",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Actions; statpearls-28132 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-quadriceps-innervation": {
+      "checksum": "92ed0239c546032871fbb8df7e562bc9cd9453fbc0ba3096df4aafa64d3c4c7d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Nerves; statpearls-28132 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-quadriceps-insertion": {
+      "checksum": "f5b550c3a185638e436ab118a16e0c900431c9459e7f03b64c7b828dd39612c7",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Vastus intermedius (Quadriceps tendon); statpearls-28132 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-rectus-abdominis-actions": {
+      "checksum": "a1d31503e304d4da099411efce53aa93db15a9d3a5787a02b745249e1db13780",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Actions; statpearls-32105 Muscles corroborate the narrowed actions statement."
+    },
+    "bx-rectus-abdominis-innervation": {
+      "checksum": "7bc4601a43691be433e3e38dc06cfcc8952ab7ba4e9f15eba4b15ca9d411e387",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Nerves (lower intercostal nerves); statpearls-28277 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-rectus-femoris-actions": {
+      "checksum": "2ed3a773211fe9123b89cf57a44e9952190b95633812f26aeb9c2c20519988d5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Actions; statpearls-28274 Structure and Function (Function of the Rectus Femoris) corroborate the narrowed actions statement."
+    },
+    "bx-rectus-femoris-origin": {
+      "checksum": "9d091e032394861a6dfadac4aaced7044cd0d3c6e842aaca84d06de30a720cba",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 470, Rectus femoris; statpearls-28132 Structure and Function corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-rhomboid-major-insertion": {
+      "checksum": "0b2ee2e5f445f9e638ef486b72b32ab2e5a89332a529367add5bb220b58bcf77",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 434, Rhomboideus major; statpearls-28567 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-rhomboid-major-origin": {
+      "checksum": "f60d64ee59cb5194c103013531f71353497a3005a8e4d758e05867390e7e39d6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 434, Rhomboideus major; statpearls-28567 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-rhomboid-minor-insertion": {
+      "checksum": "3829f13f7c6c49fd9622eac6829d8948d3d490248bb04826640d0125338ac8b5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 434, Rhomboideus minor; statpearls-28567 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-rhomboid-minor-origin": {
+      "checksum": "ec260207b19807f947d25da9e29123989a9b6715750d8d327dccb9176ff74081",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 434, Rhomboideus minor; statpearls-28567 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-rhomboids-actions": {
+      "checksum": "1cb10dc968bc96cee9fdb593b90b4da82a27ce0121dc822eb8472d3ccfe2e815",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-28567 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-rhomboids-innervation": {
+      "checksum": "9f669a4aca82beaa53a07ebe6ae836e7c22dbc960d62a10e92c130c4fc644542",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Nerves; statpearls-28567 Introduction; Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-sartorius-actions": {
+      "checksum": "4ca09d096e66019714178c8d09444d4f42e3b57aea82471fc8cc7c0e70bc68bf",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Actions; statpearls-28724 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-sartorius-innervation": {
+      "checksum": "3379e310bfcbcccd44b0279e8596905ec707fd15870af9cb2cbf1d6734048c1f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Nerves; statpearls-28724 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-sartorius-insertion": {
+      "checksum": "258d362dafcf1a51aaf581dc2f268eaa7f91aacb2e48894eceadc812b9051c6f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 470, Sartorius; statpearls-28724 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-sartorius-origin": {
+      "checksum": "1961cf2aa6de4e1025eb141a64db00ddcd9059742c576c84c3205a6b7ddbda45",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 470, Sartorius; statpearls-28724 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-scalenes-actions": {
+      "checksum": "23152757d430d9ab1df5f183d72c6214a37967c55afcd68102c32324c7598d0d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 396, Actions; statpearls-36139 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-scalenes-innervation": {
+      "checksum": "0d10d5f7634d161faadff631272f8ac7593c8ab3c3795c15f7db88eadd92e7a3",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 396, Nerves (C2–C7); statpearls-36139 Nerves (C3–C8) corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-scalenes-insertion": {
+      "checksum": "26d9c224f397b1ba15a91a558b1b18145670d156ed357d962017595643af88e9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 396, Scaleni; statpearls-36139 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-scalenes-origin": {
+      "checksum": "bd0b262374abda8bd884cd0c3d810576b167498eb41b17cbe31f2988d1590a22",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 396, Scaleni; statpearls-36139 Structure and Function corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-semimembranosus-actions": {
+      "checksum": "c10bd31b54d87eadd1f9d7779f36ac8fb1d771dd88811996ebaa01d76c5875ef",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Actions; statpearls-36086 Structure and Function (table) corroborate the narrowed actions statement."
+    },
+    "bx-semimembranosus-innervation": {
+      "checksum": "dffece65f916c68b9aa79f2ca002c03458162d2871eb8be103ce4614b27ec5f9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Nerves; statpearls-36086 Structure and Function (table) corroborate the narrowed innervation statement."
+    },
+    "bx-semimembranosus-insertion": {
+      "checksum": "7b8983621f98a5d95f9019ebcfba9f13602b9c4cfc3500cdf58956aac479e737",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 479, Semimembranosus; statpearls-36086 Structure and Function (table) corroborate the narrowed insertion statement."
+    },
+    "bx-semimembranosus-origin": {
+      "checksum": "6d6126d1147bb67670c8972a1e2ec5273d960a9234fdc8efa773a273cc9668b2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 479, Semimembranosus; statpearls-36086 Structure and Function (table) corroborate the narrowed origin statement."
+    },
+    "bx-semispinalis-innervation": {
+      "checksum": "2cb15fca9168307945654027d38f8f3f39d0031c199f1a5c4d1f35a998f0b690",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 402, Nerves; statpearls-34466 Nerves (transversospinalis group) corroborate the narrowed innervation statement."
+    },
+    "bx-semispinalis-insertion": {
+      "checksum": "5b4844c3313d6d19624cda25ba709a49f50ac261d4b79a8926d4944a968f79a3",
+      "verdict": "fail",
+      "note": "Fail: StatPearls states a four-to-six-level span, but Gray p. 400 lists thoracic/cervical attachments without establishing that uniform interval for every fasciculus; the range remains uncorroborated or needs explicit attribution."
+    },
+    "bx-semispinalis-origin": {
+      "checksum": "fdd9f359e662f11e04d72e73e944a70db251ab5fb07b99a1feb8bea698314259",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 400, Semispinalis dorsi; Semispinalis cervicis; statpearls-34466 Muscles (Semispinalis) corroborate the narrowed origin statement."
+    },
+    "bx-semitendinosus-actions": {
+      "checksum": "aaae8764d013ccff317ea7cc96d9dd6b8a1fe8a547ddf26f4a380950b27127c3",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Actions; statpearls-36086 Structure and Function (table) corroborate the narrowed actions statement."
+    },
+    "bx-semitendinosus-innervation": {
+      "checksum": "101d1aafc294683ee6866d5e4f989e40af2c7ff886d1465b02f9f569bfeaedc6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Nerves; statpearls-36086 Structure and Function (table) corroborate the narrowed innervation statement."
+    },
+    "bx-semitendinosus-insertion": {
+      "checksum": "327894b9c1626a62bb275471fc5d1246136b2d9855c40e3aa3c25ed6b22f0cc2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 479, Semitendinosus; statpearls-36086 Structure and Function (table) corroborate the narrowed insertion statement."
+    },
+    "bx-semitendinosus-origin": {
+      "checksum": "47b44209ae81b9c44611834a514ffaea6e9b63696c41cc06ca6b1c8fa684487c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 479, Semitendinosus; statpearls-36086 Structure and Function (table) corroborate the narrowed origin statement."
+    },
+    "bx-serratus-anterior-actions": {
+      "checksum": "2a91332fbf120feca4d3051e0e2a3bab13144a53a2b4200cd00cca21d9ec260c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Actions; statpearls-28922 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-serratus-anterior-innervation": {
+      "checksum": "75347d9fd5e451fd2eb7696a8d8142c458945332408b20c29ae657cc20a50216",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Nerves; statpearls-28922 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-serratus-anterior-insertion": {
+      "checksum": "3c0e0b5204d2984e48c0184b61c19e24b32dc8c032b08350bf1a18a813286903",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Serratus anterior; statpearls-28922 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-serratus-anterior-origin": {
+      "checksum": "2a44ed28245e7d1c3edcf8865b7cccd3899e8c6417bf80c34446735fcadf3146",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Serratus anterior; statpearls-28922 Introduction corroborate the narrowed origin statement."
+    },
+    "bx-soleus-actions": {
+      "checksum": "763dcb0e6d81a1787602b844f03afb8bb47fd0e49e5dd4848c2980e6c23ee3a5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Actions; statpearls-36325 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-soleus-innervation": {
+      "checksum": "5b15b505f61a00baf0b2da74c5151e34ff4ef6ddbe63455ec2af90534c51511b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Nerves (S1–S2); statpearls-17084 Nerves (L4–S2) corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-soleus-insertion": {
+      "checksum": "d3f64f8ceed9083116c995750d7a72ca4da8b898531d4c162a911ed8ba91bc42",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Tendo calcaneus; statpearls-17084 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-soleus-origin": {
+      "checksum": "71792d112b6d54c2aea9781ba43aafe47537de4f651d116fafe344b6b4eca435",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 483, Soleus; statpearls-36325 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-spinalis-insertion": {
+      "checksum": "1792650eca990c7bc5b9e3add2cd2f4a5f6741f2bad66fc63ee8b6d072871b6a",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: Gray printed p. 400 and StatPearls Spinalis support lower-to-upper spinous-process attachments, mainly thoracic."
+    },
+    "bx-splenius-actions": {
+      "checksum": "a2e1987d12e04c93d98649648e516743a849101ee1f6ea4010276d6f0f34611d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 397, Actions; statpearls-34466 Muscles (Splenius Capitis, Action) corroborate the narrowed actions statement."
+    },
+    "bx-splenius-innervation": {
+      "checksum": "c66d65afa6b9235a4593b1520b48699da266d3b6b4b2166c2de53aa3e52635f9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 397, Nerves; statpearls-34466 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-splenius-insertion": {
+      "checksum": "3d29fc35fa668e7ca0234a8100afc4c66cba206da1077c8bfd045cdd7cf27376",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 397, Splenius capitis; Splenius cervicis; statpearls-34466 Muscles (Splenius Capitis, Splenius Cervicis) corroborate the narrowed insertion statement."
+    },
+    "bx-splenius-origin": {
+      "checksum": "b4795808ae7f7a82d58fbc6604b12ee6571acec52a55efde5f991fc1c43cc98e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 397, Splenius capitis; Splenius cervicis; statpearls-34466 Muscles (Splenius Capitis, Splenius Cervicis) corroborate the narrowed origin statement."
+    },
+    "bx-sternocleidomastoid-actions": {
+      "checksum": "94172ae461b51db00e5874188f94fa9f87090b825898186c1818b863a1066b5e",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 391, Actions; statpearls-32320 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-sternocleidomastoid-innervation": {
+      "checksum": "f83ce3fdba81ac63a2fd79e10e6abbd29d2e42773e818f6e9056beeecc6f0e9a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 391, Nerves; statpearls-32320 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-sternocleidomastoid-insertion": {
+      "checksum": "b7d14d2d18057361e1bb11ecb6ab01279e9163d986d969192c669b9f73c58308",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 390, Sternocleidomastoideus; statpearls-32320 Introduction corroborate the narrowed insertion statement."
+    },
+    "bx-sternocleidomastoid-origin": {
+      "checksum": "f8eb19344d719db3082371911b6a2b5ac3705b4ad775a387dd9aa630e265f2e8",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 390, Sternocleidomastoideus; statpearls-32320 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-subclavius-innervation": {
+      "checksum": "9ac4af3650aaaebfe71e3f25fb134613e9b59d206dd39a3208b14425ef319c58",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Nerves; statpearls-32427 Nerves corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-subclavius-insertion": {
+      "checksum": "de7a100bdc5a2c67aa9cd2603b3a4b31220a3f448af51ebe5ee4116aa5868ec4",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 438, Subclavius; statpearls-32427 Physiologic Variants (insertion into the clavicle, occasionally the coracoid) corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-subclavius-origin": {
+      "checksum": "e429d0b969c964c00e0c526bb7c937acfd2d85e114a1bda0f2e0295619411d3c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 438, Subclavius; statpearls-32427 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-subscapularis-actions": {
+      "checksum": "37bca3edf03061c6a99145bacbb997ce1be2f5413a2c8b516715196bcfb1b59c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Actions; statpearls-29638 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-subscapularis-innervation": {
+      "checksum": "89b0d84bad6015bae07bdec70abd62efbc5da1364f049b4ad993390a97d0e988",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Nerves; statpearls-29638 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-subscapularis-insertion": {
+      "checksum": "c2d4196a9df8c20d2627f858ead8405c784fa829debe2bf8df8321c56c968b15",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Subscapularis; statpearls-29638 Introduction; Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-subscapularis-origin": {
+      "checksum": "87357436e2f700cee71f673fcf846e539a50ec60621e1928f54cf91bd14bb4cb",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Subscapularis; statpearls-29638 Introduction corroborate the narrowed origin statement."
+    },
+    "bx-supinator-actions": {
+      "checksum": "8f05ac9221fbe4f2890dab20c0abd6ed5d501d62587d8d94a6327c13158d5f11",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Actions; statpearls-32406 Muscles corroborate the narrowed actions statement."
+    },
+    "bx-supinator-innervation": {
+      "checksum": "8f792e273f60f6353e12cf5d55aecb611330ea74199629b7ff3bbe7f1a8bd79b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 456, Nerves; statpearls-32406 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-supinator-insertion": {
+      "checksum": "d07afbaf73e889b7b8f3d4539d3268b8adc154e6aa7de3d5d81d884106d6cf48",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 454–455, Supinator; statpearls-32406 Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-supinator-origin": {
+      "checksum": "5efeab7e929a860b0ef4d369fd3582b4b4f1179ea86a8d4b5c9c2587be977322",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 454, Supinator; statpearls-32406 Muscles corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-supraspinatus-actions": {
+      "checksum": "45d6ab6990a3c6ad86d2057b35c685b927b69f2516c9fc70a40aad29b0e9708b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Actions; statpearls-29751 Introduction; Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-supraspinatus-innervation": {
+      "checksum": "5b0f6bb8bb63aa71dfe90ca9b7ded3ac4eff15d2ca1ee9fa588d8343804eaa2d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Nerves; statpearls-29751 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-supraspinatus-insertion": {
+      "checksum": "a1ed778a9e1084876c1a1b5538907e02e24c0ee1d8f5e8abd8c7432721887804",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): Gray printed p. 441 and StatPearls S&F support superior-facet insertion and capsular blending."
+    },
+    "bx-supraspinatus-origin": {
+      "checksum": "3bb399c3c3836162b3066a4eb666467b83f87efdd726477a960ddbe6db1816d2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 440, Supraspinatus; statpearls-29751 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-tensor-fasciae-latae-actions": {
+      "checksum": "9be70687e0567c4df56d065b2ce5381b744a17994d2346e63ca680617f303f04",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Actions; statpearls-29956 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-tensor-fasciae-latae-innervation": {
+      "checksum": "24bf2e09b4196bd290d83eee7b6a1871b78367d09ea5fb90a569c7ba9f7ef38d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 478, Nerves; statpearls-29956 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-tensor-fasciae-latae-insertion": {
+      "checksum": "7fe081c794a1dfacb18cbefbee2ada7bdaeb7381d56348057a2bd545e3229748",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 476, Tensor fasciae latae; statpearls-29956 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-tensor-fasciae-latae-origin": {
+      "checksum": "fafa8711053a4b713cb89112b10f818a17f597fa981c790cfbb8b23afa937efc",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 476, Tensor fasciae latae; statpearls-29956 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-teres-major-actions": {
+      "checksum": "a55c9bfaf247f32ba80accf6dcff09a0504907d2ce5275e6dcad9b41b5af19e0",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Actions; statpearls-144658 Function corroborate the narrowed actions statement."
+    },
+    "bx-teres-major-innervation": {
+      "checksum": "2ed4d09fcbf84c74da96bae6cfcb73ac954f06d5e5b9e658e342dffb4df0baf1",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Nerves; statpearls-29638 Nerves (inferior branch of the lower subscapular nerve) corroborate the narrowed innervation statement."
+    },
+    "bx-teres-major-insertion": {
+      "checksum": "53c5c4af65757134b2165543c2c30aa9989c76157234af4ded4aad6a580c7710",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Teres major; statpearls-144658 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-teres-major-origin": {
+      "checksum": "9396b196a8cc89b75fb766f9bab03000a9b78fe2efae757499e68eb6bb3e0d9a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Teres major; statpearls-144658 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-teres-minor-actions": {
+      "checksum": "c9339ac3055f0bf0c4155da4f5bc67c39b5789b36127b51c9ef5d614963525d2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Actions; statpearls-29968 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-teres-minor-innervation": {
+      "checksum": "0e9dfd0d3f37e8060ca650baa26a37f5bc104aa9116449ebbc13aeeb6d3398c5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 442, Nerves; statpearls-29968 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-teres-minor-insertion": {
+      "checksum": "54ec96efedd888d3fcc18ce538a11077383325ec87db9b1073b329bed305b776",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 441, Teres minor; statpearls-29968 Introduction; Structure and Function corroborate the narrowed insertion statement; the qualifier identifies source-specific differences."
+    },
+    "bx-teres-minor-origin": {
+      "checksum": "3ebfb0dd0ab84b3ac7f93162c0b9fa985018dd8037090ae62f8f5751fcdb5e76",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 441, Teres minor; statpearls-29968 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-tibialis-anterior-actions": {
+      "checksum": "17d9dfeb72b8b2ac87f060f6c7831a49d9be95bf97120dac7a689b7dfcf056e5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Actions; statpearls-30184 Introduction; Function corroborate the narrowed actions statement."
+    },
+    "bx-tibialis-anterior-innervation": {
+      "checksum": "0c8bc68368f9557d947552fa10497e36198ed7d138c953cd962ae2d3b44eda3c",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 482, Nerves; statpearls-30184 Nerves corroborate the narrowed innervation statement."
+    },
+    "bx-tibialis-anterior-insertion": {
+      "checksum": "a32838f263f62f2c82bc5240f04defa24a3e4892dcd7a300863ed87f7a0e6893",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Tibialis anterior; statpearls-30184 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-tibialis-anterior-origin": {
+      "checksum": "8b2705a8e911396e06bd67a290a3b65948ddaca54202baef2f99188b4b13d22d",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 480, Tibialis anterior; statpearls-30184 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-tibialis-posterior-actions": {
+      "checksum": "fa5bab6bd5cbe013d9e524a54c73eb341c96141fc29cd6a86d1d62b5d8a9f9eb",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Actions; statpearls-30185 Introduction; Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-tibialis-posterior-innervation": {
+      "checksum": "32c26771fc8c4d53af3be8c48f9e66558455557bb1d83d440161e283e769f8d3",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 486, Nerves; statpearls-30185 Introduction corroborate the narrowed innervation statement."
+    },
+    "bx-tibialis-posterior-origin": {
+      "checksum": "e350664f1d6d6a573020b419e1c9b9b21c5a1244ae687e0a02eaf67baa3835f0",
+      "verdict": "fail",
+      "note": "Needs-change: the cited Gray p. 485 contains only the start of the tibialis posterior description; its origin is on printed p. 486. The expanded StatPearls locator now supports the text."
+    },
+    "bx-transversus-abdominis-innervation": {
+      "checksum": "3fc4d832377704a42471ce6f80154d22834b0b644d38d20df0ac4dcd78cab520",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 417, Nerves; statpearls-32106 Structure and Function corroborate the narrowed innervation statement."
+    },
+    "bx-transversus-abdominis-insertion": {
+      "checksum": "a4551794410d051ab9495eda8a07c3365fc7ef35115520bf475d5cb674ab6354",
+      "verdict": "fail",
+      "note": "Fail: the StatPearls Muscles section now corroborates the conjoint tendon through its internal-oblique paragraph, but does not specify the transversus insertion on linea alba; that part remains supported only by Gray p. 414."
+    },
+    "bx-transversus-abdominis-origin": {
+      "checksum": "86773650597a85fd4062896d9e4fbdb5dd278fb83ac9a3b264f931d6d6f6cbbb",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 414, Transversus abdominis; statpearls-32104 Muscles corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-trapezius-actions": {
+      "checksum": "bc89a0fc3bafd28e84e04de54231a94855d78ea4c4eb39517d0418c4ae8e0621",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-30528 Introduction corroborate the narrowed actions statement."
+    },
+    "bx-trapezius-ascending-actions": {
+      "checksum": "f53f0eaa0ab0679b0a45381dc11c95b1b9c2c190f16e61004443f2f366dec74a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-30528 Introduction (lower fibres) corroborate the narrowed actions statement."
+    },
+    "bx-trapezius-ascending-origin": {
+      "checksum": "ae04522b0df96bcfb222746919b417d179ec7b37fac512a46317b75881369828",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 432, Trapezius (inferior fibres); statpearls-30528 Structure and Function (inferior portion) corroborate the narrowed origin statement."
+    },
+    "bx-trapezius-descending-actions": {
+      "checksum": "eb3ece11cd7b9dd7e3887ed2d57de2728234dd6710358953750518835680a629",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-30528 Introduction (upper fibres) corroborate the narrowed actions statement."
+    },
+    "bx-trapezius-descending-origin": {
+      "checksum": "f7163e2ea5dd4eff9c0949a0c19288618d188b2b46b8bc1dc7344716317e037a",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 432, Trapezius; statpearls-30528 Structure and Function (superior portion) corroborate the narrowed origin statement."
+    },
+    "bx-trapezius-innervation": {
+      "checksum": "99ac8ae984e272a0b58cf4fea2243045f5d1188a47e1f6fc16df82de7dee48a7",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 434, Nerves; statpearls-30528 Introduction corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-trapezius-insertion": {
+      "checksum": "d5e7ad525345666ee7d6293566a1852338f454e518a8c70a2dfa05feda2d2183",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 432, Trapezius; statpearls-30528 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-trapezius-origin": {
+      "checksum": "81f41976e3165c494b6a8dfaef7cc1691459b661542ba0467588f652566cf7f6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 432, Trapezius; statpearls-30528 Introduction; Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-trapezius-transverse-actions": {
+      "checksum": "9036f7e8b82e6358074db3147eb6f6307f27ad8fe0c3706a88e550e33275eb7b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-30528 Introduction (middle fibres) corroborate the narrowed actions statement."
+    },
+    "bx-trapezius-transverse-origin": {
+      "checksum": "916bc6839d66ca03dc886f18f1d50b79f2b6d0a9f9b2972f36cb6020183af6c1",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 432, Trapezius (middle fibres; aponeurosis C6–T3); statpearls-30528 Structure and Function (middle portion) corroborate the narrowed origin statement; the qualifier identifies source-specific differences."
+    },
+    "bx-triceps-brachii-actions": {
+      "checksum": "25f38932ad804d4a12fdb2e51de22c33eccec7997f5b8f5a57aa9a52e46105ef",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 445, Actions; statpearls-30580 Structure and Function corroborate the narrowed actions statement."
+    },
+    "bx-triceps-brachii-innervation": {
+      "checksum": "4899052638eb7aa6f4b293a90a0dd51e00c6940c0649a5731d91427bb0842d36",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 445, Nerves (C7–C8 through the radial nerve); statpearls-30580 Nerves (C6–C8) corroborate the narrowed innervation statement; the qualifier identifies source-specific differences."
+    },
+    "bx-triceps-brachii-insertion": {
+      "checksum": "a76abc9d73e38393fb952e19b6eb00b101002167d7e20678bf2b809fe115a2a5",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 pp. 444–445, Triceps brachii; statpearls-30580 Introduction; Muscles corroborate the narrowed insertion statement."
+    },
+    "bx-triceps-lateral-head-origin": {
+      "checksum": "b14843adc45dbcdc31668967b45537ce6ab495b5ac900a019cff5f645bd1826b",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Triceps brachii; statpearls-30580 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-triceps-long-head-origin": {
+      "checksum": "d88b7506359b050ac91749a0783c4a30b79eebcb32c7a00b4c5d8db40fe73533",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Triceps brachii; statpearls-30580 Introduction; Muscles corroborate the narrowed origin statement."
+    },
+    "bx-triceps-medial-head-origin": {
+      "checksum": "288e127ebe82095d465ae48310d9a8533810bada650aba470f63b95f286e7d56",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Triceps brachii; statpearls-30580 Muscles corroborate the narrowed origin statement."
+    },
+    "bx-vastus-intermedius-origin": {
+      "checksum": "39b2abae23738632a3bd32e3e51cd205cdcce2edbdabbc059b8fac711a0875c3",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Vastus intermedius; statpearls-28132 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-vastus-lateralis-origin": {
+      "checksum": "57c64f7a9da38a910210a856bcbb34af8254e57743688ce7e9919e23c3c850e2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 470, Vastus lateralis; statpearls-28132 Structure and Function corroborate the narrowed origin statement."
+    },
+    "bx-vastus-medialis-insertion": {
+      "checksum": "4fa9e81f08c5d061061723caa92d52162118216ac8b7a2f2faa9b4e301d24754",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Vastus medialis; statpearls-28132 Structure and Function corroborate the narrowed insertion statement."
+    },
+    "bx-vastus-medialis-origin": {
+      "checksum": "33f05c5dd63743543f22269f7bd2d1e751334a8362caff163c5aac96c581b188",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 471, Vastus medialis; statpearls-32250 Structure and Function corroborate the narrowed origin statement."
+    },
+    "lens-back-squat-adductor-longus": {
+      "checksum": "06a95f25d74b6be16766d6764be31f260e68b221c76eca08e346cc643d71674e",
+      "verdict": "pass",
+      "note": "Pass: pmid-33477561 Abstract support the revised phase, comparison and role wording at low certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-back-squat-biceps-femoris": {
+      "checksum": "dc6f6f6ef364e8e0e1085ee431ab2127f997a3867f4c55786e10930ae399631b",
+      "verdict": "pass",
+      "note": "Pass: pmid-12173958 Abstract support the revised phase, comparison and role wording at low certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-back-squat-erector-spinae": {
+      "checksum": "246c480eaca1a65e6d03f2920e34fed06de82bc977f77ed173b0f29e143f646b",
+      "verdict": "pass",
+      "note": "Pass: pmid-33477561 Abstract support the revised phase, comparison and role wording at low certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-back-squat-gluteus-maximus": {
+      "checksum": "0680aeab27da51ce62fd46edde98cd7d7f958b9f592ee7029a04a3fa2aab0feb",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 12173958 supports an increasing relative GM share during ascent across the tested depths; low certainty and 'share' appropriately retain the proxy."
+    },
+    "lens-back-squat-quadriceps": {
+      "checksum": "941da67726a5d44281fbdbd3194da306137c0fae06a4ca51c9264a0e46dfc825",
+      "verdict": "fail",
+      "note": "Fail: the prime role still requires measured-among-most-active evidence that both cited abstracts lack; changing certainty to inference does not supply that ranking, and the inference definition says not measured although both vasti were measured."
+    },
+    "lens-barbell-row-biceps-brachii": {
+      "checksum": "d809798d870e76700942d652a0d653300194b8372ec133bafb6c479162a870d2",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Actions; statpearls-18251 Structure and Function support the revised phase, comparison and role wording at inference certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-barbell-row-erector-spinae": {
+      "checksum": "e68958898c73f8917c1fc6e828ed5085eb1e75907f14200745c7439c65a54f79",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 19620925 reports large upper/lower back activation and the greatest lumbar load for standing bent-over rows among the three tested rows; stabilizer/low is fair."
+    },
+    "lens-barbell-row-latissimus-dorsi": {
+      "checksum": "65e46f0a7914424da1363de679f9e452ee061c7b66088a1ff74211dc503047a0",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 19620925 measures latissimus and describes broad bent-over-row back activation; prime is an atlas anatomical interpretation, not an EMG-derived force percentage."
+    },
+    "lens-barbell-row-rhomboids": {
+      "checksum": "495a3a7585a3a2efdac95ee01e50000a0b17f330d0bd18d81973810fb0e5d7a6",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 435, Actions; statpearls-28567 Structure and Function support the revised phase, comparison and role wording at inference certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-bench-press-deltoid-clavicular": {
+      "checksum": "c4388c4f9392714489e0230d1ac1f081c7f040eb270f521ff042719bbf324f94",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMID 28170449 supports lower anterior-deltoid EMG than PM/TB, and PMID 33555823 supports higher anterior-deltoid EMG with narrower grip; moderate concerns the EMG findings."
+    },
+    "lens-bench-press-pectoralis-major": {
+      "checksum": "e26d2cd8ad1e4d6d9a005097480658dbe949eaaa58360319979b19db85e928a1",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 28170449 reports comparable PM/TB EMG amplitudes exceeding anterior deltoid; prime/moderate is fair for this signal-level summary."
+    },
+    "lens-bench-press-triceps-brachii": {
+      "checksum": "3ce9cf8417890830a1cf4cbac1fce32d9262a39056c195abacb466b9311e20a4",
+      "verdict": "pass",
+      "note": "Pass: pmid-28170449 Abstract, results support the revised phase, comparison and role wording at moderate certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-biceps-curl-biceps-brachii": {
+      "checksum": "04b40b2cd274a6dab138369435bd51af07382ddbeded46e3506c4fbdf3092b47",
+      "verdict": "pass",
+      "note": "Pass: pmid-36976950 Abstract support the revised phase, comparison and role wording at low certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-biceps-curl-brachialis": {
+      "checksum": "02f89aa994cb89a2950a8aeb1190ee911339ea3ef07816fe19d9e1aa3b9e31ce",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 444, Actions; statpearls-18501 Introduction; Structure and Function support the revised phase, comparison and role wording at inference certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-biceps-curl-brachioradialis": {
+      "checksum": "52fcb50a3ced0192ffbbd92a52ad1f6e499eb6e631390852fed985a088d15f7c",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMIDs 36976950 and 30013836 support measured brachioradialis excitation differences with grip/apparatus; synergist/low avoids a force or growth inference."
+    },
+    "lens-biceps-curl-deltoid-clavicular": {
+      "checksum": "9c62846468d506ef19b40c0e713614fae84c7d2241d60cc1b7171740fd03d02a",
+      "verdict": "pass",
+      "note": "Pass: pmid-36976950 Abstract support the revised phase, comparison and role wording at low certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-deadlift-biceps-femoris": {
+      "checksum": "802b5fdb532fb2109c5eb198ccf65dc9ff37dd4bda338d72efc9d85be4be6317",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMID 32107499 supports BF as the most-studied muscle and generally lower EMG than erectors/quadriceps; the named conventional deadlift avoids the review's Romanian exception."
+    },
+    "lens-deadlift-erector-spinae": {
+      "checksum": "b75caca00aaf2e0f06ea702a142edac0e67b1f06deec72541adaead62239c94d",
+      "verdict": "pass",
+      "note": "Pass: pmid-32107499 Abstract, results and conclusion 2; gray-1918 p. 402, Actions support the revised phase, comparison and role wording at moderate certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-deadlift-gluteus-maximus": {
+      "checksum": "a072907ba81c2140d7683b26e227607480408e8a39ef3808f554045612285dfe",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 32132843 places conventional/hex-bar deadlifts above its 60%-MVIC GM threshold; moderate is appropriate only for the EMG classification, not force or hypertrophy."
+    },
+    "lens-deadlift-quadriceps": {
+      "checksum": "bff5dd063c3a90770284f0ad3352d795eed11d0db333bd50f8e8b8eb34394868",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 32107499 reports greater quadriceps EMG than GM/hamstrings in the conventional deadlift context; prime/moderate remains a signal-level interpretation."
+    },
+    "lens-deadlift-semitendinosus": {
+      "checksum": "c92809822e8b699c70c9cd79f7fa1687ac72ae6e8132c2141f3a95104ed01899",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 32107499 conclusion 3 reports slightly greater semitendinosus than BF activation; synergist/moderate fairly summarizes the review."
+    },
+    "lens-hip-thrust-biceps-femoris": {
+      "checksum": "a6369a93e3c125a8d27ac1af9bad75d9783d86d5ecc1f4f9b2522161c644e935",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMID 31191088 result 1 supports the BF hip-thrust/squat and straight-bar-deadlift comparisons; synergist/moderate is fair."
+    },
+    "lens-hip-thrust-erector-spinae": {
+      "checksum": "5e6fe8fb290d3df87453c36cb67a5c650534dea3f8b2327b5885e3789d215362",
+      "verdict": "pass",
+      "note": "Pass: pmid-31191088 Abstract, result 2 support the revised phase, comparison and role wording at moderate certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-hip-thrust-gluteus-maximus": {
+      "checksum": "77e8464119e0067af846dd9077a7192d821aa20db61ed85de398e1146e5a2cce",
+      "verdict": "pass",
+      "note": "Pass: pmid-31191088 Abstract, results 1–2; pmid-32132843 Abstract support the revised phase, comparison and role wording at moderate certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-hip-thrust-quadriceps": {
+      "checksum": "b1f9aac2facdd282ac74cf0a18b9fcf1d28e2f980f0ca4b39743b44cc0fcf0aa",
+      "verdict": "pass",
+      "note": "Pass: pmid-31191088 Abstract, result 2 support the revised phase, comparison and role wording at moderate certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-overhead-press-deltoid": {
+      "checksum": "8e52b0d24d2ba5fa8611c9706a292e742bbbafe90cd01151595191bbbf2e1ea9",
+      "verdict": "pass",
+      "note": "Pass: pmid-23096062 Abstract support the revised phase, comparison and role wording at low certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-overhead-press-serratus-anterior": {
+      "checksum": "410fa89253c3f61095e38ea6dc913523f4b5ee8aa6aa105ab44443190c10a40f",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Actions; statpearls-28922 Structure and Function support the revised phase, comparison and role wording at inference certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-overhead-press-trapezius": {
+      "checksum": "ff0222679e81b7d4f9835cbea8d5961ab698436c850448ba1d62095a20f003d9",
+      "verdict": "pass",
+      "note": "Pass: gray-1918 p. 439, Actions (Serratus anterior with Trapezius raise the arm overhead); statpearls-28922 Structure and Function support the revised phase, comparison and role wording at inference certainty; no force, onset-time or training-outcome extrapolation."
+    },
+    "lens-overhead-press-triceps-brachii": {
+      "checksum": "7beca9c9baf75582209b26a79ed9f797f4be446d781ef5bcd99fdeaef72c811e",
+      "verdict": "fail",
+      "note": "Fail (r1 spot-check correction): PMID 23096062 supports greater standing-barbell than standing-dumbbell triceps activity, but gives no between-muscle ranking establishing the item's prime role under the lens definition; the text is unchanged, but the role was over-approved in r1."
+    },
+    "lens-pull-up-biceps-brachii": {
+      "checksum": "6c9289a4d368c0801a414b814f29c1ab7234e4afbf801b5491db0adcf30c957a",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMID 21068680 supports 78-96% MVIC, higher chin-up BB EMG and a generally later peak/recruitment pattern in this sample; synergist/low is fair."
+    },
+    "lens-pull-up-erector-spinae": {
+      "checksum": "2ae223299fb4fa5f6244c2e4302008fa171f369e983a1358ebe33319c56083be",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 21068680 reports erector 39-41% MVIC across the tested pull-up variants; stabilizer/low is an anatomical role interpretation."
+    },
+    "lens-pull-up-external-oblique": {
+      "checksum": "2b38e737d35182e958039c86d27a8b84334a69f79041591b9edd1174624c8fa1",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 21068680 reports external-oblique 31-35% MVIC; stabilizer/low is a fair trunk-role interpretation, not a force share."
+    },
+    "lens-pull-up-infraspinatus": {
+      "checksum": "b9f63e34ce50fe7e3279af545b7e42c5b161c4398e53ca74874374b8f2979998",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMID 21068680 reports infraspinatus 71-79% MVIC; stabilizer/low is a fair cuff-role interpretation, not a direct stability measurement."
+    },
+    "lens-pull-up-latissimus-dorsi": {
+      "checksum": "5f3fb9d1f77e97362e2c4cf2feaab645e5c2c7d68717d027c4b2526c704930de",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 21068680 reports the highest normalized amplitudes for latissimus (117-130% MVIC) and generally later recruitment; prime/low does not assert force dominance."
+    },
+    "lens-pull-up-pectoralis-major": {
+      "checksum": "3d64880bbd16adccb854ca058a8f8b00f08df33f8e5940106f8db20e4d070d4b",
+      "verdict": "pass",
+      "note": "Pass (r2 spot check): PMID 21068680 supports PM 44-57% MVIC, higher chin-up EMG and generally early recruitment; synergist/low is fair."
+    },
+    "lens-pull-up-trapezius-ascending": {
+      "checksum": "d60dca03aad927f6a5b67bdebbee5b6bd05621a3c2363a3c8e9d540abe5e1ed0",
+      "verdict": "pass",
+      "note": "Pass carried forward from r1; exact checksum and full record unchanged, not newly source-reviewed in r2: PMID 21068680 supports lower-trapezius 45-56% MVIC, higher pull-up EMG and generally early recruitment; ascending-trapezius mapping is appropriate."
+    }
+  }
+}
