@@ -1,0 +1,66 @@
+# Handoff — Lane A: anatomy accuracy and content (ATLAS-A), 2026-12-06
+
+Branch `FrankieBiz/atlas-pro-content` (from `main` @ `1fe0869`), worktree
+`/home/frankbiz/orca/workspaces/science-lifting-atlas/atlas-pro-content`.
+Orca task `task_76798228fc35`. PR to `main`, not merged (owner approves).
+
+## Objective
+
+Make the body explorer at `/explore/` safe to show an anatomy professor and a
+kinesiology professor: correct names and meshes, real origin, insertion,
+innervation and action text with sources, a way to report errors, and a small
+movement lens for eight classic lifts. Publish only what independent review
+passes.
+
+## What changed
+
+| Area     | Files                                                                                                                                                                   | What                                                                                                                                                                                                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Audit    | `research/body-explorer/anatomy-audit.md`                                                                                                                               | 106-structure table: TA2 term/id and group, region, layer, mesh side balance, Z-Anatomy attachment bones, findings.                                                                                                                                                    |
+| Mesh fix | `src/features/body-explorer/data/catalog.json`, `public/body-explorer/models/body-core.glb`, `manifest.json`, `LICENSE.md`, `scripts/body-explorer/swap-node-names.mjs` | Trapezius descending/ascending were swapped at the Z-Anatomy source. Catalog remapped; two node names renamed in the GLB (geometry unchanged).                                                                                                                         |
+| Metadata | `catalog.json`, `build-plan.mjs`, `ta2.generated.json`                                                                                                                  | anconeus → forearm, intercostals → chest; TA2 2304 (inconstant abdominal part of pectoralis major) resolved.                                                                                                                                                           |
+| Claims   | `content-drafts/body-explorer/facts-*.json`, `movement-lens.json`                                                                                                       | 336 anatomy facts (each Gray 1918 + a StatPearls chapter, page or section locators, qualifiers where sources differ) and 36 lens items (13 PubMed EMG sources, certainty moderate/low/inference).                                                                      |
+| Receipts | `research/body-explorer/sources.json`, `lens-searches.md`, `citation-check.json`, `claims-manifest.json`, `review-brief.md`                                             | Source records pinned by SHA-256; PubMed search log; mechanical locator self-check (0 issues); reviewer worklist and brief.                                                                                                                                            |
+| Gate     | `scripts/body-explorer/evidence/{lib,compile,check-citations}.mjs`, `fetch-sources.sh`; `pnpm evidence:explorer` in `verify`                                            | Fail-closed: a claim ships only if an independent verdict file passes it for its exact checksum.                                                                                                                                                                       |
+| UI       | `BodyExplorer.astro`, `explorer.ts`, `evidence.ts`, `explorer.css` (appended block)                                                                                     | Card "Anatomy" rows with citations and part→muscle fallback; "In the movement lens" links; per-card prefilled GitHub correction link; About → "Sources and corrections"; "Lifts" dialog. Review builds show all drafts tagged "Draft · not yet independently checked". |
+| Tests    | `tests/unit/body-explorer-evidence.test.ts`, `tests/e2e/body-explorer.spec.ts` (+2), `tests/prototype/body-explorer-evidence.spec.ts`                                   | Gate logic; public dist contains no withheld claim text; correction links; prototype journey.                                                                                                                                                                          |
+| Lane B   | `.agents/handoffs/atlas-a-lane-b-flags.md`                                                                                                                              | Mesh/layer items with exact ids.                                                                                                                                                                                                                                       |
+
+## Decisions
+
+1. **OpenStax not used.** The brief calls it CC BY 4.0; the repo record
+   (master plan §9.9) shows CC BY-NC-SA 4.0 plus a no-LLM-ingestion statement.
+   Gray 1918 (public domain) + StatPearls (CC BY-NC-ND, read and cited only,
+   no text reproduced) replace it.
+2. **StatPearls via the NCBI Literature Archive export**, because Bookshelf
+   pages serve a CAPTCHA to this machine. No CAPTCHA was bypassed.
+3. **Facts not supported by both sources were dropped** (e.g. quadratus
+   femoris, rectus abdominis origin and insertion, quadratus lumborum nerve,
+   FCR and extensor digitorum actions, palmaris action, intercostal actions).
+4. **Movement lens labels EMG honestly**: amplitude is excitation, not force;
+   "inference" items are anatomy-based hypotheses and say so. Per-phase data
+   only where a source reports it (pull-up timing; curl and squat phases noted).
+5. **Owner approval**: the publication manifest is the PR itself
+   (`evidence.generated.json` + verdict file). Merging is the owner's approval.
+   `ownerApprovedAt` on the older `content/claims` records was not touched.
+
+## Verification (2026-12-06, Node 24.21.0, pnpm 11.24.0)
+
+`pnpm verify` exit 0 (395 unit tests); `pnpm test:e2e` 17/17 after one test
+selector made exact (the new "open an issue on GitHub" link also matched
+`name: 'GitHub'`); `pnpm test:prototype` 8/8; `test:a11y`, `test:visual`,
+`test:performance` pass; axe-core 4.13 one-off on card (1440, 390), lens and
+About: 0 violations. `check-citations.mjs`: 372 claims, 721 links, 0 locator
+issues, 0 integrity problems.
+
+## Not verified
+
+Real phones, projectors, Safari; expert (human) anatomy or kinesiology review;
+the independent AI review result (see the PR for counts once verdicts land).
+
+## Next step
+
+When `reviews/citations/ATLAS-A-r1.verdicts.json` lands: `pnpm
+evidence:explorer:write`, commit the regenerated payload, re-run gates, update
+the PR with published/withheld counts. Failed claims go back to Claude Research
+for one bounded remediation and a recheck (ADR 0007).
