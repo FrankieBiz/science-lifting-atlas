@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { format as formatWithPrettier } from 'prettier';
 
+import { recordChecksum } from '../../src/lib/content/checksum.ts';
 import { validateRecord } from '../../src/lib/content/schemas.ts';
 import {
   applySourceStatusRefresh,
@@ -121,6 +122,40 @@ const lifecycle = {
   relationships: [],
 };
 
+// PLAN-004 evidence R2 (reviews/evidence/PLAN-004-r2.md, SHA-256
+// 1952a5c3…, accepted on FrankieBiz/puffin at f343027) approves this exact
+// revision of the inclination claim, which drops the retracted
+// source-pmid-39764299. The checksum is the canonical recordChecksum of that
+// reviewed draft (identical to puffin's binding); any further edit fails here
+// and needs a new review instead of silently inheriting this one.
+const reviewedRevision = {
+  claimId: 'claim-bench-press-inclination-shifts-regional-activation',
+  claimChecksum:
+    '9a8908bbf26974d1d19192a07fcebd4e214f23912d3771c771a8340e1bcb40c4',
+  reviewedAt: '2026-10-16',
+  reviewDueAt: '2027-10-16',
+  appliedAt: '2026-10-16T11:47:23Z',
+};
+
+/** @param {DraftClaim} claim */
+function claimLifecycle(claim) {
+  if (claim.id !== reviewedRevision.claimId) return lifecycle;
+  if (recordChecksum(claim) !== reviewedRevision.claimChecksum) {
+    throw new Error(
+      `${claim.id}: input differs from the PLAN-004 R2 reviewed content; a new review is required.`,
+    );
+  }
+  return {
+    ...lifecycle,
+    review: {
+      ...lifecycle.review,
+      lastReviewedAt: reviewedRevision.reviewedAt,
+      reviewDueAt: reviewedRevision.reviewDueAt,
+    },
+    history: { ...lifecycle.history, updatedAt: reviewedRevision.appliedAt },
+  };
+}
+
 /**
  * @param {import('../../src/lib/content/schemas.ts').RecordKind} kind
  * @param {unknown} record
@@ -191,7 +226,7 @@ function claimRecord(claim) {
     qualifiers: claim.qualifiers,
     evidence: claim.evidence,
     sourceLinks: claim.sourceLinks,
-    ...lifecycle,
+    ...claimLifecycle(claim),
   };
 }
 

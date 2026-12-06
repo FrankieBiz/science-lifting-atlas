@@ -706,8 +706,13 @@ describe('source-status command regressions in isolated repositories', () => {
       try {
         const history = await jsonAt(directory, receiptPath);
         const original = history.entries.find(
-          (e: { sourceId: string }) => e.sourceId === 'source-pmid-39764299',
+          (e: { sourceId: string }) => e.sourceId === 'source-pmid-33049982',
         );
+        // Fictional adverse history only in this disposable repository. The
+        // formerly used production source was withdrawn under PLAN-004 R2.
+        original.status = 'retracted';
+        original.notices = [{ ...correction, kind: 'retraction' }];
+        await writeJson(directory, receiptPath, history);
         const sourcePath = `content/sources/${original.sourceId}.json`;
         const before = await readFile(path.join(directory, sourcePath), 'utf8');
         if (scenario === 'extraction') {

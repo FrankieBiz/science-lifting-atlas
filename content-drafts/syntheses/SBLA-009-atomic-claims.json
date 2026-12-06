@@ -717,20 +717,19 @@
       "id": "claim-bench-press-inclination-shifts-regional-activation",
       "type": "exercise-mechanics",
       "statement": "Across the bench-press inclinations that have been measured, sternocostal pectoralis major activation falls as the bench is raised, while clavicular activation does not rise consistently: the largest single study places the clavicular peak near 30 degrees and reports reduced pectoralis performance above 45 degrees, and a 2023 meta-analysis finds no significant clavicular difference between a horizontal and an inclined bench.",
-      "plainLanguage": "Raising the bench usually takes work away from the lower chest, though not in every study that measured it. Whether it adds work to the upper chest is not settled: the best single study suggests a peak around 30 degrees rather than a steady increase, and pooled evidence finds no clear upper-chest difference at all.",
+      "plainLanguage": "Raising the bench usually takes work away from the lower chest, though not in every study that measured it. Whether it adds work to the upper chest is not settled: the largest single study found upper-chest activity highest around 30 degrees, but not significantly higher than on a flat bench and not rising steadily with angle, and pooled evidence finds no clear upper-chest difference at all.",
       "scope": {
-        "population": "resistance-trained and untrained adult men and women, and one sample of training beginners",
+        "population": "resistance-trained and untrained adult men and women",
         "conditions": [
-          "barbell or dumbbell bench and chest press, horizontal versus inclinations measured at 15, 28, 30, 44, 45, 56 and 60 degrees, at 50 to 80 per cent of one-repetition maximum",
+          "barbell or dumbbell bench and chest press, horizontal versus inclinations measured at 15, 25, 28, 30, 44, 45, 56 and 60 degrees, at reported loads of 50 to 80 per cent of one-repetition maximum, a 6- or 12-repetition maximum, or a fixed light dumbbell load",
           "acute surface electromyography only; no inclination claim here rests on a size outcome"
         ]
       },
       "qualifiers": [
-        "The two portions behave differently and must not be described with one sentence. The sternocostal decrease is the more consistent finding, but it is not universal: a twelve-variation study of the bench press reports no significant sternocostal difference across -15, 0 and +30 degrees within matched pronated grips, and no clavicular advantage for the incline at a matched wide pronated grip. The clavicular response is not consistent across studies.",
-        "The relationship is not monotonic. In the largest single study (n = 30 trained adults across 0, 15, 30, 45 and 60 degrees) the clavicular peak is at 30 degrees, and the authors state that inclinations above 45 degrees decrease pectoralis major performance while raising anterior deltoid activation.",
+        "The two portions behave differently and must not be described with one sentence. The sternocostal decrease is the more consistent finding, but it is not universal: a twelve-variation study of the bench press reports no significant sternocostal difference across -15, 0 and +30 degrees within matched pronated grips, and no clavicular advantage for the incline at a matched wide pronated grip; a study of elite bench press athletes reports no significant difference in either portion between flat, +25 and -25 degrees; and a light-load dumbbell study in women reports no significant sternal difference between the flat and 45-degree incline press. The clavicular response is not consistent across studies.",
+        "The relationship is not monotonic. In the largest single study (n = 30 trained adults across 0, 15, 30, 45 and 60 degrees) the clavicular peak is at 30 degrees, and the authors state that inclinations above 45 degrees decrease pectoralis major performance while raising anterior deltoid activation. That peak is the highest mean, not a significant gain: the same study's pairwise comparisons show no significant clavicular difference between 0 degrees and 15, 30 or 45 degrees.",
         "The 2023 systematic review and meta-analysis pools four studies for the inclination contrast and reports no significant clavicular difference (standardised mean difference 0.36, 95 per cent CI -3.03 to 3.74, p = 0.81) alongside a significant sternal difference (1.80, 95 per cent CI 0.40 to 3.19, p = 0.017). Heterogeneity is extreme in both (I-squared 92.6 and 87.6 per cent), so neither pooled value is a precise estimate.",
         "One study reports no upper-pectoralis difference across any bench condition over the complete concentric contraction, with a difference appearing only in the 26 to 50 per cent contraction-duration window. A sub-phase difference is not a whole-repetition difference.",
-        "One study of training beginners fixed the load at 50 per cent of the 1RM measured at 0 degrees and did not re-determine it per angle, so relative intensity varied with angle in that study.",
         "Activation is not growth. One small trial found a site-specific thickness difference in the same direction, and it is the only outcome evidence in this direction.",
         "Sample sizes range from eight to thirty. Two sources report effect sizes too large to be credible as population estimates, and only their direction is used.",
         "Electromyography is never evidence of hypertrophy.",
@@ -751,43 +750,37 @@
         },
         {
           "sourceId": "source-pmid-33049982",
-          "locator": "Abstract and Results (clavicular peak at 30 degrees; middle and lower portions highest at 0 degrees; above 45 degrees pectoralis performance decreases)",
+          "locator": "Abstract and Results (clavicular peak at 30 degrees; middle and lower portions highest at 0 degrees; above 45 degrees pectoralis performance decreases); Table 2 pairwise comparisons (upper portion, 0 versus 15, 30 and 45 degrees: p = 0.977, 0.688 and 1.000; middle and lower portions, every pairwise difference p = 0.016 or less, with Results text reporting lower activity as the bench inclination increased)",
           "role": "contradicts",
           "supportStrength": "direct"
         },
         {
           "sourceId": "source-pmid-25799093",
-          "locator": "Abstract, Results (no upper-pectoralis difference across any bench condition over the complete concentric contraction; difference only in the 26 to 50 per cent window)",
+          "locator": "Abstract, Results (no upper-pectoralis difference across any bench condition over the complete concentric contraction; difference only in the 26 to 50 per cent window; lower-pectoralis activation greater at -15, 0 and 30 degrees than at 45 degrees over the complete concentric contraction)",
           "role": "contradicts",
           "supportStrength": "direct"
         },
         {
-          "sourceId": "source-pmid-39764299",
-          "locator": "Abstract, Results (middle and lower pectoralis output decreased with increasing angle; no significant upper-pectoralis effect reported)",
-          "role": "qualifies",
+          "sourceId": "source-pmid-36334406",
+          "locator": "Abstract, Results (within each condition, between heads: clavicular head greater than sternocostal head on the 45-degree incline and sternocostal head greater than clavicular head on the flat bench, p < 0.001; a shift in regional distribution, not a between-condition comparison of either head)",
+          "role": "supports",
           "supportStrength": "partially-direct"
         },
         {
-          "sourceId": "source-pmid-36334406",
-          "locator": "Abstract, Results (clavicular head greater on the incline, sternocostal greater on the flat bench, p < 0.001)",
-          "role": "supports",
-          "supportStrength": "direct"
-        },
-        {
           "sourceId": "source-pmid-20512064",
-          "locator": "Abstract, Results (clavicular head greater at 44 and 56 degrees than at 0 degrees; no increase from 44 to 56 degrees; sternocostal greater at 44 than at 56 degrees)",
+          "locator": "Abstract, Results (clavicular head greater at 44 and 56 degrees than at 0 degrees; no significant 44-versus-56-degree clavicular difference reported; sternocostal head greater at 0 degrees than at 28, 44 and 56 degrees, p = 0.013, 0.018 and 0.001, and greater at 44 than at 56 degrees)",
           "role": "supports",
           "supportStrength": "direct"
         },
         {
           "sourceId": "source-pmid-31397215",
-          "locator": "Abstract, Results (clavicular head more excited on the inclined bench press; direction only)",
+          "locator": "Abstract, Results; accepted author manuscript (AIR Unimi, handle 2434/670735), Results and Tables 1 and 2 (ten competitive bodybuilders at 80 per cent of the 1RM measured for each exercise; clavicular head more excited on the 45-degree inclined than on the horizontal bench press in the concentric phase, but in the eccentric phase more excited on the horizontal bench press than in every other exercise, including the 45-degree incline; sternocostal head more excited on the horizontal than on the inclined bench press in the concentric phase, with the eccentric phase following a similar pattern and the horizontal-over-incline sternocostal difference also significant there in Table 2; direction only)",
           "role": "supports",
           "supportStrength": "partially-direct"
         },
         {
           "sourceId": "source-pmid-26464884",
-          "locator": "Abstract, Results (clavicular activation greater in the incline press eccentric phase only; sternal activation greater in bench and incline than shoulder press)",
+          "locator": "Results 3.3 and 3.4 and Table 3 (full text, PMC4590897): clavicular activation greater in the 45-degree incline than in the flat dumbbell press in both the concentric (P = 0.001) and eccentric (P < 0.001) phases; no significant sternal difference between flat and incline (P = 0.229 concentric, P = 0.779 eccentric); minimal 4.5 kg dumbbells. The abstract sentence on the concentric phase does not match Results 3.4 or Table 3, which are used",
           "role": "qualifies",
           "supportStrength": "partially-direct"
         },
@@ -805,7 +798,7 @@
         },
         {
           "sourceId": "source-pmid-28713459",
-          "locator": "Abstract, Results (no significant pectoralis activation difference between flat, inclined and declined positions in elite athletes)",
+          "locator": "Abstract; Results, Bench positions; Discussion (no significant difference in clavicular or sternocostal pectoralis activation between flat, +25-degree inclined and -25-degree declined positions at 6RM in national- and international-level bench press athletes; the reported range p = 0.105 to 1.000 covers both portions together with the posterior deltoid and latissimus dorsi)",
           "role": "contradicts",
           "supportStrength": "direct"
         },
@@ -820,7 +813,6 @@
         "G1903",
         "G1881",
         "G1872",
-        "G1928",
         "G0103",
         "G0348",
         "G0288",
@@ -1419,6 +1411,22 @@
         "source-doi-10-47206-ijsc-v1i1-39 (G1944), CC BY 4.0, obtained 2026-09-15, cited once with role contradicts"
       ],
       "note": "No claim was added, no certainty was raised, and no draft sentence gained a new assertion. The only new source entered as contradicting evidence against the claim it joined. Every change is traceable to a numbered finding in the round-two report."
+    },
+    {
+      "round": "PLAN-004 retraction remediation",
+      "date": "2026-10-16",
+      "reviewedReport": "reviews/evidence/PLAN-004-r2.md at f3430274f3fdaaf3193a232362e7159e47056849, SHA-256 1952a5c34cb6b10175b71ecd63e2ac00595d13331de9cdc2b2e1d8689a2ccaae",
+      "claimsRederived": [],
+      "claimsCorrected": [
+        "claim-bench-press-inclination-shifts-regional-activation"
+      ],
+      "claimsAdded": [],
+      "sourcesRemoved": [
+        "source-pmid-39764299 (G1928): retracted 2025-04-01, notice DOI 10.1589/jpts.37.48r1, PMID 40171178; notice text gives ethical concerns; removed from support and qualification"
+      ],
+      "certaintyChanges": [
+        "claim-bench-press-inclination-shifts-regional-activation: low retained, direction mixed retained; statement unchanged; beginners qualifier and population phrase removed; Luczak locator corrected from full text; Rodriguez-Ridao Table 2 non-significance added; Coratella locator corrected to its phase split (concentric clavicular rise on the incline, eccentric clavicular excitation greater on the flat bench) after review R1 I-1; Lauver lower-pectoralis result added; Albarello graded partially-direct as a within-condition contrast"
+      ]
     }
   ],
   "governingReview": {
