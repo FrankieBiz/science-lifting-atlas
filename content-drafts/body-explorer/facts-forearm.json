@@ -148,20 +148,6 @@
             "loc": "Nerves"
           }
         ]
-      },
-      "actions": {
-        "text": "Flexes the wrist and bends it toward the thumb side (radial deviation).",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 451, Actions"
-          },
-          {
-            "id": "statpearls-31415",
-            "loc": "Structure and Function"
-          }
-        ],
-        "qualifier": "Second source support pending a locator check; see review notes."
       }
     },
     "palmaris-longus": {
@@ -189,20 +175,8 @@
             "id": "statpearls-26549",
             "loc": "Introduction; Structure and Function"
           }
-        ]
-      },
-      "actions": {
-        "text": "Weakly flexes the wrist. It is absent in some people.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 451, Actions"
-          },
-          {
-            "id": "statpearls-26549",
-            "loc": "Introduction; Structure and Function"
-          }
-        ]
+        ],
+        "qualifier": "StatPearls reports the muscle absent in 2.5% to 26% of people, depending on the population studied."
       }
     },
     "flexor-carpi-ulnaris": {
@@ -408,7 +382,7 @@
         ]
       },
       "actions": {
-        "text": "Flexes the thumb, including its tip.",
+        "text": "Flexes the thumb, at both its knuckle and its tip.",
         "sources": [
           {
             "id": "gray-1918",
@@ -416,7 +390,7 @@
           },
           {
             "id": "statpearls-36137",
-            "loc": "Introduction"
+            "loc": "Structure and Function"
           }
         ]
       }
@@ -622,20 +596,6 @@
             "loc": "Nerves"
           }
         ]
-      },
-      "actions": {
-        "text": "Extends the fingers, mainly at the knuckles, and assists wrist extension.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 457, Actions"
-          },
-          {
-            "id": "statpearls-31415",
-            "loc": "Structure and Function"
-          }
-        ],
-        "qualifier": "Second source support pending a locator check; see review notes."
       }
     },
     "extensor-carpi-ulnaris": {

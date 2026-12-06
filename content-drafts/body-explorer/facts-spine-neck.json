@@ -20,7 +20,10 @@
         "text": "Extends the spine and holds it upright, controlling forward bending of the trunk; one side alone bends the trunk to that side.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 403, Actions" },
-          { "id": "statpearls-34466", "loc": "Muscles (Erector Spinae, Action)" }
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Erector Spinae, Action)"
+          }
         ]
       }
     },
@@ -70,7 +73,10 @@
         "text": "Dorsal (posterior) rami of the spinal nerves.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 403, Nerves" },
-          { "id": "statpearls-34466", "loc": "Nerves (transversospinalis group)" }
+          {
+            "id": "statpearls-34466",
+            "loc": "Nerves (transversospinalis group)"
+          }
         ]
       }
     },
@@ -78,14 +84,20 @@
       "origin": {
         "text": "Transverse processes of the thoracic vertebrae.",
         "sources": [
-          { "id": "gray-1918", "loc": "p. 401, Semispinalis dorsi; Semispinalis cervicis" },
+          {
+            "id": "gray-1918",
+            "loc": "p. 401, Semispinalis dorsi; Semispinalis cervicis"
+          },
           { "id": "statpearls-34466", "loc": "Muscles (Semispinalis)" }
         ]
       },
       "insertion": {
         "text": "Spinous processes of the upper thoracic and cervical vertebrae, four to six segments higher (the capitis part, not shown in this model, reaches the occipital bone).",
         "sources": [
-          { "id": "gray-1918", "loc": "p. 401, Semispinalis dorsi; Semispinalis cervicis" },
+          {
+            "id": "gray-1918",
+            "loc": "p. 401, Semispinalis dorsi; Semispinalis cervicis"
+          },
           { "id": "statpearls-34466", "loc": "Muscles (Semispinalis)" }
         ]
       },
@@ -93,7 +105,10 @@
         "text": "Dorsal (posterior) rami of the spinal nerves.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 403, Nerves" },
-          { "id": "statpearls-34466", "loc": "Nerves (transversospinalis group)" }
+          {
+            "id": "statpearls-34466",
+            "loc": "Nerves (transversospinalis group)"
+          }
         ]
       }
     },
@@ -101,15 +116,27 @@
       "origin": {
         "text": "Lower ligamentum nuchae and the spinous processes of C7 to about T6.",
         "sources": [
-          { "id": "gray-1918", "loc": "p. 398, Splenius capitis; Splenius cervicis" },
-          { "id": "statpearls-34466", "loc": "Muscles (Splenius Capitis; Splenius Cervicis)" }
+          {
+            "id": "gray-1918",
+            "loc": "p. 398, Splenius capitis; Splenius cervicis"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Splenius Capitis, Splenius Cervicis)"
+          }
         ]
       },
       "insertion": {
         "text": "Splenius capitis: the mastoid process and the lateral superior nuchal line. Splenius cervicis: transverse processes of the upper two or three cervical vertebrae.",
         "sources": [
-          { "id": "gray-1918", "loc": "p. 398, Splenius capitis; Splenius cervicis" },
-          { "id": "statpearls-34466", "loc": "Muscles (Splenius Capitis; Splenius Cervicis)" }
+          {
+            "id": "gray-1918",
+            "loc": "p. 398, Splenius capitis; Splenius cervicis"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Splenius Capitis, Splenius Cervicis)"
+          }
         ]
       },
       "innervation": {
@@ -123,7 +150,10 @@
         "text": "Both sides together extend the head and neck; one side turns the head to the same side.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 398, Actions" },
-          { "id": "statpearls-34466", "loc": "Muscles (Splenius Capitis, Action)" }
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Splenius Capitis, Action)"
+          }
         ]
       }
     },

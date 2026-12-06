@@ -5,7 +5,10 @@
       "insertion": {
         "text": "Base of the patella through the common quadriceps tendon, continuing as the patellar ligament to the tibial tuberosity.",
         "sources": [
-          { "id": "gray-1918", "loc": "p. 472, Vastus intermedius (Quadriceps tendon)" },
+          {
+            "id": "gray-1918",
+            "loc": "p. 472, Vastus intermedius (Quadriceps tendon)"
+          },
           { "id": "statpearls-28132", "loc": "Structure and Function" }
         ]
       },
@@ -36,7 +39,10 @@
         "text": "Extends the knee and flexes the hip.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 472, Actions" },
-          { "id": "statpearls-28274", "loc": "Structure and Function (Function of the Rectus Femoris)" }
+          {
+            "id": "statpearls-28274",
+            "loc": "Structure and Function (Function of the Rectus Femoris)"
+          }
         ]
       }
     },
@@ -122,15 +128,24 @@
       "innervation": {
         "text": "Obturator nerve, anterior branch.",
         "sources": [
-          { "id": "gray-1918", "loc": "p. 475, Nerves (obturator nerve, L3–L4)" },
-          { "id": "statpearls-32251", "loc": "Nerves (anterior branch to the superficial medial thigh muscles, L2–L4)" }
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Nerves (obturator nerve, L3–L4)"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Nerves (anterior branch to the superficial medial thigh muscles, L2–L4)"
+          }
         ]
       },
       "actions": {
         "text": "Adducts the hip and assists hip flexion.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 475, Actions" },
-          { "id": "statpearls-28724", "loc": "Structure and Function (list of hip flexors)" }
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function (list of hip flexors)"
+          }
         ]
       }
     },
@@ -160,7 +175,10 @@
         "text": "Adducts the hip and assists hip flexion.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 475, Actions" },
-          { "id": "statpearls-28724", "loc": "Structure and Function (list of hip flexors)" }
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function (list of hip flexors)"
+          }
         ]
       }
     },
@@ -250,7 +268,10 @@
         "text": "Adducts and flexes the hip.",
         "sources": [
           { "id": "gray-1918", "loc": "p. 475, Actions" },
-          { "id": "statpearls-28724", "loc": "Structure and Function (list of hip flexors)" }
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function (list of hip flexors)"
+          }
         ]
       }
     }

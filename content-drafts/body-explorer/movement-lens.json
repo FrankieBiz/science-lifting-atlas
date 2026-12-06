@@ -33,7 +33,10 @@
           "note": "Its share of activity in the rising phase grew as squat depth increased.",
           "sources": [
             { "id": "pmid-12173958", "loc": "Abstract" },
-            { "id": "pmid-32132843", "loc": "Abstract (belt squat and split squat among very high activation exercises)" }
+            {
+              "id": "pmid-32132843",
+              "loc": "Abstract (belt squat and split squat among very high activation exercises)"
+            }
           ]
         },
         {
@@ -59,7 +62,12 @@
         }
       ],
       "phaseNote": "The cited study recorded the lowering and rising phases separately; per-phase rankings are not shown because they vary with stance and bar position.",
-      "summarySources": [{ "id": "pmid-22373894", "loc": "Abstract (prime mover activity rises with load; stance width and front squat did not significantly change activation)" }]
+      "summarySources": [
+        {
+          "id": "pmid-22373894",
+          "loc": "Abstract (prime mover activity rises with load; stance width and front squat did not significantly change activation)"
+        }
+      ]
     },
     {
       "id": "deadlift",
@@ -71,7 +79,12 @@
           "role": "prime",
           "certainty": "moderate",
           "note": "Among the most active muscles measured, together with the quadriceps. Its job is mostly to keep the spine from bending.",
-          "sources": [{ "id": "pmid-32107499", "loc": "Abstract, results and conclusion 2" }]
+          "sources": [
+            {
+              "id": "pmid-32107499",
+              "loc": "Abstract, results and conclusion 2"
+            }
+          ]
         },
         {
           "structure": "quadriceps",
@@ -95,7 +108,9 @@
           "role": "synergist",
           "certainty": "moderate",
           "note": "Slightly more active than biceps femoris within the hamstrings.",
-          "sources": [{ "id": "pmid-32107499", "loc": "Abstract, conclusion 3" }]
+          "sources": [
+            { "id": "pmid-32107499", "loc": "Abstract, conclusion 3" }
+          ]
         },
         {
           "structure": "biceps-femoris",
@@ -117,7 +132,12 @@
           "role": "prime",
           "certainty": "moderate",
           "note": "Activity similar to triceps and higher than the anterior deltoid.",
-          "sources": [{ "id": "pmid-28170449", "loc": "Abstract, results and conclusions" }]
+          "sources": [
+            {
+              "id": "pmid-28170449",
+              "loc": "Abstract, results and conclusions"
+            }
+          ]
         },
         {
           "structure": "triceps-brachii",
@@ -164,7 +184,10 @@
           "certainty": "inference",
           "note": "Not measured in the cited study. Upward rotation of the scapula, which pressing overhead needs, is an action of the trapezius and serratus anterior.",
           "sources": [
-            { "id": "gray-1918", "loc": "p. 440, Actions (Serratus anterior with Trapezius raise the arm overhead)" },
+            {
+              "id": "gray-1918",
+              "loc": "p. 440, Actions (Serratus anterior with Trapezius raise the arm overhead)"
+            },
             { "id": "statpearls-28922", "loc": "Structure and Function" }
           ]
         },
@@ -351,7 +374,10 @@
           "note": "Not measured by the surface electrodes in these studies. Anatomically it flexes the elbow in every forearm position.",
           "sources": [
             { "id": "gray-1918", "loc": "p. 445, Actions" },
-            { "id": "statpearls-18501", "loc": "Introduction; Structure and Function" }
+            {
+              "id": "statpearls-18501",
+              "loc": "Introduction; Structure and Function"
+            }
           ]
         },
         {

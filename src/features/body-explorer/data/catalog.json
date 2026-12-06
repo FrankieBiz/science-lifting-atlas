@@ -243,7 +243,7 @@
           "id": "trapezius-descending",
           "name": "Descending part",
           "common": "Upper traps",
-          "sources": ["Descending part of trapezius muscle"]
+          "sources": ["Ascending part of trapezius muscle"]
         },
         {
           "id": "trapezius-transverse",
@@ -255,7 +255,7 @@
           "id": "trapezius-ascending",
           "name": "Ascending part",
           "common": "Lower traps",
-          "sources": ["Ascending part of trapezius muscle"]
+          "sources": ["Descending part of trapezius muscle"]
         }
       ]
     },
@@ -398,7 +398,7 @@
       "id": "intercostals",
       "name": "Intercostals",
       "common": "Rib muscles",
-      "region": "core",
+      "region": "chest",
       "layer": "deep",
       "sources": [
         "External intercostal muscles",
@@ -495,7 +495,7 @@
       "id": "anconeus",
       "name": "Anconeus",
       "common": "Anconeus",
-      "region": "arm",
+      "region": "forearm",
       "layer": "superficial",
       "sources": ["Anconeus muscle"]
     },

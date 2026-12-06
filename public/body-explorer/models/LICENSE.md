@@ -38,6 +38,11 @@ meshoptimizer, quantised, and compressed with `EXT_meshopt_compression`. No
 anatomy was added, sculpted, or generated, and no NonCommercial component of
 Z-Anatomy (inner ear, kidney, white matter) is included.
 
+The upper and lower trapezius objects are relabelled: Z-Anatomy names the upper
+fibres "Ascending part" and the lower fibres "Descending part", the reverse of
+TA2, so the explorer maps TA2's descending part to the upper fibres and its
+ascending part to the lower fibres (2026-12-06; geometry unchanged).
+
 `manifest.json` lists, for every mesh, the exact Z-Anatomy source objects, the
 triangle count, and the SHA-256 of each file. The scripts that rebuild these
 files from the pinned sources are in `scripts/body-explorer/` of the repository.

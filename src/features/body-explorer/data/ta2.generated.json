@@ -324,6 +324,11 @@
     "term": "Pectoralis major muscle",
     "latin": "Musculus pectoralis major"
   },
+  "pectoralis-major-abdominal": {
+    "id": 2304,
+    "term": "(Abdominal part of pectoralis major muscle)",
+    "latin": "(Pars abdominalis musculi pectoralis majoris)"
+  },
   "pectoralis-major-clavicular": {
     "id": 2302,
     "term": "Clavicular head of pectoralis major muscle",

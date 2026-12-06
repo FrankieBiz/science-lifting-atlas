@@ -17,12 +17,12 @@
     "meshoptimizer": "1.3.0",
     "gltfTransform": "4.5.1"
   },
-  "changes": "Selected musculoskeletal and skin objects only; joined left and right sides per structure; smoothed by one Catmull-Clark subdivision (muscles, skin); capped the open boundaries of the porcelain head, hands and feet; baked per-vertex ambient occlusion; simplified with meshoptimizer; quantised and meshopt-compressed. No anatomy was added, sculpted or generated; the caps only close openings.",
+  "changes": "Selected musculoskeletal and skin objects only; joined left and right sides per structure; smoothed by one Catmull-Clark subdivision (muscles, skin); capped the open boundaries of the porcelain head, hands and feet; baked per-vertex ambient occlusion; simplified with meshoptimizer; quantised and meshopt-compressed. No anatomy was added, sculpted or generated; the caps only close openings. Trapezius parts: Z-Anatomy names its upper fibres \"Ascending part\" and its lower fibres \"Descending part\", the reverse of TA2; the explorer maps each TA2 part to the object with that anatomy (node names corrected 2026-12-06, geometry unchanged).",
   "excluded": "Only musculoskeletal structures and skin regions are included; the catalog is an allowlist. All NonCommercial or unclear components of Z-Anatomy (inner ear, kidney, white matter) and every other system are excluded.",
   "files": {
     "body-core.glb": {
       "bytes": 2032168,
-      "sha256": "9a1fb8f347446e4745db986fbbbd0c5a9d7445efc62e4720b15138af744f904f"
+      "sha256": "c8d2b000a0a5e7dfd91ec62568b17a65cf11518bc1115354359e6459a2b12e0b"
     },
     "body-deep.glb": {
       "bytes": 768432,
@@ -239,10 +239,10 @@
       "id": "trapezius-descending",
       "layer": "superficial",
       "file": "core",
-      "triangles": 4464,
+      "triangles": 2808,
       "sourceObjects": [
-        "Descending part of trapezius muscle.l",
-        "Descending part of trapezius muscle.r"
+        "Ascending part of trapezius muscle.l",
+        "Ascending part of trapezius muscle.r"
       ]
     },
     {
@@ -259,10 +259,10 @@
       "id": "trapezius-ascending",
       "layer": "superficial",
       "file": "core",
-      "triangles": 2808,
+      "triangles": 4464,
       "sourceObjects": [
-        "Ascending part of trapezius muscle.l",
-        "Ascending part of trapezius muscle.r"
+        "Descending part of trapezius muscle.l",
+        "Descending part of trapezius muscle.r"
       ]
     },
     {
