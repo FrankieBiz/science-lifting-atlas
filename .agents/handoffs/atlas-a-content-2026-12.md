@@ -64,3 +64,32 @@ When `reviews/citations/ATLAS-A-r1.verdicts.json` lands: `pnpm
 evidence:explorer:write`, commit the regenerated payload, re-run gates, update
 the PR with published/withheld counts. Failed claims go back to Claude Research
 for one bounded remediation and a recheck (ADR 0007).
+
+## Update: independent review r1 and remediation (2026-12-06)
+
+`reviews/citations/ATLAS-A-r1.md` (Codex Review, separate account): 43 pass,
+329 fail (143 fail, 186 needs change). Root causes and fixes are recorded in
+`research/body-explorer/remediation-r1.md`:
+
+- Gray page lookup joined two archive files by array position, so printed
+  pages were one too high; the builder check had the same bug. Fixed in the
+  checker (join on `leafNum`, cited pages only) and in every non-passing
+  locator.
+- StatPearls author lists included reference authors. Fixed in `sources.json`.
+- One-source details cut back or attributed in qualifiers; wrong second
+  sources replaced; lens items now state phase, population and ranking.
+- 10 claims withdrawn (listed with reasons in the remediation record).
+
+Now: 362 drafted, **43 published** (r1 passes, byte-for-byte unchanged),
+**319 awaiting the bounded r2 recheck**, 10 withdrawn. Public cards show only
+passed rows; the public lens shows a lift only when all its drafted prime
+movers passed (deadlift, barbell row, pull-up today).
+
+Gates after remediation: `pnpm verify` 0 (396 unit tests), `test:e2e` 17/17,
+`test:prototype` 8/8, a11y/visual/performance pass, axe 0 violations on card
+(390, 1440), lens (390, 1440) and About (390).
+
+Next: reviewer runs ATLAS-A-r2 on exactly the ids in the remediation record;
+then `pnpm evidence:explorer:write`, commit, re-run gates, update PR #2. Per
+ADR 0007 there is no third round: anything still failing after r2 goes to the
+owner (accept with risk, narrow, or drop).
