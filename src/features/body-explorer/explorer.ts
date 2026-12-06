@@ -259,7 +259,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   // ------------------------------------------------------------ selection --
   const applySelection = (options: { from: string; focus?: boolean }) => {
     renderSheet();
-    recenter.hidden = true;
+    setMoved(false);
     closeTools();
     hideHover();
     syncInert();
@@ -896,6 +896,11 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   const toolsToggle = $(root, '.bx-viewtools__toggle');
   const recenter = $(root, '.bx-recenter');
   const hero = $(root, '.bx-hero');
+  /** The camera left the hero framing: offer a reset, protect the headline. */
+  function setMoved(moved: boolean): void {
+    recenter.hidden = !moved;
+    root.dataset.moved = String(moved);
+  }
   const viewtools = $(root, '.bx-viewtools');
   /** Hidden controls leave the tab order and the accessibility tree. */
   const syncInert = () => {
@@ -1097,9 +1102,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         toggleFullscreen();
         break;
     }
-    if (button.dataset.action === 'reset') recenter.hidden = true;
+    if (button.dataset.action === 'reset') setMoved(false);
     else if (/^(turn|zoom)-/.test(button.dataset.action ?? '') && !selection) {
-      recenter.hidden = false;
+      setMoved(true);
     }
     // Instant (reduced-motion) camera moves emit no update event of their own.
     stage?.invalidate();
@@ -1303,7 +1308,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     liveStage.controls.smoothTime = instant() ? 0.04 : 0.28;
   });
   liveStage.controls.addEventListener('controlend', () => {
-    if (!selection) recenter.hidden = false;
+    if (!selection) setMoved(true);
   });
   // A static specimen: no idle motion. Any interaction restores the normal
   // orbit smoothing after a slower isolate ease.

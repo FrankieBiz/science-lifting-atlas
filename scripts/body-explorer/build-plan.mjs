@@ -181,13 +181,17 @@ function parseTa2(text) {
     const [id, english, latin] = line.split(';');
     if (!id || !english) continue;
     const key = english.trim().toLowerCase();
-    if (!map.has(key)) {
-      map.set(key, {
-        id: Number(id),
-        term: english.trim(),
-        latin: latin?.trim() ?? '',
-      });
-    }
+    const record = {
+      id: Number(id),
+      term: english.trim(),
+      latin: latin?.trim() ?? '',
+    };
+    if (!map.has(key)) map.set(key, record);
+    // TA2 puts inconstant structures in parentheses, e.g.
+    // "(Abdominal part of pectoralis major muscle)". Index them without the
+    // parentheses too; the stored term keeps them so the card can say so.
+    const bare = key.replace(/^\((.*)\)$/, '$1');
+    if (bare !== key && !map.has(bare)) map.set(bare, record);
   }
   return map;
 }

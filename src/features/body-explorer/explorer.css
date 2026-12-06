@@ -495,14 +495,21 @@
     transform var(--bx-medium) var(--bx-ease-in-out);
 }
 
-/* A soft scrim behind the headline, invisible over the empty stage, so text
-   stays legible when the body is orbited or zoomed under it. */
+/* A soft scrim behind the headline, only once the camera has moved (the
+   hero framing keeps that area empty), so text stays legible when the body
+   is orbited or zoomed under it. */
+.bx[data-moved='true'] .bx-hero::before {
+  opacity: 1;
+}
+
 .bx-hero::before {
   content: '';
   position: absolute;
   inset: -35% -30% -35% -45%;
   z-index: -1;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--bx-medium) var(--bx-ease-in-out);
   background: radial-gradient(
     closest-side,
     rgb(11 12 13 / 82%) 0%,
