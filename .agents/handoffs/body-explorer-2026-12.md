@@ -264,3 +264,117 @@ before/after for the 1440 and 390 heroes and the isolated lats).
   translucent muscles.
 - The hero headline copy is mine ("Every muscle you train."); the owner may
   want different wording.
+
+## Second polish pass from two critiques (2026-12-05, Orca task `task_a02c35fcaec0`)
+
+Inputs: `~/.orca/bots/miscbot/research/critic-codex.md` (C1–C12) and
+`critic-antigravity.md` (A1–A12), both reviewing `c75f315`. Commit `8e4af40`
+(all code, assets, posters, tests) plus this handoff update.
+
+### Headline decision
+
+**"The anatomy of lifting."** with **"Rotate the body. Select a muscle.
+Explore four layers."** (C10's wording). It names the subject without a
+marketing promise, works on every layer, avoids the "muscle… muscles"
+repetition A11 flagged, and is pointer-agnostic. The orange brand eyebrow is
+removed (C10); A11's "Every layer. Every lift." was close but reads as a
+slogan.
+
+### Triage — raised by both critics (fixed first)
+
+| Item                                                                                 | Critics      | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mesh flaws: wrist cuff, hollow/broken head, auricle holes, pec/sternum and lat edges | C1, A4       | **Fixed in part.** Head and hands/feet: every open boundary is filled and domed outward before subdivision (closed eyelids like a carved bust, closed neck/occiput, rounded wrist/ankle ends); weld raised to 1.2 mm. Wrist regions moved into the porcelain hand so carpals are covered. Muscles: 4 relax iterations with border lambda 0.75, simplification with unlocked borders, tendon mask feathered over two neighbour passes, AO floored at 0.32 so creases never go black. Pec lower borders are still visibly irregular up close (source outline). |
+| Brown-on-brown palette                                                               | C9, A3       | **Fixed.** Neutral charcoal stage and surfaces (`#1f2023 → #0b0c0d`, surface `#1a1b1e`, white hairlines); muscle `#8a3d36`; bone `#cec5b6`; skin alabaster `#cfc9c0`; peach reserved for selection and focus.                                                                                                                                                                                                                                                                                                                                                |
+| Plastic/clay material, camera-locked lighting                                        | C2, A3       | **Fixed.** Key light now in world space (≈40° up, front-left), weak camera fill, restrained cool rim, environment no longer rotates with the camera. Muscle roughness 0.58, sheen 0.2, scatter wrap 0.3, fibre relief 0.00012 m.                                                                                                                                                                                                                                                                                                                             |
+| Isolation hierarchy; un-dimmed cartilage                                             | C3, A2       | **Fixed.** New `uDim`/`uDimColor` applied after the cartilage/tendon blend (cartilage and discs now dim with bone); bone dim 0.68 toward `#2b2b2d`, porcelain head/hands 0.7.                                                                                                                                                                                                                                                                                                                                                                                |
+| Tablet (768) composition                                                             | C4, A7       | **Fixed.** Below 1024 px the inspector is a bottom sheet (max 640 px wide, centred); the camera frames into the space above it. Side panel from 1024 px, 24 px inset.                                                                                                                                                                                                                                                                                                                                                                                        |
+| Phone sheet: empty 675 px detent, model occluded, camera not updated on tap          | C5, A7       | **Fixed.** Content-sized sheet (max 76svh), peek = grabber + title + parts + the layer bar's reserve; full only offered when there is more; every detent change goes through one `layoutSheet()` that re-frames the camera from the detent's resting height (not the mid-transition rect). Prev/Next restored on phones; the layer control stays usable over the sheet. Real-touch drag feel still unvalidated.                                                                                                                                              |
+| Mid-peel transparency veils                                                          | C6, A6       | **Fixed differently.** Layer peeling now dissolves with hashed alpha (opaque, depth-correct) and each mesh transitions over a third of the step, staggered by height, so only a narrow band is partial. Ghosts stay alpha-blended without depth writes, ordered skeleton → deep → superficial → head → skin. Held mid-scrub frames show a stipple band (see remaining flaws).                                                                                                                                                                                |
+| Poster seams / loading label                                                         | C8, A8       | **Fixed.** Posters are captured without the floor (no image edges), the narrow one at exactly 390×844@2; "Loading the body…" is a pill above the scrubber on desktop and under the onboarding row below 1100 px. Verified with GLBs delayed 6 s at 390/768/1440.                                                                                                                                                                                                                                                                                             |
+| Headline and <1100 onboarding                                                        | C10, A8, A11 | **Fixed.** See above; region chips sit under the top bar below 1100 px until something is selected.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Search rows, credits spacing                                                         | C11, A10     | **Fixed.** Credits use explicit spaces around links (e2e asserts "from Z-Anatomy", "licensed CC BY-SA 4.0", "from BodyParts3D"); phone search rows stack; Material-style underline and left accent bar removed; scroll fade mask; regions ordered chest, back, shoulder, arm, forearm, core, hip, thigh, leg, neck.                                                                                                                                                                                                                                          |
+| View control glyph                                                                   | C12, A8      | **Fixed.** Labelled "View" pill; rotation icons are circular arrows.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+### Triage — correctness bugs
+
+| Bug                                                                                                            | Source | Status                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Selecting a muscle hidden by the current layer (deep from Skin, anything from Skeleton, superficial from Deep) | A1     | **Fixed** (auto-moves to the nearest layer that draws it; e2e test).                                                                                                       |
+| Costal cartilage not dimming                                                                                   | A2     | **Fixed** (shader order).                                                                                                                                                  |
+| Scrubber pill off-centre / width jump at .5                                                                    | A5     | **Fixed** (piecewise-linear between real stop centres and widths, drag mapping uses the same geometry).                                                                    |
+| Invisible keyboard stops (View, Layer at opacity 0)                                                            | C7     | **Fixed** (`inert` on hidden hero and phone view tools; layer control stays visible). `scripts/body-explorer/keyboard-path.mjs` reports no invisible stops at 390 or 1440. |
+| Full-viewport canvas focus ring; DOM order                                                                     | A12    | **Fixed** (labelled "Viewer · arrows turn · + − zoom" pill instead; top bar and headline precede the canvas in the DOM; sheet heading shows a focus ring).                 |
+| Grabber touch target                                                                                           | C7     | **Fixed** (44 px hit area).                                                                                                                                                |
+| Stale hover label, unclamped                                                                                   | A12    | **Fixed.**                                                                                                                                                                 |
+| Ripple delay restarting on rapid re-selection                                                                  | A12    | **Fixed**; selected muscle is solid from the first frame (C12).                                                                                                            |
+| Deltoid framing depends on the previous muscle                                                                 | A9     | **Fixed** (`azimuth: 0.95` in the catalog for the whole deltoid; parts fall back to it). Isolation padding 1.32×, so the head is no longer cut at the eyes.                |
+| Plantaris floating at Deep                                                                                     | A4     | **Fixed** by anatomy: plantaris belongs to the superficial posterior compartment, so it now peels with the calf.                                                           |
+
+### Deferred or declined (with reasons)
+
+- **Idle drift:** removed (C12). Static specimen reads as more confident and
+  costs nothing on battery.
+- **Radiating fibre direction for pec/lats (C2):** deferred. It needs authored
+  per-vertex fibre fields; inventing them would be fabricating anatomy. The
+  relief is now subtle enough that the single-axis compromise rarely shows.
+- **External genitalia on the skin layer (A4):** declined. Removing the
+  region leaves a hole and "bridging" it means sculpting geometry that is not
+  in the source. Anatomy apps show the region; the alabaster skin keeps it
+  neutral.
+- **Serif accent (A11 "Iowan Old Style"):** declined; the eyebrow it would
+  style is gone (C10) and a second display face adds noise.
+- **Exit transitions with `@starting-style` (A12):** deferred; entries
+  animate, exits are instant (dismissal is a frequent action). Reduced motion
+  now keeps 120 ms opacity feedback instead of 1 ms.
+- **Fade the desktop headline when the figure is zoomed under it (A8):** not
+  done; orbit/zoom keeps the figure in the right two-thirds in practice.
+- **Search "pending evidence" wording:** shortened to "What it does and how
+  to train it: in evidence review." — still a status line, as both asked.
+
+### Preserved (both lists)
+
+1440 left text / right specimen composition and 27° lens; one object, solid
+surfaces, no glass; four distinct layer endpoints; skeleton material and
+baked AO (bone colour only neutralised slightly); floor pool and contact
+shadows; poster-matched first frame and two-file load; lifter search
+vocabulary, part chips, deep links, native dialogs, search-to-heading focus;
+spring architecture and reduced-motion snapping; fail-closed drafts.
+
+### Verification
+
+Screenshots (attach this folder):
+`~/.config/orca/chat-scratch/69d6b32b0dd484b43c1a45a00fa847da/body-explorer-polish-2/`
+— heroes 390/768/1024/1440; isolate chest (390, 1440), back (1024, 1440),
+legs (390), shoulders (768); skin/deep/skeleton at 390 and 1440; mid-peel 0.5
+and 1.5; reduced motion; search; credits; view tools; full phone sheet;
+loading at 390/768/1440; keyboard path (`kbd-*`, `keyboard-path.json`);
+`compare-*.png` before/after for hero 1440 and 390, chest and lats isolates,
+mid-peel.
+
+Gates: `format:check`, `lint`, `typecheck`, `build`, content/graph/research
+checks, `test:portability`, `verify:foundation`, `assets:decision`,
+`test:a11y`, `test:visual`, `test:performance` pass; `test:e2e` 14/14 (new
+hidden-layer and credits test), `test:prototype` 7/7; `pnpm test` 352/353 —
+the known date-expired `asset-spike`; `evidence:status` and `assets:spike`
+fail on the known calendar expiries. axe-core 4.14.1: 0 violations in hero,
+selected, phone-selected, search and credits states.
+
+Frame time (headless Chromium, Intel Panther Lake iGPU, vsync off, two runs):
+phone 390×844@2 hero 5.6 / 7.5 ms, isolated 7.0 / 6.7 ms; desktop 1440×900
+hero 4.7 / 4.5 ms, isolated 5.9 / 5.5 ms. Vsync on: 16.7 ms (60 fps) in all
+states. Payload: core 2.03 MB, deep 0.77 MB, posters 39 KB + 21 KB, explorer
+JS 760 KB raw / 189 KB gzip. **Real phone fps is unmeasured.**
+
+### Remaining flaws (harsh)
+
+- Pec lower/medial borders and some aponeurosis outlines are still irregular
+  at close range: the source outline survives relaxing.
+- Porcelain wrist ends are closed and rounded but still read as a mannequin
+  joint, and the head's closed eyes are a stylisation (no eyes in the
+  porcelain treatment).
+- Held mid-scrub frames show a stipple band where meshes dissolve; it is
+  depth-correct and narrow, but it is visibly dithered with no TAA.
+- Bones remain a strong second subject in chest views from the front because
+  the ribcage sits directly behind the pecs.
+- Phone sheet drag feel is tuned with mouse emulation only.
