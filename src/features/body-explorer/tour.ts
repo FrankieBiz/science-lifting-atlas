@@ -55,11 +55,11 @@ export const TOUR_STEPS: readonly TourStep[] = [
     select: ['supraspinatus', 'infraspinatus', 'teres-minor', 'subscapularis'],
     azimuth: Math.PI - 0.62,
     polar: Math.PI / 2 - 0.16,
-    padding: 1.5,
+    padding: 1.28,
   },
   {
     id: 'upper-push',
-    title: 'Upper-body push',
+    title: 'Upper\u2011body push',
     layer: 1,
     select: ['pectoralis-major', 'deltoid-clavicular', 'triceps-brachii'],
     azimuth: 0.52,
@@ -67,7 +67,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
   },
   {
     id: 'upper-pull',
-    title: 'Upper-body pull',
+    title: 'Upper\u2011body pull',
     layer: 1,
     select: [
       'latissimus-dorsi',
@@ -92,15 +92,15 @@ export const TOUR_STEPS: readonly TourStep[] = [
       'transversus-abdominis',
     ],
     azimuth: 0.48,
-    padding: 1.3,
+    padding: 1.45,
   },
   {
     id: 'lower-push',
-    title: 'Lower-body push',
+    title: 'Lower\u2011body push',
     layer: 1,
     select: ['quadriceps', 'gluteus-maximus', 'adductor-magnus'],
     azimuth: 1.05,
-    padding: 1.12,
+    padding: 1.0,
   },
   {
     id: 'hip-hinge',
@@ -115,7 +115,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
       'adductor-magnus',
     ],
     azimuth: Math.PI - 0.5,
-    padding: 1.1,
+    padding: 0.95,
   },
   {
     id: 'deep-back',

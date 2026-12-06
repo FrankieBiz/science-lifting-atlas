@@ -484,6 +484,8 @@
 /* ------------------------------------------------------------- hero ----- */
 .bx-hero {
   position: absolute;
+  /* Above the canvas: the hero precedes the stage in the DOM. */
+  z-index: 2;
   left: max(clamp(32px, 6vw, 96px), env(safe-area-inset-left));
   top: 50%;
   translate: 0 -54%;
@@ -555,7 +557,8 @@
 
   .bx-hero__chips {
     flex-wrap: nowrap;
-    justify-content: center;
+    /* Centred when it fits; never clipped at the start when it scrolls. */
+    justify-content: safe center;
     overflow-x: auto;
     padding: 0 var(--bx-space-4);
     scrollbar-width: none;
@@ -1074,6 +1077,24 @@
 
   .bx[data-sheet-dragging='true'] .bx-sheet {
     transition: none;
+  }
+
+  /* At the peek detent only the name and parts read; the rest would sit
+     half-hidden behind the layer control, so it waits for the full detent. */
+  .bx-sheet__body > :not(.bx-parts) {
+    transition: opacity var(--bx-medium) var(--bx-ease-in-out);
+  }
+
+  /* Hidden content also leaves the tab order (visibility), not just view. */
+
+  .bx[data-sheet='peek']:not([data-sheet-dragging='true'])
+    .bx-sheet__body
+    > :not(.bx-parts) {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--bx-medium) var(--bx-ease-in-out),
+      visibility 0s linear var(--bx-medium);
   }
 
   .bx-sheet__body {

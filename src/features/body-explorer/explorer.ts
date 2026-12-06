@@ -28,7 +28,7 @@ const HEADLINE_MIN_WIDTH = 1100;
 const SIDE_PANEL_MIN_WIDTH = 1024;
 const BODY_TARGET = new Vector3(0, 0.9, 0);
 /** Intro: skin peels to muscle once per session (under 3 s, skippable). */
-const INTRO = { delay: 0.28, sweep: 1.75, dolly: 1.07 };
+const INTRO = { delay: 0.28, sweep: 1.75 };
 const INTRO_KEY = 'bx-intro-seen';
 
 interface Selection {
@@ -1358,7 +1358,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     return;
   }
   // Intro: once per session, when nothing else was asked for, the skin
-  // peels away top to bottom while the camera settles in (under 3 s).
+  // peels away top to bottom, a section plane sweeping down (under 3 s).
   // Any input finishes it at once; reduced motion never plays it.
   let introSeen = true;
   try {
@@ -1384,18 +1384,17 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   if (presenting) goToStep(presenting.index);
   if (playIntro) {
     root.dataset.intro = 'playing';
-    // Start a touch further out and settle to the hero framing.
-    const settle = heroDistance();
-    void liveStage.controls.dollyTo(settle * INTRO.dolly, false);
-    liveStage.controls.smoothTime = 0.75;
-    void liveStage.controls.dollyTo(settle, true);
-    let elapsed = 0;
+    // The camera holds the hero framing (it matches the skin poster); only
+    // the anatomy moves.
+    // Wall-clock, not frame deltas: a slow GPU drops frames instead of
+    // stretching the intro.
+    const started = performance.now();
     let done = false;
     const ease = (t: number) =>
       t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-    const removeIntro = liveStage.addTicker((dt) => {
+    const removeIntro = liveStage.addTicker(() => {
       if (done) return false;
-      elapsed += dt;
+      const elapsed = (performance.now() - started) / 1000;
       const t = Math.min(1, Math.max(0, (elapsed - INTRO.delay) / INTRO.sweep));
       model.setLayer(ease(t), { immediate: true });
       if (t >= 1) finish();
@@ -1418,7 +1417,12 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       'keydown',
       'touchstart',
     ] as const) {
-      root.addEventListener(type, finish, { once: true, passive: true });
+      // Capture on window: key presses on <body> never reach the root.
+      window.addEventListener(type, finish, {
+        once: true,
+        passive: true,
+        capture: true,
+      });
     }
   }
   liveStage.invalidate();
@@ -1585,11 +1589,16 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       /** Render one frame and return it as a WebP data URL (poster capture). */
       poster(quality = 0.86) {
         // No floor in the poster: its edges would show as a seam where the
-        // image meets the CSS stage.
+        // image meets the CSS stage. The poster shows the skin, the first
+        // frame of the intro.
         liveStage.lights.contact.visible = false;
+        liveStage.contactShadow.mesh.visible = false;
+        model.setLayer(0, { immediate: true });
         liveStage.renderNow();
         const url = canvas.toDataURL('image/webp', quality);
+        model.setLayer(lastStop, { immediate: true });
         liveStage.lights.contact.visible = true;
+        liveStage.contactShadow.mesh.visible = true;
         liveStage.renderNow();
         return url;
       },

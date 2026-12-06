@@ -86,6 +86,7 @@ export function createStudioEnvironment(renderer: WebGLRenderer): Texture {
 
 export interface StudioLights {
   key: DirectionalLight;
+  backKey: DirectionalLight;
   front: DirectionalLight;
   rim: DirectionalLight;
   fill: HemisphereLight;
@@ -116,6 +117,13 @@ export function createStudioLights(): StudioLights {
   rim.position.set(3.0, 2.0, -10);
   rim.target.position.set(0, 0, -5);
 
+  // Second world-space key behind the body, opposite side: back views get
+  // modelled light instead of only the camera fill, and front views gain a
+  // soft edge on the far silhouette.
+  const backKey = new DirectionalLight(0xf2f0ee, 1.25);
+  backKey.position.set(1.9, 3.0, -2.6);
+  backKey.target.position.set(0, 1.0, 0);
+
   const fill = new HemisphereLight(0xf4f1ec, 0x26262a, 0.32);
 
   // Floor: a warm, glow-free pool of light with soft contact shadows under
@@ -133,7 +141,7 @@ export function createStudioLights(): StudioLights {
   contact.position.y = 0.002;
   contact.renderOrder = -1;
 
-  return { key, front, rim, fill, contact };
+  return { key, backKey, front, rim, fill, contact };
 }
 function floorTexture(): CanvasTexture {
   const size = 512;

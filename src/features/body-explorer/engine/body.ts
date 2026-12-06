@@ -372,7 +372,7 @@ export class BodyModel {
         // cartilage blend, so cartilage dims too), keeping attachments
         // readable and the skull covered.
         uniforms.uDim.value =
-          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.84) *
+          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.62) *
           entry.ghost.value;
         uniforms.uTintAmount.value = 0;
         this.setVisibility(entry, layerOpacity);
