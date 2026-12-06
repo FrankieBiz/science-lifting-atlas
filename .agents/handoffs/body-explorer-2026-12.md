@@ -378,3 +378,60 @@ JS 760 KB raw / 189 KB gzip. **Real phone fps is unmeasured.**
 - Bones remain a strong second subject in chest views from the front because
   the ribcage sits directly behind the pecs.
 - Phone sheet drag feel is tuned with mouse emulation only.
+
+## CI repair (2026-12-06, Orca task `task_d3571119b05e`)
+
+The owner asked for honest green CI on PR #1. No clock was faked or frozen, no
+gate was loosened, and no failing test was deleted.
+
+| Commit    | What                                                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `d1119a9` | `ci.yml`: `fetch-depth: 0`. The SBLA-005 receipt test proves its baseline commit is a strict ancestor of HEAD; the shallow checkout lacked that commit (it also failed on `main` since 2026-09-27).                                   |
+| `d3e231c` | `spike.mjs --as-of`; the CLI fixture test scores on a fixed 2026-11-01 inside the fixture window, plus a new test that the CLI still fails closed after the window. `pnpm assets:spike` still uses today's date.                      |
+| `7286a41` | Port, unchanged, of the source-status refresh overlay from `FrankieBiz/puffin` `a97695f` (PLAN-003, R2 independent recheck: technical PASS, minors M1-R2/M2-R2/N3 carried there). Includes that work's historical 2026-10-14 receipt. |
+| `44788e9` | Test fix: the refresh-twice regression copies `research/` into a scratch repo; on a day a genuine receipt exists it hit EEXIST. The copy now drops today's receipt; assertions unchanged.                                             |
+| `378b180` | Data only: `research/source-status/2026-12-06-status-refresh.json` from `node scripts/evidence/refresh-status.mjs --write`, then promotion and graph compile.                                                                         |
+
+### Sources (68)
+
+All 68 rechecked on 2026-12-06 against their authoritative routes (Crossref
+works and update-filter, the Crossref/Retraction Watch export, PubMed
+E-utilities, NCBI Bookshelf, the institutional repository and OpenAlex for
+the one handle-only source), with URLs, HTTP outcomes, byte counts and SHA-256
+in the receipt. **67 current** (next check 2027-01-05), **1 retracted**:
+`source-pmid-39764299` (10.1589/jpts.37.48), retracted 2025-04-01 (PubMed
+40171178, Retraction Watch 69756). A separate title audit (PubMed esummary or
+Crossref title per source; the repository page for the handle) matched all 68
+cited titles. `evidence:status` now fails only on `SOURCE_RETRACTED`: the claim
+that cites it needs a Claude Research decision (puffin resolved it under
+PLAN-004; that work is not on this branch). No claim was edited.
+
+### Asset licence inventory — left expired on purpose
+
+Re-fetched 2026-12-06:
+
+- BodyParts3D licence page: unchanged (CC BY 4.0, last updated 2025/02/27),
+  sha256 `93bfa016…`.
+- OpenStax A&P 2e preface: unchanged (CC BY-NC-SA 4.0; no LLM ingestion
+  without written permission), sha256 `badece21…`.
+- Z-Anatomy `License.txt` (Models repo): byte-identical to the 2026-12-05 copy.
+  The GitHub app LICENSE (`LluisV/Z-Anatomy`, `PC-Version`) still defers model
+  licensing to the Google Doc.
+- **Z-Anatomy model licence document (Google Doc), sha256 `7cbb1130…`: still
+  CC BY-SA 4.0 with the NonCommercial inner-ear and kidney reference models,
+  but it now contains a statement absent from the 2026-08-30 record:** "(FAQ:
+  Yes, the integration of (a part of) the model inside an app made to read it
+  requires sharing the modified model and the code of this app. Exported
+  pictures and videos are also derivative works)." No archive snapshot exists
+  to date when it was added. This is the licensor's stated position on exactly
+  the open share-alike boundary question, and it bears on PR #1's app code.
+  Because the record cannot be confirmed unchanged, `reverifyBy` was **not**
+  extended and `assets:spike` keeps failing. The owner (with a lawyer) decides
+  how to proceed; the inventory record and the ADR should then be updated.
+
+### Remaining red in CI and who owns it
+
+`pnpm verify` stops at `evidence:status` (`SOURCE_RETRACTED`, Evidence lane /
+Claude Research). After that, `assets:spike` (Z-Anatomy licence document,
+owner/lawyer). Everything before and between them passes locally, including
+`pnpm test` at 389/389.
