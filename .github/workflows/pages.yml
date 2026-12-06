@@ -1,0 +1,76 @@
+name: Deploy to GitHub Pages
+
+# Publishes the public static build to the project page
+# https://frankiebiz.github.io/science-lifting-atlas/
+#
+# The artifact is the same unchanged `dist/` every host gets (ADR 0003): all
+# URLs are relative, so no base path or host-specific build is needed for the
+# /science-lifting-atlas/ subpath. The portability suite proves both mounts
+# before anything is uploaded. Full CI (pnpm verify and e2e) stays in ci.yml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        # The build reads no git history (only the CI test suite does), so a
+        # shallow checkout is enough here.
+        uses: actions/checkout@v7
+
+      - name: Install pinned pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          version: 11.24.0
+          runtime: node@24.20.0
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the public site
+        # The public build: never the local owner-review prototype.
+        env:
+          CI: 'true'
+          DEPLOYMENT_ENV: production
+        run: pnpm build
+
+      - name: Prove the artifact works at the root and the project subpath
+        run: pnpm test:portability
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

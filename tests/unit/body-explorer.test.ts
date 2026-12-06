@@ -11,6 +11,12 @@ import {
   searchStructures,
 } from '../../src/features/body-explorer/catalog';
 import { BodyModel } from '../../src/features/body-explorer/engine/body';
+import { NO_CLIP } from '../../src/features/body-explorer/engine/materials';
+import {
+  TOUR_STEPS,
+  tourCaption,
+  tourStructureIds,
+} from '../../src/features/body-explorer/tour';
 import {
   Spring,
   project,
@@ -181,6 +187,53 @@ describe('layer peeling', () => {
       skeleton: 1,
     });
     expect(at(1.5).superficial).toBeCloseTo(0.5);
+  });
+
+  it('peels with a section plane sweeping from the head to the feet', () => {
+    // Uncut at the stops, so nothing is clipped while viewing a layer.
+    expect(model.clipHeight('superficial', 1)).toBe(NO_CLIP);
+    expect(model.clipHeight('skin', 0)).toBe(NO_CLIP);
+    const early = model.clipHeight('superficial', 1.2);
+    const late = model.clipHeight('superficial', 1.8);
+    expect(early).toBeLessThan(NO_CLIP);
+    expect(early).toBeGreaterThan(late);
+    expect(early).toBeGreaterThan(1.4);
+    expect(late).toBeLessThan(0.6);
+    // Layers underneath are drawn during the peel, so no holes open up.
+    expect(model.layerOpacity('deep', 0.5)).toBe(1);
+    expect(model.layerOpacity('skeleton', 0.5)).toBe(1);
+  });
+});
+
+describe('guided tour', () => {
+  it('only references structures the model ships', () => {
+    expect(TOUR_STEPS.length).toBeGreaterThanOrEqual(8);
+    const ids = new Set(TOUR_STEPS.map((step) => step.id));
+    expect(ids.size).toBe(TOUR_STEPS.length);
+    for (const step of TOUR_STEPS) {
+      if (step.select.length > 0) {
+        expect(tourStructureIds(step).length, step.id).toBeGreaterThan(0);
+      }
+      for (const id of step.select) {
+        const known =
+          catalog.muscles.some((muscle) => muscle.id === id) ||
+          Boolean(catalog.get(id));
+        expect(known, `${step.id}: ${id}`).toBe(true);
+      }
+      for (const id of tourStructureIds(step)) {
+        expect(catalog.get(id), id).toBeTruthy();
+      }
+    }
+  });
+
+  it('builds captions from catalog facts only, never placeholder text', () => {
+    for (let index = 0; index < TOUR_STEPS.length; index += 1) {
+      const caption = tourCaption(index);
+      const text = [caption.kicker, caption.title, ...caption.names].join(' ');
+      expect(text).not.toMatch(/evidence review|pending|draft|todo|lorem/i);
+      expect(caption.note).toBeNull();
+      expect(caption.names.length).toBe(TOUR_STEPS[index]!.select.length);
+    }
   });
 });
 

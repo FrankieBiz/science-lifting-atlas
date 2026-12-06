@@ -136,6 +136,57 @@ def joined_bmesh(source_names, use_modifiers=True):
     return bm, tris
 
 
+def smooth_rims(bm, spec):
+    """Straighten the serrated outlines of thin muscle sheets.
+
+    Z-Anatomy's muscles are closed shells; where the upper and lower surfaces
+    of a sheet meet (the rim, found as edges folded more sharply than
+    `angle` radians) the low-poly source zig-zags, which reads as torn edges
+    up close. Taubin (shrink-free) smoothing runs along each rim chain only,
+    then the displacement is carried, decaying, into the surrounding rings so
+    the surface follows. Large-scale outline and volume are kept; only the
+    high-frequency saw-tooth is removed. Geometry is moved, never added.
+    """
+    angle = spec.get("angle", 0.8)
+    strength = spec.get("strength", 0.5)
+    bm.normal_update()
+    neighbours = {}
+    for edge in bm.edges:
+        if edge.is_manifold and edge.calc_face_angle(0.0) > angle:
+            a, b = edge.verts
+            neighbours.setdefault(a, []).append(b)
+            neighbours.setdefault(b, []).append(a)
+    chain = {v: ns for v, ns in neighbours.items() if len(ns) == 2}
+    original = {v: v.co.copy() for v in bm.verts}
+    for step in range(spec.get("iterations", 120)):
+        factor = strength if step % 2 == 0 else -strength * 1.06
+        moved = {v: v.co + ((ns[0].co + ns[1].co) * 0.5 - v.co) * factor
+                 for v, ns in chain.items()}
+        for v, co in moved.items():
+            v.co = co
+    displacement = {v: v.co - original[v] for v in chain}
+    front = set(chain)
+    seen = set(chain)
+    weight = 0.6
+    for _ in range(spec.get("rings", 3)):
+        reached = {}
+        for v in front:
+            for edge in v.link_edges:
+                other = edge.other_vert(v)
+                if other not in seen:
+                    reached.setdefault(other, []).append(displacement[v])
+        for v, moves in reached.items():
+            total = moves[0].copy()
+            for move in moves[1:]:
+                total += move
+            displacement[v] = total / len(moves) * weight
+            v.co = original[v] + displacement[v]
+        seen |= set(reached)
+        front = set(reached)
+        weight *= 0.6
+    return len(chain)
+
+
 def link_new_object(name, mesh):
     obj = bpy.data.objects.new(name, mesh)
     out_collection.objects.link(obj)
@@ -195,6 +246,8 @@ for node in plan["nodes"]:
             bm.free()
             continue
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=node.get("weld", 0.00005))
+        if node.get("rimSmooth"):
+            smooth_rims(bm, node["rimSmooth"])
         if node.get("capHoles"):
             # Close every open boundary (wrist and neck cuffs, ear and eye
             # openings, patch seams the weld did not catch) so the porcelain

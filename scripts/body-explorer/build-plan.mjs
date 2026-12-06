@@ -22,7 +22,8 @@ const FORBIDDEN =
  * @typedef {{ id: string, kind: string, layer: string, file: string, bakeLayer: number,
  *   subdivide: number, sources?: string[], select?: Select, extraSelect?: Select,
  *   useModifiers?: boolean, weld?: number, relax?: number, relaxBorder?: number,
- *   capHoles?: boolean }} PlanNode
+ *   capHoles?: boolean, rimSmooth?: { iterations: number, angle: number,
+ *   strength: number, rings: number } }} PlanNode
  * @typedef {{ id: number, term: string, latin: string }} Ta2
  * @typedef {{ id: string, name: string, common: string, sources: string[], layer?: string,
  *   ta2Term?: string }} Part
@@ -96,6 +97,8 @@ for (const muscle of /** @type {MuscleRecord[]} */ (catalog.muscles)) {
       subdivide: 1,
       relax: 4,
       relaxBorder: 0.75,
+      // Straighten serrated sheet outlines (pec/sternum, aponeuroses).
+      rimSmooth: { iterations: 200, angle: 0.65, strength: 0.5, rings: 3 },
       sources: unit.sources,
     });
     if (muscle.parts) {
@@ -151,8 +154,8 @@ const plan = {
   bake: { samples: 32, distance: 0.05 },
   // Triangle budgets per layer; each mesh gets a share proportional to its area.
   budgets: {
-    skin: 50000,
-    head: 16000,
+    skin: 56000,
+    head: 12000,
     superficial: 190000,
     deep: 150000,
     skeleton: 110000,
