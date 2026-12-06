@@ -5,9 +5,11 @@ The files in this directory (`body-core.glb`, `body-deep.glb`, and the derived
 **Creative Commons Attribution-ShareAlike 4.0 International** licence
 (CC BY-SA 4.0): <https://creativecommons.org/licenses/by-sa/4.0/>.
 
-This licence covers these model and image files only. The rest of the Science-Based
-Lifting Atlas (application code, text, and other assets) is covered by the
-repository's own terms.
+This licence covers these model and image files only. The application code that
+reads them is published under GPL-3.0-only, because Z-Anatomy's licence document
+asks that an app integrating the model share its code; see `NOTICE.md` and
+`LICENSE-ASSETS.md` at the repository root. The atlas's editorial content keeps
+its own terms.
 
 ## Attribution
 
@@ -26,10 +28,10 @@ repository's own terms.
 
 ## Changes made
 
-Only musculoskeletal structures, the skin regions, and the outer eye surfaces
-(sclera, cornea, used to close the porcelain head) were taken from the Z-Anatomy
-template. Left and right objects of each structure were joined into one mesh;
+Only musculoskeletal structures and the skin regions were taken from the
+Z-Anatomy template. Left and right objects of each structure were joined into one mesh;
 muscles and skin were smoothed with one level of Catmull-Clark subdivision;
+open boundaries of the porcelain head, hands and feet were capped;
 ambient occlusion was baked into vertex colours together with a tendon/cartilage
 mask derived from the source material slots; meshes were simplified with
 meshoptimizer, quantised, and compressed with `EXT_meshopt_compression`. No

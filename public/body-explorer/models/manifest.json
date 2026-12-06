@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "licence": "CC-BY-SA-4.0",
-  "licenceNotice": ["LICENSE.md", "NOTICE.txt"],
+  "licenceNotice": ["LICENSE.md", "NOTICE.txt", "../../../LICENSE-ASSETS.md"],
+  "appCodeLicence": "GPL-3.0-only (see NOTICE.md at the repository root); the model files are not relicensed",
   "source": {
     "name": "Z-Anatomy — The libre 3D atlas of anatomy",
     "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
@@ -16,8 +17,8 @@
     "meshoptimizer": "1.3.0",
     "gltfTransform": "4.5.1"
   },
-  "changes": "Selected musculoskeletal and skin objects only; joined left and right sides per structure; smoothed by one Catmull-Clark subdivision (muscles, skin); baked per-vertex ambient occlusion; simplified with meshoptimizer; quantised and meshopt-compressed. No geometry was added, sculpted or generated.",
-  "excluded": "Only musculoskeletal structures, skin regions and the outer eye surfaces (sclera, cornea) are included; the catalog is an allowlist. All NonCommercial or unclear components of Z-Anatomy (inner ear, kidney, white matter) and every other system are excluded.",
+  "changes": "Selected musculoskeletal and skin objects only; joined left and right sides per structure; smoothed by one Catmull-Clark subdivision (muscles, skin); capped the open boundaries of the porcelain head, hands and feet; baked per-vertex ambient occlusion; simplified with meshoptimizer; quantised and meshopt-compressed. No anatomy was added, sculpted or generated; the caps only close openings.",
+  "excluded": "Only musculoskeletal structures and skin regions are included; the catalog is an allowlist. All NonCommercial or unclear components of Z-Anatomy (inner ear, kidney, white matter) and every other system are excluded.",
   "files": {
     "body-core.glb": {
       "bytes": 2032168,

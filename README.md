@@ -63,3 +63,29 @@ pnpm exec playwright install --with-deps chromium
 - Accepted history and every review round are preserved under [`reviews/`](reviews/); decisions are in [`docs/adr/`](docs/adr/) and [`docs/product/gates/`](docs/product/gates/).
 
 Work follows the authoritative SBLA-001–SBLA-020 queue in master plan §18.
+
+## Licensing
+
+| What                                                                                                             | Licence                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application and tooling code (`src/`, `scripts/`, `tests/`, configuration)                                       | **GPL-3.0-only**, with Creative Commons as the section 14 proxy for later GPL versions. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md) |
+| Body explorer 3D models, posters and the Z-Anatomy-derived catalog/TA2 data                                      | **CC BY-SA 4.0**, adapted from Z-Anatomy, which itself partly derives from BodyParts3D. See [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)          |
+| BodyParts3D sample and SBLA-005 benchmark mesh                                                                   | **CC BY 4.0**, with the historical CC BY-SA 2.1 Japan notice preserved. See [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)                          |
+| Editorial and evidence content (`content/`, `content-drafts/`, `research/`, `reviews/`, `docs/`, `public/data/`) | All rights reserved until the owner chooses a content licence (an open decision)                                                              |
+
+**Why the code is GPL.** Z-Anatomy's model licence states that integrating the
+model into an app "requires sharing the modified model and the code of this
+app". Creative Commons declared GPLv3 a one-way compatible licence for
+contributions to BY-SA 4.0 adaptations, and asks that version 3 be specified.
+
+**Shipped dependencies.** All are MIT: three.js, camera-controls and Astro's
+small runtime helpers. No web fonts are shipped.
+
+**Rebuilding the models.** Run `scripts/body-explorer/build-assets.sh`. It
+fetches pinned, checksum-verified Blender and Z-Anatomy archives into the
+gitignored `.cache/`, then exports, bakes, simplifies and compresses the
+models; `scripts/body-explorer/README.md` documents each step. The sources are
+not committed.
+
+This is a good-faith reading of the licences, not legal advice. Before selling
+or relicensing the app, get a lawyer's opinion.

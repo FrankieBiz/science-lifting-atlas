@@ -177,3 +177,18 @@ test('selecting a hidden muscle moves to a layer that shows it', async ({
   await expect(about).toContainText('licensed CC BY-SA 4.0');
   await expect(about).toContainText('from BodyParts3D');
 });
+
+test('the credits state the licences and link to the source', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openExplorer(page);
+  await page.getByRole('button', { name: /about this model/i }).click();
+  const about = page.getByRole('dialog', { name: 'About this body' });
+  await expect(about).toContainText('GNU GPL version 3');
+  await expect(about).toContainText('CC BY-SA 4.0');
+  await expect(about.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/FrankieBiz/science-lifting-atlas',
+  );
+});

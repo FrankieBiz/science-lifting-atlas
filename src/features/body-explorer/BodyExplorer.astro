@@ -15,6 +15,7 @@ interface Props {
 
 const { baseUrl, review } = Astro.props;
 const assetBase = `${baseUrl}body-explorer/`;
+const SOURCE_URL = 'https://github.com/FrankieBiz/science-lifting-atlas';
 const structureCount = catalog.structures.length;
 const muscleCount = catalog.muscles.length;
 const layers = [
@@ -453,7 +454,21 @@ const byRegion = catalog.regions
       </p>
       <p class="bx-about__fine">
         Muscle names follow Terminologia Anatomica 2 (TA2), from Z-Anatomy's TA2
-        table. The rest of the atlas is covered by its own licence.
+        table.
+      </p>
+      <h3>Licences and source</h3>
+      <p>
+        The model files are CC BY-SA 4.0. Z-Anatomy asks that an app built on
+        its model share its code, so this app's code is free software under the{
+          ' '
+        }
+        <a
+          href="https://www.gnu.org/licenses/gpl-3.0.html"
+          rel="license noopener">GNU GPL version 3</a
+        >. The source code is on{' '}
+        <a href={SOURCE_URL} rel="noopener">GitHub</a>; its NOTICE.md maps every
+        file to its licence. The atlas's articles and evidence notes are not
+        part of that licence.
       </p>
       <h3>Keyboard</h3>
       <dl class="bx-keys">
