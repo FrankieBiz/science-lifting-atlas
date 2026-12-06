@@ -67,39 +67,62 @@ A high-density, museum-grade scientific atlas for serious resistance training. I
 
 The 3D body explorer is an immersive, full-bleed tool rather than a reading
 page, so it extends this system instead of reusing the Clinical Cinematic
-surfaces. Direction: a warm photographic studio around a satin-matte écorché,
+surfaces. Direction: a neutral charcoal studio around a satin-matte écorché,
 Apple-like restraint, one accent. It deliberately drops the navy surfaces,
 the cyan/teal certainty colours (no certainty data appears here), glows and
 glass. Tokens live in `src/features/body-explorer/explorer.css` (`--bx-*`).
 
-| Token                     | Value                                                       | Role                                        |
-| ------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
-| `--bx-bg-top/mid/bottom`  | `#24201c` / `#171512` / `#0e0d0b`                           | Warm graphite cyclorama (radial)            |
-| `--bx-surface`            | `#1d1a17`                                                   | Solid control and sheet surface             |
-| `--bx-surface-raised`     | `#2a2622`                                                   | Selected/hovered control                    |
-| `--bx-hairline`           | `rgb(255 238 220 / 9%)`                                     | 1 px borders                                |
-| `--bx-text` / `-2` / `-3` | `#f2ede6` / `#aaa197` / `#968d83` (all ≥ 4.5:1 on surfaces) | Primary, secondary, tertiary text           |
-| `--bx-accent`             | `#d9673f`                                                   | The one accent: selection, pressed chip     |
-| `--bx-accent-text`        | `#f0a184`                                                   | Accent on text (AA on surfaces), focus ring |
+| Token                       | Value                                  | Role                                        |
+| --------------------------- | -------------------------------------- | ------------------------------------------- |
+| `--bx-bg-top/mid/bottom`    | `#1f2023` / `#141517` / `#0b0c0d`      | Neutral charcoal cyclorama (radial)         |
+| `--bx-surface`              | `#1a1b1e`                              | Solid control and sheet surface             |
+| `--bx-surface-raised`       | `#25272b`                              | Selected/hovered control                    |
+| `--bx-hairline` / `-strong` | `rgb(255 255 255 / 9%)` / `16%`        | 1 px borders                                |
+| `--bx-text` / `-2` / `-3`   | `#f2f0ec` / `#a8a7a3` / `#93918d` (AA) | Primary, secondary, tertiary text           |
+| `--bx-accent`               | `#d9673f`                              | The one accent: selection, pressed chip     |
+| `--bx-accent-text`          | `#f0a184`                              | Accent on text (AA on surfaces), focus ring |
+| Tour highlight dot          | `#c9573f`                              | Same hue as the selected-muscle tint in 3D  |
 
 - **Type:** the platform UI face (`-apple-system`, SF Pro on Apple devices, then
-  Inter/system-ui). Sizes 12 / 13 / 15 / 17 / 26 px; display tracking −0.022em.
+  Inter/system-ui). Sizes 12 / 13 / 15 / 17 / 26 px; display tracking −0.03em.
+  **Presentation scale (guided tour):** fluid with the viewport so it reads on
+  a projector: title `clamp(36px, 4.4vw, 144px)`, muscle names
+  `clamp(16px, 1.4vw, 44px)`, meta `clamp(13px, 1.05vw, 32px)` (84 / 27 / 20 px
+  at 1920 wide).
 - **Spacing:** 4 / 8 / 12 / 16 / 24 / 32 px. **Radius:** 12 px controls, 20 px
   sheets and dialogs, full pills.
-- **Motion:** fast 120 ms (press, hover), medium 220 ms (sheet, dialog),
-  slow 320 ms (poster-to-canvas cross-fade). Entrances ease-out
-  `cubic-bezier(0.2, 0.8, 0.2, 1)`; in-place changes ease-in-out. 3D state
-  (ghosting, highlight, layer peel) uses critically damped springs
-  (response 0.3–0.42 s); the layer scrubber projects flick momentum to the
-  nearest stop. Camera moves use camera-controls' SmoothDamp (0.28 s).
-- **Reduced motion:** springs and camera moves become instant; the
-  poster-to-canvas handoff stays a 150 ms cross-fade; press scaling is off;
-  no intro turn.
-- **Materials (3D):** muscle `#9e4a3a` satin (roughness 0.5, sheen 0.35),
-  tendon/aponeurosis `#e4d9ca`, bone `#cdbfa9`, skin/porcelain head `#d3bfa9`;
-  wrap-lit warm scatter instead of real SSS; baked per-vertex AO; AgX tone
-  mapping; camera-relative studio key and rim; no post-processing.
+- **Motion:** fast 120 ms (press, hover), medium 220 ms (sheet, dialog,
+  chrome hiding in the tour), slow 320 ms (poster-to-canvas cross-fade, tour
+  progress). Entrances ease-out `cubic-bezier(0.2, 0.8, 0.2, 1)`; in-place
+  changes ease-in-out. 3D state (ghosting, highlight, layer peel) uses
+  critically damped springs (response 0.3–0.42 s). Camera moves use
+  camera-controls' SmoothDamp: 0.28 s orbit, 0.42 s isolate, 0.7 s tour step.
+  Deliberate long motions: the one-per-session **intro** (skin peels to
+  muscle, 0.28 s hold + 1.75 s sweep, camera still, skipped by any input) and
+  the tour caption entrance (420 ms).
+- **Reduced motion:** springs and camera moves become instant, no intro; the
+  poster-to-canvas handoff stays a 150 ms cross-fade; short opacity feedback
+  remains; press scaling is off.
+- **Materials (3D):** muscle `#8a3d36` satin (roughness 0.58, sheen 0.2) with
+  an edge falloff toward `#7a4a48` at the silhouette (subsurface weight without
+  a blur pass); tendon/aponeurosis `#e9e4dc`; bone `#cec5b6`; skin and the
+  porcelain head alabaster `#cfc9c0`. Wrap-lit scatter instead of real SSS;
+  baked per-vertex AO; **ACES filmic tone mapping at exposure 0.86** (AgX was
+  compared side by side and washed muscle toward pink clay). Lights: a
+  world-space key front-left, a second world-space key behind-right, a weak
+  camera fill and a cool rim. Floor: a light pool plus a **contact shadow
+  rendered from the real geometry** (recomputed when the layer changes, never
+  per frame). No full-screen post-processing; drawing buffer capped at ~6 MP.
+- **Layer peel:** a horizontal **section plane** sweeps from head to feet;
+  above it the layer is cut away, the inside of cut shells is a matte section
+  colour, and a pale hairline marks the cut. Surfaces stay opaque and
+  depth-correct at any held scrub position (no dither, no veils).
 - **States:** isolate = selected muscle keeps its colour with a warm lift,
-  every other muscle becomes a 10 % warm ghost, bones stay solid but step back
-  in tone. Hover (fine pointers only) lifts the muscle slightly and shows a
-  name tag.
+  other muscles become 8 % neutral ghosts, bones and the porcelain head stay
+  solid but dim toward `#242528` (diffuse, highlights and sheen together).
+  Hover (fine pointers only) lifts the muscle slightly and shows a name tag.
+- **Guided tour:** chrome (top bar, scrubber, view tools, sheet) fades out and
+  becomes inert; caption left on wide screens, bottom band on portrait;
+  controls fade after 2.6 s idle on fine pointers and return on movement.
+  Captions show only catalog facts (step title, layer, muscle names) plus a
+  reviewed note when `data/tour-notes.json` has one — never status filler.

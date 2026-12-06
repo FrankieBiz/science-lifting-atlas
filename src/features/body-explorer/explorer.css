@@ -495,6 +495,22 @@
     transform var(--bx-medium) var(--bx-ease-in-out);
 }
 
+/* A soft scrim behind the headline, invisible over the empty stage, so text
+   stays legible when the body is orbited or zoomed under it. */
+.bx-hero::before {
+  content: '';
+  position: absolute;
+  inset: -35% -30% -35% -45%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(11 12 13 / 82%) 0%,
+    rgb(11 12 13 / 62%) 50%,
+    rgb(11 12 13 / 0%) 100%
+  );
+}
+
 .bx[data-selected='true'] .bx-hero {
   opacity: 0;
   transform: translateX(-12px);
@@ -536,6 +552,10 @@
 /* Below 1100px: a compact onboarding row under the top bar, region chips
    only, until the first selection. */
 @media (max-width: 1099px) {
+  .bx-hero::before {
+    display: none;
+  }
+
   .bx-hero {
     left: 0;
     right: 0;

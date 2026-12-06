@@ -98,7 +98,7 @@ for (const muscle of /** @type {MuscleRecord[]} */ (catalog.muscles)) {
       relax: 4,
       relaxBorder: 0.75,
       // Straighten serrated sheet outlines (pec/sternum, aponeuroses).
-      rimSmooth: { iterations: 120, angle: 0.8, strength: 0.5, rings: 3 },
+      rimSmooth: { iterations: 200, angle: 0.65, strength: 0.5, rings: 3 },
       sources: unit.sources,
     });
     if (muscle.parts) {
