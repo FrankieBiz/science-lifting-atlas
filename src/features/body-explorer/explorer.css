@@ -484,6 +484,8 @@
 /* ------------------------------------------------------------- hero ----- */
 .bx-hero {
   position: absolute;
+  /* Above the canvas: the hero precedes the stage in the DOM. */
+  z-index: 2;
   left: max(clamp(32px, 6vw, 96px), env(safe-area-inset-left));
   top: 50%;
   translate: 0 -54%;
@@ -491,6 +493,29 @@
   transition:
     opacity var(--bx-medium) var(--bx-ease-in-out),
     transform var(--bx-medium) var(--bx-ease-in-out);
+}
+
+/* A soft scrim behind the headline, only once the camera has moved (the
+   hero framing keeps that area empty), so text stays legible when the body
+   is orbited or zoomed under it. */
+.bx[data-moved='true'] .bx-hero::before {
+  opacity: 1;
+}
+
+.bx-hero::before {
+  content: '';
+  position: absolute;
+  inset: -35% -30% -35% -45%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--bx-medium) var(--bx-ease-in-out);
+  background: radial-gradient(
+    closest-side,
+    rgb(11 12 13 / 82%) 0%,
+    rgb(11 12 13 / 62%) 50%,
+    rgb(11 12 13 / 0%) 100%
+  );
 }
 
 .bx[data-selected='true'] .bx-hero {
@@ -534,6 +559,10 @@
 /* Below 1100px: a compact onboarding row under the top bar, region chips
    only, until the first selection. */
 @media (max-width: 1099px) {
+  .bx-hero::before {
+    display: none;
+  }
+
   .bx-hero {
     left: 0;
     right: 0;
@@ -555,7 +584,8 @@
 
   .bx-hero__chips {
     flex-wrap: nowrap;
-    justify-content: center;
+    /* Centred when it fits; never clipped at the start when it scrolls. */
+    justify-content: safe center;
     overflow-x: auto;
     padding: 0 var(--bx-space-4);
     scrollbar-width: none;
@@ -1076,6 +1106,24 @@
     transition: none;
   }
 
+  /* At the peek detent only the name and parts read; the rest would sit
+     half-hidden behind the layer control, so it waits for the full detent. */
+  .bx-sheet__body > :not(.bx-parts) {
+    transition: opacity var(--bx-medium) var(--bx-ease-in-out);
+  }
+
+  /* Hidden content also leaves the tab order (visibility), not just view. */
+
+  .bx[data-sheet='peek']:not([data-sheet-dragging='true'])
+    .bx-sheet__body
+    > :not(.bx-parts) {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--bx-medium) var(--bx-ease-in-out),
+      visibility 0s linear var(--bx-medium);
+  }
+
   .bx-sheet__body {
     touch-action: pan-y;
   }
@@ -1204,6 +1252,286 @@
 }
 
 /* ------------------------------------------------------ preferences ---- */
+/* ------------------------------------------------------- guided tour --- */
+/* Presentation mode: the chrome steps aside, the caption is set large
+   enough to read from the back of a lecture room, and controls fade after
+   a few idle seconds (they return on any pointer movement). */
+.bx-chip--tour {
+  gap: 6px;
+  border-color: rgb(240 161 132 / 42%);
+  color: var(--bx-text);
+}
+
+.bx-chip--tour svg {
+  color: var(--bx-accent-text);
+}
+
+.bx-topbar,
+.bx-layers,
+.bx-viewtools,
+.bx-sheet {
+  transition-property: opacity, transform, visibility;
+}
+
+.bx[data-tour='on']
+  :is(
+    .bx-topbar,
+    .bx-hero,
+    .bx-layers,
+    .bx-viewtools,
+    .bx-sheet,
+    .bx-recenter
+  ) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--bx-medium) var(--bx-ease-in),
+    visibility 0s linear var(--bx-medium);
+}
+
+.bx-tour {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bx-tour > * {
+  pointer-events: auto;
+}
+
+.bx-tour__caption {
+  position: absolute;
+  left: max(clamp(40px, 6vw, 192px), env(safe-area-inset-left));
+  top: 50%;
+  translate: 0 -50%;
+  width: min(31vw, 960px);
+}
+
+.bx-tour__caption.is-entering {
+  animation: bx-caption-in 420ms var(--bx-ease-out) both;
+}
+
+@keyframes bx-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.bx-tour__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0 0 0.9em;
+  font-size: clamp(0.8125rem, 1.05vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--bx-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.bx-tour__kicker {
+  padding-left: 0.75em;
+  border-left: 1px solid var(--bx-hairline-strong);
+}
+
+.bx-tour__title {
+  margin: 0;
+  font-family: var(--bx-font-display);
+  font-size: clamp(2.25rem, 4.4vw, 9rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--bx-text);
+  text-wrap: balance;
+  outline: none;
+}
+
+/* Focus lands on the title only so screen readers read the new step. */
+.bx .bx-tour__title:focus-visible {
+  outline: none;
+}
+
+.bx-tour__names {
+  display: grid;
+  gap: 0.45em;
+  margin: 1.3em 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.4vw, 2.75rem);
+  line-height: 1.25;
+  color: #dad7d1;
+}
+
+.bx-tour__names li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+
+/* The dot repeats the highlight colour on the body. */
+.bx-tour__names li::before {
+  content: '';
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: #c9573f;
+  translate: 0 -0.08em;
+}
+
+.bx-tour__note {
+  margin: 1.4em 0 0;
+  max-width: 38ch;
+  font-size: clamp(0.9375rem, 1.15vw, 2.25rem);
+  line-height: 1.45;
+  color: var(--bx-text-2);
+}
+
+.bx-tour__controls {
+  position: absolute;
+  right: max(var(--bx-space-6), env(safe-area-inset-right));
+  bottom: max(var(--bx-space-6), calc(env(safe-area-inset-bottom) + 8px));
+  display: flex;
+  align-items: center;
+  gap: var(--bx-space-2);
+  padding: 6px;
+  border-radius: var(--bx-radius-full);
+  background: var(--bx-surface);
+  border: 1px solid var(--bx-hairline);
+  transition: opacity 400ms var(--bx-ease-in-out);
+}
+
+.bx-tour__controls .bx-button {
+  border-color: transparent;
+}
+
+.bx-tour__controls .bx-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.bx-tour__progress {
+  --bx-tour-progress: 0;
+  position: relative;
+  width: 96px;
+  height: 3px;
+  margin: 0 var(--bx-space-3);
+  border-radius: var(--bx-radius-full);
+  background: var(--bx-hairline-strong);
+  overflow: hidden;
+}
+
+.bx-tour__progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bx-text-2);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--bx-tour-progress));
+  transition: transform var(--bx-slow) var(--bx-ease-in-out);
+}
+
+.bx-tour__exit {
+  padding: 0 var(--bx-space-4);
+  font-size: var(--bx-text-sm);
+  color: var(--bx-text-2);
+}
+
+.bx[data-tour='on'][data-tour-idle='true'] .bx-tour__controls {
+  opacity: 0;
+}
+
+.bx[data-tour='on'][data-tour-idle='true'] {
+  cursor: none;
+}
+
+.bx[data-tour='on'][data-tour-idle='true'] .bx-canvas {
+  cursor: none !important;
+}
+
+.bx-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--bx-medium) var(--bx-ease-in-out),
+    visibility 0s linear var(--bx-medium);
+}
+
+.bx[data-blackout='true'] .bx-blackout {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--bx-medium) var(--bx-ease-in-out);
+}
+
+/* Portrait and narrow screens: caption in a band along the bottom. */
+@media (max-width: 899px), (max-aspect-ratio: 23/20) {
+  .bx-tour__caption {
+    left: max(var(--bx-space-4), env(safe-area-inset-left));
+    right: max(var(--bx-space-4), env(safe-area-inset-right));
+    top: auto;
+    bottom: calc(max(var(--bx-space-4), env(safe-area-inset-bottom)) + 68px);
+    translate: none;
+    width: auto;
+    max-width: 640px;
+  }
+
+  .bx-tour::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgb(11 12 13 / 88%),
+      rgb(11 12 13 / 0%)
+    );
+  }
+
+  .bx-tour__title {
+    font-size: clamp(1.875rem, 7.5vw, 3rem);
+  }
+
+  .bx-tour__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 1em;
+    margin-top: 0.8em;
+    font-size: var(--bx-text-md);
+  }
+
+  .bx-tour__meta {
+    margin-bottom: 0.6em;
+    font-size: var(--bx-text-sm);
+  }
+
+  .bx-tour__controls {
+    left: max(var(--bx-space-4), env(safe-area-inset-left));
+    right: max(var(--bx-space-4), env(safe-area-inset-right));
+    bottom: max(var(--bx-space-4), env(safe-area-inset-bottom));
+    justify-content: flex-end;
+    margin: 0 auto;
+    max-width: 640px;
+  }
+
+  .bx-tour__progress {
+    flex: 1;
+    width: auto;
+  }
+
+  .bx-tour__fullscreen {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* No movement; keep short opacity feedback so state changes stay visible. */
   .bx *,

@@ -192,3 +192,97 @@ test('the credits state the licences and link to the source', async ({
     'https://github.com/FrankieBiz/science-lifting-atlas',
   );
 });
+
+test('the guided tour runs from the keyboard and a presentation remote', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const errors = await openExplorer(page);
+  await page.getByRole('button', { name: 'Guided tour' }).click();
+  const tour = page.getByRole('region', { name: /superficial muscles/i });
+  await expect(page.locator('.bx')).toHaveAttribute('data-tour', 'on');
+  await expect(page.locator('.bx-tour__count')).toHaveText('01 / 10');
+  await expect(tour).toBeVisible();
+  // Chrome steps aside: no hidden control stays in the tab order.
+  await expect(page.locator('.bx-topbar')).toHaveJSProperty('inert', true);
+  await expect(page.locator('.bx-layers')).toHaveJSProperty('inert', true);
+
+  // Remotes send Page Down / Page Up; keyboards use arrows and space.
+  await page.keyboard.press('PageDown');
+  await expect(page.locator('.bx-tour__count')).toHaveText('02 / 10');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.bx-tour__title')).toHaveText('Rotator cuff');
+  await expect(page.locator('.bx-tour__names')).toContainText('Supraspinatus');
+  await expect(page).toHaveURL(/[?&]tour=3/);
+  await page.keyboard.press('PageUp');
+  await expect(page.locator('.bx-tour__count')).toHaveText('02 / 10');
+  await page.keyboard.press('End');
+  await expect(page.locator('.bx-tour__title')).toHaveText('Skeleton');
+  // Tour captions never show evidence-status filler.
+  await expect(page.locator('.bx-tour')).not.toContainText(/evidence review/i);
+
+  // B blanks the screen for a pause; any step key brings it back.
+  await page.keyboard.press('b');
+  await expect(page.locator('.bx')).toHaveAttribute('data-blackout', 'true');
+  await page.keyboard.press('Home');
+  await expect(page.locator('.bx')).toHaveAttribute('data-blackout', 'false');
+  await expect(page.locator('.bx-tour__count')).toHaveText('01 / 10');
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.bx')).toHaveAttribute('data-tour', 'off');
+  await expect(page.locator('.bx-tour')).toBeHidden();
+  await expect(page).not.toHaveURL(/tour=/);
+  expect(errors).toEqual([]);
+});
+
+test('a tour link resumes at its step on a phone', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors = await openExplorer(page, '?tour=7');
+  await expect(page.locator('.bx-tour__count')).toHaveText('07 / 10');
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.locator('.bx-tour__count')).toHaveText('08 / 10');
+  await page.getByRole('button', { name: 'End tour' }).click();
+  await expect(page.locator('.bx-tour')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('the intro peels skin to muscle once, and any input skips it', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openExplorer(page);
+  await expect(page.locator('.bx')).toHaveAttribute(
+    'data-intro',
+    /playing|done/,
+  );
+  await page.keyboard.press('Shift');
+  await expect(page.locator('.bx')).toHaveAttribute('data-intro', 'done');
+  const slider = page.getByRole('slider', { name: 'Layer' });
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Superficial muscles');
+  // Once per session: a reload goes straight to the muscles.
+  await page.reload();
+  await expect(page.locator('.bx')).toHaveAttribute('data-state', 'ready', {
+    timeout: 60_000,
+  });
+  await expect(page.locator('.bx')).not.toHaveAttribute('data-intro', /.+/);
+});
+
+test('reduced motion never plays the intro', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await openExplorer(page);
+  await expect(page.locator('.bx')).not.toHaveAttribute('data-intro', /.+/);
+  await context.close();
+});
+
+test('the desktop quick-start chips take a pointer click', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openExplorer(page, '?static');
+  await page.getByRole('button', { name: 'Chest', exact: true }).click();
+  await expect(page.locator('.bx-sheet h2')).toHaveText('Pectoralis major');
+});

@@ -23,7 +23,11 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-import { createStudioEnvironment, createStudioLights } from './studio';
+import {
+  ContactShadow,
+  createStudioEnvironment,
+  createStudioLights,
+} from './studio';
 
 CameraControls.install({
   THREE: {
@@ -38,6 +42,9 @@ CameraControls.install({
     Raycaster,
   },
 });
+
+/** Upper bound on drawing-buffer pixels. */
+const MAX_PIXELS = 6_000_000;
 
 export interface StageOptions {
   /** Cap on devicePixelRatio; phones get a lower cap than desktops. */
@@ -63,7 +70,9 @@ export class Stage {
   readonly controls: CameraControls;
   readonly root = new Group();
   readonly lights: ReturnType<typeof createStudioLights>;
+  readonly contactShadow = new ContactShadow();
 
+  private readonly maxRatio: number;
   private lastFrameTime = 0;
   private frameRequested = false;
   private disposed = false;
@@ -84,13 +93,12 @@ export class Stage {
     });
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.outputColorSpace = SRGBColorSpace;
+    // ACES keeps muscle a deep crimson with real tonal range; AgX (compared
+    // side by side) washed it toward pink clay.
     this.renderer.toneMapping =
-      options.toneMapping === 'aces' ? ACESFilmicToneMapping : AgXToneMapping;
-    this.renderer.toneMappingExposure = options.exposure ?? 1.0;
-    const maxRatio = options.maxPixelRatio ?? 2;
-    this.renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, maxRatio),
-    );
+      options.toneMapping === 'agx' ? AgXToneMapping : ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = options.exposure ?? 0.86;
+    this.maxRatio = options.maxPixelRatio ?? 2;
 
     this.camera = new PerspectiveCamera(27, 1, 0.05, 30);
     this.camera.position.set(0, 1.15, 5.2);
@@ -109,8 +117,11 @@ export class Stage {
       this.camera,
       this.lights.key,
       this.lights.key.target,
+      this.lights.backKey,
+      this.lights.backKey.target,
       this.lights.fill,
       this.lights.contact,
+      this.contactShadow.mesh,
     );
     this.scene.add(this.root);
 
@@ -140,6 +151,14 @@ export class Stage {
     const width = this.canvas.clientWidth;
     const height = this.canvas.clientHeight;
     if (width === 0 || height === 0) return;
+    // Pixel budget: 4K projectors and 2× laptops on big displays would draw
+    // 8+ megapixels; cap the drawing buffer at ~6 MP (measured: keeps the
+    // isolated view under the 16.7 ms frame on an integrated GPU).
+    const budget = Math.sqrt(MAX_PIXELS / (width * height));
+    const ratio = Math.min(window.devicePixelRatio || 1, this.maxRatio, budget);
+    if (Math.abs(this.renderer.getPixelRatio() - ratio) > 0.01) {
+      this.renderer.setPixelRatio(ratio);
+    }
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
@@ -159,6 +178,13 @@ export class Stage {
     this.root.add(gltf.scene);
     this.root.updateMatrixWorld(true);
     return parts;
+  }
+
+  /** Recompute the floor contact shadow from what is visible now. */
+  updateContactShadow(): void {
+    this.root.updateMatrixWorld(true);
+    this.contactShadow.update(this.renderer, this.scene, [this.lights.contact]);
+    this.invalidate();
   }
 
   addTicker(ticker: (delta: number) => boolean): () => void {
@@ -204,6 +230,7 @@ export class Stage {
     this.disposed = true;
     this.resizeObserver.disconnect();
     this.controls.dispose();
+    this.contactShadow.dispose();
     this.renderer.dispose();
   }
 }

@@ -1,5 +1,7 @@
 import {
   Color,
+  DoubleSide,
+  FrontSide,
   Raycaster,
   Sphere,
   Vector3,
@@ -12,6 +14,7 @@ import {
 import type { Layer } from '../catalog';
 import {
   createTissueMaterial,
+  NO_CLIP,
   type TissueMaterial,
   type TissueOptions,
 } from './materials';
@@ -20,6 +23,10 @@ import { Spring } from './spring';
 /** Layer stops on the peel scrubber. */
 export const LAYER_STOPS = ['skin', 'superficial', 'deep', 'skeleton'] as const;
 export type LayerStop = (typeof LAYER_STOPS)[number];
+
+/** Height range the peel section plane sweeps, top of head to below the feet (m). */
+const PEEL_TOP = 1.93;
+const PEEL_BOTTOM = -0.04;
 
 export interface Palette {
   muscle: TissueOptions;
@@ -48,6 +55,8 @@ export const PALETTE: Palette = {
     cavityStrength: 0.55,
     fiberHeight: 0.00012,
     fiberFrequency: 260,
+    edgeFalloff: '#7a4a48',
+    sectionColor: '#5e2723',
   },
   bone: {
     color: '#cec5b6',
@@ -62,6 +71,8 @@ export const PALETTE: Palette = {
     cavityStrength: 0.6,
     mottle: 0.09,
     edgeLift: 0.14,
+    edgeFalloff: '#b3aba2',
+    sectionColor: '#9c9284',
   },
   skin: {
     color: '#cfc9c0',
@@ -75,9 +86,11 @@ export const PALETTE: Palette = {
     aoStrength: 1,
     cavityStrength: 0.45,
     mottle: 0.02,
+    edgeFalloff: '#a39a92',
+    sectionColor: '#8f8780',
   },
   ghost: { color: '#a9a6a1', opacity: 0.08 },
-  boneDim: { color: '#2b2b2d', amount: 0.68 },
+  boneDim: { color: '#242528', amount: 0.78 },
   selected: { color: '#c9573f', amount: 0.24 },
   hover: { color: '#d07a64', amount: 0.2 },
 };
@@ -97,8 +110,6 @@ interface Entry {
   /** Fades newly streamed meshes in instead of popping them. */
   reveal: Spring;
   sphere: Sphere;
-  /** 0 at the top of the body, 1 at the feet: drives the peel wave. */
-  stagger: number;
   /** Pending ghost target and the delay before it applies (ripple). */
   ghostPending: { target: number; delay: number } | null;
   /** Dims instead of ghosting while something else is isolated. */
@@ -186,7 +197,6 @@ export class BodyModel {
         hover: new Spring(0, 0.18, 1),
         reveal,
         sphere,
-        stagger: Math.min(1, Math.max(0, (1.86 - sphere.center.y) / 1.8)),
         ghostPending: null,
         solid: kind === 'bone' || layer === 'head',
       };
@@ -238,14 +248,9 @@ export class BodyModel {
     this.selected = new Set(ids);
     const any = this.selected.size > 0;
     const focus = any ? this.focusOf(ids)?.sphere.center : undefined;
-    // The porcelain head, hands and feet stay solid (a ghosted head would
-    // expose the skull), except when the selection lies inside them.
-    const insideExtremities = ids.some((id) => EXTREMITY_MUSCLES.has(id));
+    // The porcelain head stays solid (a ghosted head would expose the skull).
     for (const entry of this.entries.values()) {
       const isSelected = this.selected.has(entry.id);
-      if (entry.layer === 'head') {
-        entry.solid = !(insideExtremities && entry.id === 'skin-extremities');
-      }
       const ghost = any && !isSelected ? 1 : 0;
       const highlight = isSelected ? 1 : 0;
       if (this.reducedMotion) {
@@ -309,57 +314,80 @@ export class BodyModel {
   }
 
   /**
-   * Effective layer visibility (0..1) at the current peel position. `stagger`
-   * (0 = top of the body, 1 = feet) offsets each mesh so a peel travels down
-   * the body as a wave instead of a uniform cross-fade.
+   * Peel progress of a layer at a scrubber value: 0 while the layer is fully
+   * present, 1 once it has been peeled away. Each layer is removed by a
+   * horizontal section plane sweeping from the head down to the feet, so a
+   * held mid-scrub frame is a clean anatomical cut, not a dissolve.
    */
-  layerOpacity(layer: Layer, value = this.layer.value, stagger = 0.5): number {
+  private peel(layer: Layer, value: number): number {
     const clamp = (x: number) => Math.min(1, Math.max(0, x));
-    // Each mesh dissolves over a third of the step, staggered by height, so
-    // only a narrow band of the body is ever partially visible.
-    const peel = (k: number) => 1 - clamp((value - k) * 3 - stagger * 2);
     switch (layer) {
       case 'skin':
-        return peel(0);
+        return clamp(value);
       case 'superficial':
-        return peel(1);
+        return clamp(value - 1);
       case 'deep':
-        return value < 0.97 ? 0 : peel(2);
       case 'head':
-        return peel(2);
+        return clamp(value - 2);
       case 'skeleton':
-        return value < 0.97 ? 0 : 1;
+        return 0;
     }
   }
 
+  /**
+   * Fraction of a layer still present (0..1) at a scrubber value. Deep
+   * muscles and the skeleton are drawn as soon as the skin starts to peel,
+   * so nothing behind a cut surface is ever missing.
+   */
+  layerOpacity(layer: Layer, value = this.layer.value): number {
+    if ((layer === 'deep' || layer === 'skeleton') && value <= 0.001) return 0;
+    return 1 - this.peel(layer, value);
+  }
+
+  /** World height of a layer's section plane (NO_CLIP when uncut). */
+  clipHeight(layer: Layer, value = this.layer.value): number {
+    const peel = this.peel(layer, value);
+    if (peel <= 0.0005) return NO_CLIP;
+    return PEEL_TOP - (PEEL_TOP - PEEL_BOTTOM) * peel;
+  }
+
   private apply(): void {
+    const value = this.layer.value;
     for (const entry of this.entries.values()) {
       const { material } = entry;
       const uniforms = material.userData.tissue;
-      const layerOpacity =
-        this.layerOpacity(entry.layer, this.layer.value, entry.stagger) *
-        entry.reveal.value;
+      const present = this.layerOpacity(entry.layer, value) > 0.0005;
+      const clip = this.clipHeight(entry.layer, value);
+      // Cut away only while the plane is actually inside this mesh.
+      const cut =
+        clip < NO_CLIP &&
+        clip < entry.sphere.center.y + entry.sphere.radius &&
+        clip > entry.sphere.center.y - entry.sphere.radius;
+      const below = clip < entry.sphere.center.y - entry.sphere.radius;
+      uniforms.uClipY.value = cut ? clip : NO_CLIP;
+      const layerOpacity = present && !below ? entry.reveal.value : 0;
+      this.setSide(entry, cut);
       if (entry.solid) {
-        // Bones (and the porcelain head, hands, feet) never ghost: they dim
-        // (after the cartilage blend, so cartilage dims too), keeping
-        // attachments readable and the skull covered.
+        // Bones and the porcelain head never ghost: they dim (after the
+        // cartilage blend, so cartilage dims too), keeping attachments
+        // readable and the skull covered.
         uniforms.uDim.value =
-          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.7) *
+          (entry.kind === 'bone' ? PALETTE.boneDim.amount : 0.62) *
           entry.ghost.value;
         uniforms.uTintAmount.value = 0;
-        this.setVisibility(entry, layerOpacity, false);
+        this.setVisibility(entry, layerOpacity);
         continue;
       }
       const ghost = entry.ghost.value;
       // Ghost only the outermost visible muscle layer: deep muscles behind a
       // superficial ghost add overdraw and clutter, not context.
-      const buried = entry.layer === 'deep' && this.layer.value < 1.6;
+      const buried = entry.layer === 'deep' && value < 1.6;
       const ghostOpacity = buried ? 0 : PALETTE.ghost.opacity;
       const opacity = layerOpacity * (1 - ghost + ghost * ghostOpacity);
       // Fibre relief only on surfaces that are actually read (not ghosts).
       uniforms.uFiberHeight.value =
         (PALETTE[entry.kind].fiberHeight ?? 0) * Math.max(0, 1 - ghost * 1.5);
-      this.setVisibility(entry, opacity, ghost > 0.02);
+      this.setVisibility(entry, opacity);
       // Ghosts lose their colour and tendon contrast so the selection reads first.
       material.color.copy(entry.baseColor).lerp(ghostColor, ghost);
       const highlight = entry.highlight.value;
@@ -376,23 +404,30 @@ export class BodyModel {
     }
   }
 
+  /** Cut shells show their inside, so they render both faces while cut. */
+  private setSide(entry: Entry, cut: boolean): void {
+    const side = cut ? DoubleSide : FrontSide;
+    if (entry.material.side !== side) {
+      entry.material.side = side;
+      entry.material.needsUpdate = true;
+    }
+  }
+
   /**
-   * Two kinds of partial visibility. Layer peeling dissolves surfaces with
-   * hashed alpha (opaque, depth-correct: no intersecting translucent veils).
-   * Isolation ghosts blend as quiet translucent context without writing
-   * depth, drawn in a fixed outer-to-inner order.
+   * Partial visibility is only ever an isolation ghost or a streamed-in
+   * mesh fading up: both blend as quiet translucent context without
+   * writing depth, drawn in a fixed outer-to-inner order. Layer peeling
+   * never uses transparency (see the section plane above).
    */
-  private setVisibility(entry: Entry, opacity: number, ghosted: boolean): void {
+  private setVisibility(entry: Entry, opacity: number): void {
     const { material } = entry;
     entry.mesh.visible = opacity > 0.004;
     entry.mesh.renderOrder = RENDER_ORDER[entry.layer];
     material.opacity = Math.min(1, opacity);
-    const partial = opacity < 0.995;
-    const blend = partial && ghosted;
-    const hashed = partial && !ghosted;
-    if (material.transparent !== blend || material.alphaHash !== hashed) {
+    const blend = opacity < 0.995;
+    if (material.transparent !== blend || material.alphaHash) {
       material.transparent = blend;
-      material.alphaHash = hashed;
+      material.alphaHash = false;
       material.needsUpdate = true;
     }
     material.depthWrite = !blend;
@@ -411,7 +446,15 @@ export class BodyModel {
       if (this.selected.size === 0 && entry.material.opacity < 0.5) continue;
       candidates.push(entry.mesh);
     }
-    const hits = this.raycaster.intersectObjects(candidates, false);
+    // Surfaces above a layer's section plane have been cut away.
+    const hits = this.raycaster
+      .intersectObjects(candidates, false)
+      .filter(
+        (hit) =>
+          hit.point.y <=
+          (this.entries.get(hit.object.name)?.material.userData.tissue.uClipY
+            .value ?? NO_CLIP),
+      );
     if (hits.length === 0) return null;
     const keep = hits.find((hit) => this.selected.has(hit.object.name));
     if (keep) return keep.object.name;
@@ -459,9 +502,6 @@ const RENDER_ORDER: Record<Layer, number> = {
   head: 3,
   skin: 4,
 };
-
-/** Selectable structures that sit inside the porcelain hands and feet. */
-const EXTREMITY_MUSCLES = new Set(['hand-muscles', 'foot-muscles']);
 
 /** Deterministic 0..1 hash of a string (FNV-1a). */
 function hash(text: string): number {

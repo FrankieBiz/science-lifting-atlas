@@ -243,7 +243,7 @@
           "id": "trapezius-descending",
           "name": "Descending part",
           "common": "Upper traps",
-          "sources": ["Descending part of trapezius muscle"]
+          "sources": ["Ascending part of trapezius muscle"]
         },
         {
           "id": "trapezius-transverse",
@@ -255,7 +255,7 @@
           "id": "trapezius-ascending",
           "name": "Ascending part",
           "common": "Lower traps",
-          "sources": ["Ascending part of trapezius muscle"]
+          "sources": ["Descending part of trapezius muscle"]
         }
       ]
     },
@@ -366,7 +366,7 @@
       "common": "Abs",
       "region": "core",
       "layer": "superficial",
-      "sources": ["Rectus abdominis muscle", "Pyramidalis muscle"]
+      "sources": ["Rectus abdominis muscle"]
     },
     {
       "id": "external-oblique",
@@ -398,7 +398,7 @@
       "id": "intercostals",
       "name": "Intercostals",
       "common": "Rib muscles",
-      "region": "core",
+      "region": "chest",
       "layer": "deep",
       "sources": [
         "External intercostal muscles",
@@ -495,7 +495,7 @@
       "id": "anconeus",
       "name": "Anconeus",
       "common": "Anconeus",
-      "region": "arm",
+      "region": "forearm",
       "layer": "superficial",
       "sources": ["Anconeus muscle"]
     },
@@ -1135,19 +1135,7 @@
       "layer": "skin",
       "select": {
         "collection": "9: Regions of human body",
-        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body|^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule)|^(Anterior region of wrist|Posterior region of wrist|Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$)"
-      }
-    },
-    {
-      "id": "skin-extremities",
-      "name": "Hands and feet",
-      "layer": "head",
-      "capHoles": true,
-      "weld": 0.0012,
-      "select": {
-        "collection": "9: Regions of human body",
-        "include": "^(Anterior region of wrist|Posterior region of wrist|Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$",
-        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body)"
+        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body|^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule))"
       }
     },
     {
