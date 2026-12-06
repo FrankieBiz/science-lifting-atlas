@@ -10,6 +10,15 @@ import {
   type Structure,
 } from './catalog';
 import { BodyModel, LAYER_STOPS } from './engine/body';
+import {
+  correctionUrl,
+  factsFor,
+  liftsFor,
+  parseEvidence,
+  renderFacts,
+  renderLift,
+  ROLE_LABELS,
+} from './evidence';
 import { project } from './engine/spring';
 import { Stage } from './engine/stage';
 
@@ -92,7 +101,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     ...root.querySelectorAll<HTMLButtonElement>('.bx-layers__stop'),
   ];
   const searchDialog = $(root, '.bx-search') as HTMLDialogElement;
-  const aboutDialog = $(root, '.bx-about') as HTMLDialogElement;
+  const aboutDialog = $(root, '.bx-about:not(.bx-lens)') as HTMLDialogElement;
+  const lensDialog = $(root, '.bx-lens') as HTMLDialogElement;
+  const evidenceData = parseEvidence(root.dataset.evidence);
   const searchInput = $(root, '.bx-search__input') as HTMLInputElement;
   const results = $(root, '.bx-search__results');
   const emptyResults = $(root, '.bx-search__empty');
@@ -237,7 +248,49 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       }
     }
     evidence.hidden = links.childElementCount === 0;
-    $(sheet, '[data-public-note]').hidden = review;
+    const anatomy = $(sheet, '.bx-anatomy');
+    const shownId = part ? part.id : muscle.id;
+    const rows = evidenceData ? factsFor(evidenceData, shownId, muscle.id) : [];
+    anatomy.hidden = rows.length === 0;
+    if (evidenceData && rows.length) {
+      renderFacts($(anatomy, '.bx-anatomy__facts'), evidenceData, rows);
+    }
+    const ta2Term = part ? (part.ta2 ?? part.muscleTa2) : first.muscleTa2;
+    if (ta2Term?.term.startsWith('(')) {
+      fact(
+        'Note',
+        'TA2 lists this part in parentheses: it is not present in everyone.',
+      );
+    }
+
+    const liftsSection = $(sheet, '.bx-lifts');
+    const liftList = $(liftsSection, '.bx-lifts__list');
+    liftList.replaceChildren();
+    const lifts = evidenceData
+      ? liftsFor(
+          evidenceData,
+          part ? [part.id, muscle.id] : [muscle.id, ...muscle.structureIds],
+        )
+      : [];
+    for (const { lift, item } of lifts) {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'bx-lifts__open';
+      button.dataset.action = 'lens';
+      button.dataset.lift = lift.id;
+      button.textContent = `${lift.name} · ${ROLE_LABELS[item.role].replace(/s$/, '').toLowerCase()}`;
+      li.append(button);
+      liftList.append(li);
+    }
+    liftsSection.hidden = lifts.length === 0;
+
+    const reportLink = $(sheet, '.bx-report__link') as HTMLAnchorElement;
+    reportLink.href = correctionUrl(
+      shownId,
+      part ? `${muscle.name} · ${part.partName}` : muscle.name,
+    );
+    $(sheet, '[data-public-note]').hidden = review || rows.length > 0;
   };
 
   const link = (href: string, text: string) => {
@@ -722,6 +775,49 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     if (event.target === aboutDialog) aboutDialog.close();
   });
 
+  // ------------------------------------------------------ movement lens --
+  const lensBody = $(lensDialog, '.bx-lens__body');
+  const nameOf = (id: string) => {
+    const muscle = muscleById.get(id);
+    if (muscle) return muscle.name;
+    return catalog.get(id)?.name ?? id;
+  };
+  const showLift = (id: string | undefined) => {
+    if (!evidenceData) return;
+    const lift =
+      evidenceData.lifts.find((entry) => entry.id === id) ??
+      evidenceData.lifts[0];
+    if (!lift) return;
+    for (const chip of lensDialog.querySelectorAll<HTMLElement>(
+      '[data-lift]',
+    )) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.lift === lift.id));
+    }
+    renderLift(lensBody, evidenceData, lift, nameOf);
+  };
+  const openLens = (id?: string) => {
+    showLift(id);
+    if (!lensDialog.open) lensDialog.showModal();
+  };
+  lensDialog.addEventListener('click', (event) => {
+    if (event.target === lensDialog) {
+      lensDialog.close();
+      return;
+    }
+    const target = event.target as HTMLElement;
+    const chip = target.closest<HTMLElement>('[data-lift]');
+    if (chip && !chip.dataset.action) {
+      showLift(chip.dataset.lift);
+      return;
+    }
+    const pick = target.closest<HTMLElement>('[data-select]');
+    if (pick?.dataset.select) {
+      lensDialog.close();
+      selectMuscle(pick.dataset.select, { from: 'pointer' });
+      event.stopPropagation();
+    }
+  });
+
   // ----------------------------------------------------- view & sheet ----
   const toolsToggle = $(root, '.bx-viewtools__toggle');
   const recenter = $(root, '.bx-recenter');
@@ -869,6 +965,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       case 'about':
         aboutDialog.showModal();
         break;
+      case 'lens':
+        openLens(button.dataset.lift);
+        break;
       case 'clear':
         clearSelection();
         break;
@@ -913,7 +1012,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
 
   document.addEventListener('keydown', (event) => {
     const target = event.target as HTMLElement;
-    if (searchDialog.open || aboutDialog.open) return;
+    if (searchDialog.open || aboutDialog.open || lensDialog.open) return;
     const typing = target.closest(
       'input, textarea, select, [contenteditable="true"]',
     );

@@ -1238,3 +1238,140 @@
     outline: 2px solid Highlight;
   }
 }
+
+/* ------------------------------------------------ evidence (Lane A) ---- */
+/* Structure only; Lane B owns the visual treatment. */
+
+.bx-anatomy__facts > div {
+  grid-template-columns: 96px 1fr;
+}
+
+.bx-anatomy__text {
+  display: block;
+  line-height: 1.45;
+}
+
+.bx-anatomy__scope,
+.bx-anatomy__qualifier,
+.bx-cite {
+  display: block;
+  margin-top: var(--bx-space-1);
+  font-size: var(--bx-text-xs);
+  line-height: 1.45;
+  color: var(--bx-text-3);
+}
+
+.bx-anatomy__qualifier {
+  color: var(--bx-text-2);
+}
+
+.bx-cite a,
+.bx-report__link,
+.bx-lifts__open {
+  color: var(--bx-accent-text);
+}
+
+.bx-cite__loc {
+  color: var(--bx-text-3);
+}
+
+.bx-lifts__open {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--bx-hairline);
+  background: none;
+  font: inherit;
+  font-size: var(--bx-text-md);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bx-report {
+  margin-top: var(--bx-space-4);
+}
+
+.bx-lens__picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bx-space-2);
+  margin: var(--bx-space-4) 0;
+}
+
+.bx-lens__joints,
+.bx-lens__phase {
+  margin: 0 0 var(--bx-space-3);
+  font-size: var(--bx-text-sm);
+  color: var(--bx-text-2);
+}
+
+.bx-lens__role {
+  margin: var(--bx-space-4) 0 var(--bx-space-2);
+  font-size: var(--bx-text-sm);
+  color: var(--bx-text);
+}
+
+.bx-lens__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bx-lens__item {
+  padding: var(--bx-space-3) 0;
+  border-bottom: 1px solid var(--bx-hairline);
+}
+
+.bx-lens__muscle {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bx-text);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--bx-hairline-strong);
+  text-underline-offset: 3px;
+}
+
+.bx-lens__certainty {
+  margin-left: var(--bx-space-2);
+  font-size: var(--bx-text-xs);
+  color: var(--bx-text-3);
+}
+
+.bx-lens__certainty[data-certainty='inference'] {
+  color: var(--bx-accent-text);
+}
+
+.bx-lens__note {
+  margin: var(--bx-space-1) 0 0;
+  font-size: var(--bx-text-sm);
+  line-height: 1.45;
+  color: var(--bx-text-2);
+}
+
+.bx-lens__legend dt {
+  text-transform: capitalize;
+}
+
+.bx-sources summary {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--bx-text);
+}
+
+.bx-sources__list {
+  margin: 0;
+  padding-left: var(--bx-space-4);
+  font-size: var(--bx-text-sm);
+}
+
+.bx-sources__list li {
+  margin: var(--bx-space-1) 0;
+}

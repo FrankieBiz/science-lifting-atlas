@@ -111,6 +111,7 @@ async function main() {
     reviewFile: verdicts.path,
   };
 
+  /** @type {Array<[string, string]>} */
   const outputs = [
     [MANIFEST, stringify(manifest)],
     [OUTPUT, stringify(payload)],

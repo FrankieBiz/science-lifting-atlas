@@ -237,17 +237,26 @@ export function passedClaims(claims, verdicts) {
 }
 
 /**
- * The public payload: only passed claims and the sources they cite.
- * @param {{ claims: Claim[], verdicts: unknown, sources: Record<string, any>, lens: unknown }} input
+ * The public payload: only passed claims and the sources they cite. With
+ * `draft: true` (local owner-review builds only) every drafted claim is
+ * included and the payload is marked as a draft.
+ * @param {{ claims: Claim[], verdicts: unknown, sources: Record<string, any>, lens: unknown, draft?: boolean }} input
  */
-export function publicPayload({ claims, verdicts, sources, lens }) {
+export function publicPayload({
+  claims,
+  verdicts,
+  sources,
+  lens,
+  draft = false,
+}) {
   const { passed, withheld, reviewValid } = passedClaims(claims, verdicts);
+  const shown = draft ? claims : passed;
   /** @type {Record<string, Record<string, any>>} */
   const structures = {};
   const usedSources = new Set();
   /** @type {Map<string, any[]>} */
   const lensItems = new Map();
-  for (const claim of passed) {
+  for (const claim of shown) {
     for (const source of claim.sources) usedSources.add(source.id);
     const entry = {
       text: claim.text,
@@ -256,8 +265,9 @@ export function publicPayload({ claims, verdicts, sources, lens }) {
       ...(claim.qualifier ? { qualifier: claim.qualifier } : {}),
     };
     if (claim.kind === 'fact' && claim.field) {
-      structures[claim.structure] ??= {};
-      structures[claim.structure][claim.field] = entry;
+      const fields = structures[claim.structure] ?? {};
+      fields[claim.field] = entry;
+      structures[claim.structure] = fields;
     } else if (claim.kind === 'lens' && claim.lift) {
       const items = lensItems.get(claim.lift) ?? [];
       items.push({ structure: claim.structure, role: claim.role, ...entry });
@@ -291,6 +301,7 @@ export function publicPayload({ claims, verdicts, sources, lens }) {
   }
   return {
     schemaVersion: 1,
+    draft,
     review:
       reviewValid && isRecord(verdicts)
         ? {
