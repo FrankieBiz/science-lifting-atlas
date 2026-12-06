@@ -93,3 +93,26 @@ Next: reviewer runs ATLAS-A-r2 on exactly the ids in the remediation record;
 then `pnpm evidence:explorer:write`, commit, re-run gates, update PR #2. Per
 ADR 0007 there is no third round: anything still failing after r2 goes to the
 owner (accept with risk, narrow, or drop).
+
+## Final state after review r2 (2026-12-06)
+
+`reviews/citations/ATLAS-A-r2.md` (commit `5fe1cca`): 341 pass, 21 fail. On the
+coordinator's instruction no further round: all 21 non-passing claims were
+withdrawn (not rewritten), and the back squat and overhead press were removed
+from the lens because each lost a prime mover (7 passed items went with them).
+Reasons and backlog wording: `research/body-explorer/remediation-r2.md`.
+
+Published: **334** claims (307 anatomy facts, 27 lens items), every one passed
+for its exact checksum in r2; 18 of them are r1 passes that r2 carried forward
+without re-reading. Lens lifts: deadlift, bench press, barbell row, pull-up,
+hip thrust, biceps curl. Withdrawn in total: 38 (10 after r1, 28 after r2).
+
+Source status receipt: `research/body-explorer/source-status-2026-12-06.json`
+(`pnpm evidence:explorer:status`): 83 PMID/DOI sources, 0 retraction,
+correction or concern notices, 0 unchecked; the detector was validated on the
+known retracted PMID 39764299.
+
+Gates: `pnpm verify` 0 (396 unit tests), `test:e2e` 17/17 (one draft-text test
+now ignores drafts that are word-for-word reviewed claims), `test:prototype`
+8/8, a11y/visual/performance pass, axe 0 violations on card, lens and About at
+390 and 1440.
