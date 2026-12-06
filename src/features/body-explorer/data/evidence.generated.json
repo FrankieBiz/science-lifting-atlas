@@ -5,12 +5,12 @@
   "review": {
     "reviewer": "Codex Review; Orca Codex account f76ead91-8f3d-41b7-9d28-d5c5dd263af5; session 918c4891-8e41-4ef9-bce3-9f601b24877a (independent of the Claude Research author)",
     "reviewedAt": "2026-12-06",
-    "report": "reviews/citations/ATLAS-A-r1.md"
+    "report": "reviews/citations/ATLAS-A-r2.md"
   },
   "counts": {
     "drafted": 362,
-    "published": 43,
-    "withheld": 319
+    "published": 341,
+    "withheld": 21
   },
   "roleDefinitions": {
     "prime": "Prime mover: produces the main joint movement of the lift and was among the most active muscles measured.",
@@ -23,7 +23,253 @@
     "inference": "Not measured in the cited studies. Inferred from the muscle's anatomical action; treat as a hypothesis."
   },
   "structures": {
+    "abductor-pollicis-longus": {
+      "insertion": {
+        "text": "Base of the first metacarpal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Abductor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "adductor-brevis": {
+      "actions": {
+        "text": "Adducts the hip and assists hip flexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Actions"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Introduction (medial thigh muscles adduct)"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function (list of hip flexors)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Nerves"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Outer surface of the pubis at its inferior ramus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 473, Adductor brevis"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) describes the origin from the superior and inferior rami; StatPearls gives the body and the anteroinferior ramus."
+      }
+    },
+    "adductor-longus": {
+      "actions": {
+        "text": "Adducts the hip and assists hip flexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Actions"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Introduction (medial thigh muscles adduct)"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function (list of hip flexors)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Nerves (obturator nerve, L3–L4)"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Linea aspera of the femur.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 473, Adductor longus"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "StatPearls places it on the middle third of the shaft."
+      },
+      "origin": {
+        "text": "Front of the body of the pubis, near the pubic crest and symphysis.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 472, Adductor longus"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "adductor-magnus": {
+      "actions": {
+        "text": "Adducts the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Actions"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Introduction (medial thigh muscles adduct)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve, with an additional branch from the sciatic nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Nerves"
+          },
+          {
+            "id": "statpearls-17186",
+            "loc": "Structure and Function; Nerves"
+          }
+        ],
+        "qualifier": "StatPearls assigns the tibial part of the sciatic nerve to the part from the ischial tuberosity."
+      },
+      "insertion": {
+        "text": "Linea aspera along most of the femur, and the adductor tubercle on the medial femoral condyle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 473, Adductor magnus"
+          },
+          {
+            "id": "statpearls-17186",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Inferior pubic ramus, ischial ramus and ischial tuberosity.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 473, Adductor magnus"
+          },
+          {
+            "id": "statpearls-17186",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "anconeus": {
+      "innervation": {
+        "text": "Radial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Nerves (muscular branches to triceps and anconeus)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral epicondyle of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 454, Anconaeus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
     "biceps-brachii": {
+      "actions": {
+        "text": "Flexes the elbow and supinates the forearm.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Actions"
+          },
+          {
+            "id": "statpearls-18251",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Musculocutaneous nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Nerves"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Nerves (musculocutaneous nerve, C5–C7)"
+          }
+        ],
+        "qualifier": "Gray (1918) gives C5–C6 for the biceps; StatPearls gives C5–C7 for the musculocutaneous nerve as a whole."
+      },
       "insertion": {
         "text": "Radial tuberosity, with the bicipital aponeurosis spreading into the forearm fascia.",
         "certainty": "established-descriptive-fact",
@@ -40,6 +286,34 @@
       }
     },
     "biceps-femoris": {
+      "actions": {
+        "text": "Flexes the knee and, with the knee bent, rotates the leg laterally. The long head also extends the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Long head: tibial part of the sciatic nerve. Short head: common fibular (peroneal) part.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Nerves"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
       "insertion": {
         "text": "Lateral side of the head of the fibula, with a slip to the lateral condyle of the tibia.",
         "certainty": "established-descriptive-fact",
@@ -71,7 +345,81 @@
         ]
       }
     },
+    "biceps-long-head": {
+      "origin": {
+        "text": "Supraglenoid tubercle of the scapula and the glenoid labrum; its tendon runs inside the shoulder joint and down the intertubercular groove.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 443, Biceps brachii"
+          },
+          {
+            "id": "statpearls-18251",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "biceps-short-head": {
+      "origin": {
+        "text": "Tip (apex) of the coracoid process.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 443, Biceps brachii"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
     "brachialis": {
+      "actions": {
+        "text": "Flexes the elbow.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Actions"
+          },
+          {
+            "id": "statpearls-18501",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Musculocutaneous nerve, usually with a small branch from the radial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Nerves"
+          },
+          {
+            "id": "statpearls-18501",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Tuberosity of the ulna.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Brachialis"
+          },
+          {
+            "id": "statpearls-18501",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
       "origin": {
         "text": "Lower half of the front of the humerus.",
         "certainty": "established-descriptive-fact",
@@ -87,7 +435,213 @@
         ]
       }
     },
+    "brachioradialis": {
+      "actions": {
+        "text": "Flexes the elbow.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Actions"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve (C5–C6).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lateral side of the base of the radial styloid process.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Brachioradialis"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Upper two-thirds of the lateral supracondylar ridge of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Brachioradialis"
+          },
+          {
+            "id": "statpearls-18504",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "calcaneal-tendon": {
+      "insertion": {
+        "text": "Common tendon of gastrocnemius and soleus, inserting on the middle of the back of the calcaneus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Tendo calcaneus"
+          },
+          {
+            "id": "statpearls-17084",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "coracobrachialis": {
+      "actions": {
+        "text": "Flexes the arm forward and weakly adducts it.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Actions"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Musculocutaneous nerve, which pierces the muscle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 443–444, Coracobrachialis; Nerves"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Nerves; Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Middle of the medial surface of the humeral shaft.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 443, Coracobrachialis"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Tip (apex) of the coracoid process.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 443, Coracobrachialis"
+          },
+          {
+            "id": "statpearls-32383",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "deep-hip-rotators": {
+      "actions": {
+        "text": "Laterally rotate the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Introduction (short external rotators)"
+          }
+        ]
+      }
+    },
+    "deltoid-acromial": {
+      "actions": {
+        "text": "Abducts the arm (raises it out to the side).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Upper surface of the acromion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 439–440, Deltoideus"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
     "deltoid": {
+      "actions": {
+        "text": "Abducts the arm (mainly the acromial part); the clavicular part flexes the shoulder and the spinal part extends it.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Axillary nerve (C5–C6).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Nerves"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Nerves"
+          }
+        ]
+      },
       "insertion": {
         "text": "Deltoid tuberosity on the lateral side of the humeral shaft.",
         "certainty": "established-descriptive-fact",
@@ -117,7 +671,317 @@
         ]
       }
     },
+    "deltoid-clavicular": {
+      "actions": {
+        "text": "Flexes the shoulder (draws the arm forward), working with pectoralis major.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral third of the clavicle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 439–440, Deltoideus"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "deltoid-spinal": {
+      "actions": {
+        "text": "Extends the shoulder (draws the arm backward), working with latissimus dorsi.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Spine of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 439–440, Deltoideus"
+          },
+          {
+            "id": "statpearls-20331",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "erector-spinae": {
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the spinal nerves, segment by segment.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 402, Nerves"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Nerves"
+          }
+        ]
+      }
+    },
+    "extensor-carpi-radialis-brevis": {
+      "actions": {
+        "text": "Extends the wrist.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Actions"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "StatPearls specifies its deep branch."
+      },
+      "insertion": {
+        "text": "Dorsal base of the third metacarpal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Extensor carpi radialis brevis"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral epicondyle of the humerus (common extensor origin).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Extensor carpi radialis brevis"
+          },
+          {
+            "id": "statpearls-36089",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "extensor-carpi-radialis-longus": {
+      "innervation": {
+        "text": "Radial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the second metacarpal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Extensor carpi radialis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral supracondylar ridge of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Extensor carpi radialis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) places it on the lower third of the ridge."
+      }
+    },
+    "extensor-carpi-ulnaris": {
+      "actions": {
+        "text": "Extends the wrist and bends it toward the little-finger side.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Actions"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Posterior interosseous (deep radial) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the fifth metacarpal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 454, Extensor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral epicondyle of the humerus (common extensor origin) and the posterior border of the ulna.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 454, Extensor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-36165",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "extensor-digitorum": {
+      "innervation": {
+        "text": "Posterior interosseous (deep radial) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Through the extensor expansions to the middle and distal phalanges of the four fingers.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Extensor digitorum communis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral epicondyle of the humerus (common extensor origin).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 452, Extensor digitorum communis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
     "extensor-digitorum-longus": {
+      "actions": {
+        "text": "Extends the four lesser toes and dorsiflexes the ankle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Actions"
+          },
+          {
+            "id": "statpearls-32230",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Deep fibular (peroneal) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Nerves"
+          },
+          {
+            "id": "statpearls-34034",
+            "loc": "Introduction"
+          }
+        ]
+      },
       "insertion": {
         "text": "Middle and distal phalanges of the four lesser toes, through the extensor expansions.",
         "certainty": "established-descriptive-fact",
@@ -133,7 +997,155 @@
         ]
       }
     },
+    "extensor-hallucis-longus": {
+      "actions": {
+        "text": "Extends the big toe and dorsiflexes the ankle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Actions"
+          },
+          {
+            "id": "statpearls-21466",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Deep fibular (peroneal) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Nerves"
+          },
+          {
+            "id": "statpearls-21466",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the distal phalanx of the big toe.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 481, Extensor hallucis longus"
+          },
+          {
+            "id": "statpearls-21466",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Middle half of the front of the fibula and the interosseous membrane.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 481, Extensor hallucis longus"
+          },
+          {
+            "id": "statpearls-21466",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "extensor-indicis": {
+      "insertion": {
+        "text": "Joins the extensor expansion of the index finger.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Extensor indicis proprius"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "extensor-pollicis-brevis": {
+      "insertion": {
+        "text": "Base of the proximal phalanx of the thumb.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Extensor pollicis brevis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "extensor-pollicis-longus": {
+      "insertion": {
+        "text": "Base of the distal phalanx of the thumb.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Extensor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Middle third of the posterior surface of the ulna.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 455, Extensor pollicis longus"
+          },
+          {
+            "id": "statpearls-36135",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
     "external-oblique": {
+      "actions": {
+        "text": "Rotates the trunk and bends it to the side.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Actions"
+          },
+          {
+            "id": "statpearls-32123",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lower intercostal (thoracoabdominal) nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Nerves"
+          },
+          {
+            "id": "statpearls-32106",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
       "insertion": {
         "text": "Anterior half of the iliac crest, and through its aponeurosis into the linea alba; its lower border forms the inguinal ligament.",
         "certainty": "established-descriptive-fact",
@@ -149,7 +1161,255 @@
         ]
       }
     },
+    "fibularis-brevis": {
+      "actions": {
+        "text": "Everts the foot and assists plantarflexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Actions (Peronaei evert with Peronaeus tertius); p. 488, Actions"
+          },
+          {
+            "id": "statpearls-27042",
+            "loc": "Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superficial fibular (peroneal) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 487, Nerves"
+          },
+          {
+            "id": "statpearls-27042",
+            "loc": "Introduction; Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Tuberosity at the base of the fifth metatarsal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 487, Peronaeus brevis"
+          },
+          {
+            "id": "statpearls-27042",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lower two-thirds of the lateral surface of the fibula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 487, Peronaeus brevis"
+          },
+          {
+            "id": "statpearls-27042",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "fibularis-longus": {
+      "actions": {
+        "text": "Everts the foot and plantarflexes the ankle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Actions (Peronaei evert with Peronaeus tertius); p. 488, Actions"
+          },
+          {
+            "id": "statpearls-27041",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superficial fibular (peroneal) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 487, Nerves"
+          },
+          {
+            "id": "statpearls-27041",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Crossing the sole to the base of the first metatarsal and the medial cuneiform.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 486–487, Peronaeus longus"
+          },
+          {
+            "id": "statpearls-27041",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Head and upper lateral surface of the fibula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Peronaeus longus"
+          },
+          {
+            "id": "statpearls-27041",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "fibularis-tertius": {
+      "actions": {
+        "text": "Assists dorsiflexion and eversion of the foot. It is absent or small in some people.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Actions"
+          },
+          {
+            "id": "statpearls-34034",
+            "loc": "Structure and Function; Physiologic Variants"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Dorsal surface of the base of the fifth metatarsal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Peronaeus tertius"
+          },
+          {
+            "id": "statpearls-32240",
+            "loc": "Physiologic Variants"
+          }
+        ],
+        "qualifier": "The second source locates it through a variant tendon that inserts at the same place; support is partial."
+      },
+      "origin": {
+        "text": "Lower front of the fibula and the interosseous membrane; it is effectively a fifth slip of extensor digitorum longus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Peronaeus tertius"
+          },
+          {
+            "id": "statpearls-34034",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "flexor-carpi-radialis": {
+      "innervation": {
+        "text": "Median nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the second metacarpal, with a slip to the third.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Flexor carpi radialis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Medial epicondyle of the humerus (common flexor origin).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Flexor carpi radialis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
     "flexor-carpi-ulnaris": {
+      "actions": {
+        "text": "Flexes the wrist and bends it toward the little-finger side (ulnar deviation).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Actions"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Ulnar nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Nerves"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Introduction; Nerves"
+          }
+        ],
+        "qualifier": "Root levels differ: Gray (1918) gives C8–T1, StatPearls C7–C8."
+      },
+      "insertion": {
+        "text": "Pisiform, continuing to the hook of the hamate and the base of the fifth metacarpal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 448, Flexor carpi ulnaris"
+          },
+          {
+            "id": "statpearls-21817",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
       "origin": {
         "text": "Two heads: the medial epicondyle of the humerus and the olecranon and posterior border of the ulna.",
         "certainty": "established-descriptive-fact",
@@ -163,6 +1423,225 @@
             "loc": "Structure and Function"
           }
         ]
+      }
+    },
+    "flexor-digitorum-longus": {
+      "actions": {
+        "text": "Flexes the four lesser toes and assists plantarflexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Actions"
+          },
+          {
+            "id": "statpearls-32230",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Nerves"
+          },
+          {
+            "id": "statpearls-32230",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Bases of the distal phalanges of the four lesser toes.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 485, Flexor digitorum longus"
+          },
+          {
+            "id": "statpearls-32230",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Posterior surface of the tibia below the soleal (popliteal) line.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 485, Flexor digitorum longus"
+          },
+          {
+            "id": "statpearls-32230",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      }
+    },
+    "flexor-digitorum-profundus": {
+      "actions": {
+        "text": "Flexes the fingertips (distal interphalangeal joints) and assists flexion of the wrist.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Actions"
+          },
+          {
+            "id": "statpearls-21818",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Bases of the distal phalanges of the four fingers.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor digitorum profundus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Upper three-quarters of the front and medial surfaces of the ulna and the interosseous membrane.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 448, Flexor digitorum profundus"
+          },
+          {
+            "id": "statpearls-21818",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "flexor-digitorum-superficialis": {
+      "actions": {
+        "text": "Flexes the fingers at the middle (proximal interphalangeal) and knuckle joints, and assists wrist flexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Actions"
+          },
+          {
+            "id": "statpearls-21819",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Median nerve (C7–T1).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Nerves"
+          },
+          {
+            "id": "statpearls-21819",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Sides of the middle phalanges of the four fingers; each tendon splits to let the deep flexor tendon through.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 448, Flexor digitorum sublimis"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Medial epicondyle of the humerus, the coronoid process of the ulna and the front of the radius.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 448, Flexor digitorum sublimis"
+          },
+          {
+            "id": "statpearls-21819",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "flexor-hallucis-longus": {
+      "actions": {
+        "text": "Flexes the big toe and assists plantarflexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Actions"
+          },
+          {
+            "id": "statpearls-35887",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial nerve (L5–S2).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Nerves"
+          },
+          {
+            "id": "statpearls-35887",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the distal phalanx of the big toe.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 485, Flexor hallucis longus"
+          },
+          {
+            "id": "statpearls-35887",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Posterior surface of the fibula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 485, Flexor hallucis longus"
+          },
+          {
+            "id": "statpearls-35887",
+            "loc": "Introduction"
+          }
+        ],
+        "qualifier": "Gray (1918) specifies its lower two-thirds."
       }
     },
     "flexor-pollicis-longus": {
@@ -179,9 +1658,257 @@
             "loc": "Structure and Function"
           }
         ]
+      },
+      "innervation": {
+        "text": "Anterior interosseous branch of the median nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the distal phalanx of the thumb.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Front of the radius.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Flexor pollicis longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "gastrocnemius": {
+      "actions": {
+        "text": "Plantarflexes the ankle and assists knee flexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Actions"
+          },
+          {
+            "id": "statpearls-22091",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial nerve (S1–S2).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Nerves"
+          },
+          {
+            "id": "statpearls-17084",
+            "loc": "Nerves"
+          }
+        ]
+      }
+    },
+    "gastrocnemius-lateral-head": {
+      "origin": {
+        "text": "Lateral femoral condyle and the femur just above it.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Gastrocnemius"
+          },
+          {
+            "id": "statpearls-22091",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "gastrocnemius-medial-head": {
+      "origin": {
+        "text": "Back of the medial femoral condyle and the adjacent femur.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Gastrocnemius"
+          },
+          {
+            "id": "statpearls-22091",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "gemelli": {
+      "actions": {
+        "text": "Assist lateral rotation of the thigh.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "With the obturator internus tendon into the medial surface of the greater trochanter.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Gemelli"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Superior gemellus from the ischial spine; inferior gemellus from the ischial tuberosity.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Gemelli"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "gluteus-maximus": {
+      "actions": {
+        "text": "Extends the hip and laterally rotates the thigh.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Structure and Function; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Inferior gluteal nerve (L5–S2).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Iliotibial tract and the gluteal tuberosity of the femur.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Glutaeus maximus"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Structure and Function; Physiologic Variants"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Back of the ilium behind the posterior gluteal line, the sacrum and the sacrotuberous ligament.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Glutaeus maximus"
+          },
+          {
+            "id": "statpearls-22325",
+            "loc": "Structure and Function"
+          }
+        ]
       }
     },
     "gluteus-medius": {
+      "actions": {
+        "text": "Abducts the hip and holds the pelvis level when standing on one leg; its anterior fibres medially rotate the thigh.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superior gluteal nerve (L4–S1).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lateral surface of the greater trochanter.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Glutaeus medius"
+          },
+          {
+            "id": "statpearls-22326",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
       "origin": {
         "text": "Outer surface of the ilium between the anterior and posterior gluteal lines, below the iliac crest.",
         "certainty": "established-descriptive-fact",
@@ -197,7 +1924,93 @@
         ]
       }
     },
+    "gluteus-minimus": {
+      "actions": {
+        "text": "Abducts and medially rotates the hip and steadies the pelvis in single-leg stance.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superior gluteal nerve (L4–S1).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Anterior border of the greater trochanter.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Glutaeus minimus"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Outer surface of the ilium between the anterior and inferior gluteal lines.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 475, Glutaeus minimus"
+          },
+          {
+            "id": "statpearls-22327",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
     "gracilis": {
+      "actions": {
+        "text": "Adducts the hip, flexes the knee and medially rotates the leg.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Actions"
+          },
+          {
+            "id": "statpearls-22380",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Nerves"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Nerves"
+          }
+        ]
+      },
       "insertion": {
         "text": "Upper medial surface of the tibia, at the pes anserinus.",
         "certainty": "established-descriptive-fact",
@@ -209,6 +2022,51 @@
           {
             "id": "statpearls-22380",
             "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Body and inferior ramus of the pubis, beside the symphysis.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Gracilis"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "iliacus": {
+      "innervation": {
+        "text": "Femoral nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Nerves"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "Gray (1918) gives L2–L3; StatPearls gives L1–L4 for the femoral nerve as a whole."
+      },
+      "origin": {
+        "text": "Iliac fossa.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Iliacus"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Introduction"
           }
         ]
       }
@@ -230,6 +2088,20 @@
       }
     },
     "iliopsoas": {
+      "actions": {
+        "text": "The main flexor of the hip. With the thigh fixed, it flexes the trunk and pelvis forward, as when sitting up from lying.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Actions"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Function"
+          }
+        ]
+      },
       "insertion": {
         "text": "Lesser trochanter of the femur, by a common tendon.",
         "certainty": "established-descriptive-fact",
@@ -245,7 +2117,185 @@
         ]
       }
     },
+    "iliotibial-tract": {
+      "insertion": {
+        "text": "A band of the fascia lata, not a muscle; tensor fasciae latae and gluteus maximus both insert into it.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 474–476, Glutaeus maximus; Tensor fasciae latae"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "infraspinatus": {
+      "innervation": {
+        "text": "Suprascapular nerve (C5–C6).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Nerves"
+          },
+          {
+            "id": "statpearls-23522",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Greater tubercle of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 441, Infraspinatus"
+          },
+          {
+            "id": "statpearls-23522",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) places it on the middle of the tubercle's three facets."
+      },
+      "origin": {
+        "text": "Infraspinous fossa of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 441, Infraspinatus"
+          },
+          {
+            "id": "statpearls-23522",
+            "loc": "Structure and Function; Muscles"
+          }
+        ]
+      }
+    },
+    "intercostals": {
+      "innervation": {
+        "text": "Intercostal nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 404, Nerves"
+          },
+          {
+            "id": "statpearls-26786",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "origin": {
+        "text": "The external and internal intercostals each run from one rib to the upper border of the rib below, their fibres crossing at right angles.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 403, Intercostales"
+          },
+          {
+            "id": "statpearls-26786",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "internal-oblique": {
+      "actions": {
+        "text": "Rotates the trunk and bends it to the side.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Actions"
+          },
+          {
+            "id": "statpearls-32123",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lower intercostal nerves, with branches of the iliohypogastric and ilioinguinal nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Nerves"
+          },
+          {
+            "id": "statpearls-32106",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lower rib cartilages, the linea alba through its aponeurosis, and the pubic crest through the conjoint tendon.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 413, Obliquus internus abdominis"
+          },
+          {
+            "id": "statpearls-28742",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) gives the lower three cartilages."
+      },
+      "origin": {
+        "text": "Thoracolumbar fascia, the iliac crest and the lateral part of the inguinal ligament.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 413, Obliquus internus abdominis"
+          },
+          {
+            "id": "statpearls-28742",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
     "latissimus-dorsi": {
+      "actions": {
+        "text": "Extends, adducts and medially rotates the humerus at the shoulder. With the arms fixed overhead it pulls the trunk up toward them, as in climbing or a chin-up.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-24113",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Thoracodorsal nerve (C6–C8).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 434, Nerves"
+          },
+          {
+            "id": "statpearls-24113",
+            "loc": "Nerves"
+          }
+        ]
+      },
       "insertion": {
         "text": "Floor of the intertubercular groove (sulcus) of the humerus.",
         "certainty": "established-descriptive-fact",
@@ -257,6 +2307,295 @@
           {
             "id": "statpearls-24113",
             "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Spinous processes of the lower six thoracic vertebrae; the lumbar and sacral spines through the thoracolumbar fascia; the posterior iliac crest; and the lower three or four ribs. It often takes a few fibres from the inferior angle of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 432–434, Latissimus dorsi"
+          },
+          {
+            "id": "statpearls-24113",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "levator-scapulae": {
+      "actions": {
+        "text": "Elevates the scapula. With the shoulder fixed it bends the neck to the same side.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-24227",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal scapular nerve and branches of the cervical plexus (C3–C5 in total).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Nerves"
+          },
+          {
+            "id": "statpearls-24227",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "Gray (1918) gives C3–C4 with a frequent dorsal scapular branch; StatPearls gives the dorsal scapular nerve (C4–C5) as typical. The exact share varies between people."
+      },
+      "insertion": {
+        "text": "Medial border of the scapula, from the superior angle down to the root of the spine.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Levator scapulae"
+          },
+          {
+            "id": "statpearls-24227",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Transverse processes of C1–C4.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Levator scapulae"
+          },
+          {
+            "id": "statpearls-24227",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "longissimus": {
+      "insertion": {
+        "text": "Intermediate column: runs from lower to higher transverse processes and, as longissimus capitis, ends on the mastoid process.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 399, Longissimus"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Longissimus)"
+          }
+        ]
+      }
+    },
+    "multifidus": {
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the spinal nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 402, Nerves"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Nerves (transversospinalis group)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Sacrum and ilium, and processes of the lumbar, thoracic and lower cervical vertebrae.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 400, Multifidus"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Multifidus)"
+          }
+        ],
+        "qualifier": "Gray (1918) names the lumbar mamillary and thoracic transverse processes; StatPearls gives the transverse processes of T1–L5 and the articular processes of C4–C7."
+      }
+    },
+    "obturator-externus": {
+      "actions": {
+        "text": "Laterally rotates the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Obturator nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "StatPearls specifies its posterior branch."
+      }
+    },
+    "obturator-internus": {
+      "innervation": {
+        "text": "A branch of the sacral plexus (the nerve to obturator internus).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "Gray (1918) gives its roots (S1–S3) without naming the nerve."
+      },
+      "insertion": {
+        "text": "Medial surface of the greater trochanter, with the gemelli.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 476–477, Obturator internus"
+          },
+          {
+            "id": "statpearls-35961",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Inner surface of the obturator membrane and the surrounding hip bone.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 477, Obturator internus"
+          },
+          {
+            "id": "statpearls-151268",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "palmaris-longus": {
+      "insertion": {
+        "text": "Flexor retinaculum and the palmar aponeurosis.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Palmaris longus"
+          },
+          {
+            "id": "statpearls-26549",
+            "loc": "Introduction; Structure and Function"
+          }
+        ],
+        "qualifier": "StatPearls reports the muscle absent in 2.5% to 26% of people, depending on the population studied."
+      },
+      "origin": {
+        "text": "Medial epicondyle of the humerus (common flexor origin).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Palmaris longus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "pectineus": {
+      "actions": {
+        "text": "Adducts and flexes the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Actions"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Introduction (medial thigh muscles adduct)"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function (list of hip flexors)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve, sometimes with an obturator nerve branch.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 474, Nerves"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Back of the upper femur, on the line from the lesser trochanter to the linea aspera.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 472, Pectineus"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Pectineal line of the pubis.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 472, Pectineus"
+          },
+          {
+            "id": "statpearls-32251",
+            "loc": "Muscles"
           }
         ]
       }
@@ -278,6 +2617,34 @@
       }
     },
     "pectoralis-major": {
+      "innervation": {
+        "text": "Medial and lateral pectoral nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Nerves (medial and lateral anterior thoracic nerves)"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lateral lip of the intertubercular groove of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 437, Pectoralis major"
+          },
+          {
+            "id": "statpearls-26785",
+            "loc": "Introduction"
+          }
+        ]
+      },
       "origin": {
         "text": "Medial half of the clavicle, the front of the sternum, the costal cartilages of the true ribs and the aponeurosis of the external oblique.",
         "certainty": "established-descriptive-fact",
@@ -295,6 +2662,20 @@
       }
     },
     "pectoralis-major-sternocostal": {
+      "innervation": {
+        "text": "Medial pectoral nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "statpearls-26785",
+            "loc": "Nerves"
+          },
+          {
+            "id": "statpearls-24833",
+            "loc": "Introduction"
+          }
+        ]
+      },
       "origin": {
         "text": "Anterior surface of the sternum and the costal cartilages of the true ribs.",
         "certainty": "established-descriptive-fact",
@@ -311,6 +2692,25 @@
       }
     },
     "pectoralis-minor": {
+      "innervation": {
+        "text": "Medial pectoral nerve (C8–T1), with a contribution from the lateral pectoral nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Nerves (medial anterior thoracic nerve)"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Nerves"
+          },
+          {
+            "id": "statpearls-24833",
+            "loc": "Introduction"
+          }
+        ],
+        "qualifier": "Gray (1918) names only the medial nerve; StatPearls names both."
+      },
       "insertion": {
         "text": "Medial border and upper surface of the coracoid process of the scapula.",
         "certainty": "established-descriptive-fact",
@@ -341,7 +2741,139 @@
         "qualifier": "The second rib is sometimes included."
       }
     },
+    "piriformis": {
+      "actions": {
+        "text": "Laterally rotates the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Branches of the sacral plexus (S1–S2).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "StatPearls cites a cadaveric study in which the superior gluteal nerve supplied piriformis in most specimens, so the supply varies."
+      },
+      "insertion": {
+        "text": "Upper border of the greater trochanter.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Piriformis"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Front (pelvic surface) of the sacrum; it leaves the pelvis through the greater sciatic foramen.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Piriformis"
+          },
+          {
+            "id": "statpearls-27239",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "plantaris": {
+      "actions": {
+        "text": "A weak accessory to gastrocnemius in plantarflexion. It is absent in some people.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Actions"
+          },
+          {
+            "id": "statpearls-36325",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Back of the calcaneus, beside the calcaneal tendon.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Plantaris"
+          },
+          {
+            "id": "statpearls-36325",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral supracondylar line of the femur.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Plantaris"
+          },
+          {
+            "id": "statpearls-36325",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) adds the oblique popliteal ligament."
+      }
+    },
     "popliteus": {
+      "actions": {
+        "text": "Rotates the tibia medially on the femur (or the femur laterally on a planted tibia) at the start of knee flexion, and assists flexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Actions"
+          },
+          {
+            "id": "statpearls-27434",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial nerve (L5–S1; Gray adds L4).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Nerves"
+          },
+          {
+            "id": "statpearls-27434",
+            "loc": "Nerves (L5–S1)"
+          }
+        ]
+      },
       "insertion": {
         "text": "Posterior surface of the tibia above the soleal line.",
         "certainty": "established-descriptive-fact",
@@ -371,6 +2903,748 @@
         ]
       }
     },
+    "pronator-quadratus": {
+      "actions": {
+        "text": "Pronates the forearm.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 451, Actions"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lower front of the radius.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Pronator quadratus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lower front of the ulna.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 449, Pronator quadratus"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "pronator-teres": {
+      "actions": {
+        "text": "Pronates the forearm (turns the palm down) and assists elbow flexion.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Actions"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Median nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 450, Nerves"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Rough area at the middle of the lateral surface of the radius.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Pronator teres"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Two heads: one from the humerus at the medial epicondyle region, one from the coronoid process of the ulna.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 446, Pronator teres"
+          },
+          {
+            "id": "statpearls-145103",
+            "loc": "Introduction; Structure and Function"
+          }
+        ],
+        "qualifier": "StatPearls places the humeral head on the medial supracondylar ridge above the epicondyle; Gray (1918) on the epicondyle and the common flexor tendon."
+      }
+    },
+    "psoas-major": {
+      "innervation": {
+        "text": "Direct branches of the lumbar plexus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Nerves (L2–L3)"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Nerves (L1–L3)"
+          }
+        ],
+        "qualifier": "Gray (1918) gives L2–L3; StatPearls gives L1–L3."
+      },
+      "origin": {
+        "text": "Sides of the vertebral bodies from T12 down the lumbar spine, and the lumbar transverse processes.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 467, Psoas major"
+          },
+          {
+            "id": "statpearls-23367",
+            "loc": "Structure and Function"
+          }
+        ],
+        "qualifier": "StatPearls lists L1–L4 and adds the T12 transverse process; Gray (1918) includes all lumbar vertebrae."
+      }
+    },
+    "quadratus-lumborum": {
+      "insertion": {
+        "text": "Twelfth rib and the transverse processes of L1–L4.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 420, Quadratus lumborum"
+          },
+          {
+            "id": "statpearls-28131",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Iliolumbar ligament and the adjacent iliac crest.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 420, Quadratus lumborum"
+          },
+          {
+            "id": "statpearls-28131",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "quadriceps": {
+      "actions": {
+        "text": "Extends the knee. Rectus femoris, which crosses the hip as well, also flexes the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Actions"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve (L2–L4).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Nerves"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Base of the patella through the common quadriceps tendon, continuing as the patellar ligament to the tibial tuberosity.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Vastus intermedius (Quadriceps tendon)"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "rectus-abdominis": {
+      "actions": {
+        "text": "Compresses the abdomen, with the other abdominal muscles.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Actions"
+          },
+          {
+            "id": "statpearls-32105",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lower intercostal nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Nerves (lower intercostal nerves)"
+          },
+          {
+            "id": "statpearls-28277",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "StatPearls specifies T7–T11 and the subcostal nerve (T12)."
+      }
+    },
+    "rectus-femoris": {
+      "actions": {
+        "text": "Extends the knee and flexes the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Actions"
+          },
+          {
+            "id": "statpearls-28274",
+            "loc": "Structure and Function (Function of the Rectus Femoris)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Anterior inferior iliac spine and the ilium just above the acetabulum, by two tendons.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 470, Rectus femoris"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Structure and Function"
+          }
+        ],
+        "qualifier": "Gray (1918) calls the acetabular tendon the reflected head. StatPearls calls it the indirect tendon and uses \"reflected\" for a further attachment to the hip capsule."
+      }
+    },
+    "rhomboid-major": {
+      "insertion": {
+        "text": "Medial border of the scapula, below rhomboid minor.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 434, Rhomboideus major"
+          },
+          {
+            "id": "statpearls-28567",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Spinous processes of T2–T5.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 434, Rhomboideus major"
+          },
+          {
+            "id": "statpearls-28567",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "rhomboid-minor": {
+      "insertion": {
+        "text": "Medial border of the scapula at the root of its spine, just above rhomboid major.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 434, Rhomboideus minor"
+          },
+          {
+            "id": "statpearls-28567",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Ligamentum nuchae and the spinous processes of C7 and T1.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 434, Rhomboideus minor"
+          },
+          {
+            "id": "statpearls-28567",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "rhomboids": {
+      "actions": {
+        "text": "Retract the scapula toward the spine and rotate it.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-28567",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal scapular nerve (C5).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Nerves"
+          },
+          {
+            "id": "statpearls-28567",
+            "loc": "Introduction; Nerves"
+          }
+        ]
+      }
+    },
+    "sartorius": {
+      "actions": {
+        "text": "Flexes the hip and the knee and laterally rotates the hip.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Actions"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Femoral nerve (L2–L4).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Nerves"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Upper medial surface of the tibia, at the pes anserinus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 470, Sartorius"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Anterior superior iliac spine.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 470, Sartorius"
+          },
+          {
+            "id": "statpearls-28724",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "scalenes": {
+      "actions": {
+        "text": "Raise the first two ribs in forced inspiration.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 396, Actions"
+          },
+          {
+            "id": "statpearls-36139",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Branches of the cervical nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 396, Nerves (C2–C7)"
+          },
+          {
+            "id": "statpearls-36139",
+            "loc": "Nerves (C3–C8)"
+          }
+        ],
+        "qualifier": "Gray (1918) gives C2–C7; StatPearls gives C3–C8."
+      },
+      "insertion": {
+        "text": "Anterior and middle scalenes to the first rib; posterior scalene to the second rib.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 396, Scaleni"
+          },
+          {
+            "id": "statpearls-36139",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Transverse processes of the cervical vertebrae: anterior scalene C3–C6, middle scalene the lower six, posterior scalene the lowest few.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 396, Scaleni"
+          },
+          {
+            "id": "statpearls-36139",
+            "loc": "Structure and Function"
+          }
+        ],
+        "qualifier": "Gray (1918) gives two or three vertebrae for the posterior scalene; StatPearls gives three or four."
+      }
+    },
+    "semimembranosus": {
+      "actions": {
+        "text": "Flexes the knee, extends the hip and, with the knee bent, helps rotate the leg medially.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial part of the sciatic nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Nerves"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Medial condyle of the tibia.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Semimembranosus"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Ischial tuberosity.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Semimembranosus"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      }
+    },
+    "semispinalis": {
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the spinal nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 402, Nerves"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Nerves (transversospinalis group)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Transverse processes of the thoracic vertebrae.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 400, Semispinalis dorsi; Semispinalis cervicis"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Semispinalis)"
+          }
+        ]
+      }
+    },
+    "semitendinosus": {
+      "actions": {
+        "text": "Flexes the knee, extends the hip and, with the knee bent, rotates the leg medially.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Actions"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial part of the sciatic nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Nerves"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Upper medial surface of the tibia, at the pes anserinus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Semitendinosus"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Ischial tuberosity, by a tendon shared with the long head of biceps femoris.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 479, Semitendinosus"
+          },
+          {
+            "id": "statpearls-36086",
+            "loc": "Structure and Function (table)"
+          }
+        ]
+      }
+    },
+    "serratus-anterior": {
+      "actions": {
+        "text": "Protracts the scapula around the chest wall, as in pushing or punching, and with the trapezius rotates it upward so the arm can be raised overhead.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Actions"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Long thoracic nerve (C5–C7).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Nerves"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Medial border of the scapula, from the superior angle to the inferior angle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Serratus anterior"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Upper eight or nine ribs.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Serratus anterior"
+          },
+          {
+            "id": "statpearls-28922",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "soleus": {
+      "actions": {
+        "text": "Plantarflexes the ankle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Actions"
+          },
+          {
+            "id": "statpearls-36325",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Nerves (S1–S2)"
+          },
+          {
+            "id": "statpearls-17084",
+            "loc": "Nerves (L4–S2)"
+          }
+        ],
+        "qualifier": "Sources disagree on the root levels: Gray (1918) gives S1–S2, StatPearls L4–S2."
+      },
+      "insertion": {
+        "text": "Calcaneus, through the calcaneal (Achilles) tendon.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Tendo calcaneus"
+          },
+          {
+            "id": "statpearls-17084",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Back of the head and upper shaft of the fibula, and the soleal line of the tibia.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 483, Soleus"
+          },
+          {
+            "id": "statpearls-36325",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
     "spinalis": {
       "insertion": {
         "text": "Medial column: runs from lower to higher spinous processes, mainly in the thoracic region.",
@@ -387,7 +3661,316 @@
         ]
       }
     },
+    "splenius": {
+      "actions": {
+        "text": "Both sides together extend the head and neck; one side turns the head to the same side.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 397, Actions"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Splenius Capitis, Action)"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Dorsal (posterior) rami of the cervical nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 397, Nerves"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "StatPearls gives C2–C3 for splenius capitis and lower cervical rami for splenius cervicis; Gray (1918) gives the middle and lower cervical nerves."
+      },
+      "insertion": {
+        "text": "Splenius capitis: the mastoid process and the lateral superior nuchal line. Splenius cervicis: transverse processes of the upper two or three cervical vertebrae.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 397, Splenius capitis; Splenius cervicis"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Splenius Capitis, Splenius Cervicis)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Spinous processes of C7 to about T6.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 397, Splenius capitis; Splenius cervicis"
+          },
+          {
+            "id": "statpearls-34466",
+            "loc": "Muscles (Splenius Capitis, Splenius Cervicis)"
+          }
+        ]
+      }
+    },
+    "sternocleidomastoid": {
+      "actions": {
+        "text": "One side bends the neck to the same side and turns the face to the opposite side.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 391, Actions"
+          },
+          {
+            "id": "statpearls-32320",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Accessory nerve (cranial nerve XI).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 391, Nerves"
+          },
+          {
+            "id": "statpearls-32320",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "Gray (1918) adds branches of C2–C3."
+      },
+      "insertion": {
+        "text": "Mastoid process and the superior nuchal line.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 390, Sternocleidomastoideus"
+          },
+          {
+            "id": "statpearls-32320",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Two heads: the upper part of the manubrium and the medial part of the clavicle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 390, Sternocleidomastoideus"
+          },
+          {
+            "id": "statpearls-32320",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "subclavius": {
+      "innervation": {
+        "text": "Nerve to subclavius (subclavian nerve).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 439, Nerves"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Nerves"
+          }
+        ],
+        "qualifier": "Gray (1918) gives its roots as C5–C6."
+      },
+      "insertion": {
+        "text": "Clavicle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 438, Subclavius"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Physiologic Variants (insertion into the clavicle, occasionally the coracoid)"
+          }
+        ],
+        "qualifier": "Gray (1918) specifies a groove on its under surface."
+      },
+      "origin": {
+        "text": "First rib at its junction with its costal cartilage.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 438, Subclavius"
+          },
+          {
+            "id": "statpearls-32427",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "subscapularis": {
+      "actions": {
+        "text": "Medially (internally) rotates the humerus and protects the front of the shoulder joint.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Actions"
+          },
+          {
+            "id": "statpearls-29638",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Upper and lower subscapular nerves (C5–C6; some accounts add C7).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Nerves"
+          },
+          {
+            "id": "statpearls-29638",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Lesser tubercle of the humerus; the tendon crosses the front of the shoulder joint capsule.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Subscapularis"
+          },
+          {
+            "id": "statpearls-29638",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Subscapular fossa on the front of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Subscapularis"
+          },
+          {
+            "id": "statpearls-29638",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "supinator": {
+      "actions": {
+        "text": "Supinates the forearm.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Actions"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Deep branch of the radial nerve (posterior interosseous nerve).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 456, Nerves"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Upper radius, down to the pronator teres attachment.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 454–455, Supinator"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral epicondyle of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 454, Supinator"
+          },
+          {
+            "id": "statpearls-32406",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) adds the elbow ligaments and the supinator crest of the ulna; StatPearls (Forearm Muscles) names the radius as the second attachment."
+      }
+    },
     "supraspinatus": {
+      "actions": {
+        "text": "Assists abduction of the arm and holds the head of the humerus in the glenoid cavity.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Actions"
+          },
+          {
+            "id": "statpearls-29751",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Suprascapular nerve (C5–C6).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Nerves"
+          },
+          {
+            "id": "statpearls-29751",
+            "loc": "Nerves"
+          }
+        ]
+      },
       "insertion": {
         "text": "Highest (superior) facet of the greater tubercle of the humerus; the tendon blends with the joint capsule.",
         "certainty": "established-descriptive-fact",
@@ -401,12 +3984,625 @@
             "loc": "Structure and Function"
           }
         ]
+      },
+      "origin": {
+        "text": "Supraspinous fossa of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 440, Supraspinatus"
+          },
+          {
+            "id": "statpearls-29751",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "tensor-fasciae-latae": {
+      "actions": {
+        "text": "Tenses the fascia lata and helps abduct and medially rotate the hip; through the iliotibial tract it steadies the extended knee and the pelvis.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Actions"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Superior gluteal nerve (L4–S1).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 478, Nerves"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Iliotibial tract.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Tensor fasciae latae"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Anterior iliac crest and the anterior superior iliac spine.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 476, Tensor fasciae latae"
+          },
+          {
+            "id": "statpearls-29956",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "teres-major": {
+      "actions": {
+        "text": "Extends, adducts and medially rotates the humerus, assisting latissimus dorsi.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Actions"
+          },
+          {
+            "id": "statpearls-144658",
+            "loc": "Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Lower subscapular nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Nerves"
+          },
+          {
+            "id": "statpearls-29638",
+            "loc": "Nerves (inferior branch of the lower subscapular nerve)"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Medial lip of the intertubercular groove of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Teres major"
+          },
+          {
+            "id": "statpearls-144658",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Dorsal surface of the scapula at its inferior angle.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Teres major"
+          },
+          {
+            "id": "statpearls-144658",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "teres-minor": {
+      "actions": {
+        "text": "Laterally (externally) rotates the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Actions"
+          },
+          {
+            "id": "statpearls-29968",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Axillary nerve (C5, with C6 in some accounts).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 442, Nerves"
+          },
+          {
+            "id": "statpearls-29968",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Greater tubercle of the humerus.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 441, Teres minor"
+          },
+          {
+            "id": "statpearls-29968",
+            "loc": "Introduction; Structure and Function"
+          }
+        ],
+        "qualifier": "Gray (1918) places it on the lowest of the three facets."
+      },
+      "origin": {
+        "text": "Upper part of the lateral border of the scapula, on its dorsal surface.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 441, Teres minor"
+          },
+          {
+            "id": "statpearls-29968",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "tibialis-anterior": {
+      "actions": {
+        "text": "Dorsiflexes the ankle and inverts the foot.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Actions"
+          },
+          {
+            "id": "statpearls-30184",
+            "loc": "Introduction; Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Deep fibular (peroneal) nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 482, Nerves"
+          },
+          {
+            "id": "statpearls-30184",
+            "loc": "Nerves"
+          }
+        ]
+      },
+      "insertion": {
+        "text": "Medial cuneiform and the base of the first metatarsal.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Tibialis anterior"
+          },
+          {
+            "id": "statpearls-30184",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lateral condyle and upper lateral surface of the tibia, and the interosseous membrane.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 480, Tibialis anterior"
+          },
+          {
+            "id": "statpearls-30184",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "tibialis-posterior": {
+      "actions": {
+        "text": "Inverts the foot and plantarflexes the ankle, and supports the medial arch.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Actions"
+          },
+          {
+            "id": "statpearls-30185",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Tibial nerve.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 486, Nerves"
+          },
+          {
+            "id": "statpearls-30185",
+            "loc": "Introduction"
+          }
+        ]
+      }
+    },
+    "transversus-abdominis": {
+      "innervation": {
+        "text": "Lower intercostal nerves, with branches of the iliohypogastric and ilioinguinal nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 417, Nerves"
+          },
+          {
+            "id": "statpearls-32106",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lower six costal cartilages and the iliac crest.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 414, Transversus abdominis"
+          },
+          {
+            "id": "statpearls-32104",
+            "loc": "Muscles"
+          }
+        ],
+        "qualifier": "Gray (1918) adds the thoracolumbar fascia and the inguinal ligament; StatPearls adds the lumbar vertebrae and the iliopsoas fascia."
+      }
+    },
+    "trapezius": {
+      "actions": {
+        "text": "Moves and stabilises the scapula: retracts it and rotates it so the acromion rises (upward rotation). With the shoulders fixed it extends the head.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Introduction"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Accessory nerve (cranial nerve XI), with additional branches from the third and fourth cervical nerves.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 434, Nerves"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Introduction"
+          }
+        ],
+        "qualifier": "StatPearls describes the C3–C4 branches as sensory and the accessory nerve as the motor supply; Gray (1918) lists both without that distinction."
+      },
+      "insertion": {
+        "text": "Lateral third of the clavicle, the acromion and the spine of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 432, Trapezius"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "External occipital protuberance and superior nuchal line, the ligamentum nuchae, and the spinous processes of C7 and the thoracic vertebrae.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 432, Trapezius"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Introduction; Structure and Function"
+          }
+        ]
+      }
+    },
+    "trapezius-ascending": {
+      "actions": {
+        "text": "Depresses the scapula and helps rotate it upward.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Introduction (lower fibres)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Spinous processes of the middle and lower thoracic vertebrae, down to T12.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 432, Trapezius (inferior fibres)"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Structure and Function (inferior portion)"
+          }
+        ]
+      }
+    },
+    "trapezius-descending": {
+      "actions": {
+        "text": "Elevates the scapula and the point of the shoulder.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Introduction (upper fibres)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Occipital bone (external occipital protuberance and superior nuchal line) and the ligamentum nuchae.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 432, Trapezius"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Structure and Function (superior portion)"
+          }
+        ]
+      }
+    },
+    "trapezius-transverse": {
+      "actions": {
+        "text": "Retracts the scapula (draws it toward the spine).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 435, Actions"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Introduction (middle fibres)"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Spinous processes of the upper thoracic vertebrae (around C7 to T3).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 432, Trapezius (middle fibres; aponeurosis C6–T3)"
+          },
+          {
+            "id": "statpearls-30528",
+            "loc": "Structure and Function (middle portion)"
+          }
+        ],
+        "qualifier": "The boundaries between the three parts are not sharp; sources assign the vertebral levels differently."
+      }
+    },
+    "triceps-brachii": {
+      "actions": {
+        "text": "Extends the elbow. The long head also helps extend and adduct the arm at the shoulder.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Actions"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "innervation": {
+        "text": "Radial nerve (C6–C8).",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 445, Nerves (C7–C8 through the radial nerve)"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Nerves (C6–C8)"
+          }
+        ],
+        "qualifier": "Gray (1918) gives C7–C8. Cadaver studies cited by StatPearls report occasional ulnar or axillary branches to individual heads."
+      },
+      "insertion": {
+        "text": "Olecranon of the ulna, by a common tendon.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "pp. 444–445, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Introduction; Muscles"
+          }
+        ]
+      }
+    },
+    "triceps-lateral-head": {
+      "origin": {
+        "text": "Posterior surface of the humerus above the radial (spiral) groove.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "triceps-long-head": {
+      "origin": {
+        "text": "Infraglenoid tubercle of the scapula.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Introduction; Muscles"
+          }
+        ]
+      }
+    },
+    "triceps-medial-head": {
+      "origin": {
+        "text": "Posterior surface of the humerus below the radial (spiral) groove.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 444, Triceps brachii"
+          },
+          {
+            "id": "statpearls-30580",
+            "loc": "Muscles"
+          }
+        ]
+      }
+    },
+    "vastus-intermedius": {
+      "origin": {
+        "text": "Front and lateral surfaces of the upper two-thirds to three-quarters of the femoral shaft.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Vastus intermedius"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "vastus-lateralis": {
+      "origin": {
+        "text": "Greater trochanter, gluteal tuberosity and the lateral lip of the linea aspera.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 470, Vastus lateralis"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Structure and Function"
+          }
+        ]
+      }
+    },
+    "vastus-medialis": {
+      "insertion": {
+        "text": "Medial border of the patella and the quadriceps tendon.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Vastus medialis"
+          },
+          {
+            "id": "statpearls-28132",
+            "loc": "Structure and Function"
+          }
+        ]
+      },
+      "origin": {
+        "text": "Lower intertrochanteric line and the medial lip of the linea aspera.",
+        "certainty": "established-descriptive-fact",
+        "sources": [
+          {
+            "id": "gray-1918",
+            "loc": "p. 471, Vastus medialis"
+          },
+          {
+            "id": "statpearls-32250",
+            "loc": "Structure and Function"
+          }
+        ]
       }
     }
   },
   "lifts": [
     {
-      "pendingItems": 1,
+      "pendingItems": 0,
       "id": "deadlift",
       "name": "Conventional deadlift",
       "jointActions": "Lifting: hip and knee extension while the spine is held still.",
@@ -463,11 +4659,76 @@
               "loc": "Abstract, conclusion 3"
             }
           ]
+        },
+        {
+          "structure": "erector-spinae",
+          "role": "stabilizer",
+          "text": "Among the most active muscles measured, together with the quadriceps. Its classification as a stabilizer is the atlas's reading of its anatomy (holding the spine upright under load), not a finding of the review.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-32107499",
+              "loc": "Abstract, results and conclusion 2"
+            },
+            {
+              "id": "gray-1918",
+              "loc": "p. 402, Actions"
+            }
+          ]
         }
       ]
     },
     {
-      "pendingItems": 2,
+      "pendingItems": 0,
+      "id": "bench-press",
+      "name": "Barbell bench press",
+      "jointActions": "Pressing: shoulder horizontal adduction and flexion, elbow extension.",
+      "phaseNote": "The review notes that activity changes with movement phase but the summary does not give a per-phase ranking.",
+      "items": [
+        {
+          "structure": "pectoralis-major",
+          "role": "prime",
+          "text": "Activity similar to triceps and higher than the anterior deltoid.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-28170449",
+              "loc": "Abstract, results and conclusions"
+            }
+          ]
+        },
+        {
+          "structure": "triceps-brachii",
+          "role": "prime",
+          "text": "The muscle whose activity was most often reported to change with intensity, speed, fatigue and stability conditions.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-28170449",
+              "loc": "Abstract, results"
+            }
+          ]
+        },
+        {
+          "structure": "deltoid-clavicular",
+          "role": "synergist",
+          "text": "Less active than pectoralis major and triceps; more active with a narrow grip.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-28170449",
+              "loc": "Abstract"
+            },
+            {
+              "id": "pmid-33555823",
+              "loc": "Abstract"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pendingItems": 0,
       "id": "barbell-row",
       "name": "Bent-over barbell row",
       "jointActions": "Pulling: shoulder extension, scapular retraction, elbow flexion, with the trunk held bent forward.",
@@ -482,6 +4743,38 @@
             {
               "id": "pmid-19620925",
               "loc": "Abstract"
+            }
+          ]
+        },
+        {
+          "structure": "biceps-brachii",
+          "role": "synergist",
+          "text": "Not measured in the cited study; flexes the elbow.",
+          "certainty": "inference",
+          "sources": [
+            {
+              "id": "gray-1918",
+              "loc": "p. 444, Actions"
+            },
+            {
+              "id": "statpearls-18251",
+              "loc": "Structure and Function"
+            }
+          ]
+        },
+        {
+          "structure": "rhomboids",
+          "role": "synergist",
+          "text": "Not reported separately in the cited study. Retracting the scapula, part of rowing, is an action of the rhomboids.",
+          "certainty": "inference",
+          "sources": [
+            {
+              "id": "gray-1918",
+              "loc": "p. 435, Actions"
+            },
+            {
+              "id": "statpearls-28567",
+              "loc": "Structure and Function"
             }
           ]
         },
@@ -591,6 +4884,132 @@
           ]
         }
       ]
+    },
+    {
+      "pendingItems": 0,
+      "id": "hip-thrust",
+      "name": "Barbell hip thrust",
+      "jointActions": "Lifting: hip extension, with the knees bent and roughly fixed.",
+      "phaseNote": "The review reports an excitation order, not separate phases.",
+      "items": [
+        {
+          "structure": "gluteus-maximus",
+          "role": "prime",
+          "text": "More active than in the squat, and highest in the review's ranking of excitation.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-31191088",
+              "loc": "Abstract, results 1–2"
+            },
+            {
+              "id": "pmid-32132843",
+              "loc": "Abstract"
+            }
+          ]
+        },
+        {
+          "structure": "biceps-femoris",
+          "role": "synergist",
+          "text": "More active than in the squat but less than in the straight-bar deadlift.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-31191088",
+              "loc": "Abstract, result 1"
+            }
+          ]
+        },
+        {
+          "structure": "quadriceps",
+          "role": "synergist",
+          "text": "Vastus lateralis, vastus medialis and rectus femoris rank low in the review's ranking of excitation.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-31191088",
+              "loc": "Abstract, result 2"
+            }
+          ]
+        },
+        {
+          "structure": "erector-spinae",
+          "role": "stabilizer",
+          "text": "Second in the review's ranking of excitation.",
+          "certainty": "moderate",
+          "sources": [
+            {
+              "id": "pmid-31191088",
+              "loc": "Abstract, result 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pendingItems": 0,
+      "id": "biceps-curl",
+      "name": "Biceps curl",
+      "jointActions": "Lifting: elbow flexion.",
+      "phaseNote": "The cited studies measured the lifting and lowering phases separately; differences between grips were mainly in the lifting phase.",
+      "items": [
+        {
+          "structure": "biceps-brachii",
+          "role": "prime",
+          "text": "In the lifting phase, most active with the palms-up (supinated) grip.",
+          "certainty": "low",
+          "sources": [
+            {
+              "id": "pmid-36976950",
+              "loc": "Abstract"
+            }
+          ]
+        },
+        {
+          "structure": "brachialis",
+          "role": "synergist",
+          "text": "Not measured by the surface electrodes in these studies. Anatomically it is an elbow flexor.",
+          "certainty": "inference",
+          "sources": [
+            {
+              "id": "gray-1918",
+              "loc": "p. 444, Actions"
+            },
+            {
+              "id": "statpearls-18501",
+              "loc": "Introduction; Structure and Function"
+            }
+          ]
+        },
+        {
+          "structure": "brachioradialis",
+          "role": "synergist",
+          "text": "Measured in both studies; its activity changed with grip and bar type.",
+          "certainty": "low",
+          "sources": [
+            {
+              "id": "pmid-36976950",
+              "loc": "Abstract"
+            },
+            {
+              "id": "pmid-30013836",
+              "loc": "Abstract"
+            }
+          ]
+        },
+        {
+          "structure": "deltoid-clavicular",
+          "role": "stabilizer",
+          "text": "In the lifting phase it was more active with pronated and neutral grips than with the palms up; in the lowering phase, more with pronated than palms-up. The authors interpret this as stabilising the head of the humerus.",
+          "certainty": "low",
+          "sources": [
+            {
+              "id": "pmid-36976950",
+              "loc": "Abstract"
+            }
+          ]
+        }
+      ]
     }
   ],
   "sources": {
@@ -654,6 +5073,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/",
       "licence": null
     },
+    "pmid-33477561": {
+      "label": "Coratella et al. 2021",
+      "citation": "Coratella G, Tornatore G, Caccavale F, et al. The activation of gluteal, thigh, and lower back muscles in different squat variations performed by competitive bodybuilders. Int J Environ Res Public Health. 2021;18(2):772.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
+      "licence": null
+    },
     "pmid-33555823": {
       "label": "Mausehund et al. 2022",
       "citation": "Mausehund L, Werkhausen A, Bartsch J, Krosshaug T. Understanding bench press biomechanics: the necessity of measuring lateral barbell forces. J Strength Cond Res. 2022;36(10):2685-2695.",
@@ -666,10 +5091,52 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/",
       "licence": null
     },
+    "statpearls-144658": {
+      "label": "StatPearls: Teres Major Muscle",
+      "citation": "Syros A, Rizzo MG. Anatomy, Shoulder and Upper Limb, Teres Major Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-17.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK580487/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-145103": {
+      "label": "StatPearls: Pronator Teres",
+      "citation": "Luxenburg D, Rizzo MG. Anatomy, Shoulder and Upper Limb, Pronator Teres. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-01.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK580564/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-151268": {
+      "label": "StatPearls: Obturator Muscles",
+      "citation": "Larson MR, Ryan W. Anatomy, Abdomen and Pelvis, Obturator Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-01-17.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK589636/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-17084": {
+      "label": "StatPearls: Achilles Tendon",
+      "citation": "Wong M, Jardaly AH, Kiel J. Anatomy, Bony Pelvis and Lower Limb: Achilles Tendon. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-08.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499917/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-17186": {
+      "label": "StatPearls: Thigh Adductor Magnus Muscle",
+      "citation": "Jeno SH, Launico MV, Schindler GS. Anatomy, Bony Pelvis and Lower Limb: Thigh Adductor Magnus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-10-24.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534842/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-18251": {
       "label": "StatPearls: Biceps Muscle",
       "citation": "Tiwana MS, Charlick M, Varacallo MA. Anatomy, Shoulder and Upper Limb, Biceps Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519538/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-18501": {
+      "label": "StatPearls: Brachialis Muscle",
+      "citation": "Plantz MA, Bordoni B. Anatomy, Shoulder and Upper Limb, Brachialis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-02-21.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK551630/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-18504": {
+      "label": "StatPearls: Forearm Brachioradialis Muscle",
+      "citation": "Lung BE, Ekblad J, Bisogno M. Anatomy, Shoulder and Upper Limb, Forearm Brachioradialis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526110/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-20331": {
@@ -678,16 +5145,52 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-21466": {
+      "label": "StatPearls: Extensor Hallucis Longus Muscle",
+      "citation": "Lezak B, Launico MV. Anatomy, Bony Pelvis and Lower Limb: Extensor Hallucis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539875/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-21817": {
       "label": "StatPearls: Forearm Flexor Carpi Ulnaris Muscle",
       "citation": "Lung BE, Siwiec RM. Anatomy, Shoulder and Upper Limb, Forearm Flexor Carpi Ulnaris Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-01-30.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK526051/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-21818": {
+      "label": "StatPearls: Hand Flexor Digitorum Profundus Muscle",
+      "citation": "Lung BE, Burns B. Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Profundus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-11-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526046/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-21819": {
+      "label": "StatPearls: Hand Flexor Digitorum Superficialis Muscle",
+      "citation": "Okafor L, Varacallo MA. Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Superficialis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2022-10-17.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539723/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-22091": {
+      "label": "StatPearls: Gastrocnemius Muscle",
+      "citation": "Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Gastrocnemius Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-04-11.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532946/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-22325": {
+      "label": "StatPearls: Gluteus Maximus Muscle",
+      "citation": "Elzanie A, Borger J. Anatomy, Bony Pelvis and Lower Limb, Gluteus Maximus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-01.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538193/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-22326": {
       "label": "StatPearls: Gluteus Medius Muscle",
       "citation": "Shah A, Bordoni B. Anatomy, Bony Pelvis and Lower Limb, Gluteus Medius Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-02-17.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557509/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-22327": {
+      "label": "StatPearls: Gluteus Minimus Muscle",
+      "citation": "Greco AJ, Vilella RC. Anatomy, Bony Pelvis and Lower Limb, Gluteus Minimus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-22.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556144/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-22380": {
@@ -702,10 +5205,34 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK531508/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-23522": {
+      "label": "StatPearls: Infraspinatus Muscle",
+      "citation": "Williams JM, Sinkler MA, Obremskey W. Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-08.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513255/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-24113": {
       "label": "StatPearls: Latissimus Dorsi",
       "citation": "Jeno SH, Varacallo MA. Anatomy, Back, Latissimus Dorsi. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-03-05.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK448120/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-24227": {
+      "label": "StatPearls: Levator Scapulae Muscles",
+      "citation": "Henry JP, Munakomi S. Anatomy, Head and Neck, Levator Scapulae Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553120/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-24833": {
+      "label": "StatPearls: Medial Pectoral Nerves",
+      "citation": "Maldonado KA, Tadi P. Anatomy, Thorax, Medial Pectoral Nerves. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556059/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-26549": {
+      "label": "StatPearls: Hand Palmaris Tendon",
+      "citation": "Cooper DW, Burns B. Anatomy, Shoulder and Upper Limb, Hand Palmaris Tendon. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519516/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-26785": {
@@ -714,10 +5241,88 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK525991/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-26786": {
+      "label": "StatPearls: Muscles",
+      "citation": "Tang A, Bordoni B. Anatomy, Thorax, Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538321/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-27041": {
+      "label": "StatPearls: Calf Peroneus Longus Muscle",
+      "citation": "Lezak B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Calf Peroneus Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK546650/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-27042": {
+      "label": "StatPearls: Foot Peroneus Brevis Muscle",
+      "citation": "Basit H, Shah J, Siccardi MA. Anatomy, Bony Pelvis and Lower Limb, Foot Peroneus Brevis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-04-04.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535427/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-27239": {
+      "label": "StatPearls: Piriformis Muscle",
+      "citation": "Jeno SH, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Piriformis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-10-25.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519497/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-27434": {
       "label": "StatPearls: Popliteus Muscle",
       "citation": "Hyland S, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Popliteus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-06-05.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK526084/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28131": {
+      "label": "StatPearls: Quadratus Lumborum",
+      "citation": "Bordoni B, Sina RE, Varacallo MA. Anatomy, Abdomen and Pelvis, Quadratus Lumborum. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-07-17.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535407/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28132": {
+      "label": "StatPearls: Thigh Quadriceps Muscle",
+      "citation": "Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Quadriceps Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-08.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513334/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28274": {
+      "label": "StatPearls: Rectus Femoris Muscle",
+      "citation": "Murdock CJ, Mudreac A, Agyeman K. Anatomy, Abdomen and Pelvis, Rectus Femoris Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-11-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539897/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28277": {
+      "label": "StatPearls: Rectus Sheath",
+      "citation": "Sevensma KE, Leavitt L, Pihl KD. Anatomy, Abdomen and Pelvis, Rectus Sheath. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537153/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28567": {
+      "label": "StatPearls: Rhomboid Muscles",
+      "citation": "Farrell C, Kiel J. Anatomy, Back, Rhomboid Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-16.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534856/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28724": {
+      "label": "StatPearls: Thigh Sartorius Muscle",
+      "citation": "Walters BB, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Sartorius Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532889/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28742": {
+      "label": "StatPearls: Scarpa Fascia",
+      "citation": "Joshi R, La Rose J. Anatomy, Abdomen and Pelvis: Scarpa Fascia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-04-06.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553137/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-28922": {
+      "label": "StatPearls: Serratus Anterior Muscles",
+      "citation": "Lung K, St Lucia K, Lui F. Anatomy, Thorax, Serratus Anterior Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2024-09-10.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK531457/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-29638": {
+      "label": "StatPearls: Subscapularis Muscle",
+      "citation": "Aguirre K, Mudreac A, Kiel J. Anatomy, Shoulder and Upper Limb, Subscapularis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513344/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-29751": {
@@ -726,10 +5331,64 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK537202/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-29956": {
+      "label": "StatPearls: Tensor Fasciae Latae Muscle",
+      "citation": "Trammell AP, Nahian A, Pilson H. Anatomy, Bony Pelvis and Lower Limb: Tensor Fasciae Latae Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-17.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499870/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-29968": {
+      "label": "StatPearls: Teres Minor Muscle",
+      "citation": "Juneja P, Hubbard JB. Anatomy, Shoulder and Upper Limb, Teres Minor Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-05-08.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513324/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-30184": {
+      "label": "StatPearls: Tibialis Anterior Muscles",
+      "citation": "Juneja P, Hubbard JB. Anatomy, Bony Pelvis and Lower Limb: Tibialis Anterior Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513304/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-30185": {
+      "label": "StatPearls: Tibialis Posterior Muscle",
+      "citation": "Corcoran NM, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539913/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-30528": {
+      "label": "StatPearls: Trapezius",
+      "citation": "Ourieff J, Scheckel B, Agarwal A. Anatomy, Back, Trapezius. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-03-11.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK518994/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-30580": {
+      "label": "StatPearls: Triceps Muscle",
+      "citation": "Tiwana MS, Sinkler MA, Bordoni B. Anatomy, Shoulder and Upper Limb, Triceps Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK536996/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-32104": {
       "label": "StatPearls: Anterolateral Abdominal Wall",
       "citation": "Seeras K, Qasawa RN, Ju R, Prakash S. Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK525975/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32105": {
+      "label": "StatPearls: Anterolateral Abdominal Wall Muscles",
+      "citation": "Varacallo MA, Scharbach S, Al-Dhahir MA. Anatomy, Anterolateral Abdominal Wall Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470334/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32106": {
+      "label": "StatPearls: Anterolateral Abdominal Wall Nerves",
+      "citation": "Kudzinskas A, Cunha B. Anatomy, Anterolateral Abdominal Wall Nerves. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-01-01.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556034/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32123": {
+      "label": "StatPearls: Abdominal Wall",
+      "citation": "Flynn W, Vickerton P. Anatomy, Abdomen and Pelvis: Abdominal Wall. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK551649/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-32230": {
@@ -738,10 +5397,40 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539705/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-32240": {
+      "label": "StatPearls: Leg Lateral Compartment",
+      "citation": "Khan IA, Mahabadi N, D'Abarno A, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Leg Lateral Compartment. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-14.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519526/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32250": {
+      "label": "StatPearls: Anterior Thigh Muscles",
+      "citation": "Khan A, Arain A. Anatomy, Bony Pelvis and Lower Limb: Anterior Thigh Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-03-17.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538425/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32251": {
+      "label": "StatPearls: Medial Thigh Muscles",
+      "citation": "Ramage JL, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Medial Thigh Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-21.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534775/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32320": {
+      "label": "StatPearls: Sternocleidomastoid Muscle",
+      "citation": "Bordoni B, Jozsa F, Varacallo MA. Anatomy, Head and Neck: Sternocleidomastoid Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-04-06.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532881/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-32383": {
       "label": "StatPearls: Arm Muscles",
       "citation": "Alshammari SM, Bordoni B. Anatomy, Shoulder and Upper Limb, Arm Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554420/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-32406": {
+      "label": "StatPearls: Forearm Muscles",
+      "citation": "Mitchell B, Whited L. Anatomy, Shoulder and Upper Limb, Forearm Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-06-05.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK536975/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-32427": {
@@ -750,10 +5439,28 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-34034": {
+      "label": "StatPearls: Leg Anterior Compartment",
+      "citation": "Lezak B, Launico MV. Anatomy, Bony Pelvis and Lower Limb: Leg Anterior Compartment. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-06-08.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539725/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-34466": {
       "label": "StatPearls: Muscles",
       "citation": "Henson B, Kadiyala B, Edens MA. Anatomy, Back, Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-14.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK537074/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-35887": {
+      "label": "StatPearls: Calf Flexor Hallucis Longus Muscle",
+      "citation": "Murdock CJ, Munjal A, Agyeman K. Anatomy, Bony Pelvis and Lower Limb: Calf Flexor Hallucis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-14.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539776/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-35961": {
+      "label": "StatPearls: Gemelli Muscles",
+      "citation": "Lezak B, Massel DH. Anatomy, Bony Pelvis and Lower Limb, Gemelli Muscles. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557420/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
     "statpearls-36086": {
@@ -762,12 +5469,42 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK546688/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     },
+    "statpearls-36089": {
+      "label": "StatPearls: Forearm Extensor Carpi Radialis Brevis Muscle",
+      "citation": "Walkowski AD, Goldman EM. Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Radialis Brevis Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539719/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-36135": {
+      "label": "StatPearls: Hand Extensor Pollicis Longus Muscle",
+      "citation": "Khan IA, Launico MV. Anatomy, Shoulder and Upper Limb, Hand Extensor Pollicis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544294/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
     "statpearls-36137": {
       "label": "StatPearls: Hand Flexor Pollicis Longus Muscle",
       "citation": "Benson DC, Miao KH, Varacallo MA. Anatomy, Shoulder and Upper Limb, Hand Flexor Pollicis Longus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-07-24.",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK538490/",
       "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-36139": {
+      "label": "StatPearls: Scalenus Muscle",
+      "citation": "Bordoni B, Jozsa F, Varacallo MA. Anatomy, Head and Neck, Scalenus Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2025-03-25.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519058/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-36165": {
+      "label": "StatPearls: Forearm Extensor Carpi Ulnaris Muscle",
+      "citation": "Sawyer E, Sajjad H, Tadi P. Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Ulnaris Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2023-08-28.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539760/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
+    },
+    "statpearls-36325": {
+      "label": "StatPearls: Leg Posterior Compartment",
+      "citation": "Abuqubo R, Graefe SB, La Rose J. Anatomy, Bony Pelvis and Lower Limb: Leg Posterior Compartment. In: StatPearls. Treasure Island (FL): StatPearls Publishing; updated 2026-05-13.",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537340/",
+      "licence": "CC BY-NC-ND 4.0 (read and cited only; no text reproduced)"
     }
   },
-  "reviewFile": "reviews/citations/ATLAS-A-r1.verdicts.json"
+  "reviewFile": "reviews/citations/ATLAS-A-r2.verdicts.json"
 }
