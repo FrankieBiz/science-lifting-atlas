@@ -1,0 +1,354 @@
+{
+  "$comment": "DRAFT editorial text (muscle actions and typical lifts) written for the body explorer. It has NOT passed the evidence pipeline: it is rendered only in local owner-review builds (SBLA_012_PROTOTYPE=local-owner-review) and never shipped in a public build.",
+  "status": "draft-unreviewed",
+  "entries": {
+    "sternocleidomastoid": {
+      "action": "Turns the head to the opposite side and flexes the neck.",
+      "lifts": ["Neck flexion"]
+    },
+    "splenius": {
+      "action": "Extends the head and neck and turns the head to the same side.",
+      "lifts": ["Neck extension"]
+    },
+    "scalenes": {
+      "action": "Bend the neck to the side and raise the upper ribs during hard breathing."
+    },
+    "levator-scapulae": {
+      "action": "Elevates the shoulder blade and turns it downward; bends the neck to the side.",
+      "lifts": ["Shrug"]
+    },
+    "hyoid-muscles": {
+      "action": "Raise and lower the hyoid bone and larynx during swallowing and speech."
+    },
+    "deltoid": {
+      "action": "Raises the arm; its front, side and rear parts move the shoulder in different directions.",
+      "lifts": ["Overhead press", "Lateral raise", "Rear-delt fly"]
+    },
+    "deltoid-clavicular": {
+      "action": "Flexes and inwardly rotates the shoulder."
+    },
+    "deltoid-acromial": {
+      "action": "Raises the arm out to the side (abduction)."
+    },
+    "deltoid-spinal": {
+      "action": "Extends and outwardly rotates the shoulder; pulls the arm back horizontally."
+    },
+    "supraspinatus": {
+      "action": "Starts lifting the arm out to the side and holds the head of the humerus in its socket.",
+      "lifts": ["Lateral raise"]
+    },
+    "infraspinatus": {
+      "action": "Outwardly rotates the arm and steadies the shoulder joint.",
+      "lifts": ["External rotation", "Face pull"]
+    },
+    "teres-minor": {
+      "action": "Outwardly rotates the arm and steadies the shoulder joint.",
+      "lifts": ["External rotation"]
+    },
+    "subscapularis": {
+      "action": "Inwardly rotates the arm and steadies the front of the shoulder joint.",
+      "lifts": ["Internal rotation"]
+    },
+    "teres-major": {
+      "action": "Extends, adducts and inwardly rotates the arm, working with the latissimus dorsi.",
+      "lifts": ["Pull-up", "Row"]
+    },
+    "pectoralis-major": {
+      "action": "Adducts and inwardly rotates the arm; the clavicular head also flexes the shoulder.",
+      "lifts": ["Bench press", "Push-up", "Cable fly", "Dip"]
+    },
+    "pectoralis-major-clavicular": {
+      "action": "Flexes the shoulder and brings the arm across the body."
+    },
+    "pectoralis-major-sternocostal": {
+      "action": "Brings the arm across the body and down from a raised position."
+    },
+    "pectoralis-major-abdominal": {
+      "action": "Pulls the raised arm down and across the body."
+    },
+    "pectoralis-minor": {
+      "action": "Draws the shoulder blade forward and down against the ribs.",
+      "lifts": ["Dip"]
+    },
+    "serratus-anterior": {
+      "action": "Pulls the shoulder blade forward around the ribs and rotates it upward for overhead reach.",
+      "lifts": ["Push-up plus", "Overhead press"]
+    },
+    "subclavius": {
+      "action": "Anchors and depresses the clavicle."
+    },
+    "trapezius": {
+      "action": "Moves and steadies the shoulder blade: elevates, retracts, depresses and upwardly rotates it.",
+      "lifts": ["Shrug", "Row", "Overhead press"]
+    },
+    "trapezius-descending": {
+      "action": "Elevates the shoulder blade and rotates it upward."
+    },
+    "trapezius-transverse": {
+      "action": "Pulls the shoulder blades together (retraction)."
+    },
+    "trapezius-ascending": {
+      "action": "Depresses the shoulder blade and helps rotate it upward."
+    },
+    "latissimus-dorsi": {
+      "action": "Extends, adducts and inwardly rotates the arm; pulls the body up toward a fixed arm.",
+      "lifts": ["Pull-up", "Lat pulldown", "Row"]
+    },
+    "rhomboids": {
+      "action": "Retract the shoulder blades and rotate them downward.",
+      "lifts": ["Row", "Face pull"]
+    },
+    "erector-spinae": {
+      "action": "Extends the spine and bends it to the side; holds the trunk upright under load.",
+      "lifts": ["Deadlift", "Back extension", "Good morning"]
+    },
+    "multifidus": {
+      "action": "Stiffens and extends the spine one segment at a time.",
+      "lifts": ["Deadlift", "Bird dog"]
+    },
+    "semispinalis": {
+      "action": "Extends the upper back and neck."
+    },
+    "quadratus-lumborum": {
+      "action": "Bends the trunk to the side and steadies the pelvis and lowest rib.",
+      "lifts": ["Suitcase carry", "Side plank"]
+    },
+    "rectus-abdominis": {
+      "action": "Flexes the trunk and tilts the pelvis backward.",
+      "lifts": ["Crunch", "Hanging leg raise", "Ab wheel"]
+    },
+    "external-oblique": {
+      "action": "Flexes the trunk and rotates it to the opposite side; compresses the abdomen.",
+      "lifts": ["Pallof press", "Side plank", "Cable woodchop"]
+    },
+    "internal-oblique": {
+      "action": "Flexes the trunk and rotates it to the same side; compresses the abdomen.",
+      "lifts": ["Pallof press", "Side plank"]
+    },
+    "transversus-abdominis": {
+      "action": "Compresses the abdomen and braces the trunk.",
+      "lifts": ["Bracing", "Dead bug"]
+    },
+    "intercostals": {
+      "action": "Move and stiffen the ribs during breathing."
+    },
+    "iliopsoas": {
+      "action": "Flexes the hip; psoas major also steadies the lumbar spine.",
+      "lifts": ["Hanging leg raise", "Sprint"]
+    },
+    "biceps-brachii": {
+      "action": "Flexes the elbow and turns the palm up (supination); assists shoulder flexion.",
+      "lifts": ["Curl", "Chin-up"]
+    },
+    "brachialis": {
+      "action": "Flexes the elbow in every forearm position.",
+      "lifts": ["Hammer curl", "Reverse curl"]
+    },
+    "coracobrachialis": {
+      "action": "Flexes and adducts the arm."
+    },
+    "triceps-brachii": {
+      "action": "Extends the elbow; the long head also extends the shoulder.",
+      "lifts": ["Close-grip bench press", "Dip", "Overhead extension"]
+    },
+    "triceps-long-head": {
+      "action": "Extends the elbow and the shoulder."
+    },
+    "triceps-lateral-head": {
+      "action": "Extends the elbow."
+    },
+    "triceps-medial-head": {
+      "action": "Extends the elbow."
+    },
+    "anconeus": {
+      "action": "Assists elbow extension and steadies the joint."
+    },
+    "brachioradialis": {
+      "action": "Flexes the elbow, strongest with the thumb pointing up.",
+      "lifts": ["Hammer curl"]
+    },
+    "pronator-teres": {
+      "action": "Turns the palm down (pronation) and assists elbow flexion."
+    },
+    "flexor-carpi-radialis": {
+      "action": "Flexes the wrist and bends it toward the thumb side.",
+      "lifts": ["Wrist curl"]
+    },
+    "palmaris-longus": {
+      "action": "Flexes the wrist and tenses the palm. Absent in some people."
+    },
+    "flexor-carpi-ulnaris": {
+      "action": "Flexes the wrist and bends it toward the little-finger side.",
+      "lifts": ["Wrist curl"]
+    },
+    "flexor-digitorum-superficialis": {
+      "action": "Flexes the fingers at the middle joints; a main grip muscle.",
+      "lifts": ["Deadlift grip", "Farmer carry"]
+    },
+    "flexor-digitorum-profundus": {
+      "action": "Flexes the fingertips; essential for crushing grip.",
+      "lifts": ["Deadlift grip", "Dead hang"]
+    },
+    "flexor-pollicis-longus": {
+      "action": "Flexes the thumb."
+    },
+    "pronator-quadratus": {
+      "action": "Turns the palm down (pronation)."
+    },
+    "extensor-carpi-radialis-longus": {
+      "action": "Extends the wrist and bends it toward the thumb side.",
+      "lifts": ["Reverse wrist curl"]
+    },
+    "extensor-carpi-radialis-brevis": {
+      "action": "Extends the wrist; steadies it during gripping.",
+      "lifts": ["Reverse wrist curl"]
+    },
+    "extensor-digitorum": {
+      "action": "Extends the fingers and wrist."
+    },
+    "extensor-digiti-minimi": {
+      "action": "Extends the little finger."
+    },
+    "extensor-carpi-ulnaris": {
+      "action": "Extends the wrist and bends it toward the little-finger side."
+    },
+    "supinator": {
+      "action": "Turns the palm up (supination)."
+    },
+    "abductor-pollicis-longus": {
+      "action": "Moves the thumb away from the palm."
+    },
+    "extensor-pollicis-brevis": {
+      "action": "Extends the thumb at its base."
+    },
+    "extensor-pollicis-longus": {
+      "action": "Extends the thumb."
+    },
+    "extensor-indicis": {
+      "action": "Extends the index finger."
+    },
+    "hand-muscles": {
+      "action": "Fine movements of the fingers and thumb."
+    },
+    "gluteus-maximus": {
+      "action": "Extends and outwardly rotates the hip.",
+      "lifts": ["Squat", "Deadlift", "Hip thrust"]
+    },
+    "gluteus-medius": {
+      "action": "Abducts the hip and keeps the pelvis level when standing on one leg.",
+      "lifts": ["Split squat", "Hip abduction"]
+    },
+    "gluteus-minimus": {
+      "action": "Abducts and inwardly rotates the hip; steadies the pelvis."
+    },
+    "tensor-fasciae-latae": {
+      "action": "Flexes, abducts and inwardly rotates the hip; tenses the iliotibial tract.",
+      "lifts": ["Hip abduction"]
+    },
+    "piriformis": {
+      "action": "Outwardly rotates the extended hip and abducts the flexed hip."
+    },
+    "deep-hip-rotators": {
+      "action": "Outwardly rotate the hip and hold the head of the femur in its socket."
+    },
+    "quadriceps": {
+      "action": "Extends the knee; rectus femoris also flexes the hip.",
+      "lifts": ["Squat", "Leg press", "Lunge", "Leg extension"]
+    },
+    "rectus-femoris": {
+      "action": "Extends the knee and flexes the hip."
+    },
+    "vastus-lateralis": {
+      "action": "Extends the knee."
+    },
+    "vastus-medialis": {
+      "action": "Extends the knee."
+    },
+    "vastus-intermedius": {
+      "action": "Extends the knee."
+    },
+    "sartorius": {
+      "action": "Flexes, abducts and outwardly rotates the hip; flexes the knee."
+    },
+    "adductor-longus": {
+      "action": "Adducts and flexes the hip.",
+      "lifts": ["Copenhagen plank", "Sumo deadlift"]
+    },
+    "adductor-brevis": {
+      "action": "Adducts the hip."
+    },
+    "adductor-magnus": {
+      "action": "Adducts the hip; its rear part also extends the hip.",
+      "lifts": ["Squat", "Sumo deadlift"]
+    },
+    "gracilis": {
+      "action": "Adducts the hip and flexes the knee."
+    },
+    "pectineus": {
+      "action": "Adducts and flexes the hip."
+    },
+    "biceps-femoris": {
+      "action": "Flexes the knee and outwardly rotates the bent knee; the long head also extends the hip.",
+      "lifts": ["Romanian deadlift", "Leg curl", "Nordic curl"]
+    },
+    "biceps-femoris-long-head": {
+      "action": "Extends the hip and flexes the knee."
+    },
+    "biceps-femoris-short-head": {
+      "action": "Flexes the knee."
+    },
+    "semitendinosus": {
+      "action": "Extends the hip, flexes the knee and inwardly rotates the bent knee.",
+      "lifts": ["Romanian deadlift", "Leg curl"]
+    },
+    "semimembranosus": {
+      "action": "Extends the hip, flexes the knee and inwardly rotates the bent knee.",
+      "lifts": ["Romanian deadlift", "Leg curl"]
+    },
+    "gastrocnemius": {
+      "action": "Points the foot (plantarflexion) and assists knee flexion.",
+      "lifts": ["Standing calf raise", "Jump"]
+    },
+    "soleus": {
+      "action": "Points the foot; works hardest with the knee bent.",
+      "lifts": ["Seated calf raise"]
+    },
+    "plantaris": {
+      "action": "Weakly assists plantarflexion and knee flexion."
+    },
+    "tibialis-anterior": {
+      "action": "Lifts the foot (dorsiflexion) and turns the sole inward.",
+      "lifts": ["Tibialis raise"]
+    },
+    "extensor-digitorum-longus": {
+      "action": "Extends the toes and lifts the foot."
+    },
+    "extensor-hallucis-longus": {
+      "action": "Extends the big toe and lifts the foot."
+    },
+    "fibularis-longus": {
+      "action": "Turns the sole outward and points the foot; supports the arch."
+    },
+    "fibularis-brevis": {
+      "action": "Turns the sole outward and points the foot."
+    },
+    "fibularis-tertius": {
+      "action": "Lifts the foot and turns the sole outward."
+    },
+    "tibialis-posterior": {
+      "action": "Points the foot, turns the sole inward and supports the arch."
+    },
+    "flexor-digitorum-longus": {
+      "action": "Flexes the four smaller toes and points the foot."
+    },
+    "flexor-hallucis-longus": {
+      "action": "Flexes the big toe; key for push-off."
+    },
+    "popliteus": {
+      "action": "Unlocks the straightened knee by rotating it."
+    },
+    "foot-muscles": {
+      "action": "Support the arches and move the toes."
+    }
+  }
+}

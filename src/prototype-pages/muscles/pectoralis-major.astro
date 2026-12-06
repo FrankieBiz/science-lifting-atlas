@@ -1,0 +1,464 @@
+---
+import { claimsForPage } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClaimCard from '../../components/evidence/ClaimCard.astro';
+import AnatomyViewer from '../../components/anatomy/AnatomyViewer.astro';
+
+const title = 'Pectoralis Major';
+const description =
+  'Anatomical architecture, functional subdivisions, innervation, and resistance training evidence for the pectoralis major.';
+
+const claimIds = claimsForPage(
+  await loadClaimPages(),
+  'muscles/pectoralis-major/',
+);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  baseUrl="../../"
+  activePath="/muscles"
+>
+  <div class="muscle-page-container">
+    <!-- BREADCRUMBS -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumbs">
+      <ol class="breadcrumb-list">
+        <li><a href="../../">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="../../anatomy/">Anatomy</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Pectoralis Major</li>
+      </ol>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="muscle-header">
+      <div class="plate-eyebrow">
+        <span class="plate-number">Muscle Plate 01</span>
+        <span class="plate-divider" aria-hidden="true">·</span>
+        <span>Anterior Thoracic Wall</span>
+      </div>
+
+      <h1 class="muscle-title">{title}</h1>
+      <p class="muscle-latin">Musculus pectoralis major</p>
+
+      <div class="ontology-tags">
+        <span class="onto-pill">MeSH: D010369</span>
+        <span class="onto-pill">UBERON: 0002381</span>
+        <span class="onto-pill">FMA: 9627</span>
+        <span class="onto-pill onto-pill--status"
+          >{claimIds.length} Reviewed Claims</span
+        >
+      </div>
+
+      <p class="muscle-lead">
+        The pectoralis major is a broad, fan-shaped muscle spanning the anterior
+        chest wall. It comprises three functionally differentiated heads
+        converging on a specialized bilaminar tendon inserting on the proximal
+        humerus, mediating horizontal shoulder adduction, flexion, and internal
+        rotation.
+      </p>
+    </header>
+
+    <!-- ANATOMICAL WORKBENCH EMBED -->
+    <section
+      class="workbench-section"
+      aria-label="Interactive Anatomy Workbench"
+    >
+      <div class="section-subheading">
+        <h2>Interactive Anatomical Inspection</h2>
+        <p>
+          Click muscle subdivisions or skeletal landmarks to inspect lines of
+          pull and biomechanical levers.
+        </p>
+      </div>
+      <AnatomyViewer
+        baseUrl="../../"
+        initialSelectedId="pectoralis-major-sternocostal"
+      />
+    </section>
+
+    <!-- STRUCTURAL OVERVIEW TABS -->
+    <section class="anatomy-breakdown-section" id="subdivisions">
+      <div class="section-subheading">
+        <h2>Functional Subdivisions & Architecture</h2>
+      </div>
+
+      <div class="subdivision-grid">
+        <div class="subdivision-card">
+          <span class="subdivision-badge">Cranial Portion</span>
+          <h3>Pars Clavicularis (Clavicular Head)</h3>
+          <p>
+            Arises from the anterior surface of the medial half of the clavicle.
+            Fibers run laterally and downward, crossing anteriorly to form the
+            superficial anterior layer of the inserting tendon.
+          </p>
+          <ul class="subdivision-specs">
+            <li>
+              <strong>Primary Action:</strong> Shoulder flexion and horizontal adduction
+            </li>
+            <li>
+              <strong>Innervation:</strong> Lateral pectoral nerve (C5, C6, C7)
+            </li>
+            <li>
+              <strong>Optimal Angle:</strong> 30°–45° incline pressing / low-to-high
+              fly
+            </li>
+          </ul>
+        </div>
+
+        <div class="subdivision-card">
+          <span class="subdivision-badge">Central / Major Mass</span>
+          <h3>Pars Sternocostalis (Sternocostal Head)</h3>
+          <p>
+            Originates from the anterior manubrium and sternal body, alongside
+            costal cartilages 1–6. Represents the dominant cross-sectional area
+            and physiological force vector of the chest.
+          </p>
+          <ul class="subdivision-specs">
+            <li>
+              <strong>Primary Action:</strong> Horizontal adduction & internal rotation
+            </li>
+            <li>
+              <strong>Innervation:</strong> Medial and lateral pectoral nerves (C8,
+              T1)
+            </li>
+            <li>
+              <strong>Optimal Angle:</strong> 0° flat bench press / horizontal cable
+              fly
+            </li>
+          </ul>
+        </div>
+
+        <div class="subdivision-card">
+          <span class="subdivision-badge">Caudal Portion</span>
+          <h3>Pars Abdominalis (Abdominal Head)</h3>
+          <p>
+            Originates from the anterior lamella of the rectus sheath. Its
+            fibers twist 180° underneath the sternocostal head before inserting
+            cranial and deep on the humeral crest.
+          </p>
+          <ul class="subdivision-specs">
+            <li>
+              <strong>Primary Action:</strong> Downward adduction & shoulder depression
+            </li>
+            <li>
+              <strong>Innervation:</strong> Medial pectoral nerve (C8, T1)
+            </li>
+            <li>
+              <strong>Optimal Angle:</strong> Decline press, dips, high-to-low cable
+              fly
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSOCIATED EXERCISES -->
+    <section class="exercises-section">
+      <div class="section-subheading">
+        <h2>Target Exercises in the Atlas</h2>
+        <p>Exercises profiled with full biomechanical analyses and claims.</p>
+      </div>
+
+      <div class="exercise-links-grid">
+        <a
+          class="exercise-link-card"
+          href="../../exercises/barbell-flat-bench-press/"
+        >
+          <div class="exercise-link-card__top">
+            <span class="ex-type">Free Weight · Multi-Joint</span>
+            <h3>Barbell Flat Bench Press →</h3>
+          </div>
+          <p>
+            Heavy horizontal push driving sternocostal hypertrophy and compound
+            1RM strength. Analyzed for grip width, arch mechanics, and acute
+            rupture risks.
+          </p>
+        </a>
+
+        <a
+          class="exercise-link-card"
+          href="../../exercises/cable-fly-standing-bilateral-shoulder-height/"
+        >
+          <div class="exercise-link-card__top">
+            <span class="ex-type">Cables · Single-Joint</span>
+            <h3>Standing Bilateral Cable Fly →</h3>
+          </div>
+          <p>
+            Isolated horizontal adduction providing peak continuous resistance
+            at terminal shortening. Evaluated for minimal elbow excursion and
+            low tendon rupture risk.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SCIENTIFIC EVIDENCE CLAIMS REGISTRY -->
+    <section class="claims-section" id="claims">
+      <div class="section-subheading">
+        <h2>Audited Scientific Claims ({claimIds.length})</h2>
+        <p>
+          All 13 evidence records formally audited for citation entailment,
+          population validity, and certainty language.
+        </p>
+      </div>
+
+      <div class="claims-stack">
+        {claimIds.map((cid) => <ClaimCard id={cid} baseUrl="../../" />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .muscle-page-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    font-family: ui-monospace, monospace;
+    color: var(--color-text-tertiary, #5c7080);
+  }
+
+  .breadcrumb-list a {
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+  }
+
+  .breadcrumb-list a:hover {
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .muscle-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 52rem;
+  }
+
+  .plate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+  }
+
+  .plate-number {
+    font-weight: 600;
+    color: #2dd4bf;
+  }
+
+  .muscle-title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary, #e8e3d7);
+    line-height: 1.05;
+  }
+
+  .muscle-latin {
+    margin: -0.25rem 0 0;
+    font-size: 1.125rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-style: italic;
+  }
+
+  .ontology-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0.25rem 0;
+  }
+
+  .onto-pill {
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    font-size: 0.6875rem;
+    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .onto-pill--status {
+    background: rgb(45 212 191 / 15%);
+    color: #2dd4bf;
+    border-color: rgba(45, 212, 191, 0.35);
+  }
+
+  .muscle-lead {
+    margin: 0.5rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .section-subheading {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-subheading h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.625rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+    letter-spacing: -0.02em;
+  }
+
+  .section-subheading p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .subdivision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .subdivision-card {
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .subdivision-badge {
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(212, 106, 95, 0.18);
+    color: #e07267;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .subdivision-card h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .subdivision-card p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .subdivision-specs {
+    margin: 0.5rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .subdivision-specs li {
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .subdivision-specs strong {
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .exercise-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .exercise-link-card {
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .exercise-link-card:hover {
+    border-color: #38bdf8;
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .exercise-link-card__top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .ex-type {
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+  }
+
+  .exercise-link-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .exercise-link-card p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .claims-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (max-width: 58rem) {
+    .subdivision-grid,
+    .exercise-links-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

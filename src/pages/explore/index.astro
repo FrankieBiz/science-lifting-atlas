@@ -1,0 +1,35 @@
+---
+import BodyExplorer from '../../features/body-explorer/BodyExplorer.astro';
+import { localOwnerReview } from '../../lib/presentation/routes';
+
+const review = localOwnerReview();
+---
+
+<!doctype html>
+<html lang="en" class="bx-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="An interactive 3D body for lifters: orbit, peel the layers, and isolate any of 106 muscles and muscle heads."
+    />
+    <meta name="theme-color" content="#151311" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Body · Science-Based Lifting Atlas</title>
+    {review && <meta name="robots" content="noindex, nofollow" />}
+    <link
+      rel="preload"
+      href="../body-explorer/models/body-core.glb"
+      as="fetch"
+      type="model/gltf-binary"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body class="bx-body">
+    <BodyExplorer baseUrl="../" review={review} />
+  </body>
+</html>

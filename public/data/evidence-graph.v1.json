@@ -115,21 +115,21 @@
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (no upper-pectoralis difference across any bench condition over the complete concentric contraction; difference only in the 26 to 50 per cent window)",
+      "locator": "Abstract, Results (no upper-pectoralis difference across any bench condition over the complete concentric contraction; difference only in the 26 to 50 per cent window; lower-pectoralis activation greater at -15, 0 and 30 degrees than at 45 degrees over the complete concentric contraction)",
       "supportStrength": "direct",
       "to": "source-pmid-25799093",
       "type": "contradicts"
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (no significant pectoralis activation difference between flat, inclined and declined positions in elite athletes)",
+      "locator": "Abstract; Results, Bench positions; Discussion (no significant difference in clavicular or sternocostal pectoralis activation between flat, +25-degree inclined and -25-degree declined positions at 6RM in national- and international-level bench press athletes; the reported range p = 0.105 to 1.000 covers both portions together with the posterior deltoid and latissimus dorsi)",
       "supportStrength": "direct",
       "to": "source-pmid-28713459",
       "type": "contradicts"
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract and Results (clavicular peak at 30 degrees; middle and lower portions highest at 0 degrees; above 45 degrees pectoralis performance decreases)",
+      "locator": "Abstract and Results (clavicular peak at 30 degrees; middle and lower portions highest at 0 degrees; above 45 degrees pectoralis performance decreases); Table 2 pairwise comparisons (upper portion, 0 versus 15, 30 and 45 degrees: p = 0.977, 0.688 and 1.000; middle and lower portions, every pairwise difference p = 0.016 or less, with Results text reporting lower activity as the bench inclination increased)",
       "supportStrength": "direct",
       "to": "source-pmid-33049982",
       "type": "contradicts"
@@ -143,7 +143,7 @@
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (clavicular activation greater in the incline press eccentric phase only; sternal activation greater in bench and incline than shoulder press)",
+      "locator": "Results 3.3 and 3.4 and Table 3 (full text, PMC4590897): clavicular activation greater in the 45-degree incline than in the flat dumbbell press in both the concentric (P = 0.001) and eccentric (P < 0.001) phases; no significant sternal difference between flat and incline (P = 0.229 concentric, P = 0.779 eccentric); minimal 4.5 kg dumbbells. The abstract sentence on the concentric phase does not match Results 3.4 or Table 3, which are used",
       "supportStrength": "partially-direct",
       "to": "source-pmid-26464884",
       "type": "qualifies"
@@ -157,21 +157,14 @@
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (middle and lower pectoralis output decreased with increasing angle; no significant upper-pectoralis effect reported)",
-      "supportStrength": "partially-direct",
-      "to": "source-pmid-39764299",
-      "type": "qualifies"
-    },
-    {
-      "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (clavicular head greater at 44 and 56 degrees than at 0 degrees; no increase from 44 to 56 degrees; sternocostal greater at 44 than at 56 degrees)",
+      "locator": "Abstract, Results (clavicular head greater at 44 and 56 degrees than at 0 degrees; no significant 44-versus-56-degree clavicular difference reported; sternocostal head greater at 0 degrees than at 28, 44 and 56 degrees, p = 0.013, 0.018 and 0.001, and greater at 44 than at 56 degrees)",
       "supportStrength": "direct",
       "to": "source-pmid-20512064",
       "type": "supports"
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (clavicular head more excited on the inclined bench press; direction only)",
+      "locator": "Abstract, Results; accepted author manuscript (AIR Unimi, handle 2434/670735), Results and Tables 1 and 2 (ten competitive bodybuilders at 80 per cent of the 1RM measured for each exercise; clavicular head more excited on the 45-degree inclined than on the horizontal bench press in the concentric phase, but in the eccentric phase more excited on the horizontal bench press than in every other exercise, including the 45-degree incline; sternocostal head more excited on the horizontal than on the inclined bench press in the concentric phase, with the eccentric phase following a similar pattern and the horizontal-over-incline sternocostal difference also significant there in Table 2; direction only)",
       "supportStrength": "partially-direct",
       "to": "source-pmid-31397215",
       "type": "supports"
@@ -185,8 +178,8 @@
     },
     {
       "from": "claim-bench-press-inclination-shifts-regional-activation",
-      "locator": "Abstract, Results (clavicular head greater on the incline, sternocostal greater on the flat bench, p < 0.001)",
-      "supportStrength": "direct",
+      "locator": "Abstract, Results (within each condition, between heads: clavicular head greater than sternocostal head on the 45-degree incline and sternocostal head greater than clavicular head on the flat bench, p < 0.001; a shift in regional distribution, not a between-condition comparison of either head)",
+      "supportStrength": "partially-direct",
       "to": "source-pmid-36334406",
       "type": "supports"
     },
@@ -816,10 +809,10 @@
       "certainty": "low",
       "id": "claim-bench-press-inclination-shifts-regional-activation",
       "kind": "claim",
-      "label": "Raising the bench usually takes work away from the lower chest, though not in every study that measured it. Whether it adds work to the upper chest is not settled: the best single study suggests a peak around 30 degrees rather than a steady increase, and pooled evidence finds no clear upper-chest difference at all.",
+      "label": "Raising the bench usually takes work away from the lower chest, though not in every study that measured it. Whether it adds work to the upper chest is not settled: the largest single study found upper-chest activity highest around 30 degrees, but not significantly higher than on a flat bench and not rising steadily with angle, and pooled evidence finds no clear upper-chest difference at all.",
       "mixedEvidence": true,
       "publicationState": "unpublished",
-      "recordChecksum": "7f053a7dd4ef5721268a5417b3256d142272aec4c3d36dc1a0a0bf779a4c7477",
+      "recordChecksum": "219142e1b87918e0bdb9b18f246fe21259d99193eaca14326433ea8f48d5ff3e",
       "reviewState": "approved"
     },
     {
@@ -1045,478 +1038,471 @@
       "kind": "source",
       "label": "Anatomy, Thorax, Pectoralis Major Major.",
       "publicationStatus": "current",
-      "recordChecksum": "a69d256f694bdd1f01aa8dd4675c9208e82a4fc17f291c74ed6b8758461a5f7a"
+      "recordChecksum": "059527c6a23535b39eb8690e89b0d1d716ee1c6f200540b4f19e3d8e47a48a07"
     },
     {
       "id": "source-bookshelf-nbk556059",
       "kind": "source",
       "label": "Anatomy, Thorax, Medial Pectoral Nerves.",
       "publicationStatus": "current",
-      "recordChecksum": "bd01cf8d0f283b86581c964853df7bf683d5850ef927c4a57fe27af810c9d490"
+      "recordChecksum": "68440ae5bbb177c3454debf6319f1609b659e92ccb2144bcdba15fe4ca479fa2"
     },
     {
       "id": "source-doi-10-1590-s1517-86922007000100012",
       "kind": "source",
       "label": "Comparação entre a atividade EMG do peitoral maior, deltóide anterior e tríceps braquial durante os exercícios supino reto e crucifixo",
       "publicationStatus": "current",
-      "recordChecksum": "22016f2b64d70f3b72a19a40cfb0bc2456756a76c1f4adb06f80f1c6637e6175"
+      "recordChecksum": "cce74964f44c30ba4bd62f2168020ab61c4f52e588185a67b127ddde9d949e62"
     },
     {
       "id": "source-doi-10-3390-app13085203",
       "kind": "source",
       "label": "Electromyographic Activity of the Pectoralis Major Muscle during Traditional Bench Press and Other Variants of Pectoral Exercises: A Systematic Review and Meta-Analysis",
       "publicationStatus": "current",
-      "recordChecksum": "3e06ffa672bcfcef212e18098ebe3e7160d51084dd2ba9eee3b130a91e080f5e"
+      "recordChecksum": "a5b95ed42b6c366ba5c606725de2fedeb45dd90499535a2ae5e1b885134554bb"
     },
     {
       "id": "source-doi-10-47206-ijsc-v1i1-39",
       "kind": "source",
       "label": "The Effect of 12 Variations of the Bench Press Exercise on the EMG Activity of Three Heads of the Pectoralis Major",
       "publicationStatus": "current",
-      "recordChecksum": "3c409ec2f5a2d07bd2f129b9471b8a1b56470689f832c3b011c0d15a8680aace"
+      "recordChecksum": "924d0b48c10e0dee70e353b55e79596f1ee2ad14d695461b798ec76ae36d1075"
     },
     {
       "id": "source-handle-1793-62857",
       "kind": "source",
       "label": "Electromyographical analysis of the pectoralis major muscle during various chest exercises",
       "publicationStatus": "current",
-      "recordChecksum": "5da36b27cc37583b3cee4315811bb73ac5f071bc58f75e66fc65283113c6215a"
+      "recordChecksum": "3952a575b9bec752644966f80f9337f9cf0e37f29bd3fd024a233924031e71c7"
     },
     {
       "id": "source-pmid-10795675",
       "kind": "source",
       "label": "Rupture of the pectoralis major: a meta-analysis of 112 cases.",
       "publicationStatus": "current",
-      "recordChecksum": "b213b2de4787dc1abb60ba9e777e544a3083776c01d880586e93b8567fafbb60"
+      "recordChecksum": "d5d46c7d78ace0cba520d6d49dfa4546ab45ddf9e2edc968fee835da0553a2db"
     },
     {
       "id": "source-pmid-11040310",
       "kind": "source",
       "label": "The anatomy of the pectoral nerves and their significance in brachial plexus reconstruction.",
       "publicationStatus": "current",
-      "recordChecksum": "e99f923395c4175bcd04451128b3825cf015d6fd6eb36fc185b55707eb0c8496"
+      "recordChecksum": "ba1a76588f22e2011632b83c5cd49093750effef6f6e607d3fec66e3629ec32a"
     },
     {
       "id": "source-pmid-12661129",
       "kind": "source",
       "label": "Electromyographic validation of basic exercises for physical conditioning programmes. IV. Analysis of the deltoid muscle (anterior portion) and pectoralis major muscle (clavicular portion) in frontal-lateral cross, dumbbells exercises.",
       "publicationStatus": "current",
-      "recordChecksum": "8773bfc88f6a72cc790e325db66e4196d3ffd9b4b5cb5cc88344632307baf95a"
+      "recordChecksum": "b5a770f95cf74533bae06f2afe73f2863823d0abd9fb071bbe4f7c9eb846d8c9"
     },
     {
       "id": "source-pmid-12661130",
       "kind": "source",
       "label": "Electromyographic validation of basic exercises for physical conditioning programmes. V. The comparison of the response in the deltoid muscle (anterior portion) and the pectoralis major muscle (clavicular portion) determined by the frontal-lateral cross, dumbbells and the rowing exercises.",
       "publicationStatus": "current",
-      "recordChecksum": "738c6f35c9e8c3562797b9ce8e0006e230872387c25c0966a687294951b00845"
+      "recordChecksum": "90a9e0acb1f51bad081ea4737d054313a2f4549f195b7f0904c079c4e8e89e80"
     },
     {
       "id": "source-pmid-15903389",
       "kind": "source",
       "label": "Electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts.",
       "publicationStatus": "current",
-      "recordChecksum": "6a254549ce69829f6a31d7f3d4bf67063e7154b6b891a8bbce285c76073770b4"
+      "recordChecksum": "0846d986e68cf17f56760e81bf7175081ddb2486f7fc3abb81abb97c89c60f3a"
     },
     {
       "id": "source-pmid-16095407",
       "kind": "source",
       "label": "The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press.",
       "publicationStatus": "current",
-      "recordChecksum": "9a971c5dee96fc71131a50a270a10a878542c9cc2add92916965882d7a6ba7ac"
+      "recordChecksum": "02fa44cfff0bf22c24011e76fed24f5aa10c3e49a3ebc07fc08d75f62dd96b98"
     },
     {
       "id": "source-pmid-16458022",
       "kind": "source",
       "label": "Muscles within muscles: Coordination of 19 muscle segments within three shoulder muscles during isometric motor tasks.",
       "publicationStatus": "current",
-      "recordChecksum": "af41ff836f99a36a4178da1ea4dd1759c97db501c8be8f368d7cf8169859149d"
+      "recordChecksum": "e5ec801b50d1265a9c4ae4ae5cce9c2690a68e62d4dfff63053e5b3f3a87b221"
     },
     {
       "id": "source-pmid-18691376",
       "kind": "source",
       "label": "Moment arms of the muscles crossing the anatomical shoulder.",
       "publicationStatus": "current",
-      "recordChecksum": "283c8982114d1c33040cba9f87d832e2fc5440dc66cba9f4c5f5e4a98f23cdd2"
+      "recordChecksum": "2d8e36bdb51f132ffe5358750412e7fee3e5a39d0f1c8d47695901aac35b07f3"
     },
     {
       "id": "source-pmid-19291757",
       "kind": "source",
       "label": "Three-dimensional study of pectoralis major muscle and tendon architecture.",
       "publicationStatus": "current",
-      "recordChecksum": "10f57a5cd706f73f4c700759b7765969995893f85ef1e16ad46437188c82b06d"
+      "recordChecksum": "fd34fb41eadb3a9cd802001a8984be124195e3f051e4d4169a309f1a4acffe4d"
     },
     {
       "id": "source-pmid-20512064",
       "kind": "source",
       "label": "An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles.",
       "publicationStatus": "current",
-      "recordChecksum": "0ba5f2119a41563642161e94337137a87a832e86ac9a87cc2fe5c34529bd385b"
+      "recordChecksum": "8bf8cf55ee2edbd2b5d0d8e166a645cd46e2dee89e3386c32275b3169c7701ed"
     },
     {
       "id": "source-pmid-20870556",
       "kind": "source",
       "label": "An electromyographic analysis of functional differentiation in human pectoralis major muscle.",
       "publicationStatus": "current",
-      "recordChecksum": "0931188cec166d87f76f88057e7de344566b02ee2648ac67a68c98a68369580d"
+      "recordChecksum": "3b86e1ff808d63e6a54de3ac6f9881660fd10dd47f386de884983914667d8956"
     },
     {
       "id": "source-pmid-21064160",
       "kind": "source",
       "label": "Moment arms of the shoulder muscles during axial rotation.",
       "publicationStatus": "current",
-      "recordChecksum": "070160889691ee798ad900a508590dd688091bcd64dfcffccfd910a7ca5bc5cb"
+      "recordChecksum": "a0f681eb941f43ec962283649af0651a1e2b9325b4f76a733e07bf7754c15d88"
     },
     {
       "id": "source-pmid-21667914",
       "kind": "source",
       "label": "Proximal humerus shaft fracture after pectoralis major tendon rupture repair.",
       "publicationStatus": "current",
-      "recordChecksum": "94b8d133049a51824801db13eb21f9c96fec7b8f6e00e0f6117925380c3a85a6"
+      "recordChecksum": "6a0f5d7136125977b064705d99f94c274fd4f81fe68faed6f9656eb2fdc1ac79"
     },
     {
       "id": "source-pmid-21975455",
       "kind": "source",
       "label": "The function of neuromuscular compartments in human shoulder muscles.",
       "publicationStatus": "current",
-      "recordChecksum": "6e63d04ba057808eb091a6d73b26886bd186348634304afab884fa061c4f1c44"
+      "recordChecksum": "fe0df8cf880a324c6521f67d95c3ea524b8b23d53cb50dffca6daeec601c377d"
     },
     {
       "id": "source-pmid-22534124",
       "kind": "source",
       "label": "The anatomy of the pectoral nerves and its significance in breast augmentation, axillary dissection and pectoral muscle flaps.",
       "publicationStatus": "current",
-      "recordChecksum": "646302754cbfab624c6d70e058f93b807fad331a45b23938c9079abe766cf0bd"
+      "recordChecksum": "8ba239bf44c9411e006beb479189e7a782e9281a9b5e4f09ccb1cb88491e4909"
     },
     {
       "id": "source-pmid-23444001",
       "kind": "source",
       "label": "Anatomy and tensile strength of the abdominal head of the pectoralis major muscle in relation to transaxillary breast augmentation.",
       "publicationStatus": "current",
-      "recordChecksum": "4317ec69d7e6f9faaad9e62402b922f3eb024561df27bbb6480793d2119646ad"
+      "recordChecksum": "8b3924d1740d23d9d0e1bbb21ed1da50dba5072579f8e559cf84955379dbf071"
     },
     {
       "id": "source-pmid-25693862",
       "kind": "source",
       "label": "Neurovascular distribution within the abdominal head of the pectoralis major muscle: Application to breast and flap surgery.",
       "publicationStatus": "current",
-      "recordChecksum": "6ce8652444e29995776469c66a211a223cc9d341e9b8f0928f5ab36ec542cd08"
+      "recordChecksum": "110ffa90a204306bce2af306390635c1a1eab58acf3303df20e8e737818f18c3"
     },
     {
       "id": "source-pmid-25713681",
       "kind": "source",
       "label": "Influence of exercise order on electromyographic activity during upper body resistance training.",
       "publicationStatus": "current",
-      "recordChecksum": "5adb85e690925e9677d7cb21d23ac8a82cee0515263cd1385ed50080b8068d2f"
+      "recordChecksum": "5417ed6285c3a458103a713d2e0cd3220e0cd4af3ccbeba4d1f38e2c2901edd5"
     },
     {
       "id": "source-pmid-25799093",
       "kind": "source",
       "label": "Influence of bench angle on upper extremity muscular activation during bench press exercise",
       "publicationStatus": "current",
-      "recordChecksum": "a1cd51db91c0a4cb740c2d1caee8a07056ac35182f01caac3b063446cf71b5a1"
+      "recordChecksum": "57fa77ca0fe437178d2c33cd54d69d90722760ded268b2cdf9edf52bc5ff495b"
     },
     {
       "id": "source-pmid-26464884",
       "kind": "source",
       "label": "Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises",
       "publicationStatus": "current",
-      "recordChecksum": "5aa81257a28f6a4154cf65ed32d30c6c66c801e6fc502a0464b2a2e4ddf868fd"
+      "recordChecksum": "0c705f3ae255f74063248555239a685f94f70069162f30457175af522268afd7"
     },
     {
       "id": "source-pmid-2779404",
       "kind": "source",
       "label": "A biomechanical analysis of the sticking region in the bench press.",
       "publicationStatus": "current",
-      "recordChecksum": "7de5a998e7d441e94374646aa3f157bc52523bd439d1ee8e7f040cd65a2217ff"
+      "recordChecksum": "2045cacd2e2a205fda65a2b30a3aafd94ce715efd949ade88d218cb19c883657"
     },
     {
       "id": "source-pmid-28713459",
       "kind": "source",
       "label": "The Effects of Bench Press Variations in Competitive Athletes on Muscle Activity and Performance.",
       "publicationStatus": "current",
-      "recordChecksum": "c5d1d2911d2e1bdcb24b67eec46e136500fc226e2a08faa20f643ec08ecc2861"
+      "recordChecksum": "60403dcf04046ed3492f36611d9d9e2269195764824068db32d1f27749e5354f"
     },
     {
       "id": "source-pmid-28719731",
       "kind": "source",
       "label": "Anatomical versus functional motor points of selected upper body muscles.",
       "publicationStatus": "current",
-      "recordChecksum": "dea0b56c91e3684d7a059a88540b5bfe367f9a00b0a99cb2210e2dbd3d49a0d9"
+      "recordChecksum": "fa60f812f140f68d6fb1fdd2bb157fbcff2c862e9c35a543223c9712142276cf"
     },
     {
       "id": "source-pmid-28823503",
       "kind": "source",
       "label": "Quantifying differences in the material properties of the fiber regions of the pectoralis major using ultrasound shear wave elastography.",
       "publicationStatus": "current",
-      "recordChecksum": "1a41c13f07f328bd241d8d26443b60865bd4aa7a6d125699563d42d0363fb128"
+      "recordChecksum": "ccac26e161bc4a61c0f15d7a1ac553b44826419ef7fad3478ef062cf0c09018b"
     },
     {
       "id": "source-pmid-29312007",
       "kind": "source",
       "label": "Resistance Training with Single vs. Multi-joint Exercises at Equal Total Load Volume: Effects on Body Composition, Cardiorespiratory Fitness, and Muscle Strength.",
       "publicationStatus": "current",
-      "recordChecksum": "038587b8d527f259ee4956031597494b37a2b4e4457944cad6c6d4db73352477"
+      "recordChecksum": "90c9709279582d76a803406fe21a1426a1bfee8a6455246e5fa595773e267854"
     },
     {
       "id": "source-pmid-29541130",
       "kind": "source",
       "label": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain.",
       "publicationStatus": "current",
-      "recordChecksum": "b83691442e24ae2d5717fd6cf85866ac12ff56be2b81f189c85fc8b1b2acfb52"
+      "recordChecksum": "554f494eb51b9fa3531993908eb4381f40e1fd87191dcfbf09c5fff32e5d8538"
     },
     {
       "id": "source-pmid-30870768",
       "kind": "source",
       "label": "Innervation zone locations distribute medially within the pectoralis major muscle during bench press exercise.",
       "publicationStatus": "current",
-      "recordChecksum": "56ef46e3344f4fda64933986913dab5ec6eb722cc9a0ad418780f04b045851ce"
+      "recordChecksum": "3cc6f10d9dfa4493e86a49f78dc10998ac450a2022ab53388ec4176a523eff4b"
     },
     {
       "id": "source-pmid-31061824",
       "kind": "source",
       "label": "Anatomical Variations of the Pectoralis Major Muscle: Notes on Their Impact on Pectoral Nerve Innervation Patterns and Discussion on Their Clinical Relevance.",
       "publicationStatus": "current",
-      "recordChecksum": "b83965681bdc44c9519becfbe7735f38d7dff1a1bd2835410476d4b5d1b16aa4"
+      "recordChecksum": "2550ef90ea16872813276102557f55ec7c483b733554dc3734585eb4d8c334ce"
     },
     {
       "id": "source-pmid-31303006",
       "kind": "source",
       "label": "Analysis of Return to Sport and Weight Training After Repair of the Pectoralis Major Tendon.",
       "publicationStatus": "current",
-      "recordChecksum": "ac206976f9361b61fa4c48b54acb458ab3e378e2c04685cc3a30afb5ecb6ccb8"
+      "recordChecksum": "153938a757a2923721742c5f6f219623e7b23acb2d23f77ae807eff877927350"
     },
     {
       "id": "source-pmid-31397215",
       "kind": "source",
       "label": "Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders.",
       "publicationStatus": "current",
-      "recordChecksum": "fd0d25dc049622b6b8261d64c9f1035598c579497beb82c48367e1bb1339788a"
+      "recordChecksum": "4830b9a033da3021ca001237116391b67daf5bb05351f74616cc7999a01bd8d3"
     },
     {
       "id": "source-pmid-31668905",
       "kind": "source",
       "label": "Static optimization underestimates antagonist muscle activity at the glenohumeral joint: A musculoskeletal modeling study.",
       "publicationStatus": "current",
-      "recordChecksum": "9be089baeec81a59fb22fb187e4f08b8001f2efd02f543b15a46cea204c6896d"
+      "recordChecksum": "15f514ac46d8da494936fbdededc144c9ce0c257bd0b926ab21ab0cbc7933452"
     },
     {
       "id": "source-pmid-32169467",
       "kind": "source",
       "label": "Pectoralis major tendon and enthesis: anatomic, magnetic resonance imaging, ultrasonographic, and histologic investigation.",
       "publicationStatus": "current",
-      "recordChecksum": "3a760541efe7caac08bf810a35c9541808078c37d0ca48626275a5d2364cd59a"
+      "recordChecksum": "29cd11e312b9443a1a1d030657d4f679b1db333c663dcabf3ff75b11e7b65172"
     },
     {
       "id": "source-pmid-32577421",
       "kind": "source",
       "label": "Magnetic Resonance Imaging of Pectoralis Major Injuries in an Active Duty Military Cohort: Mechanism Affects Tear Location.",
       "publicationStatus": "current",
-      "recordChecksum": "d2808d2a0841b6aa0bbbdca743661a1d8f6113059f2a1b65a3c7767431248578"
+      "recordChecksum": "2b88abfe516a556fcde71781228b60b6c726762108d23b64d4e2b41613b77ec3"
     },
     {
       "id": "source-pmid-32922646",
       "kind": "source",
       "label": "Effects of Horizontal and Incline Bench Press on Neuromuscular Adaptations in Untrained Young Men.",
       "publicationStatus": "current",
-      "recordChecksum": "d915a4c5e4acce28642084614f4abaac03bedc23d319e8c5d5924803d36e242f"
+      "recordChecksum": "e99ebf8745523335740bc760e01b37407ac28401513e9b4fbeefc38cd4bbbde4"
     },
     {
       "id": "source-pmid-33049982",
       "kind": "source",
       "label": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise",
       "publicationStatus": "current",
-      "recordChecksum": "812048f4f04938ac903a6a91c6a824d6fb85bbebae23e2811d6cd6de18f2779e"
+      "recordChecksum": "bd2d3121a82ee0937b75e12ba6d0fcb2e5f04a6f8287e34a0e06752b582f0199"
     },
     {
       "id": "source-pmid-33239937",
       "kind": "source",
       "label": "A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males.",
       "publicationStatus": "current",
-      "recordChecksum": "0e92f27daf9cd1854a6eb54f6ac277c4b1fdf4cc29abb883badd1117123e859d"
+      "recordChecksum": "69665bb8aa29ae9082b871a16b6fb2310ab1df875a749523a7695e68131ef5ff"
     },
     {
       "id": "source-pmid-33310606",
       "kind": "source",
       "label": "Standard bipolar surface EMG estimations mischaracterize pectoralis major activity in commonly performed tasks.",
       "publicationStatus": "current",
-      "recordChecksum": "065f340f94a7d5ff8b83f42c8ad6e7c56f82d86f1b06d500579314ddf231c280"
+      "recordChecksum": "db13e2a73b218364b36e464e9ab799a32b37eb05b6faeb54203ce09f479b894a"
     },
     {
       "id": "source-pmid-33555823",
       "kind": "source",
       "label": "Understanding Bench Press Biomechanics-The Necessity of Measuring Lateral Barbell Forces.",
       "publicationStatus": "current",
-      "recordChecksum": "11d8558524274d06e526e1d431a79271d73f2674ca9429689ff1898ee105cde1"
+      "recordChecksum": "8623c099215d74124f42fae74df86c7d660a54952bbb5be209d4936642a7fc1b"
     },
     {
       "id": "source-pmid-34009684",
       "kind": "source",
       "label": "Age and sex influence the activation-dependent stiffness of the pectoralis major.",
       "publicationStatus": "current",
-      "recordChecksum": "f81068313404758768a54647b31cc18d012e953d4f3cdf2b8bd97ee442b1c522"
+      "recordChecksum": "a3f579c50e20da9e2126d38984b9f05be407784b3d7b5df8b3531b771fba6583"
     },
     {
       "id": "source-pmid-34644424",
       "kind": "source",
       "label": "Non-uniform excitation of the pectoralis major muscle during flat and inclined bench press exercises.",
       "publicationStatus": "current",
-      "recordChecksum": "2808b1093422130dab3f57d6f074215e3d1125a1f1df9812012440066e2ef931"
+      "recordChecksum": "89083efaff3b45cd531f7d800368d3073a380dd35eb76c3a2181b685f89da137"
     },
     {
       "id": "source-pmid-34857426",
       "kind": "source",
       "label": "Pectoralis Cross-Sectional Area can be Accurately Measured using Panoramic Ultrasound: A Validity and Repeatability Study.",
       "publicationStatus": "current",
-      "recordChecksum": "dc3d126c77b0357e362759466bdfa8686a8672d7491513ac5b1921ba00886a55"
+      "recordChecksum": "fb034e4a7619f5fb93a0a64184c0dd69f2ab0c509a15d418e724443838e63349"
     },
     {
       "id": "source-pmid-35033973",
       "kind": "source",
       "label": "Muscle volume vs. anatomical cross-sectional area: Different muscle assessment does not affect the muscle size-strength relationship.",
       "publicationStatus": "current",
-      "recordChecksum": "3f6e42b8e89d6679eb1467ec0496ee7ecef05bf2fb519c9f8e6533f76d832ccb"
+      "recordChecksum": "76b2b41cfe8096f29d0729d335fc65b14224257892f3464b0a341b1bea0e1a27"
     },
     {
       "id": "source-pmid-35093733",
       "kind": "source",
       "label": "Differential regional pectoralis major activation indicates functional diversity in healthy females.",
       "publicationStatus": "current",
-      "recordChecksum": "fa1e87e757906dc714576dab01a0b60d016276c1f1578ff3aef71d1bb5ce1bef"
+      "recordChecksum": "b0865b7bbf0eaa174f6685b2b35cc899c64b4c95f6827ca25ea3245a8844fa43"
     },
     {
       "id": "source-pmid-35157403",
       "kind": "source",
       "label": "Understanding Bench Press Biomechanics-Training Expertise and Sex Affect Lifting Technique and Net Joint Moments.",
       "publicationStatus": "current",
-      "recordChecksum": "b87066b04dc5d062e68c7a4cdc3ead3c600f87aeea1c31d9d2422def47acf940"
+      "recordChecksum": "3a30c678629cc67832888f647337e6600d6abe2ebcdd340012c0bea13201f3b6"
     },
     {
       "id": "source-pmid-35196672",
       "kind": "source",
       "label": "Extramuscular and Intramuscular Course of the Nerve Innervating the Abdominal Part of the Pectoralis Major Muscle: An Anatomical Study with Regard to Transaxillary Endoscopic Subpectoral Breast Augmentation.",
       "publicationStatus": "current",
-      "recordChecksum": "976696c39108e7be654d13c2edcfd50c2c37f5869a3b046f753611a1024e6820"
+      "recordChecksum": "23fa6bf17646d30efb1977824db148c52bc0e49fe8f5ed01c59651df39fcdf94"
     },
     {
       "id": "source-pmid-35202059",
       "kind": "source",
       "label": "Chest Exercises: Movement and Loading of Shoulder, Elbow and Wrist Joints.",
       "publicationStatus": "current",
-      "recordChecksum": "a11f4acd1a4fd9e4facceee19b2f8d3f89b1c68773172bfdf44e4db8929b0a8b"
+      "recordChecksum": "fc45cbfcffac6b72031f808dd812d9270a80bff8e4ebda70eccecd7f65fec08e"
     },
     {
       "id": "source-pmid-35413736",
       "kind": "source",
       "label": "[Rupture of the pectoralis major muscle in amateur athletes: a rare injury or often overlooked?].",
       "publicationStatus": "current",
-      "recordChecksum": "84f87134d32c2a95cf3052b8287b4b44ae18d420a1e96615cd459c8f419d5bca"
+      "recordChecksum": "70c61d9569d4dae5e2bb106fce3cc99d451acf232554246647ad1a592f0d9d1d"
     },
     {
       "id": "source-pmid-35599468",
       "kind": "source",
       "label": "Activation of upper limb muscles in subjects with scapular dyskinesis during bench-press and dumbbell fly on stable and unstable surfaces.",
       "publicationStatus": "current",
-      "recordChecksum": "1d74a58bf94f90ee96b10bbeed3ed78069e1eb06b1a3ce336612bd92760f9c24"
+      "recordChecksum": "26a5b2a00ae0753d5f1eb24149f9f91c19d853c7bf64791bc545b95c066308f5"
     },
     {
       "id": "source-pmid-3579399",
       "kind": "source",
       "label": "The anatomy of the pectoral nerves and its significance to the general and plastic surgeon.",
       "publicationStatus": "current",
-      "recordChecksum": "2442fc88a22897dd4040231d9c505943d2e371b019c11a6c4b95b46d946295d7"
+      "recordChecksum": "39ebfca73dcdd330288cf17a14caa81f7adf1f926395e0e27338e269128a72df"
     },
     {
       "id": "source-pmid-36157089",
       "kind": "source",
       "label": "Qualitative and Quantitative Anatomy of the Humeral Attachment of the Pectoralis Major Muscle and Structures at Risk: A Cadaveric Study.",
       "publicationStatus": "current",
-      "recordChecksum": "4f67c2b345a89b3d1a7242956db5a6302d4680feb94d19a2e8b286653f070008"
+      "recordChecksum": "fc4c95d5cd4fc794afd6374508972234e7c8b4d1da05349a2b657b30c17c9350"
     },
     {
       "id": "source-pmid-36334406",
       "kind": "source",
       "label": "Non-uniform excitation of pectoralis major induced by changes in bench press inclination leads to uneven variations in the cross-sectional area measured by panoramic ultrasonography.",
       "publicationStatus": "current",
-      "recordChecksum": "f2f069e5e95424b0e1e76874d420b672f643680786b2e469a8543d139ca960aa"
+      "recordChecksum": "ba1cf8ee4136e31a80e26882f701bb3aabcc962e4107c349b87c3065cde4a562"
     },
     {
       "id": "source-pmid-36396899",
       "kind": "source",
       "label": "Quantifying the Generality of Strength Adaptation: A Meta-Analysis.",
       "publicationStatus": "current",
-      "recordChecksum": "e471f89a3bdf31e49e15ba6666ee060a85e7387d0514380340c59e1d6af43dc5"
+      "recordChecksum": "e6b7f86de48948e7ece7bb5227e31d0be8d0afb45363cc926bf214ffe48384d3"
     },
     {
       "id": "source-pmid-37229415",
       "kind": "source",
       "label": "Comparison of Muscle Activity between the Horizontal Bench Press and the Seated Chest Press Exercises Using Several Grips.",
       "publicationStatus": "current",
-      "recordChecksum": "c208cd4df88bf101da98341084d58fd57b5f6019b72a2f67f848c984f4234285"
+      "recordChecksum": "d4167d024e494266e507bb648505c36f60f7c520b92a94f223c980378a5e2544"
     },
     {
       "id": "source-pmid-37675501",
       "kind": "source",
       "label": "Pectoralis major and triceps brachii cross-sectional area measured on different planes: the effect on the muscle size-strength relationship.",
       "publicationStatus": "current",
-      "recordChecksum": "85cb956407dc4320ae384d1a014fadca3957665992220dd858ed222d25c27389"
+      "recordChecksum": "b937378b157ff06cf60158cea452eb3f0bdcdfc2a71acd2e5f84bec31bbb3673"
     },
     {
       "id": "source-pmid-37939425",
       "kind": "source",
       "label": "The in vivo passive stretch response of the pectoralis major is region-specific.",
       "publicationStatus": "current",
-      "recordChecksum": "4cba765f82af71b046f7da7d49d92f6db58de7d357482fd00437325a0bcc0794"
+      "recordChecksum": "76744d16ec63ee4c4ccd1c354ea3b7b4a83ac69d6b8e9b172ed422e13af944cb"
     },
     {
       "id": "source-pmid-38189926",
       "kind": "source",
       "label": "Distal insertion of the clavicular portion of pectoralis major muscle: anatomical study.",
       "publicationStatus": "current",
-      "recordChecksum": "c6d10971a852065315421bdc2f03b08dfbba7cef0411a97b321c10696b47ce25"
+      "recordChecksum": "83512bbc213713fe5b394eab71449c0d8de295bb9eba443be733661259b94d00"
     },
     {
       "id": "source-pmid-38240811",
       "kind": "source",
       "label": "Influence of 8-weeks of supervised static stretching or resistance training of pectoral major muscles on maximal strength, muscle thickness and range of motion.",
       "publicationStatus": "current",
-      "recordChecksum": "dc3aaee326416b7d180fc46d4fb80fcf47a80471aaba8156b6c5b8aaa89d2ab9"
-    },
-    {
-      "id": "source-pmid-39764299",
-      "kind": "source",
-      "label": "Comparison of muscle activities during bench press at different angles in beginners",
-      "publicationStatus": "current",
-      "recordChecksum": "9d2e94e6511a04073de1f667272246571dfdb975184a897ec6f13006c1a1d9af"
+      "recordChecksum": "02b1a7f8613779b03793c413cfe3e1a5ad1ea63a0e9672db4f73b676d71fc117"
     },
     {
       "id": "source-pmid-40269203",
       "kind": "source",
       "label": "Acute muscle excitation response across various bench press ranges of motion.",
       "publicationStatus": "current",
-      "recordChecksum": "8e6da38e42192dd4c94f65162b5b0f5e9dd0699012d1f34ff284304af62f320b"
+      "recordChecksum": "ef7d98d81f322a798d556acb3cc2b5d8ac5d2e15a9e30cbc3305dc0d42e6043c"
     },
     {
       "id": "source-pmid-42376296",
       "kind": "source",
       "label": "Shoulder angle effects on neuromuscular activation and rapid force production: sEMG time-frequency and force-time analyses.",
       "publicationStatus": "current",
-      "recordChecksum": "ccc82a784611951910ab1813e4c041869c5805fa4e4dd82c1acad4bde30b285f"
+      "recordChecksum": "06f4195fd4f87186e5c0a5b682f00538b4677fe7770d61f87fcdf438d695b769"
     },
     {
       "id": "source-pmid-42434169",
       "kind": "source",
       "label": "Complex Intratendinous Pectoralis Major Rupture After Heavy Bench Press.",
       "publicationStatus": "current",
-      "recordChecksum": "cf8744db9221c341660e4e053e6bdd9e96fca9ca923df1e38b91222e24b199a7"
+      "recordChecksum": "b9d2e534d530e8a40503bd25ccd282722954f12f4c069185285eb29024cf632b"
     },
     {
       "id": "source-pmid-9356931",
       "kind": "source",
       "label": "Shoulder muscle moment arms during horizontal flexion and elevation.",
       "publicationStatus": "current",
-      "recordChecksum": "d80982f7fd7966a7687eacd4016b16c211e8cac0172cd9c9188d720f2674d264"
+      "recordChecksum": "abe986515507d07f46e92301616a2ba46d62d329955178ca14180f2196d25e5f"
     }
   ],
   "schemaVersion": 1,
-  "sourceStatusSnapshot": "2026-09-15"
+  "sourceStatusSnapshot": "2026-12-06"
 }

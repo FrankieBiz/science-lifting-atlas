@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/navigation/Footer.astro';
+import SearchModal from '../components/search/SearchModal.astro';
+import { localOwnerReview } from '../lib/presentation/routes';
+
+interface Props {
+  title?: string;
+  description?: string;
+  baseUrl?: string;
+  activePath?: string;
+}
+
+const {
+  title = 'Science-Based Lifting Atlas',
+  description = 'Evidence-first resistance training anatomy',
+  baseUrl = './',
+  activePath = '/',
+} = Astro.props;
+
+const review = localOwnerReview();
+
+const fullTitle =
+  title === 'Science-Based Lifting Atlas'
+    ? title
+    : `${title} · Science-Based Lifting Atlas`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    {review && <meta name="robots" content="noindex, nofollow" />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {
+      review && (
+        <aside class="review-banner" aria-label="Unpublished preview notice">
+          <strong>Local owner review — not for distribution.</strong> Claims on
+          these pages are reviewed but unpublished, and page prose outside the
+          claim cards has not passed the evidence pipeline.
+        </aside>
+      )
+    }
+
+    <Header baseUrl={baseUrl} activePath={activePath} review={review} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer baseUrl={baseUrl} review={review} />
+
+    <SearchModal baseUrl={baseUrl} review={review} />
+  </body>
+</html>
+
+<style>
+  .review-banner {
+    background: var(--color-bg-elevated, #162230);
+    border-bottom: 1px dashed var(--color-certainty-moderate, #f59e0b);
+    color: var(--color-text-primary, #e8e3d7);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    padding: var(--space-2, 0.5rem) clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .review-banner strong {
+    color: var(--color-certainty-moderate, #f59e0b);
+  }
+</style>

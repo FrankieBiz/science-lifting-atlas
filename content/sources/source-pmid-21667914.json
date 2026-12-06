@@ -15,12 +15,12 @@
   },
   "projectSummary": "A second independent record of pectoralis major tendon rupture occurring during the index exercise. The subsequent fracture is a complication of the surgical repair and is outside this project's scope, which does not give treatment or rehabilitation advice.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2027-01-05",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "statusCheckedAt": "2026-12-06",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Crossref REST API works record plus the Crossref/Retraction Watch CSV export, both fetched 2026-09-13"
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-12-06; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "indirect",

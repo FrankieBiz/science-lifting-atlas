@@ -1,0 +1,13 @@
+Body explorer model files (body-core.glb, body-deep.glb, ../poster.webp)
+
+Adapted from Z-Anatomy - The libre 3D atlas of anatomy (Gauthier Kervyn and
+contributors), https://github.com/Z-Anatomy/Models-of-human-anatomy,
+licensed CC BY-SA 4.0. Z-Anatomy's models derive in part from BodyParts3D,
+(c) The Database Center for Life Science, credited by Z-Anatomy as
+CC BY-SA 2.1 Japan.
+
+These adapted files are licensed CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes, sources and checksums: see LICENSE.md and manifest.json in this
+directory.

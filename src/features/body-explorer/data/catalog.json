@@ -1,0 +1,1166 @@
+{
+  "$comment": "Body explorer catalog. Source names are Z-Anatomy object base names; the pipeline adds the .l/.r sides. Muscle layers are superficial or deep; a part may override its muscle's layer. Draft function text lives in drafts.json (owner-review builds only).",
+  "schemaVersion": 1,
+  "regions": [
+    {
+      "id": "chest",
+      "name": "Chest"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    },
+    {
+      "id": "shoulder",
+      "name": "Shoulder"
+    },
+    {
+      "id": "arm",
+      "name": "Upper arm"
+    },
+    {
+      "id": "forearm",
+      "name": "Forearm and hand"
+    },
+    {
+      "id": "core",
+      "name": "Core"
+    },
+    {
+      "id": "hip",
+      "name": "Hip"
+    },
+    {
+      "id": "thigh",
+      "name": "Thigh"
+    },
+    {
+      "id": "leg",
+      "name": "Lower leg and foot"
+    },
+    {
+      "id": "neck",
+      "name": "Neck"
+    },
+    {
+      "id": "head",
+      "name": "Head"
+    }
+  ],
+  "muscles": [
+    {
+      "id": "sternocleidomastoid",
+      "name": "Sternocleidomastoid",
+      "common": "SCM",
+      "region": "neck",
+      "layer": "superficial",
+      "sources": ["Sternocleidomastoid muscle"]
+    },
+    {
+      "id": "splenius",
+      "name": "Splenius",
+      "common": "Neck extensors",
+      "region": "neck",
+      "layer": "deep",
+      "sources": ["Splenius capitis muscle", "Splenius colli muscle"],
+      "ta2Term": "Splenius muscles"
+    },
+    {
+      "id": "scalenes",
+      "name": "Scalenes",
+      "common": "Scalenes",
+      "region": "neck",
+      "layer": "deep",
+      "sources": [
+        "Scalenus anterior muscle",
+        "Scalenus medius muscle",
+        "Scalenus posterior muscle"
+      ]
+    },
+    {
+      "id": "levator-scapulae",
+      "name": "Levator scapulae",
+      "common": "Levator scapulae",
+      "region": "neck",
+      "layer": "deep",
+      "sources": ["Levator scapulae"]
+    },
+    {
+      "id": "hyoid-muscles",
+      "name": "Hyoid muscles",
+      "common": "Front-of-neck muscles",
+      "region": "neck",
+      "layer": "superficial",
+      "sources": [
+        "Sternohyoid muscle",
+        "Omohyoid muscle",
+        "Sternothyroid muscle",
+        "Thyrohyoid muscle",
+        "Mylohyoid muscle",
+        "Anterior belly of digastric muscle",
+        "Posterior belly of digastric muscle",
+        "Intermediate tendon of digastric muscle",
+        "Stylohyoid muscle",
+        "Geniohyoid muscle"
+      ],
+      "context": true
+    },
+    {
+      "id": "deltoid",
+      "name": "Deltoid",
+      "common": "Delts",
+      "region": "shoulder",
+      "layer": "superficial",
+      "azimuth": 0.95,
+      "parts": [
+        {
+          "id": "deltoid-clavicular",
+          "name": "Clavicular part",
+          "common": "Front delt",
+          "sources": ["Clavicular part of deltoid muscle"]
+        },
+        {
+          "id": "deltoid-acromial",
+          "name": "Acromial part",
+          "common": "Side delt",
+          "sources": ["Acromial part of deltoid muscle"]
+        },
+        {
+          "id": "deltoid-spinal",
+          "name": "Spinal part",
+          "common": "Rear delt",
+          "sources": ["Scapular spinal part of deltoid muscle"]
+        }
+      ]
+    },
+    {
+      "id": "supraspinatus",
+      "name": "Supraspinatus",
+      "common": "Rotator cuff",
+      "region": "shoulder",
+      "layer": "deep",
+      "group": "Rotator cuff",
+      "sources": ["Supraspinatus muscle"]
+    },
+    {
+      "id": "infraspinatus",
+      "name": "Infraspinatus",
+      "common": "Rotator cuff",
+      "region": "shoulder",
+      "layer": "superficial",
+      "group": "Rotator cuff",
+      "sources": ["Infraspinatus muscle"]
+    },
+    {
+      "id": "teres-minor",
+      "name": "Teres minor",
+      "common": "Rotator cuff",
+      "region": "shoulder",
+      "layer": "superficial",
+      "group": "Rotator cuff",
+      "sources": ["Teres minor muscle"]
+    },
+    {
+      "id": "subscapularis",
+      "name": "Subscapularis",
+      "common": "Rotator cuff",
+      "region": "shoulder",
+      "layer": "deep",
+      "group": "Rotator cuff",
+      "sources": ["Subscapularis muscle"]
+    },
+    {
+      "id": "teres-major",
+      "name": "Teres major",
+      "common": "Teres major",
+      "region": "shoulder",
+      "layer": "superficial",
+      "sources": ["Teres major muscle"]
+    },
+    {
+      "id": "pectoralis-major",
+      "name": "Pectoralis major",
+      "common": "Pecs",
+      "region": "chest",
+      "layer": "superficial",
+      "parts": [
+        {
+          "id": "pectoralis-major-clavicular",
+          "name": "Clavicular head",
+          "common": "Upper chest",
+          "sources": ["Clavicular head of pectoralis major muscle"]
+        },
+        {
+          "id": "pectoralis-major-sternocostal",
+          "name": "Sternocostal head",
+          "common": "Mid chest",
+          "sources": ["Sternocostal head of pectoralis major muscle"]
+        },
+        {
+          "id": "pectoralis-major-abdominal",
+          "name": "Abdominal part",
+          "common": "Lower chest",
+          "sources": ["(Abdominal part of pectoralis major muscle)"]
+        }
+      ],
+      "exerciseIds": [
+        "barbell-flat-bench-press",
+        "cable-fly-standing-bilateral-shoulder-height"
+      ]
+    },
+    {
+      "id": "pectoralis-minor",
+      "name": "Pectoralis minor",
+      "common": "Pec minor",
+      "region": "chest",
+      "layer": "deep",
+      "sources": ["Pectoralis minor muscle"]
+    },
+    {
+      "id": "serratus-anterior",
+      "name": "Serratus anterior",
+      "common": "Serratus",
+      "region": "chest",
+      "layer": "superficial",
+      "sources": ["Serratus anterior muscle"]
+    },
+    {
+      "id": "subclavius",
+      "name": "Subclavius",
+      "common": "Subclavius",
+      "region": "chest",
+      "layer": "deep",
+      "sources": ["Subclavius muscle"]
+    },
+    {
+      "id": "trapezius",
+      "name": "Trapezius",
+      "common": "Traps",
+      "region": "back",
+      "layer": "superficial",
+      "parts": [
+        {
+          "id": "trapezius-descending",
+          "name": "Descending part",
+          "common": "Upper traps",
+          "sources": ["Descending part of trapezius muscle"]
+        },
+        {
+          "id": "trapezius-transverse",
+          "name": "Transverse part",
+          "common": "Middle traps",
+          "sources": ["Transverse part of trapezius muscle"]
+        },
+        {
+          "id": "trapezius-ascending",
+          "name": "Ascending part",
+          "common": "Lower traps",
+          "sources": ["Ascending part of trapezius muscle"]
+        }
+      ]
+    },
+    {
+      "id": "latissimus-dorsi",
+      "name": "Latissimus dorsi",
+      "common": "Lats",
+      "region": "back",
+      "layer": "superficial",
+      "sources": ["Latissimus dorsi muscle"]
+    },
+    {
+      "id": "rhomboids",
+      "name": "Rhomboids",
+      "common": "Rhomboids",
+      "region": "back",
+      "layer": "deep",
+      "parts": [
+        {
+          "id": "rhomboid-major",
+          "name": "Rhomboid major",
+          "common": "Rhomboid major",
+          "sources": ["Rhomboid major muscle"]
+        },
+        {
+          "id": "rhomboid-minor",
+          "name": "Rhomboid minor",
+          "common": "Rhomboid minor",
+          "sources": ["Rhomboid minor muscle"]
+        }
+      ]
+    },
+    {
+      "id": "erector-spinae",
+      "name": "Erector spinae",
+      "common": "Spinal erectors",
+      "region": "back",
+      "layer": "deep",
+      "parts": [
+        {
+          "id": "iliocostalis",
+          "name": "Iliocostalis",
+          "common": "Lateral column",
+          "sources": [
+            "Iliocostalis lumborum muscle",
+            "Iliocostalis thoracis muscle",
+            "Iliocostalis colli muscle"
+          ],
+          "ta2Term": "Iliocostalis muscles"
+        },
+        {
+          "id": "longissimus",
+          "name": "Longissimus",
+          "common": "Middle column",
+          "sources": [
+            "Longissimus thoracis muscle",
+            "Longissimus colli muscle",
+            "Longissimus capitis muscle"
+          ],
+          "ta2Term": "Longissimus muscles"
+        },
+        {
+          "id": "spinalis",
+          "name": "Spinalis",
+          "common": "Medial column",
+          "sources": [
+            "Spinalis thoracis muscle",
+            "Spinalis colli muscle",
+            "Spinalis capitis muscle"
+          ],
+          "ta2Term": "Spinalis muscles"
+        }
+      ]
+    },
+    {
+      "id": "multifidus",
+      "name": "Multifidus",
+      "common": "Multifidus",
+      "region": "back",
+      "layer": "deep",
+      "sources": [
+        "Multifidus lumborum muscle",
+        "Multifidus thoracis muscle",
+        "Multifidus colli muscle"
+      ],
+      "ta2Term": "Multifidus muscles"
+    },
+    {
+      "id": "semispinalis",
+      "name": "Semispinalis",
+      "common": "Semispinalis",
+      "region": "back",
+      "layer": "deep",
+      "sources": ["Semispinalis thoracis muscle", "Semispinalis colli muscle"],
+      "ta2Term": "Semispinalis muscles"
+    },
+    {
+      "id": "quadratus-lumborum",
+      "name": "Quadratus lumborum",
+      "common": "QL",
+      "region": "back",
+      "layer": "deep",
+      "sources": ["Quadratus lumborum muscle"]
+    },
+    {
+      "id": "rectus-abdominis",
+      "name": "Rectus abdominis",
+      "common": "Abs",
+      "region": "core",
+      "layer": "superficial",
+      "sources": ["Rectus abdominis muscle", "Pyramidalis muscle"]
+    },
+    {
+      "id": "external-oblique",
+      "name": "External oblique",
+      "common": "Obliques",
+      "region": "core",
+      "layer": "superficial",
+      "group": "Obliques",
+      "sources": ["External abdominal oblique muscle"]
+    },
+    {
+      "id": "internal-oblique",
+      "name": "Internal oblique",
+      "common": "Obliques",
+      "region": "core",
+      "layer": "deep",
+      "group": "Obliques",
+      "sources": ["Internal abdominal oblique muscle"]
+    },
+    {
+      "id": "transversus-abdominis",
+      "name": "Transversus abdominis",
+      "common": "Deep core",
+      "region": "core",
+      "layer": "deep",
+      "sources": ["Transversus abdominis muscle"]
+    },
+    {
+      "id": "intercostals",
+      "name": "Intercostals",
+      "common": "Rib muscles",
+      "region": "core",
+      "layer": "deep",
+      "sources": [
+        "External intercostal muscles",
+        "Internal intercostal muscles"
+      ]
+    },
+    {
+      "id": "iliopsoas",
+      "name": "Iliopsoas",
+      "common": "Hip flexors",
+      "region": "hip",
+      "layer": "deep",
+      "parts": [
+        {
+          "id": "psoas-major",
+          "name": "Psoas major",
+          "common": "Psoas",
+          "sources": ["Psoas major"]
+        },
+        {
+          "id": "iliacus",
+          "name": "Iliacus",
+          "common": "Iliacus",
+          "sources": ["Iliacus muscle"]
+        }
+      ]
+    },
+    {
+      "id": "biceps-brachii",
+      "name": "Biceps brachii",
+      "common": "Biceps",
+      "region": "arm",
+      "layer": "superficial",
+      "parts": [
+        {
+          "id": "biceps-long-head",
+          "name": "Long head",
+          "common": "Outer biceps",
+          "sources": ["Long head of biceps brachii"]
+        },
+        {
+          "id": "biceps-short-head",
+          "name": "Short head",
+          "common": "Inner biceps",
+          "sources": ["Short head of biceps brachii"]
+        }
+      ]
+    },
+    {
+      "id": "brachialis",
+      "name": "Brachialis",
+      "common": "Brachialis",
+      "region": "arm",
+      "layer": "superficial",
+      "sources": ["Brachialis muscle"]
+    },
+    {
+      "id": "coracobrachialis",
+      "name": "Coracobrachialis",
+      "common": "Coracobrachialis",
+      "region": "arm",
+      "layer": "deep",
+      "sources": ["Coracobrachialis muscle"]
+    },
+    {
+      "id": "triceps-brachii",
+      "name": "Triceps brachii",
+      "common": "Triceps",
+      "region": "arm",
+      "layer": "superficial",
+      "parts": [
+        {
+          "id": "triceps-long-head",
+          "name": "Long head",
+          "common": "Long head",
+          "sources": ["Long head of triceps brachii"]
+        },
+        {
+          "id": "triceps-lateral-head",
+          "name": "Lateral head",
+          "common": "Lateral head",
+          "sources": ["Lateral head of triceps brachii"]
+        },
+        {
+          "id": "triceps-medial-head",
+          "name": "Medial head",
+          "common": "Medial head",
+          "sources": ["Medial head of triceps brachii"],
+          "layer": "deep"
+        }
+      ]
+    },
+    {
+      "id": "anconeus",
+      "name": "Anconeus",
+      "common": "Anconeus",
+      "region": "arm",
+      "layer": "superficial",
+      "sources": ["Anconeus muscle"]
+    },
+    {
+      "id": "brachioradialis",
+      "name": "Brachioradialis",
+      "common": "Brachioradialis",
+      "region": "forearm",
+      "layer": "superficial",
+      "sources": ["Brachioradialis muscle"]
+    },
+    {
+      "id": "pronator-teres",
+      "name": "Pronator teres",
+      "common": "Pronator",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm flexors",
+      "sources": [
+        "Superficial head of pronator teres",
+        "Deep head of pronator teres"
+      ]
+    },
+    {
+      "id": "flexor-carpi-radialis",
+      "name": "Flexor carpi radialis",
+      "common": "Wrist flexor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm flexors",
+      "sources": ["Flexor carpi radialis"]
+    },
+    {
+      "id": "palmaris-longus",
+      "name": "Palmaris longus",
+      "common": "Palmaris",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm flexors",
+      "sources": ["Palmaris longus muscle"]
+    },
+    {
+      "id": "flexor-carpi-ulnaris",
+      "name": "Flexor carpi ulnaris",
+      "common": "Wrist flexor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm flexors",
+      "sources": [
+        "Humeral head of flexor carpi ulnaris",
+        "Ulnar head of flexor carpi ulnaris"
+      ]
+    },
+    {
+      "id": "flexor-digitorum-superficialis",
+      "name": "Flexor digitorum superficialis",
+      "common": "Finger flexor",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm flexors",
+      "sources": [
+        "Humero-ulnar head of flexor digitorum superficialis",
+        "Radial head of flexor digitorum superficialis"
+      ]
+    },
+    {
+      "id": "flexor-digitorum-profundus",
+      "name": "Flexor digitorum profundus",
+      "common": "Deep finger flexor",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm flexors",
+      "sources": ["Flexor digitorum profundus"]
+    },
+    {
+      "id": "flexor-pollicis-longus",
+      "name": "Flexor pollicis longus",
+      "common": "Thumb flexor",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm flexors",
+      "sources": ["Flexor pollicis longus"]
+    },
+    {
+      "id": "pronator-quadratus",
+      "name": "Pronator quadratus",
+      "common": "Pronator",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm flexors",
+      "sources": ["Pronator quadratus"]
+    },
+    {
+      "id": "extensor-carpi-radialis-longus",
+      "name": "Extensor carpi radialis longus",
+      "common": "Wrist extensor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": ["Extensor carpi radialis longus"]
+    },
+    {
+      "id": "extensor-carpi-radialis-brevis",
+      "name": "Extensor carpi radialis brevis",
+      "common": "Wrist extensor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": ["Extensor carpi radialis brevis"]
+    },
+    {
+      "id": "extensor-digitorum",
+      "name": "Extensor digitorum",
+      "common": "Finger extensor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": ["Extensor digitorum"]
+    },
+    {
+      "id": "extensor-digiti-minimi",
+      "name": "Extensor digiti minimi",
+      "common": "Little-finger extensor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": ["Extensor digiti minimi"]
+    },
+    {
+      "id": "extensor-carpi-ulnaris",
+      "name": "Extensor carpi ulnaris",
+      "common": "Wrist extensor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": [
+        "Humeral head of extensor carpi ulnaris",
+        "Ulnar head of extensor carpi ulnaris"
+      ]
+    },
+    {
+      "id": "supinator",
+      "name": "Supinator",
+      "common": "Supinator",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm extensors",
+      "sources": ["Supinator"]
+    },
+    {
+      "id": "abductor-pollicis-longus",
+      "name": "Abductor pollicis longus",
+      "common": "Thumb abductor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": ["Abductor pollicis longus"]
+    },
+    {
+      "id": "extensor-pollicis-brevis",
+      "name": "Extensor pollicis brevis",
+      "common": "Thumb extensor",
+      "region": "forearm",
+      "layer": "superficial",
+      "group": "Forearm extensors",
+      "sources": ["Extensor pollicis brevis"]
+    },
+    {
+      "id": "extensor-pollicis-longus",
+      "name": "Extensor pollicis longus",
+      "common": "Thumb extensor",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm extensors",
+      "sources": ["Extensor pollicis longus"]
+    },
+    {
+      "id": "extensor-indicis",
+      "name": "Extensor indicis",
+      "common": "Index extensor",
+      "region": "forearm",
+      "layer": "deep",
+      "group": "Forearm extensors",
+      "sources": ["Extensor indicis"]
+    },
+    {
+      "id": "hand-muscles",
+      "name": "Intrinsic hand muscles",
+      "common": "Hand",
+      "region": "forearm",
+      "layer": "superficial",
+      "sources": [
+        "Abductor digiti minimi of hand",
+        "Abductor pollicis brevis",
+        "Deep head of flexor pollicis brevis",
+        "Superficial head of flexor pollicis brevis",
+        "Dorsal interossei muscles of hand",
+        "Palmar interossei muscles",
+        "Flexor digiti minimi of hand",
+        "Lumbrical muscles of hand",
+        "Oblique head of adductor pollicis",
+        "Transverse head of adductor pollicis",
+        "Opponens digiti minimi muscle of hand",
+        "Opponens pollicis muscle"
+      ],
+      "context": true,
+      "ta2Term": "Muscles of hand"
+    },
+    {
+      "id": "gluteus-maximus",
+      "name": "Gluteus maximus",
+      "common": "Glutes",
+      "region": "hip",
+      "layer": "superficial",
+      "group": "Glutes",
+      "sources": ["Gluteus maximus muscle"]
+    },
+    {
+      "id": "gluteus-medius",
+      "name": "Gluteus medius",
+      "common": "Side glutes",
+      "region": "hip",
+      "layer": "superficial",
+      "group": "Glutes",
+      "sources": ["Gluteus medius muscle"]
+    },
+    {
+      "id": "gluteus-minimus",
+      "name": "Gluteus minimus",
+      "common": "Deep glute",
+      "region": "hip",
+      "layer": "deep",
+      "group": "Glutes",
+      "sources": ["Gluteus minimus muscle"]
+    },
+    {
+      "id": "tensor-fasciae-latae",
+      "name": "Tensor fasciae latae",
+      "common": "TFL",
+      "region": "hip",
+      "layer": "superficial",
+      "parts": [
+        {
+          "id": "tensor-fasciae-latae-belly",
+          "name": "Muscle belly",
+          "common": "TFL",
+          "sources": ["Tensor fasciae latae"]
+        },
+        {
+          "id": "iliotibial-tract",
+          "name": "Iliotibial tract",
+          "common": "IT band",
+          "sources": ["Iliotibial tract"]
+        }
+      ]
+    },
+    {
+      "id": "piriformis",
+      "name": "Piriformis",
+      "common": "Piriformis",
+      "region": "hip",
+      "layer": "deep",
+      "group": "Deep hip rotators",
+      "sources": ["Piriformis muscle"]
+    },
+    {
+      "id": "deep-hip-rotators",
+      "name": "Deep hip rotators",
+      "common": "Short rotators",
+      "region": "hip",
+      "layer": "deep",
+      "group": "Deep hip rotators",
+      "parts": [
+        {
+          "id": "obturator-internus",
+          "name": "Obturator internus",
+          "common": "Obturator internus",
+          "sources": ["Obturator internus"]
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "common": "Gemelli",
+          "sources": ["Superior gemellus muscle", "Inferior gemellus muscle"]
+        },
+        {
+          "id": "quadratus-femoris",
+          "name": "Quadratus femoris",
+          "common": "Quadratus femoris",
+          "sources": ["Quadratus femoris muscle"]
+        },
+        {
+          "id": "obturator-externus",
+          "name": "Obturator externus",
+          "common": "Obturator externus",
+          "sources": ["Obturator externus"]
+        }
+      ]
+    },
+    {
+      "id": "quadriceps",
+      "name": "Quadriceps femoris",
+      "common": "Quads",
+      "region": "thigh",
+      "layer": "superficial",
+      "parts": [
+        {
+          "id": "rectus-femoris",
+          "name": "Rectus femoris",
+          "common": "Rectus femoris",
+          "sources": ["Rectus femoris muscle"]
+        },
+        {
+          "id": "vastus-lateralis",
+          "name": "Vastus lateralis",
+          "common": "Outer quad",
+          "sources": ["Vastus lateralis muscle"]
+        },
+        {
+          "id": "vastus-medialis",
+          "name": "Vastus medialis",
+          "common": "Teardrop",
+          "sources": ["Vastus medialis muscle"]
+        },
+        {
+          "id": "vastus-intermedius",
+          "name": "Vastus intermedius",
+          "common": "Deep quad",
+          "sources": ["Vastus intermedius muscle"],
+          "layer": "deep"
+        }
+      ]
+    },
+    {
+      "id": "sartorius",
+      "name": "Sartorius",
+      "common": "Sartorius",
+      "region": "thigh",
+      "layer": "superficial",
+      "sources": ["Sartorius muscle"]
+    },
+    {
+      "id": "adductor-longus",
+      "name": "Adductor longus",
+      "common": "Adductors",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Adductors",
+      "sources": ["Adductor longus"]
+    },
+    {
+      "id": "adductor-brevis",
+      "name": "Adductor brevis",
+      "common": "Adductors",
+      "region": "thigh",
+      "layer": "deep",
+      "group": "Adductors",
+      "sources": ["Adductor brevis"]
+    },
+    {
+      "id": "adductor-magnus",
+      "name": "Adductor magnus",
+      "common": "Adductors",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Adductors",
+      "sources": ["Adductor magnus", "(Adductor minimus)"]
+    },
+    {
+      "id": "gracilis",
+      "name": "Gracilis",
+      "common": "Adductors",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Adductors",
+      "sources": ["Gracilis muscle"]
+    },
+    {
+      "id": "pectineus",
+      "name": "Pectineus",
+      "common": "Adductors",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Adductors",
+      "sources": ["Pectineus muscle"]
+    },
+    {
+      "id": "biceps-femoris",
+      "name": "Biceps femoris",
+      "common": "Outer hamstring",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Hamstrings",
+      "parts": [
+        {
+          "id": "biceps-femoris-long-head",
+          "name": "Long head",
+          "common": "Long head",
+          "sources": ["Long head of biceps femoris"]
+        },
+        {
+          "id": "biceps-femoris-short-head",
+          "name": "Short head",
+          "common": "Short head",
+          "sources": ["Short head of biceps femoris"],
+          "layer": "deep"
+        }
+      ]
+    },
+    {
+      "id": "semitendinosus",
+      "name": "Semitendinosus",
+      "common": "Inner hamstring",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Hamstrings",
+      "sources": ["Semitendinosus muscle"]
+    },
+    {
+      "id": "semimembranosus",
+      "name": "Semimembranosus",
+      "common": "Inner hamstring",
+      "region": "thigh",
+      "layer": "superficial",
+      "group": "Hamstrings",
+      "sources": ["Semimembranosus muscle"]
+    },
+    {
+      "id": "gastrocnemius",
+      "name": "Gastrocnemius",
+      "common": "Calves",
+      "region": "leg",
+      "layer": "superficial",
+      "group": "Calves",
+      "parts": [
+        {
+          "id": "gastrocnemius-medial-head",
+          "name": "Medial head",
+          "common": "Inner calf",
+          "sources": ["Medial head of gastrocnemius"]
+        },
+        {
+          "id": "gastrocnemius-lateral-head",
+          "name": "Lateral head",
+          "common": "Outer calf",
+          "sources": ["Lateral head of gastrocnemius"]
+        },
+        {
+          "id": "calcaneal-tendon",
+          "name": "Calcaneal tendon",
+          "common": "Achilles tendon",
+          "sources": ["Calcaneal tendon"]
+        }
+      ]
+    },
+    {
+      "id": "soleus",
+      "name": "Soleus",
+      "common": "Calves",
+      "region": "leg",
+      "layer": "superficial",
+      "group": "Calves",
+      "sources": ["Soleus muscle"]
+    },
+    {
+      "id": "plantaris",
+      "name": "Plantaris",
+      "common": "Plantaris",
+      "region": "leg",
+      "layer": "superficial",
+      "group": "Calves",
+      "sources": ["Plantaris muscle"]
+    },
+    {
+      "id": "tibialis-anterior",
+      "name": "Tibialis anterior",
+      "common": "Shin",
+      "region": "leg",
+      "layer": "superficial",
+      "sources": ["Tibialis anterior muscle"]
+    },
+    {
+      "id": "extensor-digitorum-longus",
+      "name": "Extensor digitorum longus",
+      "common": "Toe extensor",
+      "region": "leg",
+      "layer": "superficial",
+      "sources": [
+        "Extensor digitorum longus",
+        "Tendon of extensor digitorum longus"
+      ]
+    },
+    {
+      "id": "extensor-hallucis-longus",
+      "name": "Extensor hallucis longus",
+      "common": "Big-toe extensor",
+      "region": "leg",
+      "layer": "superficial",
+      "sources": ["Extensor hallucis longus"]
+    },
+    {
+      "id": "fibularis-longus",
+      "name": "Fibularis longus",
+      "common": "Peroneals",
+      "region": "leg",
+      "layer": "superficial",
+      "group": "Fibulars",
+      "sources": ["Fibularis longus muscle"]
+    },
+    {
+      "id": "fibularis-brevis",
+      "name": "Fibularis brevis",
+      "common": "Peroneals",
+      "region": "leg",
+      "layer": "superficial",
+      "group": "Fibulars",
+      "sources": ["Fibularis brevis muscle"]
+    },
+    {
+      "id": "fibularis-tertius",
+      "name": "Fibularis tertius",
+      "common": "Peroneals",
+      "region": "leg",
+      "layer": "deep",
+      "group": "Fibulars",
+      "sources": ["Fibularis tertius muscle"]
+    },
+    {
+      "id": "tibialis-posterior",
+      "name": "Tibialis posterior",
+      "common": "Deep calf",
+      "region": "leg",
+      "layer": "deep",
+      "sources": ["Tibialis posterior muscle"]
+    },
+    {
+      "id": "flexor-digitorum-longus",
+      "name": "Flexor digitorum longus",
+      "common": "Toe flexor",
+      "region": "leg",
+      "layer": "deep",
+      "sources": ["Flexor digitorum longus"]
+    },
+    {
+      "id": "flexor-hallucis-longus",
+      "name": "Flexor hallucis longus",
+      "common": "Big-toe flexor",
+      "region": "leg",
+      "layer": "deep",
+      "sources": ["Flexor hallucis longus"]
+    },
+    {
+      "id": "popliteus",
+      "name": "Popliteus",
+      "common": "Popliteus",
+      "region": "leg",
+      "layer": "deep",
+      "sources": ["Popliteus muscle"]
+    },
+    {
+      "id": "foot-muscles",
+      "name": "Intrinsic foot muscles",
+      "common": "Foot",
+      "region": "leg",
+      "layer": "superficial",
+      "sources": [
+        "Abductor digiti minimi of foot",
+        "Abductor hallucis",
+        "Dorsal interossei muscles of foot",
+        "Extensor digitorum brevis",
+        "Extensor hallucis brevis",
+        "Flexor digiti minimi of foot",
+        "Flexor digitorum brevis",
+        "Lumbrical muscles of foot",
+        "Plantar interossei muscles",
+        "Quadratus plantae muscle",
+        "Oblique head of adductor hallucis",
+        "Transverse head of adductor hallucis",
+        "Lateral head of flexor hallucis brevis",
+        "Medial head of flexor hallucis brevis"
+      ],
+      "context": true,
+      "ta2Term": "Muscles of foot"
+    }
+  ],
+  "skeleton": [
+    {
+      "id": "skeleton-skull",
+      "name": "Skull",
+      "select": {
+        "collection": "1: Skeletal system",
+        "include": "(bone|Mandible|Maxilla|Vomer|tooth|incisor|canine|premolar|molar|Hyoid)",
+        "exclude": "(Malleus|Incus|Stapes|cells of ethmoid|Sinus of|metacarpal|metatarsal|Hip bone|Capitate|Hamate|Lunate|Scaphoid|Trapezium|Trapezoid|Triquetrum|Pisiform|Cuboid|Navicular|cuneiform|Nasal bone|Lacrimal)"
+      }
+    },
+    {
+      "id": "skeleton-spine",
+      "name": "Vertebral column",
+      "select": {
+        "collection": "1: Skeletal system",
+        "include": "^(Vertebra |Atlas|Axis|Sacrum|Coccyx)"
+      },
+      "extraSelect": {
+        "collection": "3: Joints",
+        "include": "^Intervertebral disc"
+      }
+    },
+    {
+      "id": "skeleton-thorax",
+      "name": "Thoracic skeleton",
+      "select": {
+        "collection": "1: Skeletal system",
+        "include": "( rib|^Costal cartilage|sternum|^Xiphoid)"
+      }
+    },
+    {
+      "id": "skeleton-upper-limb",
+      "name": "Bones of the upper limb",
+      "select": {
+        "collection": "1: Skeletal system",
+        "include": "^(Clavicle|Scapula|Humerus|Radius|Ulna|Capitate|Hamate|Lunate|Scaphoid|Trapezium|Trapezoid|Triquetrum|Pisiform|.*metacarpal|.*finger of hand)"
+      }
+    },
+    {
+      "id": "skeleton-lower-limb",
+      "name": "Bones of the lower limb",
+      "select": {
+        "collection": "1: Skeletal system",
+        "include": "^(Hip bone|Femur|Patella|Tibia|Fibula|Talus|Calcaneus|Cuboid|Navicular|.*cuneiform|.*metatarsal|.*finger of foot|Sesamoid bones of foot)"
+      }
+    }
+  ],
+  "skin": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "layer": "skin",
+      "select": {
+        "collection": "9: Regions of human body",
+        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body|^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule)|^(Anterior region of wrist|Posterior region of wrist|Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$)"
+      }
+    },
+    {
+      "id": "skin-extremities",
+      "name": "Hands and feet",
+      "layer": "head",
+      "capHoles": true,
+      "weld": 0.0012,
+      "select": {
+        "collection": "9: Regions of human body",
+        "include": "^(Anterior region of wrist|Posterior region of wrist|Dorsum of hand|Palm|Palmar surfaces of digits of hand|Dorsal surfaces of digits of hand|Nail plate|Perionyx|Dorsum of foot|Sole|Heel region|Dorsal surfaces of digits of foot|Plantar surfaces of digits of foot|Lateral border of foot|Medial border of foot|Lateral part of longitudinal arch of foot|Medial part of longitudinal arch of foot|Distal transverse arch of foot|Proximal transverse arch of foot|Metatarsal region|Hallucial eminence)$",
+        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body)"
+      }
+    },
+    {
+      "id": "skin-head",
+      "name": "Head",
+      "layer": "head",
+      "capHoles": true,
+      "weld": 0.0012,
+      "select": {
+        "collection": "9: Regions of human body",
+        "include": "^(Frontal region|Parietal region|Temporal region|Occipital region|Mastoid region|Orbital region|Eyebrow|Nasal region|Oral region|Mental region|Buccal region|Zygomatic region|Infra-orbital region|Parotideomasseteric region|Auricular region|Posterior auricular groove|Angle of mouth|Labial commissure|Philtrum|Tubercle of upper lip|Nasolabial sulcus|Mentolabial sulcus|Submental triangle|Submandibular triangle|auricle|Antihelix|Antitragus|Tragus|Helix|Scapha|concha|Triangular fossa|Intertragic|Eminentia|Fossa antihelica|Crura of antihelix|Lobule)",
+        "exclude": "(^Hairs|^Pubic hairs|^Eyelashes|^Hairs of eyebrow|^Regions of human body)"
+      }
+    }
+  ]
+}

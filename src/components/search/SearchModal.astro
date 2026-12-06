@@ -1,0 +1,581 @@
+---
+import { claimHref } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+
+interface Props {
+  baseUrl?: string;
+  review?: boolean;
+}
+
+const { baseUrl = './', review = false } = Astro.props;
+
+// Only routes that exist in this build may appear in results. Muscles,
+// exercises, and claims exist only in the local owner-review build.
+const claimPages = review ? await loadClaimPages() : new Map();
+const claimLinks = Object.fromEntries(
+  [...claimPages.values()]
+    .flat()
+    .map((id: string) => [id, claimHref(claimPages, id)]),
+);
+
+const quickIndex = [
+  ...(review
+    ? [
+        {
+          kind: 'Muscle',
+          href: `${baseUrl}muscles/pectoralis-major/`,
+          title: 'Pectoralis Major',
+          detail: 'Anatomy, attachments, innervation, regional claims',
+        },
+        {
+          kind: 'Exercise',
+          href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          title: 'Barbell Flat Bench Press',
+          detail: 'Mechanics, moment arms, grip width, rupture context',
+        },
+        {
+          kind: 'Exercise',
+          href: `${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`,
+          title: 'Standing Bilateral Cable Fly',
+          detail: 'Elbow excursion, shoulder moment, hypertrophy claims',
+        },
+        {
+          kind: 'Tool',
+          href: `${baseUrl}compare/`,
+          title: 'Exercise Comparison',
+          detail: 'Bench press and cable fly side by side',
+        },
+      ]
+    : []),
+  {
+    kind: 'Sources',
+    href: `${baseUrl}sources/`,
+    title: 'Source bibliography',
+    detail: 'Every study and reference the reviewed claims cite',
+  },
+  {
+    kind: 'Method',
+    href: `${baseUrl}methodology/`,
+    title: 'Methodology',
+    detail: 'How claims are sourced, reviewed, and rated',
+  },
+];
+---
+
+<dialog
+  id="search-dialog"
+  class="search-modal"
+  aria-label="Atlas Search"
+  data-base-url={baseUrl}
+  data-review={review ? 'true' : 'false'}
+  data-claim-links={JSON.stringify(claimLinks)}
+>
+  <div class="search-modal__container">
+    <div class="search-modal__header">
+      <div class="search-modal__input-wrapper">
+        <svg
+          class="search-modal__icon"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="search-input"
+          class="search-modal__input"
+          type="search"
+          placeholder={review
+            ? 'Search muscles, exercises, claims, sources…'
+            : 'Search sources by title, author, or ID…'}
+          aria-label="Search the atlas"
+          aria-controls="search-results"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <button
+        id="search-close-btn"
+        class="search-modal__close"
+        type="button"
+        aria-label="Close search"
+      >
+        <kbd aria-hidden="true">ESC</kbd>
+      </button>
+    </div>
+
+    <div
+      id="search-results"
+      class="search-modal__results"
+      role="region"
+      aria-label="Search results"
+      aria-live="polite"
+    >
+      <div class="search-modal__empty" data-quick-index>
+        <p class="search-modal__empty-heading">Quick Index</p>
+        <div class="search-modal__shortcuts">
+          {
+            quickIndex.map((item) => (
+              <a class="search-item" href={item.href}>
+                <span
+                  class={`search-item__tag search-item__tag--${item.kind.toLowerCase()}`}
+                >
+                  {item.kind}
+                </span>
+                <div class="search-item__content">
+                  <strong>{item.title}</strong>
+                  <span>{item.detail}</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="search-modal__footer" aria-hidden="true">
+      <span>Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+      <span><kbd>↵</kbd> to select</span>
+      <span><kbd>ESC</kbd> to dismiss</span>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    /** @type {any} */
+    const dialog = document.getElementById('search-dialog');
+    /** @type {any} */
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    /** @type {any} */
+    const resultsContainer = document.getElementById('search-results');
+    if (!dialog || !input || !closeBtn || !resultsContainer) return;
+
+    const baseUrl = dialog.dataset.baseUrl || './';
+    const review = dialog.dataset.review === 'true';
+    /** @type {Record<string, string>} */
+    const claimLinks = JSON.parse(dialog.dataset.claimLinks || '{}');
+    const quickIndex = resultsContainer.innerHTML;
+
+    /** @type {any} */
+    let graphData = null;
+    /** @type {Promise<void> | null} */
+    let loading = null;
+
+    function loadGraphData() {
+      if (graphData || loading) return loading;
+      loading = fetch(`${baseUrl}data/evidence-graph.v1.json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          graphData = data;
+          if (input.value.trim()) render();
+        })
+        .catch(() => {
+          graphData = null;
+        })
+        .finally(() => {
+          loading = null;
+          if (!graphData && input.value.trim()) {
+            resultsContainer.innerHTML =
+              '<p class="search-modal__notice">The search index could not be loaded. Check your connection and try again.</p>';
+          }
+        });
+      return loading;
+    }
+
+    /** Only nodes with a page in this build are searchable. @param {any} node */
+    function hrefFor(node) {
+      if (node.kind === 'source') return `${baseUrl}sources/${node.id}/`;
+      if (!review) return null;
+      if (node.kind === 'muscle' || node.kind === 'exercise') {
+        return `${baseUrl}${node.kind === 'muscle' ? 'muscles' : 'exercises'}/${node.id}/`;
+      }
+      if (node.kind === 'claim' && claimLinks[node.id]) {
+        return `${baseUrl}${claimLinks[node.id]}`;
+      }
+      return null;
+    }
+
+    /** @type {Element | null} */
+    let opener = null;
+
+    function openSearch() {
+      opener = document.activeElement;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      input.value = '';
+      render();
+      input.focus();
+      loadGraphData();
+    }
+
+    function closeSearch() {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    // Return focus to whatever opened the dialog.
+    dialog.addEventListener('close', () => {
+      if (opener instanceof HTMLElement) opener.focus();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closeSearch();
+        else openSearch();
+        return;
+      }
+      const target = /** @type {any} */ (e.target);
+      const typing =
+        target &&
+        (target.isContentEditable ||
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+      if (e.key === '/' && !typing && !dialog.open) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+
+    closeBtn.addEventListener('click', closeSearch);
+    dialog.addEventListener('click', (/** @type {any} */ e) => {
+      if (e.target === dialog) closeSearch();
+    });
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    // Arrow keys move between the input and the visible results. Escape is
+    // handled here because a search input swallows it to clear its text.
+    dialog.addEventListener('keydown', (/** @type {any} */ e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSearch();
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const items = Array.from(
+        resultsContainer.querySelectorAll('.search-item'),
+      );
+      if (items.length === 0) return;
+      e.preventDefault();
+      const index = items.indexOf(/** @type {any} */ (document.activeElement));
+      if (e.key === 'ArrowDown') {
+        /** @type {any} */ (
+          items[index < 0 ? 0 : Math.min(index + 1, items.length - 1)]
+        ).focus();
+      } else if (index <= 0) {
+        input.focus();
+      } else {
+        /** @type {any} */ (items[index - 1]).focus();
+      }
+    });
+
+    function render() {
+      const query = input.value.trim().toLowerCase();
+      if (!query) {
+        resultsContainer.innerHTML = quickIndex;
+        return;
+      }
+
+      if (!graphData || !graphData.nodes) {
+        resultsContainer.innerHTML =
+          '<p class="search-modal__notice">Searching atlas index…</p>';
+        return;
+      }
+
+      const matches = graphData.nodes
+        .map((/** @type {any} */ node) => ({ node, href: hrefFor(node) }))
+        .filter((/** @type {any} */ { node, href }) => {
+          if (!href) return false;
+          const haystack = [
+            node.id,
+            String(node.id || '').replace(/-/g, ' '),
+            node.label,
+            node.title,
+            node.plainLanguage,
+            node.statement,
+            node.kind,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
+        })
+        .slice(0, 15);
+
+      if (matches.length === 0) {
+        const hint = review
+          ? 'Try "pectoralis", "bench press", "cable fly", "hypertrophy", or "rupture".'
+          : 'Search matches source titles and identifiers, for example "pectoralis" or "pmid".';
+        resultsContainer.innerHTML = `
+          <div class="search-modal__none">
+            <p>No records match "<strong>${escapeHtml(query)}</strong>".</p>
+            <span>${escapeHtml(hint)}</span>
+          </div>`;
+        return;
+      }
+
+      resultsContainer.innerHTML =
+        `<p class="visually-hidden">${matches.length} result${matches.length === 1 ? '' : 's'}</p><div class="search-modal__list">` +
+        matches
+          .map((/** @type {any} */ { node, href }) => {
+            const kind = node.kind || 'claim';
+            const label = node.label || node.title || node.id;
+            const subtitle =
+              kind === 'claim'
+                ? node.id
+                : node.plainLanguage || node.statement || node.id;
+            return `
+          <a class="search-item" href="${escapeHtml(href)}">
+            <span class="search-item__tag search-item__tag--${escapeHtml(kind)}">${escapeHtml(kind)}</span>
+            <div class="search-item__content">
+              <strong>${escapeHtml(label)}</strong>
+              <span>${escapeHtml(subtitle)}</span>
+            </div>
+          </a>`;
+          })
+          .join('') +
+        '</div>';
+    }
+
+    input.addEventListener('input', render);
+
+    /** @param {any} str */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  })();
+</script>
+
+<!-- Global: result rows are created at runtime and carry no scope attribute. -->
+<style is:global>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    width: min(92vw, 42rem);
+    max-height: 80vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border-strong, rgb(142 160 173 / 30%));
+    border-radius: var(--radius-lg, 14px);
+    background: var(--color-bg-surface, #0f1822);
+    color: var(--color-text-primary, #e8e3d7);
+    box-shadow: 0 2rem 4rem rgb(0 0 0 / 70%);
+    overflow: hidden;
+  }
+
+  .search-modal::backdrop {
+    background: rgba(8, 14, 19, 0.75);
+    backdrop-filter: blur(8px);
+  }
+
+  .search-modal__container {
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+  }
+
+  .search-modal__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+  }
+
+  .search-modal__input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .search-modal__icon {
+    color: var(--color-text-secondary, #8ea0ad);
+    flex-shrink: 0;
+  }
+
+  .search-modal__input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-primary, #e8e3d7);
+    font-size: 1.0625rem;
+  }
+
+  .search-modal__input::placeholder {
+    color: var(--color-text-tertiary, #5c7080);
+  }
+
+  .search-modal__close {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-text-secondary, #8ea0ad);
+    padding: 0.25rem;
+  }
+
+  .search-modal__close kbd {
+    display: inline-block;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: 4px;
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .search-modal__results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  .search-modal__empty-heading {
+    margin: 0 0 0.75rem;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+  }
+
+  .search-modal__shortcuts,
+  .search-modal__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      background var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out);
+  }
+
+  .search-item:hover,
+  .search-item:focus-visible {
+    background: var(--color-bg-elevated, #162230);
+    border-color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+    outline: none;
+  }
+
+  .search-item__tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm, 4px);
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  .search-item__tag--muscle {
+    background: rgb(212 106 95 / 20%);
+    color: #e07267;
+  }
+
+  .search-item__tag--exercise {
+    background: rgb(56 189 248 / 20%);
+    color: #38bdf8;
+  }
+
+  .search-item__tag--claim {
+    background: rgb(45 212 191 / 20%);
+    color: #2dd4bf;
+  }
+
+  .search-item__tag--source,
+  .search-item__tag--sources {
+    background: rgb(245 158 11 / 20%);
+    color: #f59e0b;
+  }
+
+  .search-item__tag--tool,
+  .search-item__tag--method {
+    background: rgb(167 139 250 / 20%);
+    color: #a78bfa;
+  }
+
+  .search-item__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    overflow: hidden;
+  }
+
+  .search-item__content strong {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .search-item__content span {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-modal__none,
+  .search-modal__notice {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .search-modal__none p {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .search-modal__footer {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-bg-base, #080e13);
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    font-size: 0.6875rem;
+    color: var(--color-text-tertiary, #5c7080);
+    font-family: ui-monospace, monospace;
+  }
+
+  .search-modal__footer kbd {
+    padding: 0.15rem 0.35rem;
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: 3px;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

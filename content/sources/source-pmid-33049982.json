@@ -15,12 +15,12 @@
   },
   "projectSummary": "Within-participant acute surface-EMG comparison of five bench inclinations (0, 15, 30, 45 and 60 degrees) at 60 per cent of one-repetition maximum in 30 trained adults, with the pectoralis major resolved into upper, middle and lower portions.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2027-01-05",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "statusCheckedAt": "2026-12-06",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "NCBI PubMed and PMC records fetched 2026-09-13; no retraction or correction notice"
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-12-06; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "direct",

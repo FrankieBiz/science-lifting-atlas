@@ -1,0 +1,358 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { claimsForPage } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+
+const claimPages = await loadClaimPages();
+const benchClaims = claimsForPage(
+  claimPages,
+  'exercises/barbell-flat-bench-press/',
+).length;
+const cableClaims = claimsForPage(
+  claimPages,
+  'exercises/cable-fly-standing-bilateral-shoulder-height/',
+).length;
+
+const title = 'Exercises';
+const description =
+  'Evidence-based resistance training exercise directory with kinematic profiles and peer-reviewed claims.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  baseUrl="../"
+  activePath="/exercises"
+>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="plate-eyebrow">
+        <span class="plate-number">Exercise Directory</span>
+        <span class="plate-divider" aria-hidden="true">·</span>
+        <span>Kinematics & EMG Analysis</span>
+      </div>
+      <h1 class="page-title">Exercise Directory</h1>
+      <p class="page-desc">
+        Explore detailed biomechanical analyses, joint excursion measurements,
+        resistance curves, and scientific evidence for resistance training
+        movements.
+      </p>
+    </header>
+
+    <div class="exercises-grid">
+      <!-- Barbell Bench Press Card -->
+      <article class="exercise-card">
+        <div class="exercise-card__top">
+          <span class="ex-pill ex-pill--compound">Compound · Free Weight</span>
+          <span class="ex-id">barbell-flat-bench-press</span>
+        </div>
+
+        <h2 class="exercise-card__title">
+          <a href="../exercises/barbell-flat-bench-press/">
+            Barbell Flat Bench Press
+          </a>
+        </h2>
+
+        <p class="exercise-card__kinematics">
+          Joint Actions: Shoulder Horizontal Adduction, Shoulder Flexion, Elbow
+          Extension
+        </p>
+
+        <p class="exercise-card__desc">
+          Supine multi-joint horizontal press performed on a flat bench (0° ±
+          5°). Produces maximal sternocostal head recruitment with a decreasing
+          shoulder moment arm toward lockout and substantial triceps brachii
+          demand.
+        </p>
+
+        <dl class="exercise-specs">
+          <div>
+            <dt>Prime Mover:</dt>
+            <dd>Pectoralis major (sternocostal portion)</dd>
+          </div>
+          <div>
+            <dt>Synergists:</dt>
+            <dd>Anterior deltoid, triceps brachii</dd>
+          </div>
+          <div>
+            <dt>Elbow Excursion:</dt>
+            <dd>60°–90° flexion/extension</dd>
+          </div>
+          <div>
+            <dt>Reviewed Claims:</dt>
+            <dd>{benchClaims}</dd>
+          </div>
+        </dl>
+
+        <div class="exercise-card__actions">
+          <a class="action-btn" href="../exercises/barbell-flat-bench-press/">
+            Open Full Biomechanical Breakdown →
+          </a>
+          <a class="compare-btn" href="../compare/"> Compare vs Cable Fly </a>
+        </div>
+      </article>
+
+      <!-- Cable Fly Card -->
+      <article class="exercise-card">
+        <div class="exercise-card__top">
+          <span class="ex-pill ex-pill--isolation"
+            >Isolation · Cable Pulley</span
+          >
+          <span class="ex-id">cable-fly-standing-bilateral</span>
+        </div>
+
+        <h2 class="exercise-card__title">
+          <a href="../exercises/cable-fly-standing-bilateral-shoulder-height/">
+            Standing Bilateral Cable Fly
+          </a>
+        </h2>
+
+        <p class="exercise-card__kinematics">
+          Joint Action: Shoulder Horizontal Adduction (Minimal Elbow Motion)
+        </p>
+
+        <p class="exercise-card__desc">
+          Standing bilateral cable fly executed with pulleys positioned at
+          shoulder height. Provides continuous tension throughout the entire
+          transverse arc, maintaining peak shoulder adduction torque at terminal
+          horizontal contraction.
+        </p>
+
+        <dl class="exercise-specs">
+          <div>
+            <dt>Prime Mover:</dt>
+            <dd>Pectoralis major (sternocostal & clavicular)</dd>
+          </div>
+          <div>
+            <dt>Synergists:</dt>
+            <dd>Anterior deltoid, coracobrachialis (low triceps)</dd>
+          </div>
+          <div>
+            <dt>Elbow Excursion:</dt>
+            <dd>&lt;15°–20° (fixed joint angle)</dd>
+          </div>
+          <div>
+            <dt>Reviewed Claims:</dt>
+            <dd>{cableClaims}</dd>
+          </div>
+        </dl>
+
+        <div class="exercise-card__actions">
+          <a
+            class="action-btn"
+            href="../exercises/cable-fly-standing-bilateral-shoulder-height/"
+          >
+            Open Full Biomechanical Breakdown →
+          </a>
+          <a class="compare-btn" href="../compare/"> Compare vs Bench Press </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .plate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+  }
+
+  .plate-number {
+    font-weight: 600;
+    color: #2dd4bf;
+  }
+
+  .plate-divider {
+    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .page-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .exercise-card {
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    background: var(--color-bg-surface, #0f1822);
+    border-radius: var(--radius-lg, 14px);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .exercise-card:hover {
+    border-color: var(--color-border-strong, rgb(142 160 173 / 35%));
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .exercise-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ex-pill {
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ex-pill--compound {
+    background: rgb(56 189 248 / 18%);
+    color: #38bdf8;
+  }
+
+  .ex-pill--isolation {
+    background: rgb(212 106 95 / 18%);
+    color: #e07267;
+  }
+
+  .ex-id {
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    color: var(--color-text-tertiary, #5c7080);
+  }
+
+  .exercise-card__title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 500;
+  }
+
+  .exercise-card__title a {
+    color: var(--color-text-primary, #e8e3d7);
+    text-decoration: none;
+  }
+
+  .exercise-card__kinematics {
+    margin: -0.35rem 0 0;
+    font-size: 0.75rem;
+    color: #6aafa3;
+    font-family: ui-monospace, monospace;
+  }
+
+  .exercise-card__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .exercise-specs {
+    margin: 0;
+    padding: 0.75rem 0;
+    border-block: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .exercise-specs div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .exercise-specs dt {
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+  }
+
+  .exercise-specs dd {
+    margin: 0;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .exercise-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .action-btn {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #38bdf8;
+    text-decoration: none;
+  }
+
+  .action-btn:hover {
+    text-decoration: underline;
+  }
+
+  .compare-btn {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: 4px;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .compare-btn:hover {
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  @media (max-width: 58rem) {
+    .exercises-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

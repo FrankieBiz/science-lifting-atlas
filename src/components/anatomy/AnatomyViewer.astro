@@ -1,0 +1,1404 @@
+---
+import { claimHref } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+
+interface Props {
+  baseUrl?: string;
+  initialSelectedId?: string;
+}
+
+const { baseUrl = './', initialSelectedId = 'pectoralis-major-sternocostal' } =
+  Astro.props;
+
+const claimPages = await loadClaimPages();
+const claimLinks = Object.fromEntries(
+  [...claimPages.values()].flat().map((id) => [id, claimHref(claimPages, id)]),
+);
+---
+
+<div
+  class="anatomy-workbench"
+  id="anatomy-workbench"
+  data-base-url={baseUrl}
+  data-claim-links={JSON.stringify(claimLinks)}
+  data-initial-selected-id={initialSelectedId}
+>
+  <div class="anatomy-workbench__toolbar">
+    <div class="toolbar-group">
+      <span class="toolbar-label">View Mode:</span>
+      <div class="pill-segmented" role="group" aria-label="Anatomy view mode">
+        <button
+          class="pill-btn pill-btn--active"
+          id="btn-mode-2d"
+          aria-pressed="true"
+          type="button"
+        >
+          2D Anatomical Plate
+        </button>
+        <button
+          class="pill-btn"
+          id="btn-mode-3d"
+          aria-pressed="false"
+          type="button"
+        >
+          3D Volumetric View
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <span class="toolbar-label">Layer Filter:</span>
+      <div class="pill-segmented" role="group" aria-label="Layer Filters">
+        <button
+          class="pill-btn pill-btn--active"
+          data-layer-filter="all"
+          aria-pressed="true"
+          type="button"
+        >
+          All
+        </button>
+        <button
+          class="pill-btn"
+          data-layer-filter="muscle"
+          aria-pressed="false"
+          type="button"
+        >
+          Muscle Heads
+        </button>
+        <button
+          class="pill-btn"
+          data-layer-filter="skeleton"
+          aria-pressed="false"
+          type="button"
+        >
+          Skeleton
+        </button>
+        <button
+          class="pill-btn"
+          data-layer-filter="nerve"
+          aria-pressed="false"
+          type="button"
+        >
+          Innervation
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="reset-view-btn" id="btn-reset-view" type="button">
+        Reset Selection
+      </button>
+    </div>
+  </div>
+
+  <div class="anatomy-workbench__stage">
+    <!-- 2D SVG Interactive Plate View -->
+    <div id="view-2d-container" class="stage-viewport stage-viewport--2d">
+      <svg
+        id="torso-plate-svg"
+        class="anatomy-svg"
+        viewBox="0 0 800 650"
+        role="img"
+        aria-label="Interactive anatomical plate of human pectoralis major and chest wall"
+      >
+        <defs>
+          <radialGradient
+            id="plate-bg-glow"
+            cx="50%"
+            cy="45%"
+            r="60%"
+            fx="50%"
+            fy="45%"
+          >
+            <stop offset="0%" stop-color="rgb(212 106 95 / 16%)"></stop>
+            <stop offset="60%" stop-color="transparent"></stop>
+          </radialGradient>
+          <linearGradient
+            id="clavicular-grad"
+            x1="30%"
+            y1="10%"
+            x2="85%"
+            y2="50%"
+          >
+            <stop offset="0%" stop-color="#f27c6b"></stop>
+            <stop offset="100%" stop-color="#b84c3e"></stop>
+          </linearGradient>
+          <linearGradient
+            id="sternocostal-grad"
+            x1="20%"
+            y1="30%"
+            x2="85%"
+            y2="45%"
+          >
+            <stop offset="0%" stop-color="#e06553"></stop>
+            <stop offset="100%" stop-color="#9a372b"></stop>
+          </linearGradient>
+          <linearGradient
+            id="abdominal-grad"
+            x1="25%"
+            y1="70%"
+            x2="85%"
+            y2="45%"
+          >
+            <stop offset="0%" stop-color="#cb5342"></stop>
+            <stop offset="100%" stop-color="#80261c"></stop>
+          </linearGradient>
+          <linearGradient id="bone-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d9e2ec"></stop>
+            <stop offset="100%" stop-color="#7b8e9f"></stop>
+          </linearGradient>
+          <linearGradient
+            id="cartilage-grad"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stop-color="#8ea0ad"></stop>
+            <stop offset="100%" stop-color="#486581"></stop>
+          </linearGradient>
+        </defs>
+
+        <!-- Ambient Background Grid & Plate Frame -->
+        <rect
+          x="10"
+          y="10"
+          width="780"
+          height="630"
+          rx="12"
+          fill="#0a0f16"
+          stroke="rgb(142 160 173 / 15%)"
+          stroke-width="1"></rect>
+        <circle cx="480" cy="300" r="260" fill="url(#plate-bg-glow)"></circle>
+
+        <!-- Grid Lines for Atlas Aesthetic -->
+        <line
+          x1="400"
+          y1="20"
+          x2="400"
+          y2="630"
+          stroke="rgb(142 160 173 / 10%)"
+          stroke-dasharray="4 6"></line>
+        <line
+          x1="20"
+          y1="325"
+          x2="780"
+          y2="325"
+          stroke="rgb(142 160 173 / 10%)"
+          stroke-dasharray="4 6"></line>
+
+        <!-- SKELETAL LAYER -->
+        <g id="layer-skeleton" class="anatomy-layer">
+          <!-- Torso Silhouette -->
+          <path
+            d="M260,80 Q400,90 540,80 Q640,110 700,200 Q740,300 710,480 Q620,580 400,600 Q180,580 90,480 Q60,300 100,200 Q160,110 260,80 Z"
+            fill="none"
+            stroke="rgb(142 160 173 / 15%)"
+            stroke-width="1.5"
+            stroke-dasharray="2 4"></path>
+
+          <!-- Vertebral Column / Midline Axis -->
+          <line
+            x1="400"
+            y1="80"
+            x2="400"
+            y2="580"
+            stroke="rgb(142 160 173 / 25%)"
+            stroke-width="3"></line>
+
+          <!-- Clavicle (Collar Bone) -->
+          <path
+            id="part-clavicle"
+            class="anatomy-interactive bone"
+            data-id="clavicle"
+            data-label="Clavicle"
+            d="M385,130 C450,115 540,105 630,140 C645,146 642,160 625,155 C535,125 450,135 385,148 Z"
+            fill="url(#bone-grad)"
+            stroke="#162230"
+            stroke-width="1.5"
+            tabindex="0"
+            role="button"
+            aria-label="Clavicle bone"></path>
+
+          <!-- Sternum (Manubrium & Body) -->
+          <path
+            id="part-sternum"
+            class="anatomy-interactive bone"
+            data-id="sternum"
+            data-label="Sternum (Breastbone)"
+            d="M380,135 L420,135 L425,180 L418,340 L400,380 L382,340 L375,180 Z"
+            fill="url(#bone-grad)"
+            stroke="#162230"
+            stroke-width="1.5"
+            tabindex="0"
+            role="button"
+            aria-label="Sternum bone"></path>
+
+          <!-- Ribs & Costal Cartilages (Ribs 1 to 6) -->
+          <path
+            class="rib"
+            d="M380,170 C340,175 260,200 240,260 M420,170 C460,175 540,200 560,260"
+            fill="none"
+            stroke="url(#cartilage-grad)"
+            stroke-width="6"
+            stroke-linecap="round"></path>
+          <path
+            class="rib"
+            d="M380,205 C330,215 250,245 230,310 M420,205 C470,215 550,245 570,310"
+            fill="none"
+            stroke="url(#cartilage-grad)"
+            stroke-width="6"
+            stroke-linecap="round"></path>
+          <path
+            class="rib"
+            d="M380,245 C320,255 240,290 225,360 M420,245 C480,255 560,290 575,360"
+            fill="none"
+            stroke="url(#cartilage-grad)"
+            stroke-width="6"
+            stroke-linecap="round"></path>
+          <path
+            class="rib"
+            d="M380,285 C320,300 235,340 220,410 M420,285 C480,300 565,340 580,410"
+            fill="none"
+            stroke="url(#cartilage-grad)"
+            stroke-width="6"
+            stroke-linecap="round"></path>
+          <path
+            class="rib"
+            d="M380,325 C325,345 240,390 225,460 M420,325 C475,345 560,390 575,460"
+            fill="none"
+            stroke="url(#cartilage-grad)"
+            stroke-width="5"
+            stroke-linecap="round"></path>
+
+          <!-- Humerus (Upper Arm Bone) -->
+          <path
+            id="part-humerus"
+            class="anatomy-interactive bone"
+            data-id="humerus"
+            data-label="Humerus (Bicipital Crest)"
+            d="M660,170 C690,185 710,210 705,250 L685,420 C680,440 660,440 655,420 L665,250 C665,225 650,200 640,185 Z"
+            fill="url(#bone-grad)"
+            stroke="#162230"
+            stroke-width="1.5"
+            tabindex="0"
+            role="button"
+            aria-label="Humerus bone"></path>
+        </g>
+
+        <!-- MUSCLE LAYER: PECTORALIS MAJOR SUBDIVISIONS -->
+        <g id="layer-muscle" class="anatomy-layer">
+          <!-- Abdominal Portion (Pars Abdominalis) -->
+          <path
+            id="part-pec-abdominal"
+            class="anatomy-interactive muscle-head"
+            data-id="pectoralis-major-abdominal"
+            data-label="Pectoralis Major: Abdominal Head"
+            d="M400,380 C440,385 490,410 520,450 C490,420 440,390 400,390 C470,360 620,310 670,250 C668,262 660,270 650,275 C600,320 480,375 400,380 Z"
+            fill="url(#abdominal-grad)"
+            stroke="#782319"
+            stroke-width="1.5"
+            tabindex="0"
+            role="button"
+            aria-label="Pectoralis Major Abdominal Head"></path>
+
+          <!-- Sternocostal Head (Pars Sternocostalis - Major Mass) -->
+          <path
+            id="part-pec-sternocostal"
+            class="anatomy-interactive muscle-head"
+            data-id="pectoralis-major-sternocostal"
+            data-label="Pectoralis Major: Sternocostal Head"
+            d="M418,170 C416,230 410,290 400,380 C470,360 610,310 670,250 C672,238 665,230 655,226 C570,230 480,200 418,170 Z"
+            fill="url(#sternocostal-grad)"
+            stroke="#943327"
+            stroke-width="1.5"
+            tabindex="0"
+            role="button"
+            aria-label="Pectoralis Major Sternocostal Head"></path>
+
+          <!-- Clavicular Head (Pars Clavicularis - Upper Chest) -->
+          <path
+            id="part-pec-clavicular"
+            class="anatomy-interactive muscle-head"
+            data-id="pectoralis-major-clavicular"
+            data-label="Pectoralis Major: Clavicular Head"
+            d="M420,135 C480,125 560,122 620,145 C650,175 662,205 670,235 C640,215 540,185 420,165 Z"
+            fill="url(#clavicular-grad)"
+            stroke="#a93f31"
+            stroke-width="1.5"
+            tabindex="0"
+            role="button"
+            aria-label="Pectoralis Major Clavicular Head"></path>
+
+          <!-- Humeral Tendon Insertion Footprint -->
+          <path
+            id="part-pec-tendon"
+            class="anatomy-interactive tendon"
+            data-id="pectoralis-major-tendon"
+            data-label="Humeral Bilaminar Tendon Footprint"
+            d="M665,225 L675,230 L672,255 L662,250 Z"
+            fill="#dbe4ee"
+            stroke="#d46a5f"
+            stroke-width="2"
+            tabindex="0"
+            role="button"
+            aria-label="Pectoralis Major Tendinous Insertion on Humerus"></path>
+
+          <!-- Muscle Fiber Orientation Guides -->
+          <g
+            class="fiber-lines"
+            stroke="rgb(255 255 255 / 20%)"
+            stroke-width="1"
+          >
+            <line x1="480" y1="140" x2="650" y2="225"></line>
+            <line x1="530" y1="135" x2="655" y2="228"></line>
+            <line x1="430" y1="210" x2="655" y2="238"></line>
+            <line x1="430" y1="260" x2="660" y2="242"></line>
+            <line x1="425" y1="310" x2="662" y2="246"></line>
+            <line x1="415" y1="360" x2="665" y2="250"></line>
+            <line x1="440" y1="390" x2="665" y2="252"></line>
+          </g>
+        </g>
+
+        <!-- NERVE LAYER: MEDIAL & LATERAL PECTORAL NERVES -->
+        <g id="layer-nerve" class="anatomy-layer">
+          <!-- Lateral Pectoral Nerve -->
+          <path
+            id="part-nerve-lateral"
+            class="anatomy-interactive nerve"
+            data-id="nerve-lateral"
+            data-label="Lateral Pectoral Nerve (C5-C7)"
+            d="M580,110 Q560,140 520,165 Q480,190 460,205"
+            fill="none"
+            stroke="#fbbf24"
+            stroke-width="3"
+            stroke-dasharray="3 3"
+            tabindex="0"
+            role="button"
+            aria-label="Lateral Pectoral Nerve"></path>
+
+          <!-- Medial Pectoral Nerve -->
+          <path
+            id="part-nerve-medial"
+            class="anatomy-interactive nerve"
+            data-id="nerve-medial"
+            data-label="Medial Pectoral Nerve (C8-T1)"
+            d="M600,140 Q570,200 520,240 Q470,270 440,300"
+            fill="none"
+            stroke="#f59e0b"
+            stroke-width="3"
+            stroke-dasharray="3 3"
+            tabindex="0"
+            role="button"
+            aria-label="Medial Pectoral Nerve"></path>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 3D Volumetric View -->
+    <div
+      id="view-3d-container"
+      class="stage-viewport stage-viewport--3d"
+      hidden
+    >
+      <div class="viewport-3d-wrapper">
+        <canvas
+          id="webgl-canvas"
+          class="webgl-canvas"
+          width="800"
+          height="650"
+          aria-label="3D Interactive Volumetric Muscle Model"></canvas>
+
+        <div id="fallback-poster" class="fallback-poster" hidden>
+          <img
+            src={`${baseUrl}anatomy/posters/sbla005-poster.webp`}
+            alt="Anatomical 3D Render of Pectoralis Major muscle"
+            loading="lazy"
+          />
+          <p class="poster-caption">
+            Standard WebGL Volumetric Rendering · BodyParts3D FJ1446 Slice
+          </p>
+        </div>
+
+        <div class="viewport-3d-controls">
+          <span class="control-tip">Drag to rotate · Scroll to zoom</span>
+          <button class="reset-camera-btn" id="btn-reset-camera" type="button">
+            Reset Camera
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Inspector Sidebar -->
+    <aside
+      class="anatomy-inspector"
+      id="anatomy-inspector"
+      aria-label="Anatomical details"
+    >
+      <div class="inspector-card">
+        <header class="inspector-card__header">
+          <span class="inspector-badge" id="inspector-type">Subdivision</span>
+          <h3 class="inspector-title" id="inspector-title">
+            Pectoralis Major: Sternocostal Head
+          </h3>
+          <p class="inspector-latin" id="inspector-latin">
+            Pars sternocostalis musculi pectoralis majoris
+          </p>
+        </header>
+
+        <div class="inspector-card__body">
+          <div class="inspector-field">
+            <span class="field-label">Attachments:</span>
+            <p class="field-value" id="inspector-origin">
+              Origin: Anterior surface of the sternum and costal cartilages of
+              true ribs 1 through 6.<br />
+              Insertion: Crest of greater tubercle (lateral lip of intertubercular
+              groove) of humerus.
+            </p>
+          </div>
+
+          <div class="inspector-field">
+            <span class="field-label">Innervation:</span>
+            <p class="field-value" id="inspector-innervation">
+              Medial & Lateral Pectoral Nerves (C8, T1 and C5-C7).
+            </p>
+          </div>
+
+          <div class="inspector-field">
+            <span class="field-label">Primary Biomechanics:</span>
+            <p class="field-value" id="inspector-mechanics">
+              Horizontal shoulder adduction across all transverse planes,
+              adduction of the arm, and internal rotation.
+            </p>
+          </div>
+
+          <div class="inspector-field">
+            <span class="field-label">Primary Exercise Recruitment:</span>
+            <div class="inspector-tags" id="inspector-exercises">
+              <a
+                class="tag-link"
+                href={`${baseUrl}exercises/barbell-flat-bench-press/`}
+              >
+                Barbell Flat Bench Press
+              </a>
+              <a
+                class="tag-link"
+                href={`${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`}
+              >
+                Standing Bilateral Cable Fly
+              </a>
+            </div>
+          </div>
+
+          <div class="inspector-field">
+            <span class="field-label">Verified Atlas Claims:</span>
+            <ul class="inspector-claims" id="inspector-claims">
+              <li>
+                <a
+                  class="claim-ref-link"
+                  href={`${baseUrl}${claimHref(claimPages, 'claim-pectoralis-major-portions')}`}
+                >
+                  [Established Fact] Three functional anatomical portions:
+                  clavicular, sternocostal, and abdominal.
+                </a>
+              </li>
+              <li>
+                <a
+                  class="claim-ref-link"
+                  href={`${baseUrl}${claimHref(claimPages, 'claim-bench-press-pectoralis-activation')}`}
+                >
+                  [Moderate] Pectoralis major active in barbell bench press at
+                  60%–100% 1RM.
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="inspector-card__footer">
+          <a
+            class="inspector-action-btn"
+            id="inspector-deep-dive-btn"
+            href={`${baseUrl}muscles/pectoralis-major/`}
+          >
+            Open Full Muscle Profile →
+          </a>
+        </footer>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const workbench = document.getElementById('anatomy-workbench');
+    if (!workbench) return;
+
+    const baseUrl = workbench.dataset.baseUrl || './';
+    /** @type {Record<string, string>} */
+    const claimLinks = JSON.parse(workbench.dataset.claimLinks || '{}');
+    /** Deep link to the page that renders a claim. @param {string} id */
+    const claimLink = (id) => `${baseUrl}${claimLinks[id]}`;
+    const initialSelectedId =
+      workbench.dataset.initialSelectedId || 'pectoralis-major-sternocostal';
+
+    // View Mode Toggle (2D vs 3D)
+    const btnMode2D = document.getElementById('btn-mode-2d');
+    const btnMode3D = document.getElementById('btn-mode-3d');
+    const view2D = document.getElementById('view-2d-container');
+    const view3D = document.getElementById('view-3d-container');
+
+    /** @param {'2d' | '3d'} mode */
+    function setViewMode(mode) {
+      if (!btnMode2D || !btnMode3D || !view2D || !view3D) return;
+      if (mode === '3d') {
+        btnMode3D.classList.add('pill-btn--active');
+        btnMode3D.setAttribute('aria-pressed', 'true');
+        btnMode2D.classList.remove('pill-btn--active');
+        btnMode2D.setAttribute('aria-pressed', 'false');
+        view2D.hidden = true;
+        view2D.setAttribute('hidden', '');
+        view3D.hidden = false;
+        view3D.removeAttribute('hidden');
+        init3DViewer();
+      } else {
+        btnMode2D.classList.add('pill-btn--active');
+        btnMode2D.setAttribute('aria-pressed', 'true');
+        btnMode3D.classList.remove('pill-btn--active');
+        btnMode3D.setAttribute('aria-pressed', 'false');
+        view2D.hidden = false;
+        view2D.removeAttribute('hidden');
+        view3D.hidden = true;
+        view3D.setAttribute('hidden', '');
+      }
+    }
+
+    btnMode2D?.addEventListener('click', () => setViewMode('2d'));
+    btnMode3D?.addEventListener('click', () => setViewMode('3d'));
+
+    // Layer Filters
+    const layerButtons = workbench.querySelectorAll('[data-layer-filter]');
+    const layerSkeleton = document.getElementById('layer-skeleton');
+    const layerMuscle = document.getElementById('layer-muscle');
+    const layerNerve = document.getElementById('layer-nerve');
+
+    layerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        layerButtons.forEach((b) => {
+          b.classList.remove('pill-btn--active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('pill-btn--active');
+        btn.setAttribute('aria-pressed', 'true');
+        const filter = btn.getAttribute('data-layer-filter');
+
+        if (layerSkeleton && layerMuscle && layerNerve) {
+          if (filter === 'all') {
+            layerSkeleton.style.opacity = '1';
+            layerMuscle.style.opacity = '1';
+            layerNerve.style.opacity = '1';
+          } else if (filter === 'muscle') {
+            layerSkeleton.style.opacity = '0.25';
+            layerMuscle.style.opacity = '1';
+            layerNerve.style.opacity = '0.15';
+          } else if (filter === 'skeleton') {
+            layerSkeleton.style.opacity = '1';
+            layerMuscle.style.opacity = '0.2';
+            layerNerve.style.opacity = '0.1';
+          } else if (filter === 'nerve') {
+            layerSkeleton.style.opacity = '0.35';
+            layerMuscle.style.opacity = '0.35';
+            layerNerve.style.opacity = '1';
+          }
+        }
+      });
+    });
+
+    // Anatomical Data Dictionary for Interactive Inspector
+    /** @type {Record<string, any>} */
+    const dataDict = {
+      'pectoralis-major-sternocostal': {
+        type: 'Muscle Head',
+        title: 'Pectoralis Major: Sternocostal Head',
+        latin: 'Pars sternocostalis musculi pectoralis majoris',
+        origin:
+          'Origin: Anterior sternal body and cartilages of ribs 1-6.\nInsertion: Lateral lip of humeral bicipital groove.',
+        innervation:
+          'Medial and lateral pectoral nerves (predominantly C8-T1).',
+        mechanics:
+          'Transverse horizontal adduction, shoulder internal rotation, adduction against resistance.',
+        exercises: [
+          {
+            name: 'Barbell Flat Bench Press',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+          {
+            name: 'Standing Bilateral Cable Fly',
+            href: `${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Sternocostal portion forms the largest anatomical mass of the chest.',
+            href: claimLink('claim-pectoralis-major-portions'),
+          },
+          {
+            label:
+              '[Moderate] Primary driver of horizontal pressing strength and hypertrophy.',
+            href: claimLink('claim-bench-press-pectoralis-activation'),
+          },
+        ],
+        deepDive: `${baseUrl}muscles/pectoralis-major/`,
+      },
+      'pectoralis-major-clavicular': {
+        type: 'Muscle Head',
+        title: 'Pectoralis Major: Clavicular Head',
+        latin: 'Pars clavicularis musculi pectoralis majoris',
+        origin:
+          'Origin: Anterior surface of medial half of clavicle.\nInsertion: Lateral lip of bicipital groove of humerus (anterior lamina).',
+        innervation: 'Lateral pectoral nerve (C5, C6, C7).',
+        mechanics:
+          'Shoulder flexion (especially from 0° to 90°), horizontal adduction with upward vector, internal rotation.',
+        exercises: [
+          {
+            name: 'Incline Barbell Bench Press',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+          {
+            name: 'Low-to-High Cable Crossover',
+            href: `${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Moderate] Inclination shifts activation towards the clavicular portion.',
+            href: claimLink(
+              'claim-bench-press-inclination-shifts-regional-activation',
+            ),
+          },
+          {
+            label:
+              '[Established Fact] Innervated by distinct lateral pectoral nerve branch.',
+            href: claimLink('claim-pectoralis-major-innervation'),
+          },
+        ],
+        deepDive: `${baseUrl}muscles/pectoralis-major/`,
+      },
+      'pectoralis-major-abdominal': {
+        type: 'Muscle Head',
+        title: 'Pectoralis Major: Abdominal Head',
+        latin: 'Pars abdominalis musculi pectoralis majoris',
+        origin:
+          'Origin: Aponeurosis of the external oblique muscle and anterior rectus sheath.\nInsertion: Deep/posterior lamina of the humeral tendon.',
+        innervation: 'Medial pectoral nerve (C8, T1).',
+        mechanics:
+          'Downward and forward adduction, depression of the shoulder girdle, horizontal adduction.',
+        exercises: [
+          {
+            name: 'High-to-Low Cable Fly',
+            href: `${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`,
+          },
+          {
+            name: 'Decline Press / Dips',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Fibers twist 180° under sternal head before inserting.',
+            href: claimLink('claim-pectoralis-major-attachments'),
+          },
+        ],
+        deepDive: `${baseUrl}muscles/pectoralis-major/`,
+      },
+      'pectoralis-major-tendon': {
+        type: 'Tendon Footprint',
+        title: 'Humeral Bilaminar Tendon Footprint',
+        latin: 'Tendo insertio musculi pectoralis majoris',
+        origin:
+          'Bilaminar continuous tendon footprint on the crest of the greater tubercle of the humerus.',
+        innervation: 'Mechanoreceptors and Golgi tendon organs.',
+        mechanics:
+          'Transfers tremendous horizontal adduction tensile forces; vulnerable during deep eccentric stretch.',
+        exercises: [
+          {
+            name: 'Barbell Flat Bench Press',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Footprint length averages 4.5–5.5 cm along humeral shaft.',
+            href: claimLink('claim-pectoralis-major-humeral-footprint'),
+          },
+          {
+            label:
+              '[Safety Context] Pec rupture occurs almost exclusively during heavy eccentric stretch in bench press.',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/#safety`,
+          },
+        ],
+        deepDive: `${baseUrl}muscles/pectoralis-major/`,
+      },
+      clavicle: {
+        type: 'Skeletal Landmark',
+        title: 'Clavicle (Collar Bone)',
+        latin: 'Clavicula',
+        origin:
+          'S-shaped strut bone connecting the sternum medially to the acromion of the scapula laterally.',
+        innervation: 'Supraclavicular nerves (C3-C4).',
+        mechanics:
+          'Maintains shoulder width and allows free scapular rotation.',
+        exercises: [
+          {
+            name: 'Incline Press',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Gives origin to the clavicular portion of pectoralis major.',
+            href: claimLink('claim-pectoralis-major-attachments'),
+          },
+        ],
+        deepDive: `${baseUrl}anatomy/`,
+      },
+      sternum: {
+        type: 'Skeletal Landmark',
+        title: 'Sternum (Breastbone)',
+        latin: 'Sternum',
+        origin:
+          'Flat bone in central anterior thorax consisting of manubrium, body, and xiphoid process.',
+        innervation: 'Intercostal nerves.',
+        mechanics:
+          'Shields vital mediastinal viscera and anchors costal cartilages.',
+        exercises: [
+          {
+            name: 'Bench Press',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Provides stable medial anchor for chest musculature.',
+            href: claimLink('claim-pectoralis-major-attachments'),
+          },
+        ],
+        deepDive: `${baseUrl}anatomy/`,
+      },
+      humerus: {
+        type: 'Skeletal Landmark',
+        title: 'Humerus (Upper Arm Bone)',
+        latin: 'Humerus',
+        origin:
+          'Long bone of arm articulating with glenoid cavity and radius/ulna.',
+        innervation: 'Axillary and radial nerves.',
+        mechanics:
+          'Lever arm transmitting pectoral torque into free weight displacement.',
+        exercises: [
+          {
+            name: 'Bench Press & Flyes',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Biomechanics] Shoulder moment arm decreases as the arm elevates.',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        deepDive: `${baseUrl}anatomy/`,
+      },
+      'nerve-lateral': {
+        type: 'Innervation',
+        title: 'Lateral Pectoral Nerve',
+        latin: 'Nervus pectoralis lateralis',
+        origin: 'Arises from lateral cord of brachial plexus (C5, C6, C7).',
+        innervation:
+          'Supplies the clavicular head and upper sternocostal fibers.',
+        mechanics: 'Coordinates motor activation of the upper chest.',
+        exercises: [
+          {
+            name: 'Incline Bench Press',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Supplies the clavicular head independently.',
+            href: claimLink('claim-pectoralis-major-innervation'),
+          },
+        ],
+        deepDive: `${baseUrl}muscles/pectoralis-major/`,
+      },
+      'nerve-medial': {
+        type: 'Innervation',
+        title: 'Medial Pectoral Nerve',
+        latin: 'Nervus pectoralis medialis',
+        origin: 'Arises from medial cord of brachial plexus (C8, T1).',
+        innervation:
+          'Supplies pectoralis minor, then pierces it to supply the sternocostal and abdominal heads of pectoralis major.',
+        mechanics: 'Coordinates mid and lower chest contraction.',
+        exercises: [
+          {
+            name: 'Flat Bench & Dips',
+            href: `${baseUrl}exercises/barbell-flat-bench-press/`,
+          },
+        ],
+        claims: [
+          {
+            label:
+              '[Established Fact] Innervates lower portions and communicates with lateral nerve.',
+            href: claimLink('claim-pectoralis-major-innervation'),
+          },
+        ],
+        deepDive: `${baseUrl}muscles/pectoralis-major/`,
+      },
+    };
+
+    // UI inspector elements
+    const inspectorType = document.getElementById('inspector-type');
+    const inspectorTitle = document.getElementById('inspector-title');
+    const inspectorLatin = document.getElementById('inspector-latin');
+    const inspectorOrigin = document.getElementById('inspector-origin');
+    const inspectorInnervation = document.getElementById(
+      'inspector-innervation',
+    );
+    const inspectorMechanics = document.getElementById('inspector-mechanics');
+    const inspectorExercises = document.getElementById('inspector-exercises');
+    const inspectorClaims = document.getElementById('inspector-claims');
+    const inspectorDeepDive = document.getElementById(
+      'inspector-deep-dive-btn',
+    );
+
+    /** @param {string} id */
+    function selectPart(id) {
+      const data = dataDict[id];
+      if (!data) return;
+
+      // Update SVG highlights
+      workbench?.querySelectorAll('.anatomy-interactive').forEach((el) => {
+        el.classList.remove('selected');
+      });
+      const activeEl = workbench?.querySelector(`[data-id="${id}"]`);
+      if (activeEl) activeEl.classList.add('selected');
+
+      // Update Inspector Panel
+      if (inspectorType) inspectorType.textContent = data.type;
+      if (inspectorTitle) inspectorTitle.textContent = data.title;
+      if (inspectorLatin) inspectorLatin.textContent = data.latin;
+      if (inspectorOrigin) inspectorOrigin.textContent = data.origin;
+      if (inspectorInnervation)
+        inspectorInnervation.textContent = data.innervation;
+      if (inspectorMechanics) inspectorMechanics.textContent = data.mechanics;
+      if (inspectorDeepDive)
+        /** @type {any} */ (inspectorDeepDive).href = data.deepDive;
+
+      // Update exercises list
+      if (inspectorExercises) {
+        let exHtml = '';
+        data.exercises.forEach((/** @type {any} */ ex) => {
+          exHtml += `<a class="tag-link" href="${ex.href}">${ex.name}</a>`;
+        });
+        inspectorExercises.innerHTML = exHtml;
+      }
+
+      // Update claims list
+      if (inspectorClaims) {
+        let clHtml = '';
+        data.claims.forEach((/** @type {any} */ cl) => {
+          clHtml += `<li><a class="claim-ref-link" href="${cl.href}">${cl.label}</a></li>`;
+        });
+        inspectorClaims.innerHTML = clHtml;
+      }
+    }
+
+    // Attach click and keyboard listeners to all interactive SVG shapes
+    workbench?.querySelectorAll('.anatomy-interactive').forEach((el) => {
+      const id = el.getAttribute('data-id');
+      if (!id) return;
+      el.addEventListener('click', () => selectPart(id));
+      el.addEventListener('keydown', (e) => {
+        const kb = /** @type {any} */ (e);
+        if (kb.key === 'Enter' || kb.key === ' ') {
+          kb.preventDefault();
+          selectPart(id);
+        }
+      });
+    });
+
+    // Reset button
+    document.getElementById('btn-reset-view')?.addEventListener('click', () => {
+      selectPart('pectoralis-major-sternocostal');
+    });
+
+    // Initial selection
+    selectPart(initialSelectedId);
+
+    // 3D Canvas initialization with fallback poster
+    let is3DInitialized = false;
+    function init3DViewer() {
+      if (is3DInitialized) return;
+      is3DInitialized = true;
+      /** @type {any} */
+      const canvas = document.getElementById('webgl-canvas');
+      const poster = document.getElementById('fallback-poster');
+      if (!canvas) return;
+
+      try {
+        const ctx2d = canvas.getContext('2d');
+        if (!ctx2d) {
+          throw new Error('Canvas 2D context not available');
+        }
+
+        let angleX = 0.2;
+        let angleY = -0.3;
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function renderScene() {
+          if (!canvas || !ctx2d) return;
+          const width = canvas.width;
+          const height = canvas.height;
+
+          // Render wireframe/volumetric preview on canvas
+          if (ctx2d) {
+            ctx2d.clearRect(0, 0, width, height);
+            ctx2d.save();
+            ctx2d.translate(width / 2, height / 2);
+            ctx2d.rotate(angleY);
+            ctx2d.scale(1, Math.max(0.5, Math.min(1.5, 1 + angleX * 0.3)));
+
+            // Torso grid silhouette
+            ctx2d.strokeStyle = 'rgba(142, 160, 173, 0.15)';
+            ctx2d.lineWidth = 1;
+            for (let r = 80; r < 240; r += 40) {
+              ctx2d.beginPath();
+              ctx2d.ellipse(0, 0, r, r * 0.7, 0, 0, Math.PI * 2);
+              ctx2d.stroke();
+            }
+
+            // Volumetric muscle mass representation
+            ctx2d.fillStyle = 'rgba(212, 106, 95, 0.4)';
+            ctx2d.beginPath();
+            ctx2d.moveTo(-40, -60);
+            ctx2d.bezierCurveTo(120, -80, 180, 20, 190, 60);
+            ctx2d.bezierCurveTo(100, 140, -20, 120, -50, 40);
+            ctx2d.closePath();
+            ctx2d.fill();
+            ctx2d.strokeStyle = '#d46a5f';
+            ctx2d.lineWidth = 2;
+            ctx2d.stroke();
+
+            // Clavicle & Sternum accents
+            ctx2d.strokeStyle = '#e8e3d7';
+            ctx2d.lineWidth = 3;
+            ctx2d.beginPath();
+            ctx2d.moveTo(-50, -70);
+            ctx2d.lineTo(150, -90);
+            ctx2d.stroke();
+
+            ctx2d.restore();
+          }
+        }
+
+        renderScene();
+
+        canvas.addEventListener('mousedown', (/** @type {any} */ e) => {
+          isDragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('mousemove', (/** @type {any} */ e) => {
+          if (!isDragging) return;
+          const deltaX = e.clientX - lastX;
+          const deltaY = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          angleY += deltaX * 0.008;
+          angleX += deltaY * 0.008;
+          renderScene();
+        });
+
+        document
+          .getElementById('btn-reset-camera')
+          ?.addEventListener('click', () => {
+            angleX = 0.2;
+            angleY = -0.3;
+            renderScene();
+          });
+      } catch (e) {
+        console.info('Showing poster fallback for 3D anatomy:', e);
+        if (canvas) canvas.hidden = true;
+        if (poster) poster.hidden = false;
+      }
+    }
+  })();
+</script>
+
+<style>
+  .anatomy-workbench {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    background: var(--color-bg-surface, #0f1822);
+    border-radius: var(--radius-lg, 14px);
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 40%);
+  }
+
+  .anatomy-workbench__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+  }
+
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .toolbar-label {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+  }
+
+  .pill-segmented {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-bg-base, #080e13);
+  }
+
+  .pill-btn {
+    padding: 0.35rem 0.75rem;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    cursor: pointer;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .pill-btn:hover {
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .pill-btn--active {
+    background: var(--color-bg-elevated, #162230);
+    color: var(--color-text-primary, #e8e3d7);
+    font-weight: 500;
+  }
+
+  .reset-view-btn,
+  .reset-camera-btn {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-radius: var(--radius-md, 8px);
+    background: transparent;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .reset-view-btn:hover,
+  .reset-camera-btn:hover {
+    color: var(--color-text-primary, #e8e3d7);
+    background: rgba(142, 160, 173, 0.1);
+  }
+
+  .anatomy-workbench__stage {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .stage-viewport {
+    position: relative;
+    border-radius: var(--radius-md, 8px);
+    background: #0a0f16;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    overflow: hidden;
+  }
+
+  .anatomy-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  /* Interactive SVG Styles */
+  .anatomy-interactive {
+    cursor: pointer;
+    transition:
+      filter var(--motion-fast, 120ms ease-out),
+      stroke-width var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .anatomy-interactive:hover,
+  .anatomy-interactive:focus-visible {
+    filter: drop-shadow(0 0 8px rgba(212, 106, 95, 0.8));
+    outline: none;
+  }
+
+  .anatomy-interactive.selected {
+    filter: drop-shadow(0 0 14px rgba(212, 106, 95, 1));
+    stroke: #ffffff !important;
+    stroke-width: 2.5px !important;
+  }
+
+  .bone:hover {
+    filter: drop-shadow(0 0 8px rgba(142, 160, 173, 0.8));
+  }
+
+  .bone.selected {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+    stroke: #ffffff !important;
+  }
+
+  .viewport-3d-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    background: #0a0f16;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .webgl-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+
+  .webgl-canvas:active {
+    cursor: grabbing;
+  }
+
+  .fallback-poster {
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .fallback-poster img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+  }
+
+  .poster-caption {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+  }
+
+  .viewport-3d-controls {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .viewport-3d-controls * {
+    pointer-events: auto;
+  }
+
+  .control-tip {
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    background: rgba(8, 14, 19, 0.85);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    font-family: ui-monospace, monospace;
+  }
+
+  /* Inspector Card */
+  .inspector-card {
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-bg-base, #080e13);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .inspector-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgb(212 106 95 / 20%);
+    color: #e07267;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .inspector-title {
+    margin: 0.4rem 0 0.2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .inspector-latin {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-style: italic;
+  }
+
+  .inspector-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.8125rem;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary, #8ea0ad);
+    margin-bottom: 0.2rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .field-value {
+    margin: 0;
+    color: var(--color-text-primary, #e8e3d7);
+    line-height: 1.45;
+  }
+
+  .inspector-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag-link {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 0.75rem;
+  }
+
+  .tag-link:hover {
+    background: var(--color-bg-elevated, #162230);
+    border-color: #38bdf8;
+  }
+
+  .inspector-claims {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .claim-ref-link {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    background: var(--color-bg-surface, #0f1822);
+    border-radius: 4px;
+    color: var(--color-text-secondary, #8ea0ad);
+    text-decoration: none;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    transition: color var(--motion-fast, 120ms ease-out);
+  }
+
+  .claim-ref-link:hover {
+    color: #2dd4bf;
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .inspector-card__footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+  }
+
+  .inspector-action-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.55rem;
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-bg-elevated, #162230);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 25%));
+    color: var(--color-text-primary, #e8e3d7);
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .inspector-action-btn:hover {
+    background: rgb(212 106 95 / 20%);
+    border-color: #d46a5f;
+    color: #ffffff;
+  }
+
+  @media (max-width: 60rem) {
+    .anatomy-workbench__stage {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

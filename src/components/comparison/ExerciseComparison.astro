@@ -1,0 +1,711 @@
+---
+import { claimHref } from '../../lib/presentation/claim-pages';
+import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+interface Props {
+  baseUrl?: string;
+}
+
+const { baseUrl = '../' } = Astro.props;
+const claimPages = await loadClaimPages();
+
+const comparisonMetrics = [
+  {
+    id: 'moment-arm',
+    title: 'Shoulder Moment Arm & Resistance Curve',
+    benchPress: {
+      value: 'Decreasing to Lockout',
+      summary:
+        'Shoulder moment arm is maximal near chest touching and rapidly decreases to near zero as the bar locks out vertically over the shoulder joints.',
+      curve: [95, 75, 45, 15],
+      claimId: 'claim-bench-press-shoulder-moment-arm-decreases',
+      claimText:
+        '[Mechanics] Shoulder moment arm decreases as the barbell ascends toward vertical lockout.',
+    },
+    cableFly: {
+      value: 'Sustained / Peak at Contraction',
+      summary:
+        'Because cable line-of-pull remains perpendicular to the humerus at peak horizontal adduction, shoulder adduction moment remains high even when hands meet.',
+      curve: [55, 70, 90, 85],
+      claimId: 'claim-cable-crossover-shoulder-moment-larger-than-bench-press',
+      claimText:
+        '[Mechanics] Cable crossover shoulder moment is larger than bench press at terminal adduction.',
+    },
+  },
+  {
+    id: 'elbow-excursion',
+    title: 'Elbow Joint Excursion',
+    benchPress: {
+      value: 'Large Excursion (60°–90°)',
+      summary:
+        'Multi-joint compound movement requiring significant triceps brachii elbow extension work (60° to 90° of elbow joint excursion).',
+      metricPercent: 85,
+      claimId: 'claim-multi-joint-versus-single-joint-programme-strength',
+      claimText:
+        '[Longitudinal] Multi-joint exercises drive greater compound pressing 1RM strength.',
+    },
+    cableFly: {
+      value: 'Minimal Excursion (<15°–20°)',
+      summary:
+        'Single-joint isolation movement where the elbow angle remains essentially constant, isolating pectoralis major horizontal adduction torque.',
+      metricPercent: 18,
+      claimId: 'claim-cable-crossover-elbow-excursion-smaller-than-bench-press',
+      claimText:
+        '[Mechanics] Cable crossover elbow excursion is dramatically smaller than in bench press.',
+    },
+  },
+  {
+    id: 'activation-bias',
+    title: 'Regional Pectoral & Synergist Activation',
+    benchPress: {
+      value: 'High Sternocostal + Anterior Deltoid + Triceps',
+      summary:
+        'Heavy global pectoralis major recruitment accompanied by substantial anterior deltoid and triceps brachii co-activation.',
+      heads: {
+        sternocostal: 90,
+        clavicular: 65,
+        triceps: 80,
+      },
+      claimId: 'claim-press-versus-fly-activation-mixed',
+      claimText:
+        '[Acute EMG] Press vs. fly EMG comparisons show mixed regional trade-offs.',
+    },
+    cableFly: {
+      value: 'Isolated Pectoralis Major (Low Triceps)',
+      summary:
+        'Focuses resistance almost exclusively on horizontal adduction; triceps recruitment is negligible.',
+      heads: {
+        sternocostal: 85,
+        clavicular: 70,
+        triceps: 15,
+      },
+      claimId: 'claim-machine-fly-increases-pectoralis-thickness',
+      claimText:
+        '[Longitudinal] Fly machine training reliably increases pectoralis muscle thickness.',
+    },
+  },
+  {
+    id: 'safety-profile',
+    title: 'Injury Mechanisms & Harms Context',
+    benchPress: {
+      value: 'Pectoralis Tendon Rupture Risk Under Heavy Eccentric',
+      summary:
+        'Documented meta-analyses show pectoralis major rupture occurs almost exclusively during heavy bench press bottom eccentric transition under maximal stretch.',
+      riskLevel: 'Moderate to High at 1RM',
+      claimId: 'claim-bench-press-pectoralis-rupture',
+      claimText:
+        '[Safety] Heavy bench press represents the dominant mechanism of acute pectoralis major rupture.',
+    },
+    cableFly: {
+      value: 'Low Direct Rupture Risk / Shoulder Impingement',
+      summary:
+        'Continuous cable tension avoids destructive inertia spikes, but excessive horizontal abduction behind the frontal plane can provoke anterior capsule stress.',
+      riskLevel: 'Low Rupture / Joint Stress with Excessive Stretch',
+      claimId: 'claim-fly-machine-pectoralis-rupture',
+      claimText:
+        '[Safety] Fly machine ruptures are rare compared to free-weight barbell presses.',
+    },
+  },
+];
+---
+
+<div class="comparison-tool" id="comparison-tool">
+  <div class="comparison-tool__header">
+    <div class="entity-col">
+      <span class="entity-badge entity-badge--barbell">Compound Push</span>
+      <h3 class="entity-title">Barbell Flat Bench Press</h3>
+      <p class="entity-sub">Free weight barbell · Supine 0° horizontal bench</p>
+      <a
+        class="entity-link"
+        href={`${baseUrl}exercises/barbell-flat-bench-press/`}
+      >
+        View Exercise Guide →
+      </a>
+    </div>
+
+    <div class="vs-badge" aria-hidden="true">VS</div>
+
+    <div class="entity-col">
+      <span class="entity-badge entity-badge--cable">Isolation Fly</span>
+      <h3 class="entity-title">Standing Bilateral Cable Fly</h3>
+      <p class="entity-sub">Dual cable pulleys · Shoulder height trajectory</p>
+      <a
+        class="entity-link"
+        href={`${baseUrl}exercises/cable-fly-standing-bilateral-shoulder-height/`}
+      >
+        View Exercise Guide →
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="comparison-tool__tabs"
+    role="tablist"
+    aria-label="Comparison measure"
+  >
+    {
+      comparisonMetrics.map((m, idx) => (
+        <button
+          class:list={['comp-tab-btn', { 'comp-tab-btn--active': idx === 0 }]}
+          role="tab"
+          id={`tab-${m.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${m.id}`}
+          tabindex={idx === 0 ? 0 : -1}
+          data-tab-target={m.id}
+          type="button"
+        >
+          {m.title}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="comparison-tool__panels">
+    {
+      comparisonMetrics.map((m, idx) => (
+        <div
+          class:list={['comp-panel', { 'comp-panel--active': idx === 0 }]}
+          id={`panel-${m.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${m.id}`}
+          tabindex="0"
+          hidden={idx !== 0}
+        >
+          <div class="comp-panel__grid">
+            {/* Left Side: Bench Press */}
+            <div class="comp-side comp-side--left">
+              <span class="comp-val-pill">{m.benchPress.value}</span>
+              <p class="comp-summary">{m.benchPress.summary}</p>
+
+              {m.benchPress.curve && (
+                <div class="comp-chart">
+                  <span class="chart-label">
+                    Resistance Curve (Bottom → Mid → Top):
+                  </span>
+                  <div class="chart-bars">
+                    {m.benchPress.curve.map((v, i) => (
+                      <div class="bar-col">
+                        <div class="bar-fill" style={`height: ${v}%`} />
+                        <span class="bar-legend">
+                          {['Chest', 'Mid', 'Lockout', 'Top'][i]}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {m.benchPress.metricPercent !== undefined && (
+                <div class="comp-meter">
+                  <div class="meter-header">
+                    <span>Elbow Excursion Magnitude:</span>
+                    <strong>{m.benchPress.metricPercent}% (High)</strong>
+                  </div>
+                  <div class="meter-track">
+                    <div
+                      class="meter-fill meter-fill--high"
+                      style={`width: ${m.benchPress.metricPercent}%`}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {m.benchPress.heads && (
+                <div class="comp-heads">
+                  <span class="chart-label">Muscle Recruitment Breakdown:</span>
+                  <div class="head-row">
+                    <span>Sternocostal Pec:</span>
+                    <div class="head-bar">
+                      <div
+                        class="head-bar__fill"
+                        style={`width: ${m.benchPress.heads.sternocostal}%`}
+                      />
+                    </div>
+                  </div>
+                  <div class="head-row">
+                    <span>Clavicular Pec:</span>
+                    <div class="head-bar">
+                      <div
+                        class="head-bar__fill"
+                        style={`width: ${m.benchPress.heads.clavicular}%`}
+                      />
+                    </div>
+                  </div>
+                  <div class="head-row">
+                    <span>Triceps Brachii:</span>
+                    <div class="head-bar">
+                      <div
+                        class="head-bar__fill head-bar__fill--synergist"
+                        style={`width: ${m.benchPress.heads.triceps}%`}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div class="comp-claim-box">
+                <span class="comp-claim-tag">Atlas Evidence Claim:</span>
+                <a
+                  class="comp-claim-link"
+                  href={`${baseUrl}${claimHref(claimPages, m.benchPress.claimId)}`}
+                >
+                  {m.benchPress.claimText}
+                </a>
+              </div>
+            </div>
+
+            {/* Right Side: Cable Fly */}
+            <div class="comp-side comp-side--right">
+              <span class="comp-val-pill">{m.cableFly.value}</span>
+              <p class="comp-summary">{m.cableFly.summary}</p>
+
+              {m.cableFly.curve && (
+                <div class="comp-chart">
+                  <span class="chart-label">
+                    Resistance Curve (Stretch → Mid → Peak):
+                  </span>
+                  <div class="chart-bars">
+                    {m.cableFly.curve.map((v, i) => (
+                      <div class="bar-col">
+                        <div
+                          class="bar-fill bar-fill--cable"
+                          style={`height: ${v}%`}
+                        />
+                        <span class="bar-legend">
+                          {['Stretch', 'Mid', 'Peak', 'Touch'][i]}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {m.cableFly.metricPercent !== undefined && (
+                <div class="comp-meter">
+                  <div class="meter-header">
+                    <span>Elbow Excursion Magnitude:</span>
+                    <strong>{m.cableFly.metricPercent}% (Isolated)</strong>
+                  </div>
+                  <div class="meter-track">
+                    <div
+                      class="meter-fill meter-fill--low"
+                      style={`width: ${m.cableFly.metricPercent}%`}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {m.cableFly.heads && (
+                <div class="comp-heads">
+                  <span class="chart-label">Muscle Recruitment Breakdown:</span>
+                  <div class="head-row">
+                    <span>Sternocostal Pec:</span>
+                    <div class="head-bar">
+                      <div
+                        class="head-bar__fill"
+                        style={`width: ${m.cableFly.heads.sternocostal}%`}
+                      />
+                    </div>
+                  </div>
+                  <div class="head-row">
+                    <span>Clavicular Pec:</span>
+                    <div class="head-bar">
+                      <div
+                        class="head-bar__fill"
+                        style={`width: ${m.cableFly.heads.clavicular}%`}
+                      />
+                    </div>
+                  </div>
+                  <div class="head-row">
+                    <span>Triceps Brachii:</span>
+                    <div class="head-bar">
+                      <div
+                        class="head-bar__fill head-bar__fill--synergist"
+                        style={`width: ${m.cableFly.heads.triceps}%`}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div class="comp-claim-box">
+                <span class="comp-claim-tag">Atlas Evidence Claim:</span>
+                <a
+                  class="comp-claim-link"
+                  href={`${baseUrl}${claimHref(claimPages, m.cableFly.claimId)}`}
+                >
+                  {m.cableFly.claimText}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('comparison-tool');
+    if (!root) return;
+
+    /** @type {HTMLElement[]} */
+    const tabs = Array.from(root.querySelectorAll('.comp-tab-btn'));
+    /** @type {NodeListOf<HTMLElement>} */
+    const panels = root.querySelectorAll('.comp-panel');
+
+    /** @param {HTMLElement} tab */
+    function select(tab) {
+      const targetId = tab.getAttribute('data-tab-target');
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('comp-tab-btn--active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        const active = p.id === `panel-${targetId}`;
+        p.hidden = !active;
+        p.classList.toggle('comp-panel--active', active);
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      // WAI-ARIA tabs: arrows, Home, and End move and select.
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next =
+          e.key === 'ArrowRight'
+            ? index === last
+              ? 0
+              : index + 1
+            : e.key === 'ArrowLeft'
+              ? index === 0
+                ? last
+                : index - 1
+              : e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? last
+                  : null;
+        if (next === null) return;
+        e.preventDefault();
+        const target = tabs[next];
+        if (!target) return;
+        select(target);
+        target.focus();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .comparison-tool {
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    background: var(--color-bg-surface, #0f1822);
+    border-radius: var(--radius-lg, 14px);
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .comparison-tool__header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+  }
+
+  .entity-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .entity-badge {
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .entity-badge--barbell {
+    background: rgb(56 189 248 / 18%);
+    color: #38bdf8;
+  }
+
+  .entity-badge--cable {
+    background: rgb(212 106 95 / 18%);
+    color: #e07267;
+  }
+
+  .entity-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .entity-sub {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .entity-link {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #38bdf8;
+    text-decoration: none;
+  }
+
+  .entity-link:hover {
+    text-decoration: underline;
+  }
+
+  .vs-badge {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--color-bg-base, #080e13);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 25%));
+    display: grid;
+    place-items: center;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .comparison-tool__tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .comp-tab-btn {
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    background: var(--color-bg-base, #080e13);
+    color: var(--color-text-secondary, #8ea0ad);
+    font-size: 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      color var(--motion-fast, 120ms ease-out),
+      background-color var(--motion-fast, 120ms ease-out),
+      border-color var(--motion-fast, 120ms ease-out),
+      opacity var(--motion-fast, 120ms ease-out);
+  }
+
+  .comp-tab-btn:hover {
+    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #162230);
+  }
+
+  .comp-tab-btn--active {
+    background: var(--color-bg-elevated, #162230);
+    color: var(--color-text-primary, #e8e3d7);
+    border-color: #38bdf8;
+    font-weight: 500;
+  }
+
+  .comp-panel__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .comp-side {
+    background: var(--color-bg-base, #080e13);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-radius: var(--radius-md, 8px);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .comp-val-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(142, 160, 173, 0.12);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .comp-summary {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .chart-label {
+    display: block;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+    margin-bottom: 0.5rem;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    height: 90px;
+    padding: 0.5rem 0.5rem 0;
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-fill {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    background: #38bdf8;
+    transition: height var(--motion-medium, 220ms ease-out);
+  }
+
+  .bar-fill--cable {
+    background: #e07267;
+  }
+
+  .bar-legend {
+    font-size: 0.625rem;
+    color: var(--color-text-tertiary, #5c7080);
+    margin-top: 0.35rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .comp-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .meter-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .meter-track {
+    height: 8px;
+    background: rgba(142, 160, 173, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .meter-fill--high {
+    background: #f59e0b;
+  }
+
+  .meter-fill--low {
+    background: #2dd4bf;
+  }
+
+  .comp-heads {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .head-row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .head-bar {
+    height: 6px;
+    background: rgba(142, 160, 173, 0.15);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .head-bar__fill {
+    height: 100%;
+    background: #d46a5f;
+    border-radius: 3px;
+  }
+
+  .head-bar__fill--synergist {
+    background: #8ea0ad;
+  }
+
+  .comp-claim-box {
+    margin-top: auto;
+    padding: 0.6rem;
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .comp-claim-tag {
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #2dd4bf;
+  }
+
+  .comp-claim-link {
+    font-size: 0.75rem;
+    color: var(--color-text-primary, #e8e3d7);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .comp-claim-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 48rem) {
+    .comparison-tool__header {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-badge {
+      display: none;
+    }
+
+    .comp-panel__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

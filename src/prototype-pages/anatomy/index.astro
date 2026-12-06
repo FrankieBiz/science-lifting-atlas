@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnatomyViewer from '../../components/anatomy/AnatomyViewer.astro';
+
+const title = 'Anatomy Explorer';
+const description =
+  'Interactive 2D plate and volumetric 3D reference for thoracic musculature and skeletal landmarks.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  baseUrl="../"
+  activePath="/anatomy"
+>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="plate-eyebrow">
+        <span class="plate-number">Plate 02</span>
+        <span class="plate-divider" aria-hidden="true">·</span>
+        <span>Thoracic Anatomy Workbench</span>
+      </div>
+      <h1 class="page-title">{title}</h1>
+      <p class="page-desc">
+        Select anatomical layers and structures to inspect fiber angles,
+        subdivision boundaries, lines of pull, and associated resistance
+        training biomechanics.
+      </p>
+    </header>
+
+    <section
+      class="explorer-section"
+      aria-label="Interactive Anatomy Workbench"
+    >
+      <AnatomyViewer
+        baseUrl="../"
+        initialSelectedId="pectoralis-major-sternocostal"
+      />
+    </section>
+
+    <section class="anatomical-guide-section" aria-labelledby="guide-heading">
+      <div class="section-header">
+        <div class="section-eyebrow">Structural Taxonomy</div>
+        <h2 id="guide-heading" class="section-title">
+          Functional Compartments of the Anterior Chest
+        </h2>
+      </div>
+
+      <div class="compartments-grid">
+        <div class="compartment-card">
+          <span class="compartment-tag">Upper Chest / Flexor</span>
+          <h3>Clavicular Head (Pars Clavicularis)</h3>
+          <p>
+            Originates from the anterior border of the medial half of the
+            clavicle. Fibers run obliquely downward and outward to form the
+            anterior lamina of the humeral bilaminar tendon.
+          </p>
+          <dl class="card-dl">
+            <dt>Innervation:</dt>
+            <dd>Lateral pectoral nerve (C5, C6, C7)</dd>
+            <dt>Key Kinematic Vector:</dt>
+            <dd>Shoulder flexion and incline horizontal adduction</dd>
+          </dl>
+          <a class="card-link" href="../muscles/pectoralis-major/#subdivisions">
+            View Claims & Research →
+          </a>
+        </div>
+
+        <div class="compartment-card">
+          <span class="compartment-tag">Mid Chest / Adductor</span>
+          <h3>Sternocostal Head (Pars Sternocostalis)</h3>
+          <p>
+            Originates from the anterior surface of the sternum and costal
+            cartilages of ribs 1 to 6. Forms the bulk of total pectoral muscle
+            volume and converges horizontally toward the humerus.
+          </p>
+          <dl class="card-dl">
+            <dt>Innervation:</dt>
+            <dd>Medial & lateral pectoral nerves (C8, T1)</dd>
+            <dt>Key Kinematic Vector:</dt>
+            <dd>Transverse horizontal adduction and internal rotation</dd>
+          </dl>
+          <a class="card-link" href="../muscles/pectoralis-major/#subdivisions">
+            View Claims & Research →
+          </a>
+        </div>
+
+        <div class="compartment-card">
+          <span class="compartment-tag">Lower Chest / Depressor</span>
+          <h3>Abdominal Head (Pars Abdominalis)</h3>
+          <p>
+            Originates from the aponeurosis of the abdominal external oblique
+            muscle. Fibers ascend obliquely and twist 180° underneath the
+            sternocostal head to insert into the posterior/cranial portion of
+            the bilaminar tendon.
+          </p>
+          <dl class="card-dl">
+            <dt>Innervation:</dt>
+            <dd>Medial pectoral nerve (C8, T1)</dd>
+            <dt>Key Kinematic Vector:</dt>
+            <dd>Inferior horizontal adduction and shoulder depression</dd>
+          </dl>
+          <a class="card-link" href="../muscles/pectoralis-major/#subdivisions">
+            View Claims & Research →
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 4rem) 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .plate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+  }
+
+  .plate-number {
+    font-weight: 600;
+    color: #2dd4bf;
+  }
+
+  .plate-divider {
+    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .page-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+    font-family: ui-monospace, monospace;
+    margin-bottom: 0.35rem;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .compartments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .compartment-card {
+    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .compartment-tag {
+    align-self: flex-start;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(212, 106, 95, 0.15);
+    color: #e07267;
+    font-size: 0.625rem;
+    font-family: ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .compartment-card h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .compartment-card p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .card-dl {
+    margin: 0.5rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .card-dl dt {
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+  }
+
+  .card-dl dd {
+    margin: 0;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .card-link {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: #38bdf8;
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 54rem) {
+    .compartments-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

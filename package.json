@@ -2,6 +2,7 @@
   "name": "science-based-lifting-atlas",
   "version": "0.0.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "type": "module",
   "packageManager": "pnpm@11.24.0",
   "engines": {
@@ -10,7 +11,9 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:prototype": "SBLA_012_PROTOTYPE=local-owner-review astro dev",
     "build": "astro build",
+    "build:prototype": "SBLA_012_PROTOTYPE=local-owner-review astro build",
     "preview": "astro preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -18,6 +21,7 @@
     "typecheck": "astro check",
     "test": "vitest run tests/unit",
     "test:e2e": "playwright test",
+    "test:prototype": "playwright test --config playwright.prototype.config.ts",
     "test:a11y": "vitest run tests/accessibility",
     "test:visual": "vitest run tests/visual",
     "test:performance": "vitest run tests/performance",
@@ -43,8 +47,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
     "@playwright/test": "1.62.1",
     "@types/node": "24.13.3",
+    "@types/three": "0.187.0",
     "astro": "7.2.9",
     "cookie": "2.0.1",
     "eslint": "9.39.5",
@@ -52,6 +60,7 @@
     "eslint-plugin-astro": "1.6.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "globals": "17.11.0",
+    "meshoptimizer": "1.3.0",
     "parse5": "8.0.1",
     "prettier": "3.9.6",
     "prettier-plugin-astro": "0.14.1",
@@ -64,5 +73,9 @@
     "vitest": "4.1.11",
     "yaml": "2.9.0",
     "zod": "4.5.2"
+  },
+  "dependencies": {
+    "camera-controls": "3.1.2",
+    "three": "0.187.0"
   }
 }

@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExerciseComparison from '../../components/comparison/ExerciseComparison.astro';
+
+const title = 'Exercise Comparison Engine';
+const description =
+  'Head-to-head biomechanical comparison of resistance curves, moment arms, and muscle recruitment profiles.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  baseUrl="../"
+  activePath="/compare"
+>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="plate-eyebrow">
+        <span class="plate-number">Biomechanical Engine</span>
+        <span class="plate-divider" aria-hidden="true">·</span>
+        <span>Kinematic Differential Analysis</span>
+      </div>
+      <h1 class="page-title">{title}</h1>
+      <p class="page-desc">
+        Evaluate side-by-side biomechanical tradeoffs between horizontal
+        pressing and fly patterns. Contrast torque profiles, moment arms, and
+        cited evidence.
+      </p>
+    </header>
+
+    <!-- INTERACTIVE COMPARISON TOOL -->
+    <section class="tool-section" aria-label="Interactive Exercise Comparison">
+      <ExerciseComparison baseUrl="../" />
+    </section>
+
+    <!-- COMPLETE SUMMARY MATRIX TABLE -->
+    <section class="matrix-section" aria-labelledby="matrix-heading">
+      <div class="section-header">
+        <div class="section-eyebrow">Comprehensive Differential</div>
+        <h2 id="matrix-heading" class="section-title">
+          Kinematic & Physiological Comparison Matrix
+        </h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Barbell Flat Bench Press</th>
+              <th scope="col">Standing Bilateral Cable Fly</th>
+              <th scope="col">Scientific Consensus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Kinematic Category</th>
+              <td>Multi-Joint Compound Press</td>
+              <td>Single-Joint Isolation Fly</td>
+              <td class="verdict-cell">Structural Definition</td>
+            </tr>
+            <tr>
+              <th scope="row">Shoulder Moment Arm</th>
+              <td>Maximal at chest; decreases to ~0 at lockout</td>
+              <td>Continuous tension; peak at horizontal adduction</td>
+              <td class="verdict-cell"
+                >Cable maintains superior terminal tension</td
+              >
+            </tr>
+            <tr>
+              <th scope="row">Elbow Joint Excursion</th>
+              <td>Large (60°–90° total excursion)</td>
+              <td>Minimal (&lt;15°–20° fixed angle)</td>
+              <td class="verdict-cell">Fly isolates horizontal adduction</td>
+            </tr>
+            <tr>
+              <th scope="row">Triceps Brachii Synergy</th>
+              <td>Very high co-activation (prime mover for extension)</td>
+              <td>Negligible (isometric stabilizer only)</td>
+              <td class="verdict-cell"
+                >Bench drives greater compound push strength</td
+              >
+            </tr>
+            <tr>
+              <th scope="row">Clavicular Head Bias</th>
+              <td>Enhanced with 30°–45° bench inclination</td>
+              <td>Enhanced with low-to-high cable trajectory</td>
+              <td class="verdict-cell"
+                >Inclination alters regional EMG in both</td
+              >
+            </tr>
+            <tr>
+              <th scope="row">Longitudinal Hypertrophy</th>
+              <td>Proven pectoralis major muscle thickness growth</td>
+              <td>Proven pectoralis major muscle thickness growth</td>
+              <td class="verdict-cell">Both drive robust hypertrophy</td>
+            </tr>
+            <tr>
+              <th scope="row">Compound 1RM Strength</th>
+              <td>Superior multi-joint strength transfer</td>
+              <td>Low multi-joint press strength transfer</td>
+              <td class="verdict-cell">Press is superior for compound 1RM</td>
+            </tr>
+            <tr>
+              <th scope="row">Acute Rupture Risk</th>
+              <td>Primary mechanism of pectoralis major tendon rupture</td>
+              <td>Extremely rare direct tendon avulsion risk</td>
+              <td class="verdict-cell"
+                >Bench press carries high eccentric risk at &gt;80% 1RM</td
+              >
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 48rem;
+  }
+
+  .plate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+  }
+
+  .plate-number {
+    font-weight: 600;
+    color: #2dd4bf;
+  }
+
+  .plate-divider {
+    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .page-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, #8ea0ad);
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6aafa3;
+    font-family: ui-monospace, monospace;
+    margin-bottom: 0.35rem;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border-radius: var(--radius-lg, 14px);
+    background: var(--color-bg-surface, #0f1822);
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 12%));
+    vertical-align: middle;
+  }
+
+  .comparison-table thead th {
+    background: var(--color-bg-base, #080e13);
+    color: var(--color-text-secondary, #8ea0ad);
+    font-family: ui-monospace, monospace;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .comparison-table tbody th {
+    font-weight: 500;
+    color: var(--color-text-primary, #e8e3d7);
+    background: rgba(8, 14, 19, 0.4);
+    font-size: 0.8125rem;
+  }
+
+  .comparison-table td {
+    color: var(--color-text-secondary, #8ea0ad);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .verdict-cell {
+    color: #2dd4bf !important;
+    font-weight: 500;
+  }
+
+  .comparison-table tbody tr:hover td,
+  .comparison-table tbody tr:hover th {
+    background: var(--color-bg-elevated, #162230);
+  }
+</style>
