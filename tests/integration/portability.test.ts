@@ -1,6 +1,6 @@
 import type { Server } from 'node:http';
-import { stat } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { readdir, stat } from 'node:fs/promises';
+import { relative, resolve, sep } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { serveStaticDirectory } from '../../scripts/portability/static-server.mjs';
@@ -143,6 +143,95 @@ describe('build artifact portability', () => {
           `navigation ${reference.raw} must remain inside ${deployment.mount}`,
         ).toBe(true);
         expect((await fetch(reference.url)).status).toBe(200);
+      }
+    }
+  });
+});
+
+describe('every route stays inside both deployment mounts', () => {
+  let rootServer: Server | undefined;
+  let subpathServer: Server | undefined;
+  let mounts: Array<{ origin: string; mount: string }> = [];
+  let routes: string[] = [];
+
+  beforeAll(async () => {
+    rootServer = await serveStaticDirectory(DIST, '/');
+    subpathServer = await serveStaticDirectory(DIST, '/science-lifting-atlas/');
+    const port = (server: Server) =>
+      (server.address() as { port: number }).port;
+    mounts = [
+      { origin: `http://127.0.0.1:${port(rootServer)}`, mount: '/' },
+      {
+        origin: `http://127.0.0.1:${port(subpathServer)}`,
+        mount: '/science-lifting-atlas/',
+      },
+    ];
+    // ADR 0003: nested routes must be checked at both mounts, not only the
+    // homepage. Every emitted page, as its directory URL.
+    routes = (await readdir(DIST, { recursive: true }))
+      .filter((file) => file.endsWith('index.html'))
+      .map((file) =>
+        relative(DIST, resolve(DIST, file))
+          .split(sep)
+          .slice(0, -1)
+          .map((part) => `${part}/`)
+          .join(''),
+      )
+      .sort();
+  });
+
+  afterAll(async () => {
+    await Promise.allSettled([rootServer, subpathServer].map(closeServer));
+  });
+
+  it('finds the nested routes, including the body explorer', () => {
+    expect(routes).toContain('');
+    expect(routes).toContain('explore/');
+  });
+
+  it('resolves every page resource and link inside the mount', async () => {
+    for (const { origin, mount } of mounts) {
+      for (const route of routes) {
+        const page = await fetch(`${origin}${mount}${route}`);
+        expect(page.status, `${mount}${route}`).toBe(200);
+        const html = await page.text();
+        const references = [
+          ...collectSameOriginResourceReferences(html, page.url),
+          ...collectSameOriginNavigationReferences(html, page.url),
+        ];
+        for (const reference of references) {
+          expect(
+            isPathInsideMount(reference.url.pathname, mount),
+            `${mount}${route}: ${reference.raw} must remain inside ${mount}`,
+          ).toBe(true);
+          expect(
+            (await fetch(reference.url)).status,
+            `${mount}${route}: ${reference.raw} must resolve`,
+          ).toBe(200);
+        }
+      }
+    }
+  });
+
+  it('serves the explorer models and posters from its relative asset base', async () => {
+    for (const { origin, mount } of mounts) {
+      const pageUrl = `${origin}${mount}explore/`;
+      const html = await (await fetch(pageUrl)).text();
+      // The explorer script fetches models from this data attribute at run
+      // time, which an HTML reference scan cannot see.
+      const base = /data-asset-base="([^"]+)"/.exec(html)?.[1];
+      expect(base, 'explorer asset base').toBeTruthy();
+      for (const file of [
+        'models/body-core.glb',
+        'models/body-deep.glb',
+        'models/manifest.json',
+        'models/LICENSE.md',
+        'poster.webp',
+        'poster-wide.webp',
+      ]) {
+        const url = new URL(`${base}${file}`, pageUrl);
+        expect(isPathInsideMount(url.pathname, mount), url.pathname).toBe(true);
+        expect((await fetch(url)).status, url.pathname).toBe(200);
       }
     }
   });
