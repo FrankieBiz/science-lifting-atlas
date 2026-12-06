@@ -1147,11 +1147,13 @@
 
 @media (max-width: 720px) {
   .bx-button--search .bx-button__label,
-  .bx-button--search .bx-kbd {
+  .bx-button--search .bx-kbd,
+  .bx-button--lens .bx-button__label {
     display: none;
   }
 
-  .bx-button--search {
+  .bx-button--search,
+  .bx-button--lens {
     width: 44px;
     padding: 0;
   }

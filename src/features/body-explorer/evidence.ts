@@ -29,6 +29,8 @@ export interface Lift {
   name: string;
   jointActions: string;
   phaseNote?: string;
+  /** Drafted items for this lift that have not passed review yet. */
+  pendingItems?: number;
   items: LensItem[];
 }
 
@@ -223,5 +225,14 @@ export function renderLift(
   }
   if (lift.phaseNote) {
     container.append(el('p', 'bx-lens__phase', lift.phaseNote));
+  }
+  if (lift.pendingItems) {
+    container.append(
+      el(
+        'p',
+        'bx-lens__phase',
+        'Other muscles for this lift are shown once they pass independent checking.',
+      ),
+    );
   }
 }

@@ -101,9 +101,14 @@ const byRegion = catalog.regions
         class="bx-button bx-button--lens"
         data-action="lens"
         aria-haspopup="dialog"
+        aria-label="Lifts"
         hidden={evidencePayload.lifts.length === 0}
       >
-        <span class="bx-button__label">Lifts</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M2.5 10h15M4.5 7v6M6.5 5.5v9M13.5 5.5v9M15.5 7v6"
+          ></path></svg
+        >
+        <span class="bx-button__label bx-lens-label">Lifts</span>
       </button>
       <button
         type="button"
@@ -359,9 +364,6 @@ const byRegion = catalog.regions
         <h3 class="bx-sheet__heading">In the atlas</h3>
         <ul class="bx-links"></ul>
       </section>
-      <p class="bx-sheet__note" data-public-note hidden>
-        Origin, insertion, nerve supply and actions: in independent review.
-      </p>
       <p class="bx-sheet__note bx-report">
         <a class="bx-report__link" href={ISSUE_URL} rel="noopener"
           >Report an error in this card</a

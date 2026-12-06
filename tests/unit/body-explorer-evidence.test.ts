@@ -133,4 +133,53 @@ describe('body explorer evidence gate', () => {
     expect(payload.draft).toBe(false);
     if (payload.counts.published > 0) expect(payload.review).not.toBeNull();
   });
+  it('hides a lift until every drafted prime mover has passed', () => {
+    const lens = {
+      lifts: [
+        {
+          id: 'squat',
+          name: 'Squat',
+          items: [
+            {
+              structure: 'quadriceps',
+              role: 'prime',
+              certainty: 'low',
+              note: 'a',
+              sources: [{ id: 'pmid-1', loc: 'Abstract' }],
+            },
+            {
+              structure: 'gluteus-maximus',
+              role: 'prime',
+              certainty: 'low',
+              note: 'b',
+              sources: [{ id: 'pmid-1', loc: 'Abstract' }],
+            },
+          ],
+        },
+      ],
+    };
+    const { claims } = buildClaims([], lens);
+    const passOne = {
+      reviewer: 'claude-review',
+      independent: true,
+      claims: {
+        [claims[0]!.id]: { verdict: 'pass', checksum: claims[0]!.checksum },
+      },
+    };
+    expect(
+      publicPayload({ claims, verdicts: passOne, sources, lens }).lifts,
+    ).toHaveLength(0);
+    const passBoth = {
+      ...passOne,
+      claims: Object.fromEntries(
+        claims.map((claim) => [
+          claim.id,
+          { verdict: 'pass', checksum: claim.checksum },
+        ]),
+      ),
+    };
+    expect(
+      publicPayload({ claims, verdicts: passBoth, sources, lens }).lifts,
+    ).toHaveLength(1);
+  });
 });

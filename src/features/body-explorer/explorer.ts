@@ -290,7 +290,6 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       shownId,
       part ? `${muscle.name} · ${part.partName}` : muscle.name,
     );
-    $(sheet, '[data-public-note]').hidden = review || rows.length > 0;
   };
 
   const link = (href: string, text: string) => {

@@ -274,11 +274,27 @@ export function publicPayload({
       lensItems.set(claim.lift, items);
     }
   }
+  // A lift is shown only when every prime mover drafted for it is shown, so
+  // a partly reviewed lift never presents a misleading list of movers.
+  const shownIds = new Set(shown.map((claim) => claim.id));
   const lifts = (
     isRecord(lens) && Array.isArray(lens['lifts']) ? lens['lifts'] : []
   )
-    .filter((lift) => isRecord(lift) && lensItems.has(lift['id']))
+    .filter((lift) => {
+      if (!isRecord(lift) || !lensItems.has(lift['id'])) return false;
+      const items = Array.isArray(lift['items']) ? lift['items'] : [];
+      const primes = items.filter((item) => item?.role === 'prime');
+      return (
+        primes.length > 0 &&
+        primes.every((item) =>
+          shownIds.has(`lens-${lift['id']}-${item.structure}`),
+        )
+      );
+    })
     .map((lift) => ({
+      pendingItems:
+        (Array.isArray(lift['items']) ? lift['items'].length : 0) -
+        (lensItems.get(lift['id']) ?? []).length,
       id: lift['id'],
       name: lift['name'],
       jointActions: lift['jointActions'],

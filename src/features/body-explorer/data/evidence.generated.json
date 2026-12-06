@@ -406,30 +406,7 @@
   },
   "lifts": [
     {
-      "id": "back-squat",
-      "name": "Barbell back squat",
-      "jointActions": "Rising: hip and knee extension.",
-      "phaseNote": "The cited study recorded the lowering and rising phases separately; per-phase rankings are not shown because they vary with stance and bar position.",
-      "items": [
-        {
-          "structure": "gluteus-maximus",
-          "role": "prime",
-          "text": "Its share of activity in the rising phase grew as squat depth increased.",
-          "certainty": "low",
-          "sources": [
-            {
-              "id": "pmid-12173958",
-              "loc": "Abstract"
-            },
-            {
-              "id": "pmid-32132843",
-              "loc": "Abstract (belt squat and split squat among very high activation exercises)"
-            }
-          ]
-        }
-      ]
-    },
-    {
+      "pendingItems": 1,
       "id": "deadlift",
       "name": "Conventional deadlift",
       "jointActions": "Lifting: hip and knee extension while the spine is held still.",
@@ -490,62 +467,7 @@
       ]
     },
     {
-      "id": "bench-press",
-      "name": "Barbell bench press",
-      "jointActions": "Pressing: shoulder horizontal adduction and flexion, elbow extension.",
-      "phaseNote": "The review notes that activity changes with movement phase but the summary does not give a per-phase ranking.",
-      "items": [
-        {
-          "structure": "pectoralis-major",
-          "role": "prime",
-          "text": "Activity similar to triceps and higher than the anterior deltoid.",
-          "certainty": "moderate",
-          "sources": [
-            {
-              "id": "pmid-28170449",
-              "loc": "Abstract, results and conclusions"
-            }
-          ]
-        },
-        {
-          "structure": "deltoid-clavicular",
-          "role": "synergist",
-          "text": "Less active than pectoralis major and triceps; more active with a narrow grip.",
-          "certainty": "moderate",
-          "sources": [
-            {
-              "id": "pmid-28170449",
-              "loc": "Abstract"
-            },
-            {
-              "id": "pmid-33555823",
-              "loc": "Abstract"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "overhead-press",
-      "name": "Standing barbell overhead press",
-      "jointActions": "Pressing: shoulder flexion and abduction with upward rotation of the scapula, elbow extension.",
-      "phaseNote": "No per-phase data in the cited study.",
-      "items": [
-        {
-          "structure": "triceps-brachii",
-          "role": "prime",
-          "text": "Measured; more active with a barbell than with dumbbells when standing.",
-          "certainty": "low",
-          "sources": [
-            {
-              "id": "pmid-23096062",
-              "loc": "Abstract"
-            }
-          ]
-        }
-      ]
-    },
-    {
+      "pendingItems": 2,
       "id": "barbell-row",
       "name": "Bent-over barbell row",
       "jointActions": "Pulling: shoulder extension, scapular retraction, elbow flexion, with the trunk held bent forward.",
@@ -578,6 +500,7 @@
       ]
     },
     {
+      "pendingItems": 0,
       "id": "pull-up",
       "name": "Pull-up (overhand)",
       "jointActions": "Pulling up: shoulder adduction and extension, scapular depression, elbow flexion.",
@@ -663,50 +586,6 @@
           "sources": [
             {
               "id": "pmid-21068680",
-              "loc": "Abstract"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hip-thrust",
-      "name": "Barbell hip thrust",
-      "jointActions": "Lifting: hip extension, with the knees bent and roughly fixed.",
-      "phaseNote": "The review reports an excitation order, not separate phases.",
-      "items": [
-        {
-          "structure": "biceps-femoris",
-          "role": "synergist",
-          "text": "More active than in the squat but less than in the straight-bar deadlift.",
-          "certainty": "moderate",
-          "sources": [
-            {
-              "id": "pmid-31191088",
-              "loc": "Abstract, result 1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "biceps-curl",
-      "name": "Biceps curl",
-      "jointActions": "Lifting: elbow flexion.",
-      "phaseNote": "The cited studies measured the lifting and lowering phases separately; differences between grips were mainly in the lifting phase.",
-      "items": [
-        {
-          "structure": "brachioradialis",
-          "role": "synergist",
-          "text": "Measured in both studies; its activity changed with grip and bar type.",
-          "certainty": "low",
-          "sources": [
-            {
-              "id": "pmid-36976950",
-              "loc": "Abstract"
-            },
-            {
-              "id": "pmid-30013836",
               "loc": "Abstract"
             }
           ]
