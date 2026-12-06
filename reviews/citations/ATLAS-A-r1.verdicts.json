@@ -1,0 +1,1869 @@
+{
+  "reviewer": "Codex Review; Orca Codex account f76ead91-8f3d-41b7-9d28-d5c5dd263af5; session 918c4891-8e41-4ef9-bce3-9f601b24877a (independent of the Claude Research author)",
+  "independent": true,
+  "reviewedAt": "2026-12-06",
+  "reviewedCommit": "c9a1d9bfd75f44d1314ffeb335eb6b3362922be7",
+  "report": "reviews/citations/ATLAS-A-r1.md",
+  "claims": {
+    "bx-abductor-pollicis-longus-insertion": {
+      "checksum": "5d193bf56af84baf7433c45947ce3e5923b8bb9a3e96db367b3f50b32f20d92c",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's APL insertion is on printed p. 455, not cited p. 456 (which begins extensor indicis); StatPearls supports the first metacarpal."
+    },
+    "bx-adductor-brevis-actions": {
+      "checksum": "e13b824ff59dd0568d2ccba7a79b49c17b889a500646fdfc9e214b8a0b7bf26a",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Sartorius S&F lists brevis as a hip flexor but does not establish adduction; Gray's adductor Actions are on printed p. 474, not 475."
+    },
+    "bx-adductor-brevis-innervation": {
+      "checksum": "c92ece891215f776ca4988efc12cb1bc93e34c75b93a98c5482a93add4836f52",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's obturator supply is on printed p. 474, whereas cited p. 475 describes gluteal muscles."
+    },
+    "bx-adductor-brevis-insertion": {
+      "checksum": "3c1d8e1aaa5776c3d0e8a15f84a57ee44c7bf7012d60a6f50e6123fb018c10cf",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's brevis attachment is on printed p. 473, not 474; StatPearls gives proximal posterior femur/upper linea aspera less specifically."
+    },
+    "bx-adductor-brevis-origin": {
+      "checksum": "dda5d8c89b1fb9f2a27dc82ce3f27e44d374140bd027c4fb3f3180818c7040e4",
+      "verdict": "fail",
+      "note": "Fail: Gray describes superior and inferior pubic rami on printed p. 473; StatPearls gives body and anteroinferior ramus; neither the disagreement nor wrong p. 474 locator is qualified."
+    },
+    "bx-adductor-longus-actions": {
+      "checksum": "7f5c5e1a1b12a15950c5e11b074036d0e1ea4785acf0b673a12c2a2057d53bd9",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Sartorius S&F establishes hip flexion, not adduction; Gray's adductor Actions are on printed p. 474, not 475."
+    },
+    "bx-adductor-longus-innervation": {
+      "checksum": "456bed2266cc0e53fd6adfc10a77bc4ced37eb700b459b0e75269b405d83f3cb",
+      "verdict": "fail",
+      "note": "Fail: Gray's Nerves (printed p. 474) names obturator supply without an anterior-branch assignment; only StatPearls supplies that specificity."
+    },
+    "bx-adductor-longus-insertion": {
+      "checksum": "c3f5de4ad2380f1e15787ff8ab9a110f12ba183b9dc82f850b821a62b7b35e51",
+      "verdict": "fail",
+      "note": "Fail: Gray's printed p. 473 gives linea aspera insertion without specifying its middle third; that fraction is explicit only in StatPearls."
+    },
+    "bx-adductor-longus-origin": {
+      "checksum": "29526af685328772dc03ec2007918ead9364228f624f3030964fa3266b9a0ba0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pubic origin starts on printed p. 472; cited p. 473 begins its continuation and does not contain the claimed origin."
+    },
+    "bx-adductor-magnus-actions": {
+      "checksum": "74e04a814c9e0df8ef90f722006f5642f4d73efb7010ed66a14261a8bda32e56",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Structure and Function discusses the femoral triangle/adductor canal, not adductor magnus action; Gray's adduction passage is printed p. 474."
+    },
+    "bx-adductor-magnus-innervation": {
+      "checksum": "fc6ebab0967e2162f2bc8f6ddb5247abf34ca06c0ba17bdd2eaaaacb3fbef18b",
+      "verdict": "fail",
+      "note": "Fail: Gray's Nerves on printed p. 474 names an additional sciatic branch but does not identify the tibial part or partition it by muscle portion as StatPearls does."
+    },
+    "bx-adductor-magnus-insertion": {
+      "checksum": "6699fdb12ca663cad6cbbaf78cac9c6abef10354984cf26560678d1505d0944e",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's linea aspera/adductor tubercle passage is printed p. 473, not cited 474."
+    },
+    "bx-adductor-magnus-origin": {
+      "checksum": "640aea60d6246bc7f918f4019e5c0818261fe137a08c460022c712e1a6614783",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pubic/ischial origin passage is printed p. 473, not cited 474."
+    },
+    "bx-anconeus-actions": {
+      "checksum": "2484c4901f8535913cf1ecc5f3c731c16a4bfdde94fe2c35dcc5dbb4967bb8fe",
+      "verdict": "fail",
+      "note": "Fail: the qualifier admits that StatPearls does not state elbow extension; absence of a second supporting source is not a source disagreement; Gray's Actions are printed p. 456."
+    },
+    "bx-anconeus-innervation": {
+      "checksum": "e1af7738f355ea4057c2b2d0bc288b9c270194e83b1dbefe75609c9a8cd95a90",
+      "verdict": "fail",
+      "note": "Fail: cited Triceps Nerves discusses triceps innervation, not anconeus or its branch point; Gray's anconeus supply is printed p. 456."
+    },
+    "bx-anconeus-insertion": {
+      "checksum": "705f5e01c15d4f6c293d35bc0e3f4b4d5be86f853a2ad6f6a448dbe43a512e23",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's anconeus attachment is printed p. 454, not cited 455; StatPearls gives lateral olecranon/upper ulna."
+    },
+    "bx-anconeus-origin": {
+      "checksum": "b19727a77ce6828ca02c19b3304b38c4049e941bf5f9e14ab636232118b03080",
+      "verdict": "fail",
+      "note": "Fail: StatPearls specifies common extensor origin without Gray's posterior-epicondyle detail; Gray's passage is printed p. 454, not 455."
+    },
+    "bx-biceps-brachii-actions": {
+      "checksum": "140b4fdb3a39e3ef99417db2d47d93bacd5bca508aa9cb5392a28d82b58bd816",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Biomechanics does not establish weak shoulder flexion or optimal supination at bent elbow; Gray's arm Actions are printed p. 444, not 445."
+    },
+    "bx-biceps-brachii-innervation": {
+      "checksum": "980630f4ce3bbe59a33989cd76f95f647f8b552fc900ff08a419c4b12cdad284",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives C5-C7 for the parent musculocutaneous nerve, not C5-C6 biceps segmental supply; Gray's muscle-root passage is printed p. 444."
+    },
+    "bx-biceps-brachii-insertion": {
+      "checksum": "e2ba3f855fe5caaea9ce8cc4e986b77b513e431677b2e6c522cf49fbe1a62b20",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 444 and StatPearls Introduction/S&F support radial tuberosity plus forearm fascial aponeurosis."
+    },
+    "bx-biceps-femoris-actions": {
+      "checksum": "78466f9f0609a439088c2c9fb0324117c636c49bb4ee8552fbf26c558c86278f",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's knee flexion/rotation and hip extension Actions are printed p. 480; cited p. 481 describes anterior crural muscles."
+    },
+    "bx-biceps-femoris-innervation": {
+      "checksum": "6181f3edb7e9f50c891c37f698ca314767443f7dc22d13d523f4d297d869706f",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's short-head common peroneal versus other hamstring tibial supply is printed p. 480, not 481."
+    },
+    "bx-biceps-femoris-insertion": {
+      "checksum": "cc7eb0d990b145e73a7436144ab9f0e984aa465a50f6b479f0d2077f8974c535",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 479 and the StatPearls hamstring table support fibular head and lateral tibial condyle attachments."
+    },
+    "bx-biceps-femoris-long-head-origin": {
+      "checksum": "d7c4aee5cb52f225081f464caee8585a6314f11208100adcfb7413e2a254d4f0",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F/Variants supports ischial/conjoint origin but not a sacrotuberous ligament attachment; that extra detail has only Gray support."
+    },
+    "bx-biceps-femoris-short-head-origin": {
+      "checksum": "59c63a9401aa24f1ed352c45c55ec0fde0778d285683bf8b1d92a78686bad8d5",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 479 and StatPearls table/S&F support linea aspera origin and an origin below the hip."
+    },
+    "bx-biceps-long-head-origin": {
+      "checksum": "25ff66cabffe5e3671f441b342c3cf6fa73aa859c7a12d00c9cccbaf6db7ff42",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's long-head origin and intra-articular route are printed p. 443; cited p. 444 contains distal biceps and brachialis."
+    },
+    "bx-biceps-short-head-origin": {
+      "checksum": "26da61e869dd57dabf353eeaf227b0948ef7e4d00b06241be0972672455b97c4",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives a coracoid-tip origin but does not state a shared origin with coracobrachialis; Gray's origin is printed p. 443, not 444."
+    },
+    "bx-brachialis-actions": {
+      "checksum": "fe9343cf6e45d94449347ae29737a9d2d5c04f3eb1413f866fca57c58569420c",
+      "verdict": "fail",
+      "note": "Fail: Gray's Actions on printed p. 444 states elbow flexion without the all-forearm-positions qualification; that specificity comes only from StatPearls."
+    },
+    "bx-brachialis-innervation": {
+      "checksum": "701d00219c7bd2ce80db46843ee661c9642195cab082755b4364d8e92924fb6d",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's dual innervation is printed p. 444, not cited 445; StatPearls corroborates musculocutaneous and radial contributions."
+    },
+    "bx-brachialis-insertion": {
+      "checksum": "301c9b83e3ac75d8120c63d8222a7689f9147b72f77d399de5f9cb379bfdd56f",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls S&F gives ulnar tuberosity/ulna without the anterior coronoid attachment specified in Gray."
+    },
+    "bx-brachialis-origin": {
+      "checksum": "57dd89c7b3d81225df9941cc4f4246966aaf6d7a220268dcfb3a5138f19be350",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 444 and StatPearls Arm Muscles both give lower anterior humerus origin."
+    },
+    "bx-brachioradialis-actions": {
+      "checksum": "f9e4e7ed72e1651e890c9deed9f4c38610a6e1f28fb1d0a051636f0c8e6d8fca",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Function describes elbow flexion in all forearm positions, not delayed recruitment after flexion starts; Gray's historical statement is printed p. 456."
+    },
+    "bx-brachioradialis-innervation": {
+      "checksum": "ba442302b55f9f4d102150392d2d29ab64ada45617fcdea88f6138c4dee72a5f",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's C5-C6 radial supply is printed p. 456, not 457; StatPearls identifies C5-C6 as the main input with possible C7."
+    },
+    "bx-brachioradialis-insertion": {
+      "checksum": "d48340a7217f9fd8f2707f743264d505d2189daeb61d74004ac34fee41af078a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's brachioradialis styloid insertion is printed p. 451, not cited 452."
+    },
+    "bx-brachioradialis-origin": {
+      "checksum": "4401dc376428c496db29648a7931ce56b4102028c15e21b6bef9b71cf1a694c5",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's proximal two-thirds supracondylar origin is printed p. 451, not cited 452."
+    },
+    "bx-calcaneal-tendon-insertion": {
+      "checksum": "ecd5e92848c8a71c6454e292d807dc65d49f4426fc94b2b3d32dfb0decce9035",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's Achilles attachment is printed p. 483, not 484; StatPearls supports the common tendon and middle posterior calcaneus."
+    },
+    "bx-coracobrachialis-actions": {
+      "checksum": "af068a231688ab20d5116b96291f718e79ec936c401d26a4db820d241d3e447c",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's coracobrachialis Actions are printed p. 444, not cited 445; StatPearls supports flexion and weak adduction."
+    },
+    "bx-coracobrachialis-innervation": {
+      "checksum": "d83dd237358af96a8743bfdc7a5d875abe62bd1f5c5e766a08882254a074b18e",
+      "verdict": "fail",
+      "note": "Fail: Gray pp. 444-445 names musculocutaneous supply but the nerve piercing coracobrachialis is in the preceding p. 443 description; StatPearls alone supports the full wording at its locator."
+    },
+    "bx-coracobrachialis-insertion": {
+      "checksum": "cfb872bccd0f7ce363882e6c3d7451e3e4f748ad399064b266b080e7f8727eff",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's medial humeral coracobrachialis insertion is printed p. 443, not cited 444."
+    },
+    "bx-coracobrachialis-origin": {
+      "checksum": "6ed365c833567fecaefabbe9ebbe1e99215ffd913c823b55de0fbc65380b5ce8",
+      "verdict": "fail",
+      "note": "Fail: StatPearls supports coracoid origin but not a shared apex with short-head biceps; Gray's origin passage is printed p. 443."
+    },
+    "bx-deep-hip-rotators-actions": {
+      "checksum": "422b10ac33c1db2693d0a26403ddcc3a1e4faadf9178fb30ab2e77d7f04c7418",
+      "verdict": "fail",
+      "note": "Fail: StatPearls supports external rotation of the two obturators, not the entire deep-rotator group; cited Gray p. 480 discusses hamstrings."
+    },
+    "bx-deltoid-acromial-actions": {
+      "checksum": "5e27d78c6bf720876b4bd825cbffb566b61d64ce965b46f814304c09bf63c1b0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deltoid Actions are printed p. 440; cited p. 441 describes cuff attachments."
+    },
+    "bx-deltoid-acromial-origin": {
+      "checksum": "3e19122ec61196442bdbccf7980f82ce02e4513c086f6c2607b4e18eb974865f",
+      "verdict": "fail",
+      "note": "Fail: Gray gives lateral margin and superior acromial surface, but StatPearls specifies only superior acromial surface; the lateral-margin detail lacks two-source support."
+    },
+    "bx-deltoid-actions": {
+      "checksum": "ef5c065ce4d9ae430ce8ee1a6cf8fbddb756c9b445bcf4eff931a457215b7d04",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deltoid abduction/anterior flexion/posterior extension Actions are printed p. 440, not cited 441."
+    },
+    "bx-deltoid-clavicular-actions": {
+      "checksum": "e4bf525f9be87270f2ec32cb5ecb97822fc02204bbe8ec96d3f4168f618d39e0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deltoid/pectoralis flexion Actions are printed p. 440, not cited 441."
+    },
+    "bx-deltoid-clavicular-origin": {
+      "checksum": "1a82f0dc536274992c733e4f06023b5ffb2634102e264c033590b8e2ecd53c0c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives lateral-third clavicle origin without the anterior-border/upper-surface detail present in Gray."
+    },
+    "bx-deltoid-innervation": {
+      "checksum": "29a43599453134af93d5dc4e6001d745f3045d2180ca34373cc04457c1b99d98",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's axillary C5-C6 supply is printed p. 440, not cited 441."
+    },
+    "bx-deltoid-insertion": {
+      "checksum": "13545a6b9c87dd58edc75e1a82c2aa4cae2ff2567174f0814365f944b8c2234c",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 440 and StatPearls S&F support insertion on the deltoid tuberosity of the humerus."
+    },
+    "bx-deltoid-origin": {
+      "checksum": "803a0a1223e95a4a000c5919b900b221f836702b8a98f2135f00861eff39f076",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 440 and StatPearls S&F support clavicular, acromial and scapular-spine origins."
+    },
+    "bx-deltoid-spinal-actions": {
+      "checksum": "a765e796b136b32286cc84c635d743be526df2b6e14b1f09c5b7d0dfe2641917",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Function describes cooperation with latissimus dorsi but not teres major; Gray's deltoid Actions are printed p. 440."
+    },
+    "bx-deltoid-spinal-origin": {
+      "checksum": "d936a2b81b74bedd9e35cd185bcbb6b16a89c301419cda8add9f59a9c6cc32d1",
+      "verdict": "fail",
+      "note": "Fail: StatPearls identifies scapular spine origin without the lower-lip detail specified in Gray."
+    },
+    "bx-erector-spinae-actions": {
+      "checksum": "4430841dc304d99a160bc2f892d4d2b030a5c1394d7ade1f18fbebfc67abf93c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Erector Spinae Action establishes control of forward flexion, not every stated extension/lateral-flexion role; Gray's back Actions are printed p. 402, not 403."
+    },
+    "bx-erector-spinae-innervation": {
+      "checksum": "5ff17724c0013b5af3b75907835002437403b0b962b6da2cb8c53aff67d3cde7",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's intrinsic-back Nerves are printed p. 402; cited p. 403 describes thoracic muscles."
+    },
+    "bx-erector-spinae-origin": {
+      "checksum": "410543fa71370254c4b99796779919307f7a1b428a645de8d69c46e1d5b7fe42",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles does not give the claimed common sacral/lumbar/lower-thoracic tendon origin; Gray p. 399 alone supplies that full description."
+    },
+    "bx-extensor-carpi-radialis-brevis-actions": {
+      "checksum": "c8567aa218515b3ae44779ade07e52f13bd828753f1822914269569fa13b5907",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Introduction establishes wrist dorsiflexion but does not state radial deviation; Gray's Actions are printed p. 456."
+    },
+    "bx-extensor-carpi-radialis-brevis-innervation": {
+      "checksum": "c1f25103cd03601012b7973e072481373d2cc4c5efcbc475db58f6cfb9fec6c9",
+      "verdict": "fail",
+      "note": "Fail: Gray printed p. 456 lists ECRB through the radial nerve, whereas StatPearls specifically names the deep branch; no qualifier explains the difference and p. 457 is mislocated."
+    },
+    "bx-extensor-carpi-radialis-brevis-insertion": {
+      "checksum": "d6a5c7ff1b5851135afe9855a52a6bfa0fe5b5b70c2e0033d1c971452bb2fcb0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's ECRB dorsal third-metacarpal insertion is printed p. 452; cited p. 453 contains illustrations."
+    },
+    "bx-extensor-carpi-radialis-brevis-origin": {
+      "checksum": "dc455216100fc2c7081be8af22f6d33126c42872a6b80d253e292bbf8db743a2",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's ECRB common lateral-epicondyle origin is printed p. 452; cited p. 453 contains illustrations."
+    },
+    "bx-extensor-carpi-radialis-longus-actions": {
+      "checksum": "fc569c3c75e73e292e5774ea6da4e73b0e87c15371c29457ce18f7c1bac52d9e",
+      "verdict": "fail",
+      "note": "Fail: cited ECRB Introduction does not establish ECRL wrist extension or radial deviation; Gray's ECRL Actions are printed p. 456."
+    },
+    "bx-extensor-carpi-radialis-longus-innervation": {
+      "checksum": "121b42ec4a3e473dd3d8a47fac3a904d0769d182cd38489d72eb82bb2ca46d7d",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's radial supply is printed p. 456, not 457; StatPearls corroborates ECRL as an exception to posterior interosseous supply."
+    },
+    "bx-extensor-carpi-radialis-longus-insertion": {
+      "checksum": "e7e30bffa18b9debe781bdb13cd9b31f2a3d5cad3e26379ef0c07839ffc2a5a7",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles gives proximal second metacarpal without the dorsal surface detail; Gray's insertion is printed p. 452, not 453."
+    },
+    "bx-extensor-carpi-radialis-longus-origin": {
+      "checksum": "5184806ae39a439b24b178b9f94a7b0ac8140b5a410602a761a772f5f9707e3e",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles gives lateral supracondylar ridge without restricting it to the lower part; Gray's passage is printed p. 452, not 453."
+    },
+    "bx-extensor-carpi-ulnaris-actions": {
+      "checksum": "38328a6c08d5108f8cb23e72a00e13da335d9e40e8e757063e4b4de2d35660a2",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's wrist extension/ulnar deviation Actions are printed p. 456, not 457; StatPearls supports both actions."
+    },
+    "bx-extensor-carpi-ulnaris-innervation": {
+      "checksum": "efde7622961578836e317b960069a1eb6eddea770c62997a0e207864124d4a32",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deep-radial supply is printed p. 456, not 457; StatPearls names the posterior interosseous nerve."
+    },
+    "bx-extensor-carpi-ulnaris-insertion": {
+      "checksum": "e6855946d403dfbfdd19e9ba67264689af4434dfb9348bbb4b3d3240227f6913",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction gives dorsal fifth-metacarpal base, not the ulnar tubercle detail; Gray's passage is printed p. 454, not 455."
+    },
+    "bx-extensor-carpi-ulnaris-origin": {
+      "checksum": "e69f4388ff83be1b1b293190897f398a63d6ca3616d16dca8971815f4454baea",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's ECU humeral/ulnar origin is printed p. 454, not 455; StatPearls supports those origins."
+    },
+    "bx-extensor-digitorum-innervation": {
+      "checksum": "ba66942cc7b9bbe3fdf34b38a87b3c4e4c9eb71c80e05298bdd7e8c7d1bdc79e",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deep-radial Nerves are printed p. 456, not 457; StatPearls supports posterior interosseous supply."
+    },
+    "bx-extensor-digitorum-insertion": {
+      "checksum": "bbb4bb68f162c5610d2a55ad9d000ad9ee78f9376b0094352c99e1b6c34f802e",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's extensor-expansion insertion is printed p. 452, not 453; StatPearls corroborates middle/distal phalanges."
+    },
+    "bx-extensor-digitorum-longus-actions": {
+      "checksum": "6a663640994b7cfbc5e56c354b198ed04fd40be9a6a936111b640260dd5e3ec5",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's lesser-toe extension/dorsiflexion Actions are printed p. 482, not 483; the StatPearls extrinsic table supports them."
+    },
+    "bx-extensor-digitorum-longus-innervation": {
+      "checksum": "17b4e66edd5fa0e30d72930a832d4886043b8e4f18799036369e22320a9315b7",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deep-peroneal Nerves are printed p. 482, not 483; StatPearls Introduction supports EDL supply."
+    },
+    "bx-extensor-digitorum-longus-insertion": {
+      "checksum": "0f25a6d296fde4f2cbbdabad80aff44ace62bae8c490c68c60cc15f77a796081",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 482 continues the three-slip middle/distal phalanx insertion, supported by the StatPearls extrinsic-foot table."
+    },
+    "bx-extensor-digitorum-longus-origin": {
+      "checksum": "d878f666e3f1824779edce46b88b239c81cbb7b8aaca4bbbe79f7b66e7442036",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives lateral tibial condyle/superomedial fibula/membrane without upper-three-quarters specificity; Gray's origin is printed p. 481, not 482."
+    },
+    "bx-extensor-digitorum-origin": {
+      "checksum": "cbba9de85cbe43c9f3dc3ca749f5978773a7f42e7f61c34e35e0c97c79b573fd",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's EDC common-epicondyle origin is printed p. 452; cited p. 453 is illustrations."
+    },
+    "bx-extensor-hallucis-longus-actions": {
+      "checksum": "76b3cd81f1870f2cb232e16c8feebee68cbec6731174475f598890c3c44fb3a1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's EHL toe extension/dorsiflexion Actions are printed p. 482, not 483; StatPearls supports both."
+    },
+    "bx-extensor-hallucis-longus-innervation": {
+      "checksum": "b5910d9c45ab7a7c41bb55ca2f75b210272dd3471f6bf6654fa6980d63183408",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deep-peroneal Nerves are printed p. 482, not 483; StatPearls corroborates EHL supply."
+    },
+    "bx-extensor-hallucis-longus-insertion": {
+      "checksum": "2ee7bb91f559ec3be46f118899eaf4af79dffe6d960d573f988ce5c2034fe420",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's EHL distal-phalanx insertion is printed p. 481, not 482."
+    },
+    "bx-extensor-hallucis-longus-origin": {
+      "checksum": "2dbc78094734159173f4c1a5e4dce6040ac4f120291c90b837e8771460908055",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's EHL middle-half fibular/membrane origin is printed p. 481, not 482; StatPearls corroborates it."
+    },
+    "bx-extensor-indicis-insertion": {
+      "checksum": "de83396fcc399109e191d9be9aafd952e4a7fbc7c0f21f2f2414742c0c31eacb",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's extensor indicis insertion is printed p. 456, not cited 457."
+    },
+    "bx-extensor-indicis-origin": {
+      "checksum": "388cb8a6edf4fe624d4da90747cfdfbebbcfbbba140fc8c5f2080f0c15dc7e51",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles gives an ulnar origin without lower-posterior-ulna or interosseous-membrane detail; Gray's description is printed p. 456."
+    },
+    "bx-extensor-pollicis-brevis-insertion": {
+      "checksum": "71143e0540ce0aa5f8a07b4d731fac0710e553add3634bcc88cd966dd64ad0eb",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's EPB proximal-phalanx insertion is printed p. 455, not cited 456."
+    },
+    "bx-extensor-pollicis-longus-insertion": {
+      "checksum": "8fa4a21a333253612dc46c2affe602d55e18bcd9766aa00f275ed41fa6bda6ed",
+      "verdict": "fail",
+      "note": "Fail: Gray printed p. 455 describes a groove and distal-phalanx insertion without the claimed dorsal-tubercle turn; cited p. 456 does not establish the full statement."
+    },
+    "bx-extensor-pollicis-longus-origin": {
+      "checksum": "8415dfbd13326426abef40a341f0e231249732efe0c8b2177dcba3594f7ee5f0",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls S&F gives middle-third posterior ulna without an interosseous-membrane origin; Gray's origin is printed p. 455, not 456."
+    },
+    "bx-external-oblique-actions": {
+      "checksum": "68276ec4736f854238c538273ebe09ea9b4291374e7e271f4c4d47402015266a",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Abdominal Wall Muscles establishes rotation/lateral flexion but not external-oblique flexion and compression; Gray's full Actions begin printed p. 417."
+    },
+    "bx-external-oblique-innervation": {
+      "checksum": "bbe5b2c8e397b7c6494b4c73e262e0b6a99629205012088cf6b4834ca320636a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's abdominal Nerves are printed p. 417, not cited 418; StatPearls supports thoracoabdominal innervation."
+    },
+    "bx-external-oblique-insertion": {
+      "checksum": "ab22f12990ea38242094a805bec174afc830b345ca42658fe014a5e98d9fa2bb",
+      "verdict": "pass",
+      "note": "Pass: Gray printed pp. 410-411 and StatPearls Muscles support iliac crest/linea alba attachment and inguinal ligament formation."
+    },
+    "bx-external-oblique-origin": {
+      "checksum": "0e3637bbaf2a9a254e5641f552962f41a2fa1aeed2bbd90772ba2f5e64632bf6",
+      "verdict": "fail",
+      "note": "Fail: the qualifier covers seven versus eight ribs, but cited StatPearls does not state interdigitation with serratus anterior and latissimus dorsi; Gray's origin begins printed p. 409."
+    },
+    "bx-fibularis-brevis-actions": {
+      "checksum": "fa8f22739d0c6718de7fe14af6660845661a5cb97acbf6ccc190ddb4578f7271",
+      "verdict": "fail",
+      "note": "Fail: cited Gray p. 488 explicitly assigns eversion to longus and plantarflexion to both; it does not establish brevis eversion at this locator."
+    },
+    "bx-fibularis-brevis-innervation": {
+      "checksum": "c7e4d1a6bf1b6bb7c2e54f1ea9afd0713aa76470db0b6a5b71b40b588d52c125",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's superficial-peroneal Nerves are printed p. 487, not 488."
+    },
+    "bx-fibularis-brevis-insertion": {
+      "checksum": "87c2caae1b85e58a20542a82aa4a85ce855da397a38a036d06414722f0a2e700",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's brevis fifth-metatarsal tuberosity insertion is printed p. 487, not 488."
+    },
+    "bx-fibularis-brevis-origin": {
+      "checksum": "db5877b1a5dd83d15d783ef6a142b10b0219670eb494f93ed40180fe6d7ddfe1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's brevis lower-two-thirds fibular origin is printed p. 487, not 488."
+    },
+    "bx-fibularis-longus-actions": {
+      "checksum": "5ca3e2be487d9b03ee0e0982ce42ab3673a5021e7975bcf8ab1e2763600aea00",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Introduction/Function establishes plantarflexion and eversion but does not state transverse-arch support; Gray p. 488 does."
+    },
+    "bx-fibularis-longus-innervation": {
+      "checksum": "75b892fbe6137e11ea44f904bc479e9672dc22944a15dace640a85598a899a16",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's superficial-peroneal Nerves are printed p. 487, not 488."
+    },
+    "bx-fibularis-longus-insertion": {
+      "checksum": "5e2709b59b3ee13aafb8d28a00475d9aa8466621d1da3384ada96b032adcfe6d",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's trans-sole first-metatarsal attachment begins printed p. 486; cited p. 487 contains only its cuneiform continuation."
+    },
+    "bx-fibularis-longus-origin": {
+      "checksum": "b0383ecca9b083c9829ae17c41e55908c97086287369e27ccad9f65af029db7c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F says head/proximal lateral fibula without an upper-two-thirds extent; Gray's origin is printed p. 486."
+    },
+    "bx-fibularis-tertius-actions": {
+      "checksum": "be0713173e4e86f5d4bcfb35f7c1d31bc6ff8e65c4a79d2c43245d8c4784d444",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's tertius Actions and absence are printed p. 482, not cited 483; StatPearls supports both."
+    },
+    "bx-fibularis-tertius-insertion": {
+      "checksum": "948a465df58dd02d2e8cb61c9ac1958515e655c4cbc4d8017fe6edf123de5b27",
+      "verdict": "fail",
+      "note": "Needs-change: StatPearls explicitly identifies the same insertion as the separate tertius tendon, but Gray's base-of-fifth passage is printed p. 482, not cited 483."
+    },
+    "bx-fibularis-tertius-origin": {
+      "checksum": "e4e2b9d22f9972890d407265934c57f4d89b2f2144f0d57842ad57e5d61ffb20",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's distal anterior fibula/membrane and fifth-tendon description is printed p. 482, not cited 483."
+    },
+    "bx-flexor-carpi-radialis-innervation": {
+      "checksum": "e9f0a4a4f2d9d7ce67538a395675407e758357014bd46d1182c656ae9ea2f9b1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's median-nerve Nerves are printed p. 450, not cited 451."
+    },
+    "bx-flexor-carpi-radialis-insertion": {
+      "checksum": "af4998650caffc9f3bbf8de3c142e5710fcbcf555c4e8831c52b2a736e039a4b",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FCR second/third-metacarpal insertion is printed p. 446, not cited 447; StatPearls corroborates the two bases."
+    },
+    "bx-flexor-carpi-radialis-origin": {
+      "checksum": "79454a815d18e68f96bfc47d9904adfbfe298a0d6b214a3d3c283f7bcde37f02",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FCR common medial-epicondyle origin is printed p. 446, not cited 447."
+    },
+    "bx-flexor-carpi-ulnaris-actions": {
+      "checksum": "3b52e7ab515ea63e4f826a48b6992c8d60b0fae25e311340bd56c0ab1f3a052d",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FCU flexion/adduction Actions are printed p. 450, not cited 451."
+    },
+    "bx-flexor-carpi-ulnaris-innervation": {
+      "checksum": "196784ad11f8a5ded4c2f391aa69c97fea293f89976b2926e54ec9cef6de6ced",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Nerves explicitly gives C7-C8 for FCU, whereas Gray printed p. 450 gives C8-T1; the disagreement is unqualified."
+    },
+    "bx-flexor-carpi-ulnaris-insertion": {
+      "checksum": "7013c611bb60862cdc6b360583956645922d96598c2df44c99c977c53b1a89e8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pisiform/hamate/fifth-metacarpal passage is printed p. 448, not cited 449."
+    },
+    "bx-flexor-carpi-ulnaris-origin": {
+      "checksum": "0bbb30fa5912cd96b382d5abb0141e6fc40a3565df15bedc28df33d84058960c",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 448 and StatPearls S&F support medial epicondyle, olecranon and posterior-ulnar heads."
+    },
+    "bx-flexor-digitorum-longus-actions": {
+      "checksum": "85b41f25d5635b1c4c115448da584d8a1664d5617fb71dc2899010ad6f4b0a08",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDL toe flexion/plantarflexion Actions are printed p. 486, not cited 487."
+    },
+    "bx-flexor-digitorum-longus-innervation": {
+      "checksum": "5a741d841ef516399e0d95873dbe017aa0e51911742475e3ec077de959b0e3e7",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDL tibial Nerves are printed p. 486, not cited 487."
+    },
+    "bx-flexor-digitorum-longus-insertion": {
+      "checksum": "533f242b483b43855f8a9fe593d16c97c7363848308fa872d976a989703802fc",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDL distal-phalanx insertion is printed p. 485; cited p. 486 describes tibialis posterior."
+    },
+    "bx-flexor-digitorum-longus-origin": {
+      "checksum": "07689a4b48d395afaea0960b75a381adc428b73239ad366b4de7c878abf3a664",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDL tibial origin is printed p. 485, not cited 486."
+    },
+    "bx-flexor-digitorum-profundus-actions": {
+      "checksum": "6047ed9d81123fcf96f2e2829478d1ab68724ca1d4c9c18c4adf7863fb38f175",
+      "verdict": "fail",
+      "note": "Fail: StatPearls supports DIP and hand flexion but not the claimed DIP-then-other-joints sequence; Gray printed p. 450 instead describes superficialis flexion preceding profundus."
+    },
+    "bx-flexor-digitorum-profundus-innervation": {
+      "checksum": "a032caa5f37a25d7a8d381c9d0f01ab83c8391d04697c81a3c60b029f91d0dc9",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Nerves supports divided ulnar/AIN supply but does not give C8-T1; Gray's Nerves are printed p. 450, not 451."
+    },
+    "bx-flexor-digitorum-profundus-insertion": {
+      "checksum": "b40bda671dd21e5020531f40f7ff686f8faa33d3e9c5a94936009cf6e5f2f206",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDP distal-phalanx insertion is printed p. 449; cited p. 450 is principally a figure and Nerves/Actions."
+    },
+    "bx-flexor-digitorum-profundus-origin": {
+      "checksum": "0c3a7e1a34c1cc7c31752d51eaa62424cb7a3e8b6642fa5e621157f82cbdc152",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDP anterior/medial proximal-three-quarters ulna/membrane origin is printed p. 448, not cited 449."
+    },
+    "bx-flexor-digitorum-superficialis-actions": {
+      "checksum": "454d57bc7a542f4a82beb14f9a6035b8d9e36026e4847e7ca85b6c658cba8c27",
+      "verdict": "fail",
+      "note": "Fail: StatPearls describes PIP, MCP and wrist flexion without a PIP-then-MCP temporal sequence; Gray's Actions are printed p. 450, not 451."
+    },
+    "bx-flexor-digitorum-superficialis-innervation": {
+      "checksum": "a8a9317c725498de518d979c75a2135101966f988389fab754aede3d423f8dc1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's median C7-T1 supply is printed p. 450, not cited 451; StatPearls corroborates these roots."
+    },
+    "bx-flexor-digitorum-superficialis-insertion": {
+      "checksum": "0d5e7c57227aca0929a3e3a7a016095f54e583ba91583f041fcea371d74c3dc8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's split FDS tendon/middle-phalanx insertion is printed p. 448, not cited 449."
+    },
+    "bx-flexor-digitorum-superficialis-origin": {
+      "checksum": "e08c7f7ad0f7501a1d26ec4461316d395c99b32f2d36c62012ac08632b084fd6",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FDS humeral/ulnar/radial origins are printed p. 448, not cited 449."
+    },
+    "bx-flexor-hallucis-longus-actions": {
+      "checksum": "96a07ce7ca86eda6e2b2defae95be0341a8bcf8be18b8ebe3fc7fd43a4fbdb1a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FHL toe flexion/plantarflexion Actions are printed p. 486, not cited 487."
+    },
+    "bx-flexor-hallucis-longus-innervation": {
+      "checksum": "5ad90c4a352e1dcf73c2a3e0bc154c5633ba9d24c472fb131d3137fae907f1b8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FHL L5-S2 tibial supply is printed p. 486, not cited 487; StatPearls corroborates the muscle-specific roots."
+    },
+    "bx-flexor-hallucis-longus-insertion": {
+      "checksum": "6d289e6210358b60b9c0616b6a12b9e118238da150e33a6d1db765b678b24bb1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FHL distal-phalanx insertion is printed p. 485, not cited 486."
+    },
+    "bx-flexor-hallucis-longus-origin": {
+      "checksum": "99a169906c9c0f6de652277ed63d1d6b38dac14ea56d7a2075649d24a332ffe4",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction gives posterior fibula without lower-two-thirds specificity; Gray's origin is printed p. 485, not 486."
+    },
+    "bx-flexor-pollicis-longus-actions": {
+      "checksum": "2edd08adf7ce97f41559ab6b81fdb92510351483497eb47925ef75cb34aaf39f",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 451 states thumb phalangeal flexion; StatPearls S&F explicitly supports MCP and IP flexion."
+    },
+    "bx-flexor-pollicis-longus-innervation": {
+      "checksum": "1e8997562e628bc91e37b173c6478f11ff25144d1b054e27f23a9c7affcda355",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Nerves supports AIN supply but not C8-T1 roots; Gray's root-level Nerves are printed p. 450."
+    },
+    "bx-flexor-pollicis-longus-insertion": {
+      "checksum": "2ef254475b9edf60ed92ab5bb73b400a3adc3120bdd5f2cfa1e5255fc1c31a4a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's FPL distal-phalanx insertion is printed p. 449, not cited 450."
+    },
+    "bx-flexor-pollicis-longus-origin": {
+      "checksum": "69c54fc999577e2b325d8ce704ef3a3aa9c1b9df0570f8e9ed986586f963ed51",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Muscles gives anterior radius but does not name the adjacent interosseous-membrane origin; Gray's passage is printed p. 449."
+    },
+    "bx-gastrocnemius-actions": {
+      "checksum": "d334983bdcfd30019151791755591ac8d5d9caf74ab9a1466d48fe132d3379da",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gastrocnemius Actions are printed p. 483, not cited 484; StatPearls supports plantarflexion and knee flexion."
+    },
+    "bx-gastrocnemius-innervation": {
+      "checksum": "4d765608d2639d4f51ff931dd8d1e34ef092ab73ee01ee8dd3e58eff7562faf8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gastrocnemius tibial S1-S2 Nerves are printed p. 483, not cited 484."
+    },
+    "bx-gastrocnemius-insertion": {
+      "checksum": "95494ca7d55ce97b09180b52d505c27ff3269b5e92e60a8356f57aabcece0e25",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's common Achilles/calcaneal insertion is printed p. 483, not cited 484."
+    },
+    "bx-gastrocnemius-lateral-head-origin": {
+      "checksum": "14f9b4b41edaa0c3df88368eeec19c7bf5ae7f00c1cb1216ed879c159dd3bb3e",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gastrocnemius lateral-head origin is printed p. 482, not cited 483."
+    },
+    "bx-gastrocnemius-medial-head-origin": {
+      "checksum": "48071e56b37e56bd20e4112d3e28d19fd53870e2e60459a7617a9124855db017",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gastrocnemius medial-head origin is printed p. 482, not cited 483."
+    },
+    "bx-gemelli-actions": {
+      "checksum": "35ddbcb2bd6e53ae1b57717a17135112872bbc83535209e3c3974020ae7fc588",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's short-rotator Actions are printed p. 478; cited p. 480 discusses hamstrings."
+    },
+    "bx-gemelli-insertion": {
+      "checksum": "d1c77f3adfb093ebb8756cd0fad1b17110c6d95b65a8a156ea42e31780cefa4c",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gemelli/obturator-internus insertion passage is printed p. 477, not cited 478."
+    },
+    "bx-gemelli-origin": {
+      "checksum": "469856234ec0c8e0dc70cfff8ecfd6a1f2d3db8c3fbf3b9a33491d376e31087d",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F says ischial tuberosity without an upper-part specification; Gray's gemelli origins are printed p. 477."
+    },
+    "bx-gluteus-maximus-actions": {
+      "checksum": "23d7ce88ed2a9ffb677495d2371c5fa3f19bdfae24d88daa0f8c91d55fb4b548",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gluteus maximus extension/external rotation Actions are printed p. 478, not cited 479."
+    },
+    "bx-gluteus-maximus-innervation": {
+      "checksum": "704730504584a6b1d0940424e972ae4aca955ee56605e9e058c780236e04ac5b",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's inferior gluteal L5-S2 Nerves are printed p. 478, not cited 479."
+    },
+    "bx-gluteus-maximus-insertion": {
+      "checksum": "32c07cd345c471789a815c1b9c4c96677df91388545d96a82c431e248478105c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls establishes superficial IT-tract/deep gluteal-tuberosity insertions but not the majority proportion or restriction to lower deep fibers; Gray's description is printed p. 474."
+    },
+    "bx-gluteus-maximus-origin": {
+      "checksum": "77f42a6ae704b82779a2c61a3bf8195119fe6fd939b0688548767ea36226ab06",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls S&F gives posterior ilium, sacrum, sacrotuberous ligament and lumbar fascia but not coccyx; Gray's origin is printed p. 474."
+    },
+    "bx-gluteus-medius-actions": {
+      "checksum": "5a02999b2c7487829235983c816d6fc11c073c2704ac6873446ecffe20d76118",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gluteus medius Actions are printed p. 478, not cited 479."
+    },
+    "bx-gluteus-medius-innervation": {
+      "checksum": "e729dd7b8159480dc33f3dbd776a9455e95c3e3c8c5069be260e8e9638a2bd82",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's superior gluteal L4-S1 Nerves are printed p. 478, not cited 479."
+    },
+    "bx-gluteus-medius-insertion": {
+      "checksum": "6772f4b4bba8769e9da47ca2df211dc423b6f3d4cb78f9aa596361716ce46a5b",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gluteus medius lateral-trochanter insertion is printed p. 475, not cited 476."
+    },
+    "bx-gluteus-medius-origin": {
+      "checksum": "ac53789e60655fb2c95d64e72e1311ebb11a0220fbb297de07c3c77724fd1465",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 475 and StatPearls S&F support the lateral ilium between anterior/posterior gluteal lines beneath the crest."
+    },
+    "bx-gluteus-minimus-actions": {
+      "checksum": "7ece5105f57195f00a71e318292f18c79dd7b03b4ca5ea0a6f07b06da9d39f01",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gluteus minimus Actions are printed p. 478, not cited 479."
+    },
+    "bx-gluteus-minimus-innervation": {
+      "checksum": "6d7e9ebcba8ce58281dee6d9e282c82370d824a5e3e8caed9903a2386eddea8a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's superior gluteal L4-S1 Nerves are printed p. 478, not cited 479."
+    },
+    "bx-gluteus-minimus-insertion": {
+      "checksum": "04faaa8474d906f209aa20e21ade885a17e91c6c272faf984018328ee7bc02e8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's minimus anterior-trochanter insertion is printed p. 475, not cited 476."
+    },
+    "bx-gluteus-minimus-origin": {
+      "checksum": "c51fe938adef4b672fc6cdd462b83ae4e87ecf266b5a4a74ff3f6ebe7b9b57ff",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's minimus origin between anterior/inferior gluteal lines is printed p. 475, not cited 476."
+    },
+    "bx-gracilis-actions": {
+      "checksum": "bf866df1cb7fbe294300d9e877accb2bfbc70799693fc3760c06194d2583d4d0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gracilis Actions are printed p. 474, not cited 475."
+    },
+    "bx-gracilis-innervation": {
+      "checksum": "12a5c2740754820a74fd8a6fcd950aad1e7e43508e0056ee828130255ddecb10",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gracilis obturator Nerves are printed p. 474, not cited 475."
+    },
+    "bx-gracilis-insertion": {
+      "checksum": "5440ae3b2ea0461bcd6e5e138f8fed73e1df7f7fb1f969866abdf8df9c14fb56",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 472 continues gracilis insertion on upper medial tibia with sartorius/semitendinosus; StatPearls explicitly names pes anserinus."
+    },
+    "bx-gracilis-origin": {
+      "checksum": "3bf277fa2af767eac88dc08bf104f211960be9354e36abbe3e07d186b042ec38",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's gracilis pubic origin begins printed p. 471; cited p. 472 contains the insertion continuation."
+    },
+    "bx-iliacus-innervation": {
+      "checksum": "02ee3db688e395b0fa4df73dc19c9c57bc092b1d812ea0380e54bd35e89acffd",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Nerves gives the femoral nerve as L1-L4 without confirming iliacus-specific L2-L3; Gray's muscle-root Nerves are printed p. 467."
+    },
+    "bx-iliacus-origin": {
+      "checksum": "0a88c1914ccd407d3668c2baea64a7fd922cfdb042f3ed410142e6f1f6d495c2",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Introduction states iliac fossa only, not upper-two-thirds or inner iliac-crest lip; Gray's origin is printed p. 467."
+    },
+    "bx-iliocostalis-insertion": {
+      "checksum": "8f9347ae82b730965baadc69cd5b8da0273f8e38b6cf5b4c12a214464620f202",
+      "verdict": "pass",
+      "note": "Pass: Gray printed pp. 399-400 and StatPearls Iliocostalis descriptions support the rib-to-rib/lower-cervical course and iliac attachment."
+    },
+    "bx-iliopsoas-actions": {
+      "checksum": "45e42a8c06f9e1a1011dd9bc809183180086f0070f177eed36067513af104340",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's iliopsoas fixed-limb trunk/pelvis flexion Actions are printed p. 467, not cited 468."
+    },
+    "bx-iliopsoas-insertion": {
+      "checksum": "29a50cc2c71881c3d6ea8c3da9071a6286562cc2121847df5e8defd65f417372",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 467 and StatPearls Introduction/S&F support convergence through a common tendon to the lesser trochanter."
+    },
+    "bx-iliotibial-tract-insertion": {
+      "checksum": "90cb246bacdb91d9a7521291b1f9e3d46d57a42dd4fe8c60998f41f71f48d5b9",
+      "verdict": "fail",
+      "note": "Fail: StatPearls TFL S&F names IT-band contributions from TFL and gluteus maximus but not 'most' of maximus; Gray's named attachments are printed pp. 474 and 476."
+    },
+    "bx-infraspinatus-actions": {
+      "checksum": "2af7b857d751226bab10306b5a5f5715111eb860d930b16a8ca9e564aa4854ba",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's infraspinatus external rotation/posterior protection Actions are printed p. 442, not cited 443."
+    },
+    "bx-infraspinatus-innervation": {
+      "checksum": "37a9da4895665a89b7d63a1cb33e72d45270dda7cba49b81403caa2f28b157ae",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's suprascapular C5-C6 Nerves are printed p. 442, not cited 443."
+    },
+    "bx-infraspinatus-insertion": {
+      "checksum": "336261016b7923cba61f3a40d42870fd76167e6f598f1282387a92de6451f991",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Muscles says greater tubercle without the middle-facet specificity (available in its uncited S&F); Gray's insertion is printed p. 441."
+    },
+    "bx-infraspinatus-origin": {
+      "checksum": "e72888f8f99233c66a033fa907f11fb867930c759bff09aa48ffc0f43f6694a0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's infraspinous-fossa origin is printed p. 441, not cited 442."
+    },
+    "bx-intercostals-innervation": {
+      "checksum": "baa78f78b0a8f4a92edc15700147281c5f5ab599a83becb24369843f34fe87ad",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's intercostal Nerves are printed p. 404, not cited 405."
+    },
+    "bx-intercostals-origin": {
+      "checksum": "ee41f558e49a2702cccfd2197082bf8690bb9b15ca209fea08e624116f6148d2",
+      "verdict": "fail",
+      "note": "Fail: Gray's external/internal intercostal passage is printed p. 403, not 404, and neither source describes every layer as inserting specifically on the upper border (innermost differs)."
+    },
+    "bx-internal-oblique-actions": {
+      "checksum": "2e4ac993819c351b203310e6473f9c043b698c2bb620b1f608321e93510d53cd",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles supports oblique rotation/lateral flexion, not the complete flexion/compression statement; Gray's full abdominal Actions start printed p. 417."
+    },
+    "bx-internal-oblique-innervation": {
+      "checksum": "7c08e9b4bc1200bec0ec6769ba2810cb98ae1c62b94a5eab2c0cf81c06d72162",
+      "verdict": "fail",
+      "note": "Fail: Gray's abdominal Nerves gives lower intercostal and iliohypogastric/ilioinguinal nerves without T7-L1 segmental precision; its passage is printed p. 417."
+    },
+    "bx-internal-oblique-insertion": {
+      "checksum": "fde6a2fed8c275bcd8be60088f9edef4c5cfb0a8a3c05f7ad7512921cb3b7e9e",
+      "verdict": "fail",
+      "note": "Fail: the qualifier attributes a five-cartilage account to a different StatPearls chapter than the cited Scarpa Fascia; Gray's internal-oblique attachment is printed p. 413."
+    },
+    "bx-internal-oblique-origin": {
+      "checksum": "159cf5384bb86cc602e6f503062b14e567fb48fdd32453d03209d224d1abd421",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's internal-oblique origin is printed p. 413, not cited 414; Scarpa Fascia Muscles supports the three regions."
+    },
+    "bx-latissimus-dorsi-actions": {
+      "checksum": "f9d6685ea61876a6b8fd9b68f4dfb4d62ab42a01bcd0965c659aad297dc34e8a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's latissimus Actions are printed p. 435; cited p. 436 introduces pectoralis major."
+    },
+    "bx-latissimus-dorsi-innervation": {
+      "checksum": "b405c90b48e07aa14bf6c48f0f1d2a4c721bde14b39f251d156c3aa7fd566270",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's thoracodorsal C6-C8 Nerves are printed p. 434, not cited 435."
+    },
+    "bx-latissimus-dorsi-insertion": {
+      "checksum": "c66702ef1677d7a7c8be0cecd1cd2a82d9e16cc41aa1d82f1a48c2573126ab48",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 434 and StatPearls S&F support the intertubercular-groove floor insertion."
+    },
+    "bx-latissimus-dorsi-origin": {
+      "checksum": "29dc60d9a288e474fe3b87dbc5998a5e744e620e11b2330ed43f4b69af05c199",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's axial/iliac origin begins printed p. 432, outside cited pp. 433-434; p. 434 supports ribs/scapular fibers but not the full origin."
+    },
+    "bx-levator-scapulae-actions": {
+      "checksum": "31759509c5b8acc0c44cdd4135ad8850f2bec3023e7820e95a4a1666cde4cab7",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's levator Actions are printed p. 435, not cited 436."
+    },
+    "bx-levator-scapulae-innervation": {
+      "checksum": "63f208150713313b0176e1a2eebf3ba990d08f66ef843c0295843037b88a25dc",
+      "verdict": "fail",
+      "note": "Needs-change: the qualifier fairly distinguishes the nerve accounts, but Gray's levator Nerves are printed p. 435, not cited 436."
+    },
+    "bx-levator-scapulae-insertion": {
+      "checksum": "3811451a7c3f1fa6576e4c14b1b31b11f472b706f28dfe0523b56e9c90ba4ddb",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's levator medial-scapular insertion is printed p. 435, not cited 436."
+    },
+    "bx-levator-scapulae-origin": {
+      "checksum": "e03bd2b2714f1951601f59443bb425290a9ea12f2aac276d1b20f84ce284d4f2",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's levator C1-C4 origin is printed p. 435, not cited 436."
+    },
+    "bx-longissimus-insertion": {
+      "checksum": "87c23e609cb343e47d8ede5c201947a02d6c02e1cdd25fe62430aec368862e1c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Longissimus lists transverse-process/mastoid attachments but not rib slips; Gray's longissimus description is printed p. 399, not 400."
+    },
+    "bx-multifidus-innervation": {
+      "checksum": "6a21625e262b17b915328ace71b05af2e47b72fc4a937c7f3e18a4dbc625b771",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's intrinsic-back Nerves are printed p. 402; cited p. 403 describes thoracic muscles."
+    },
+    "bx-multifidus-insertion": {
+      "checksum": "b808e5c050c67f5ebdffd75468cdf2e72f743b2f58d2ea5e5aa6ebbc916ebf18",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives spinous processes two to four levels above origin but not the claimed upper limit at the axis; Gray's multifidus passage is printed p. 400."
+    },
+    "bx-multifidus-origin": {
+      "checksum": "7352b8662198f7054857d291744a4547c9d104d9010a7be0670da9e2ae10cef4",
+      "verdict": "fail",
+      "note": "Fail: Gray distinguishes lumbar mamillary from thoracic transverse processes, whereas StatPearls says transverse processes T1-L5; this disagreement is unqualified and Gray's description is printed p. 400."
+    },
+    "bx-obturator-externus-actions": {
+      "checksum": "dffb21f2ffbd206654f2f12d7602a05cac3ad1f81507bf431719caa2690dba4f",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's obturator-externus Actions are printed p. 478, not cited 480."
+    },
+    "bx-obturator-externus-innervation": {
+      "checksum": "286ee4cedee27ab094d3bb08d3d1b5e3d402927012d8d61b69f06ed1cac55a40",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Nerves gives L2-L4 for the parent obturator nerve, not externus-specific L3-L4; Gray's Nerves are printed p. 478."
+    },
+    "bx-obturator-externus-insertion": {
+      "checksum": "dc69a1708ecd0439483874606b87de9f6830640b8e1122ff8971a0c3bc75f8ea",
+      "verdict": "fail",
+      "note": "Fail: StatPearls says greater trochanter and discusses the femoral neck but does not establish the exact trochanteric fossa/posterior tendon route; Gray's passage is printed p. 477."
+    },
+    "bx-obturator-externus-origin": {
+      "checksum": "c03aa9306ce6e9a7f34b7d6b14fdde4e328adae2f0f801cad73411473e7655f8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's external obturator origin is printed p. 477, not cited 478."
+    },
+    "bx-obturator-internus-innervation": {
+      "checksum": "191101ef97ca96937007a4d7d709c218824e3b07d00e0f82e07b87e8a07ed8f2",
+      "verdict": "fail",
+      "note": "Fail: Gray's printed p. 478 lists sacral roots for internus but does not name the nerve to obturator internus; cited p. 479 concerns hamstrings."
+    },
+    "bx-obturator-internus-insertion": {
+      "checksum": "31bfe6c702bd49af04c658f6b1b2dea8c698d1b15ce965146cde59cc987c11c0",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Gemelli S&F supports joint insertion but not the ischial turn or lesser sciatic foramen route; Gray's internus passage is printed pp. 476-477."
+    },
+    "bx-obturator-internus-origin": {
+      "checksum": "dcb37607ab734aa61d3f1d965e7d0c5d3cb8a3a1aa86ca1f43dcc787f56aac26",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's internal obturator origin is printed p. 477, not cited 478."
+    },
+    "bx-palmaris-longus-insertion": {
+      "checksum": "aaff392decba5f3b4a77da7a89a81150755d674ca24249363679563cbbf9657e",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's palmaris insertion is printed p. 446, not cited 447; StatPearls supports the attachment and the attributed absence range."
+    },
+    "bx-palmaris-longus-origin": {
+      "checksum": "c6c9e0a43fa2f5d938855cc49d0de3513d6f04910abf7e637ba7979ed62baac3",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's palmaris common flexor origin is printed p. 446, not cited 447."
+    },
+    "bx-pectineus-actions": {
+      "checksum": "bca9fcb3074835e49a7834b7354158cf44e5c140e19def4cfd2b4d8b6d73a12c",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Sartorius S&F lists pectineus hip flexion but not adduction; Gray's adductor Actions are printed p. 474."
+    },
+    "bx-pectineus-innervation": {
+      "checksum": "d761c938f38e2f8e465cc80188eb1770882270ff9a4a1ba6de4ddd3449869f9f",
+      "verdict": "fail",
+      "note": "Needs-change: StatPearls Sartorius Nerves does corroborate femoral supply with an additional obturator contribution, but Gray's pectineus Nerves are printed p. 474, not cited 475."
+    },
+    "bx-pectineus-insertion": {
+      "checksum": "994f712881569985ede1fadd6921abc2937d6cb4646428bc239e765715b92988",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pectineus proximal-femoral insertion is printed p. 472, not cited 473."
+    },
+    "bx-pectineus-origin": {
+      "checksum": "ae0260f386ecd397df7c275a25320cc4413bb3a3bad8dafdc796b3ee0a33b205",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pectineal-line origin is printed p. 472, not cited 473."
+    },
+    "bx-pectoralis-major-abdominal-origin": {
+      "checksum": "f11114504c4485efa10cd3b0e42e5e1427a2b7465f28cc5055ff1c4e742a9ebd",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Pectoralis S&F describes function, not external-oblique origin, and neither cited source establishes the TA2 2304 parenthesis qualifier."
+    },
+    "bx-pectoralis-major-actions": {
+      "checksum": "01fa51cae2db2a3f28c5de3ffee5b6b7a34262eab7805e32de4f12b6a7ca9fd3",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pectoralis major Actions are printed p. 439, not cited 440."
+    },
+    "bx-pectoralis-major-clavicular-actions": {
+      "checksum": "570f6c736ec7e8b5ec0d7624e4ca3381521aebd1804e998bf9f0f8405192e3c6",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F assigns flexion to the clavicular head but adduction to the whole muscle, not specifically clavicular horizontal adduction; Gray's Actions are printed p. 439."
+    },
+    "bx-pectoralis-major-clavicular-origin": {
+      "checksum": "bc1389499e8e06038f41cb5e01adb9c2b97f76d2475d5d60a770e5060930208a",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 436 and StatPearls Introduction support anterior medial-half clavicular origin."
+    },
+    "bx-pectoralis-major-innervation": {
+      "checksum": "39849c10742d89caf4ed6244084e18f7bc8d10e4ec4a5c5562946a52823a4874",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Nerves gives medial/lateral pectoral supply without C5-T1 or third/intercostal branches; a cross-reference does not replace exact supporting citations."
+    },
+    "bx-pectoralis-major-insertion": {
+      "checksum": "8f406ced784b18e23bf9ba6dd8d3b1b829e4255bc193592d09b3638bb9d98138",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction supports lateral-groove-lip insertion but not a two-layered tendon; that detail is supplied only by Gray p. 437."
+    },
+    "bx-pectoralis-major-origin": {
+      "checksum": "e49ec3f335154dc78cf6b9b1ad5a86102cca6249118f9f85deaf245fd90d5ec7",
+      "verdict": "pass",
+      "note": "Pass: Gray printed pp. 436-437 and StatPearls Introduction/Summary support the listed origins; the first/seventh-cartilage qualifier accurately reports the difference."
+    },
+    "bx-pectoralis-major-sternocostal-actions": {
+      "checksum": "441fcd9019a91600c60db4e02567fc609273a3df99dce8c0e83db6e9f555c3cd",
+      "verdict": "fail",
+      "note": "Fail: StatPearls assigns adduction/internal rotation to the whole pectoralis and extension to the sternocostal head, without establishing every head-specific action; Gray's Actions are printed p. 439."
+    },
+    "bx-pectoralis-major-sternocostal-innervation": {
+      "checksum": "42712bc0c58d24c30daaa3ebe03da231bdf0011a78c9ee73058caa54ae9a665b",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Pectoralis Nerves does not establish C8-T1 or restriction to the lower part; only Medial Pectoral Nerves Introduction establishes those details."
+    },
+    "bx-pectoralis-major-sternocostal-origin": {
+      "checksum": "af47b7fbd774e0a423678619071e8b67cc0caa036d190997ac31e88ce12e2eb9",
+      "verdict": "pass",
+      "note": "Pass: Gray printed pp. 436-437 and StatPearls Introduction/Summary support anterior sternum and true-rib costal-cartilage origins."
+    },
+    "bx-pectoralis-minor-innervation": {
+      "checksum": "71729bd0313ae4b91d6f7caae61c09dc675aa0a578cbb6ef1e350a59e7b82200",
+      "verdict": "fail",
+      "note": "Needs-change: the nerve qualifier accurately distinguishes sources, but Gray's C8-T1 medial pectoral passage is printed p. 439, not cited 440."
+    },
+    "bx-pectoralis-minor-insertion": {
+      "checksum": "0811016ad2e54bb2e98954990b3a758357f5f75fa13a32882f13b57dd0a4c646",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 438 and StatPearls Pectoral S&F support medial border/superior coracoid insertion."
+    },
+    "bx-pectoralis-minor-origin": {
+      "checksum": "27b22e48afb07cbcd652fa8f5d25027c7210ccf9cca5f73fcd5d74d9e556fdb1",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 438 and StatPearls S&F/Variants support ribs 3-5 and occasional rib 2."
+    },
+    "bx-piriformis-actions": {
+      "checksum": "8ae3eec57060a35f150958c78574980986b907b2ef5b32186efbf44fcaa6105d",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Introduction describes external rotation/abduction with hip flexion and does not establish the extended-thigh restriction; Gray's short-rotator Actions are printed p. 478."
+    },
+    "bx-piriformis-innervation": {
+      "checksum": "542f298f3d8de8bb3b71718647d6e5b421ce5824ff935dd40f105ccf6b7d039f",
+      "verdict": "fail",
+      "note": "Needs-change: the superior-gluteal variation is accurately attributed, but Gray's S1-S2 piriformis Nerves are printed p. 478, not cited 479."
+    },
+    "bx-piriformis-insertion": {
+      "checksum": "279e3b08d1e70001f4f14336bfb8ee6198a49996baa07d8614298b2025c582ec",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's piriformis superior-trochanter insertion is printed p. 476, not cited 477."
+    },
+    "bx-piriformis-origin": {
+      "checksum": "473a14716a29fe66c60cacbf7a13a43e3c89c522b7e3ab8d6a983d54e19fb423",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's piriformis anterior-sacral origin/greater sciatic foramen passage is printed p. 476, not cited 477."
+    },
+    "bx-plantaris-actions": {
+      "checksum": "205a9e2064bfe9c0e9537885bedd8bd45333bbc4f991924b12e0284c0eb7b791",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's accessory plantarflexion/absence passage is printed p. 483, not cited 484."
+    },
+    "bx-plantaris-insertion": {
+      "checksum": "f72b9e936b933a97648a7c3535ad433e54385538af807d082b2ab3c3e213eb49",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles supports adjacent Achilles/calcaneal attachment but not a long thin tendon; Gray's plantaris description is printed p. 483."
+    },
+    "bx-plantaris-origin": {
+      "checksum": "729b1c8ac8f395fe108f4782cc5f1628b655f85f79209b954d9cf171a8b0445d",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles gives lateral supracondylar origin without the oblique-popliteal-ligament component; Gray's description is printed p. 483."
+    },
+    "bx-popliteus-actions": {
+      "checksum": "dbce1d5969301166f9565949c2c6d2282726894adc94c216bc94459fc7f255de",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's unlocking/internal tibial rotation and flexion Actions are printed p. 486, not cited 487."
+    },
+    "bx-popliteus-innervation": {
+      "checksum": "1703a04f65d363f9ea60a251d688fbeadeced020e931b2bbd92c6b918c6b3b44",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's L4-S1 popliteus Nerves are printed p. 486, not cited 487; the qualifier fairly distinguishes StatPearls L5-S1."
+    },
+    "bx-popliteus-insertion": {
+      "checksum": "b082a043118f3052b0ad4ed872a97b0f6ae112589e8a5c7467ee7cda4abcf8a9",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 485 and StatPearls S&F support posterior tibial insertion above the soleal line."
+    },
+    "bx-popliteus-origin": {
+      "checksum": "20b792cedcf55d37763edeed9501e6a2e0b87f51643894f7290b24912960c6bc",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 485 and StatPearls S&F support lateral femoral condyle origin."
+    },
+    "bx-pronator-quadratus-actions": {
+      "checksum": "c0e57632373dbe0821cb4b4844b2b06a4c0ac2fd4a0bc6b32fad587da5a72d05",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pronator quadratus Actions are printed p. 451; cited p. 452 describes wrist extensors."
+    },
+    "bx-pronator-quadratus-innervation": {
+      "checksum": "5bc961c2b195385dd4caf1e00c08907e70bb01b105008d06f33f00112efdc127",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Forearm Nerves lists AIN supply to FPL/FDP but does not mention quadratus; Gray's Nerves are printed p. 450."
+    },
+    "bx-pronator-quadratus-insertion": {
+      "checksum": "c2d830f761172a18c6eb0b9cf4d7c079223badcbe24bd1673f1c6d8a572a9bb1",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives distal anterolateral radius without a lower-quarter specification; Gray p. 450 alone gives the full extent."
+    },
+    "bx-pronator-quadratus-origin": {
+      "checksum": "cdd37aaa69204ac2fe5e6b7c9d21190f6259928f75f83625e1eb7fb402311e32",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives distal anteromedial ulna without a lower-quarter extent; Gray's origin is printed p. 449, not 450."
+    },
+    "bx-pronator-teres-actions": {
+      "checksum": "240527147a0a8573a98961cc09802b39ab37c7c0e67218d8fb2c6ace4cc7eba9",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pronator teres pronation/elbow flexion Actions are printed p. 450, not cited 451."
+    },
+    "bx-pronator-teres-innervation": {
+      "checksum": "bf67c114907808f92c2afb08eead657b39e8df86904ad40bbafac40d7a7d638a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pronator teres median Nerves are printed p. 450, not cited 451."
+    },
+    "bx-pronator-teres-insertion": {
+      "checksum": "a272a8c03fd43640acbac83bec8a446d4635943ea27eb4944b5270c7ae90d403",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's pronator teres midlateral radial insertion is printed p. 446, not cited 447."
+    },
+    "bx-pronator-teres-origin": {
+      "checksum": "e1612f5b4e90cb2b98e11439bf59a596e5344cef28ba4a78f282d794a8480f36",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F puts the humeral head on the medial supracondylar ridge above the epicondyle, not the asserted common epicondylar origin; Gray's origin is printed p. 446."
+    },
+    "bx-psoas-major-innervation": {
+      "checksum": "2d114df6a2f00c1fca4bd1297f7f0ea69fc9ccb9a99e2dd91a8535d48b45c065",
+      "verdict": "fail",
+      "note": "Fail: Gray gives L2-L3 and StatPearls L1-L3; the text presents L1-L3 without a reader-facing qualifier, and Gray's Nerves are printed p. 467."
+    },
+    "bx-psoas-major-origin": {
+      "checksum": "dac16db17dc1d0c15950ab882819e680ad3bc22ca4bd0d2208466c82bb3147ea",
+      "verdict": "fail",
+      "note": "Fail: Gray printed p. 467 assigns transverse-process origin only to lumbar vertebrae, whereas StatPearls includes T12 and only L1-L4; the draft merges the accounts into all T12/lumbar bodies and processes without qualification."
+    },
+    "bx-quadratus-lumborum-actions": {
+      "checksum": "5350027340b483da2ea8044c89f381e4a2761bfe3dbae145b8223a8df99eba27",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Function questions strong QL stabilization and does not directly establish pelvic hitching or twelfth-rib fixation; the measured-force qualifier does not supply those missing assertions."
+    },
+    "bx-quadratus-lumborum-insertion": {
+      "checksum": "d711331bbfd6aa040eef1829bdf8d24b537d46f49a2f26fdc7efea28936fe7f3",
+      "verdict": "fail",
+      "note": "Fail: StatPearls describes the twelfth rib's internal surface, not its lower border; this surface-specific wording is not corroborated by both references."
+    },
+    "bx-quadratus-lumborum-origin": {
+      "checksum": "7d8d9c06f2053ba356c52935de9035e3b4e182494d60fdee88929dd845a89837",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's iliolumbar/iliac origin is printed p. 420, not cited 421; StatPearls supports these sites."
+    },
+    "bx-quadriceps-actions": {
+      "checksum": "834c45ac47aa6dd338a7a55216f98cc5dd258192bb18213e98037860a4c46fc1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's quadriceps/rectus femoris Actions are printed p. 471, not cited 472."
+    },
+    "bx-quadriceps-innervation": {
+      "checksum": "8aaa7ebc5061c7f133a7582cc5b4ec1c18038509f3fb42f4827d81b760118624",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's femoral L2-L4 Nerves are printed p. 471, not cited 472."
+    },
+    "bx-quadriceps-insertion": {
+      "checksum": "b1c0f690869d02edc09cf6ed686dcb4cda1b54bcaf94eab6dd5917f9f72c4f51",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's common patellar tendon/patellar ligament passage is printed p. 471, not cited 472."
+    },
+    "bx-rectus-abdominis-actions": {
+      "checksum": "0805e3f0d21daf3311e3d03ac9422f41aa2fe1b67ccafc7cedfdda1c1065c920",
+      "verdict": "fail",
+      "note": "Fail: the qualifier explicitly admits that StatPearls Muscles assigns trunk flexion to the flat muscles, not rectus; missing support is not a source disagreement."
+    },
+    "bx-rectus-abdominis-innervation": {
+      "checksum": "9e4d572f3ab1c8aa800fe4084cc0c4616caf5a374e4933ca0081b1d5d73c0356",
+      "verdict": "fail",
+      "note": "Fail: Gray says lower intercostal nerves without specifying T7-T12; the exact segments are supported only by StatPearls, and Gray's Nerves are printed p. 417."
+    },
+    "bx-rectus-femoris-actions": {
+      "checksum": "e4f61e67ba021268cfe0679e98150c7a5d8e633429c7e32300443dd250628c6e",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's rectus femoris knee extension/hip flexion Actions are printed p. 471, not cited 472."
+    },
+    "bx-rectus-femoris-origin": {
+      "checksum": "9d41748a99cc4beafd47c065ceefee75434f37c582b048ee6e7ab1e491b94042",
+      "verdict": "fail",
+      "note": "Fail: StatPearls calls the superior-acetabular attachment indirect and reserves reflected for a third capsular tendon; the draft presents only two and calls the acetabular head reflected without qualification."
+    },
+    "bx-rhomboid-major-insertion": {
+      "checksum": "32cee86b8dd07e47ae487e9ca5cbae67807c902a2d40af31999873d1aea29c43",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F says medial border below minor, not the root-to-inferior-angle extent; Gray's rhomboid major insertion is printed p. 434."
+    },
+    "bx-rhomboid-major-origin": {
+      "checksum": "e7d676f7ba04cb192f23290087ac1d83c75ffb1898e264bebf3571ee0637bf62",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F supports T2-T5 origin but not the supraspinous ligament; Gray's description is printed p. 434."
+    },
+    "bx-rhomboid-minor-insertion": {
+      "checksum": "8cb74bbb1c5b7b5226ab102425cacbf02631e04673f0f4ea36eb0b7ad1bb5126",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's rhomboid minor scapular-spine insertion is printed p. 434, not cited 435."
+    },
+    "bx-rhomboid-minor-origin": {
+      "checksum": "875933159a64bd885c2ebca746201455a7238b596a04f74801222dbd513f5301",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F says ligamentum nuchae without restricting it to the lower part; Gray's origin is printed p. 434."
+    },
+    "bx-rhomboids-actions": {
+      "checksum": "ff0edb8d565564ad1f23732b416b3ebeb8caf656dcd4b5a911b1bd11b7ee2105",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F describes scapular retraction/elevation/rotation without specifying lift of the inferior angle; Gray's detailed Actions are printed p. 435."
+    },
+    "bx-rhomboids-innervation": {
+      "checksum": "91e5a3fa762d39294b950b33c4b47ddb8c1a5fb8be660d354157d96a997c31d5",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's dorsal scapular C5 Nerves are printed p. 435, not cited 436."
+    },
+    "bx-sartorius-actions": {
+      "checksum": "048ee87f9a25c4c1ca487abf062805eb5b540c13add10ac17807cce3efbc210f",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's sartorius Actions are printed p. 471, not cited 472."
+    },
+    "bx-sartorius-innervation": {
+      "checksum": "50bbf204c9116a118bbcc2fb84dc32a9fda8b5c22f51608f52dfc7370969fd56",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's sartorius femoral L2-L4 Nerves are printed p. 471, not cited 472."
+    },
+    "bx-sartorius-insertion": {
+      "checksum": "1c4c31b777790c126b03b1b7b9bdc5b359af93d038ebeabae246fd4f6624666a",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's sartorius medial tibial insertion is printed p. 470, not cited 471."
+    },
+    "bx-sartorius-origin": {
+      "checksum": "3908ed7115eac361e0d120953706225f999987eda4ef36880b968424d6fd3cc0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's sartorius ASIS origin is printed p. 470, not cited 471."
+    },
+    "bx-scalenes-actions": {
+      "checksum": "0c15d02abca971668e323b5313c5db62569bf509131f56f1af191c4997d1b7a1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's scalene inspiratory Actions are printed p. 396, not cited 397."
+    },
+    "bx-scalenes-innervation": {
+      "checksum": "f1b073656d1c4311b17a1004f7dc61cd93b1421a287a9e9bdacd54473449d954",
+      "verdict": "fail",
+      "note": "Fail: Gray gives C2-C7 and StatPearls C3-C8; 'roughly C3-C8' does not disclose the disagreement and Gray's Nerves are printed p. 396."
+    },
+    "bx-scalenes-insertion": {
+      "checksum": "d93751488899aeae1b703eb10a83a7ebbc20666b70be63135fe50aaf12e9a0f5",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's first/second-rib scalene insertions are printed p. 396, not cited 397."
+    },
+    "bx-scalenes-origin": {
+      "checksum": "47104ea3d8868ab7bd9c244f19bd62c655e76294b27f44fc28fff895fe3e6d6f",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives posterior scalene origins from the last three or four cervical vertebrae, whereas Gray gives two or three; the disagreement is unqualified."
+    },
+    "bx-semimembranosus-actions": {
+      "checksum": "c05c2e8734003d811afa283e204799b7daf808c39db124c5f7c443cc1a7dbab2",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's semimembranosus Actions are printed p. 480, not cited 481."
+    },
+    "bx-semimembranosus-innervation": {
+      "checksum": "77d24fa5143533be406fa85d28e46e06878c9b76c760aa97ca5765323a9b4de1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's hamstring tibial Nerves are printed p. 480, not cited 481."
+    },
+    "bx-semimembranosus-insertion": {
+      "checksum": "7cdc386919c619e827947629b0a00eb1996d225b60d1eee2ebc477f843f74b5c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls table gives medial tibial condyle without posterior-surface detail; Gray's insertion is printed p. 479."
+    },
+    "bx-semimembranosus-origin": {
+      "checksum": "60fd2d099b8d41f697ce11a173ce2473cde46f3b4215501189b1cac6b73c99d9",
+      "verdict": "fail",
+      "note": "Fail: StatPearls table gives ischial tuberosity without the upper-outer-impression specificity; Gray's description is printed p. 479."
+    },
+    "bx-semispinalis-innervation": {
+      "checksum": "319c4d71464297f3f0adb2cc2a6fecb783d79e484ac88d8ebef56254a7b92dc5",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's intrinsic-back Nerves are printed p. 402, not cited 403."
+    },
+    "bx-semispinalis-insertion": {
+      "checksum": "2e866c0d65d73c08ecb956e1b1a2e1c40cd063055190f1306c88ba09d76011b8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's semispinalis attachments are printed p. 400; cited p. 401 describes interspinal/suboccipital muscles."
+    },
+    "bx-semispinalis-origin": {
+      "checksum": "0ec2451359fac04a4ba7747fc6bcf6c92414e3ace1ff1560239d55a2ababd958",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's semispinalis thoracic transverse-process origins are printed p. 400, not cited 401."
+    },
+    "bx-semitendinosus-actions": {
+      "checksum": "6beaa9d8da62540303893afcdb0e477ae0763cad239c3c9ccb0beecbcc0fdba1",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's semitendinosus Actions are printed p. 480, not cited 481."
+    },
+    "bx-semitendinosus-innervation": {
+      "checksum": "b09197d0f8108a70635c09d08a211529cfb7c3b85e4a22b37b7623b52898b799",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's hamstring tibial Nerves are printed p. 480, not cited 481."
+    },
+    "bx-semitendinosus-insertion": {
+      "checksum": "c0c162273860260addff8fe9fc8be40979bb834126d4b6fce3ff51d91fc76f7b",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's upper medial tibial semitendinosus insertion is printed p. 479, not cited 480."
+    },
+    "bx-semitendinosus-origin": {
+      "checksum": "9508ee10ba12d7aaea11f16c3ab8477e6398796b3a62d9a387d6dda3d0b79f12",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's conjoint ischial semitendinosus origin is printed p. 479, not cited 480."
+    },
+    "bx-serratus-anterior-actions": {
+      "checksum": "646138c6a188dfc4b357ba679bf9e4409ad3e170ec18483b05217c49a0e339d0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's serratus protraction/upward-rotation Actions are printed p. 439, not cited 440."
+    },
+    "bx-serratus-anterior-innervation": {
+      "checksum": "e7a1fc6caa183cc6b7393f32441e32d4e6562a0c57e658b4374a76a82f5e68a7",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's long thoracic C5-C7 Nerves are printed p. 439, not cited 440."
+    },
+    "bx-serratus-anterior-insertion": {
+      "checksum": "b34707737196e4988d1fb2d09285959d12939dc9c2105211ce9bfcd63d2cca3c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction lists the angles and medial border but not its costal surface; Gray p. 439 alone supplies that extra specificity."
+    },
+    "bx-serratus-anterior-origin": {
+      "checksum": "cf42313a1602103c5a007bb44384066ee1ffcb130b686ee15a15e9e91a54526f",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction supports ribs 1-8/9 but does not state separate digitations; that structural detail is supported only by Gray p. 439."
+    },
+    "bx-soleus-actions": {
+      "checksum": "578fed350ffb95fa9f89d288f8ba82e54781cf3c586b630c7fdcb2dca4ff41d8",
+      "verdict": "fail",
+      "note": "Fail: StatPearls explicitly states independence from knee position, but Gray's Actions do not state the all-knee-angles condition and are printed p. 483."
+    },
+    "bx-soleus-innervation": {
+      "checksum": "133d1fc1f53bd6f72aeeb33becf5d7a4042d75840f09ef3a28859d8b14f9472e",
+      "verdict": "fail",
+      "note": "Needs-change: the root-disagreement qualifier is accurate, but Gray's soleus Nerves are printed p. 483, not cited 484."
+    },
+    "bx-soleus-insertion": {
+      "checksum": "2ff4a5c40bc8ad79def5ca37d2221f459a0d26bd8cbd10ffbba7feaf4277ca99",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's soleus/Achilles insertion is printed p. 483, not cited 484."
+    },
+    "bx-soleus-origin": {
+      "checksum": "e320a49b478fefbfbc7aba78fac0c1aaf108973cd8a5a7f0de3d4585961bc100",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles lists posterior fibular head/shaft and soleal line without a medial tibial-border origin; Gray's full origin is printed p. 483."
+    },
+    "bx-spinalis-insertion": {
+      "checksum": "1792650eca990c7bc5b9e3add2cd2f4a5f6741f2bad66fc63ee8b6d072871b6a",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 400 and StatPearls Spinalis support lower-to-upper spinous-process attachments, mainly thoracic."
+    },
+    "bx-splenius-actions": {
+      "checksum": "f2fb0d6c21d09fdbfaf87f1d0048dba4b01d82fd228a6d5d3b8028f13d0a1d52",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's splenius Actions are printed p. 397; cited p. 398 is an illustration."
+    },
+    "bx-splenius-innervation": {
+      "checksum": "82c15c91fa22d2e3c6c831eb01e09eb8bb7cf4b3f6a63ab195051a426ed41b53",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives C2-C3 dorsal rami for splenius capitis and lower cervical rami for cervicis, not middle/lower cervical supply for the entire group."
+    },
+    "bx-splenius-insertion": {
+      "checksum": "77bb03d1502738d1b194bc99a7f3d197ee0fdf6694bd726286cf850814a7d034",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's splenius mastoid/nuchal and cervical transverse-process insertions are printed p. 397, not cited 398."
+    },
+    "bx-splenius-origin": {
+      "checksum": "328327e8b0bcefb8e23d1e713044c836bba5f170502992d21aba07315ba4abc6",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles gives C7-T3/4 and T3-T6 spinous origins but does not include ligamentum nuchae; Gray's description is printed p. 397."
+    },
+    "bx-sternocleidomastoid-actions": {
+      "checksum": "56c707dff6dffac4ff492e98ce6d6530c9633f4b7f800769c523b9829fce84df",
+      "verdict": "fail",
+      "note": "Fail: StatPearls makes bilateral flexion conditional on a rigid straight cervical spine and otherwise describes extension; the draft states bilateral flexion categorically."
+    },
+    "bx-sternocleidomastoid-innervation": {
+      "checksum": "88227a1d32c25b77f5fbbe5d381bcda9a0f99a94669319b6c714442638e30c92",
+      "verdict": "fail",
+      "note": "Fail: the qualifier explicitly acknowledges C2-C3 is supplied by Gray alone; StatPearls Nerves does not corroborate those segments."
+    },
+    "bx-sternocleidomastoid-insertion": {
+      "checksum": "89f92eff0bffd2e445ada4997ed0ace48d662b29f4188322fdc4be165b83ea47",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction gives superior nuchal line without restricting it laterally; the surface extent is corroborated only by Gray."
+    },
+    "bx-sternocleidomastoid-origin": {
+      "checksum": "181f37012be4083db27b10475c46bf2ad7e7f9125d665cad57a4a1dadfc03461",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F describes the upper manubrial edge, not the anterior manubrial surface asserted here; the specific surface is not corroborated."
+    },
+    "bx-subclavius-innervation": {
+      "checksum": "e014719b624e46c3c32b557a989a86267e1c882826cf22edeb9f9140393da21a",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Pectoral Nerves names the subclavian nerve without C5-C6 roots; Gray's Nerves are printed p. 439."
+    },
+    "bx-subclavius-insertion": {
+      "checksum": "a8977fd5a91aed09629dd463583047f37fb93a715bd2ff1475100ec2151fcbaf",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Physiologic Variants discusses clavicle/coracoid variations without the inferior-clavicular groove; Gray's insertion is printed p. 438."
+    },
+    "bx-subclavius-origin": {
+      "checksum": "26859119c9d1fb930e01fbd660db2334b892caf4e11935c28cbfe4b380cf6dfe",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's first-rib/costal-cartilage subclavius origin is printed p. 438, not cited 439."
+    },
+    "bx-subscapularis-actions": {
+      "checksum": "7d0ba6a2baf03429e4074c9e917313122f83ed548636276ffc6e4d0c470b7d45",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's subscapularis medial rotation/anterior protection Actions are printed p. 440, not cited 441."
+    },
+    "bx-subscapularis-innervation": {
+      "checksum": "7bbaec16a61603c70c2c0360b7a7ce23518f1de12bd613341fdf82ac778a9fca",
+      "verdict": "fail",
+      "note": "Needs-change: the C7 qualification fairly preserves the source difference, but Gray's upper/lower subscapular Nerves are printed p. 440, not cited 441."
+    },
+    "bx-subscapularis-insertion": {
+      "checksum": "ac28bafb9b05189965517b0723d0375cff605ab16abfdb4a977120e27a56bffd",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's lesser-tubercle/anterior capsule insertion is printed p. 440, not cited 441."
+    },
+    "bx-subscapularis-origin": {
+      "checksum": "5004621d4174fd73547ee76e62ef5d9fbb5d1a8eeb35a0ef58ac52466a3a2eb3",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's subscapular-fossa origin is printed p. 440, not cited 441."
+    },
+    "bx-supinator-actions": {
+      "checksum": "b1592b3fcf5502079a48640846c47ad158e835d08a2d1bf7eadf23c02acd513a",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Muscles establishes supination without cooperation with biceps; Gray's Actions are printed p. 456."
+    },
+    "bx-supinator-innervation": {
+      "checksum": "cc3093c8332ae93a3d9c27100aceab8aaa019c858487bae22a42fb0e08afd052",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Nerves does not state that the nerve traverses supinator; the cited Gray pages also miss the nerve-between-planes description on printed p. 454."
+    },
+    "bx-supinator-insertion": {
+      "checksum": "82e611b5ce1817ac841d541cf717da4b0a52dc369940c9dbe7ecdf74589d3c2d",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Forearm Muscles places insertion near pronator teres but does not establish upper-third radial extent; Gray's full description spans printed pp. 454-455."
+    },
+    "bx-supinator-origin": {
+      "checksum": "df666dd03ec6ec7304bbb14438d3ea4158f0a0d9551ef4cd33413902d0dbc324",
+      "verdict": "fail",
+      "note": "Fail: the ulna/radius qualifier explains one disagreement, but StatPearls does not corroborate the radial collateral or annular ligament origins."
+    },
+    "bx-supraspinatus-actions": {
+      "checksum": "5655924e18ec319825528806c861a3a1e42c7d78488033e7fbfbc69bb73cfaf9",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's supraspinatus abduction/stabilization Actions are printed p. 442, not cited 443."
+    },
+    "bx-supraspinatus-innervation": {
+      "checksum": "50351c92c5eb6feb6bf1bfb02ae57f9a65458318523c4f95d92ef73aaf833319",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's suprascapular C5-C6 Nerves are printed p. 442, not cited 443."
+    },
+    "bx-supraspinatus-insertion": {
+      "checksum": "a1ed778a9e1084876c1a1b5538907e02e24c0ee1d8f5e8abd8c7432721887804",
+      "verdict": "pass",
+      "note": "Pass: Gray printed p. 441 and StatPearls S&F support superior-facet insertion and capsular blending."
+    },
+    "bx-supraspinatus-origin": {
+      "checksum": "304f46ea8b4ffd2a0245f5f5c7ec1fdc243da5bfa16053cd1c9474aa76e1bbc0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's supraspinous-fossa origin is printed p. 440; cited p. 441 contains the insertion continuation."
+    },
+    "bx-tensor-fasciae-latae-actions": {
+      "checksum": "e929d88eb5223139a87572c4b18e786d56a89ba81629a73286032065a97026ce",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's TFL Actions are printed p. 478, outside cited pp. 479-480."
+    },
+    "bx-tensor-fasciae-latae-innervation": {
+      "checksum": "cc5aa8834d3cc6945f658e94bc146f1986ff10896ce8f59df291b7995adccb3d",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's superior gluteal L4-S1 Nerves are printed p. 478, not cited 479."
+    },
+    "bx-tensor-fasciae-latae-insertion": {
+      "checksum": "cb1d7b74fb3cfeb486efc5da8a477283dee0ec8c6292adc32be7e69bc97040a6",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F supports IT-band insertion but not an upper-third thigh restriction; Gray's insertion is printed p. 476."
+    },
+    "bx-tensor-fasciae-latae-origin": {
+      "checksum": "594debfa29b994fc5de759865fca1d072d76ce16d70ac160924a4caa8220311b",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives anterior iliac crest/ASIS without specifying the outer lip; Gray's origin is printed p. 476."
+    },
+    "bx-teres-major-actions": {
+      "checksum": "b4e80f9be4f6d07fffe1707290e1380681971a5049754d5e71f810f183d4bff0",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's teres major Actions are printed p. 442, not cited 443."
+    },
+    "bx-teres-major-innervation": {
+      "checksum": "c34dabc88f3a5373371e2bdd24ce5811c910db76ba91ca61645db18946558b05",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Subscapularis Nerves gives C5-C7 for the parent cord system, not teres-major-specific C5-C6; Gray's muscle-root Nerves are printed p. 442."
+    },
+    "bx-teres-major-insertion": {
+      "checksum": "1abc5cdd54c54fc2e739fa924dd5e3271e231b4c916ffa1b826cce33a398d758",
+      "verdict": "fail",
+      "note": "Fail: StatPearls supports medial-lip insertion and possible tendon fusion, but does not place teres major just posterior to the latissimus tendon; Gray's passage is printed p. 442."
+    },
+    "bx-teres-major-origin": {
+      "checksum": "11d5ef15cf2a89444f59d6ff5a912e56af258c4d3dc34453e86272f572e610b7",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's teres major inferior-angle origin is printed p. 442, not cited 443."
+    },
+    "bx-teres-minor-actions": {
+      "checksum": "8cc70c62d9c2d3add22c092e47e899f8d6cb713e8f781095713a5d6275132222",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's teres minor external rotation Actions are printed p. 442, not cited 443."
+    },
+    "bx-teres-minor-innervation": {
+      "checksum": "8c862994771f994e350590eeba24a3ce119741d20fc6179438d7f892723ab479",
+      "verdict": "fail",
+      "note": "Needs-change: the C6 qualification fairly distinguishes the source accounts, but Gray's axillary C5 Nerves are printed p. 442, not cited 443."
+    },
+    "bx-teres-minor-insertion": {
+      "checksum": "0bd182470d299eea1031874e40de44b2b25ec6c421708e49edaea46fb1c03107",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Introduction/S&F gives greater tubercle without naming its lowest facet; Gray's insertion is printed p. 441."
+    },
+    "bx-teres-minor-origin": {
+      "checksum": "6e5d90b501712e3d69cff04d7441e7d368419eb2e06af9d15200119538bd5fe3",
+      "verdict": "fail",
+      "note": "Fail: StatPearls S&F gives the upper lateral scapular border without a two-thirds extent; Gray's exact extent is printed p. 441."
+    },
+    "bx-tibialis-anterior-actions": {
+      "checksum": "8b6d2dbb5abb9085694b4278225561a8f05b58751ea16a54a1ed0132aab88973",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's tibialis anterior dorsiflexion/inversion Actions are printed p. 482, not cited 483."
+    },
+    "bx-tibialis-anterior-innervation": {
+      "checksum": "61691de210f777c097b6afa57189b850e0c995b54ad950e06b478bcd9e8b4a3b",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's deep-peroneal Nerves are printed p. 482, not cited 483."
+    },
+    "bx-tibialis-anterior-insertion": {
+      "checksum": "c38e11c2843f5ebb5768c74739d6449bb2b2d56b3c62d34698f2c936d6c4c9f3",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's tibialis anterior cuneiform/first-metatarsal insertion is printed p. 480, not cited 481."
+    },
+    "bx-tibialis-anterior-origin": {
+      "checksum": "07c6f8d0dd4766a83315dbd6b0155162afe680a23a1f2031b4a98a65ec65b7ef",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's tibialis anterior tibial/membrane origin is printed p. 480, not cited 481."
+    },
+    "bx-tibialis-posterior-actions": {
+      "checksum": "f49c231c8ad12c3ea83222ed9ec6b522e072ce1ffb941a3fcd9ae3b169b6ee16",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's tibialis posterior inversion/plantarflexion/arch Actions are printed p. 486, not cited 487."
+    },
+    "bx-tibialis-posterior-innervation": {
+      "checksum": "61239181593fb31c07deabd75c8279a63f6a3dcf52a27751d20801b2afe010cb",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's tibialis posterior tibial Nerves are printed p. 486, not cited 487."
+    },
+    "bx-tibialis-posterior-origin": {
+      "checksum": "f3458970a0e731fe873021d9352b88272aae8b9035fcb408c36bc0035390a12b",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Introduction names proximal tibia without the posterior tibial-surface specificity (explicit in its uncited S&F); Gray p. 486 supplies the fuller statement."
+    },
+    "bx-transversus-abdominis-actions": {
+      "checksum": "e51759a0c553a2c81462c94ce8e593eb6bda7e2fe95b9d018c1899c9262e1c5f",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Structure and Function lists general abdominal-wall functions, not transversus-specific compression; Gray's compression Actions are printed p. 417, not cited 418."
+    },
+    "bx-transversus-abdominis-innervation": {
+      "checksum": "5a3512d2ffa85cb54acf60f04f3bd5104fd2ed6f7aeb48ef5a2b60995a9279b5",
+      "verdict": "fail",
+      "note": "Fail: Gray's abdominal Nerves gives named nerves without explicit T7-L1 segmental precision and is printed p. 417, not cited 418."
+    },
+    "bx-transversus-abdominis-insertion": {
+      "checksum": "f16924a50faab2d453ab092496f1274df42956111473058ea10b2f7613bc5b6d",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Anterolateral Wall Muscles does not state the transversus pubic-crest/conjoint-tendon insertion; a different chapter does, but it is not cited here."
+    },
+    "bx-transversus-abdominis-origin": {
+      "checksum": "b21e15145afd3c96db36fd66b8efcef516c2d509db6d94750be8e2f7a712cff3",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Muscles lists lower six cartilages, lumbar vertebrae, iliac crests and iliopsoas fascia, not the full inner-lip/thoracolumbar/inguinal account; no qualifier explains the difference."
+    },
+    "bx-trapezius-actions": {
+      "checksum": "25dbc8ab9580c27f59626410f33bf8d658034c36be8cf592234f04c571662d7c",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Introduction establishes scapular movement and neck extension but not unilateral ipsilateral head bending; Gray's Actions are printed p. 435."
+    },
+    "bx-trapezius-ascending-actions": {
+      "checksum": "2fbd22d90b1888cfcf85bcabdb886a64e4a6c5571114b3b57f9a198f713b2b53",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's lower-trapezius depression/upward rotation Actions are printed p. 435, not cited 436."
+    },
+    "bx-trapezius-ascending-insertion": {
+      "checksum": "daad0859303e622bb7189ad868ccbcd9f81bf3be9f4f28cfd0ed6e0c59621639",
+      "verdict": "fail",
+      "note": "Fail: the qualifier admits StatPearls does not assign the specific insertion to inferior fibers; neither its medial tubercle nor aponeurosis detail is independently corroborated."
+    },
+    "bx-trapezius-ascending-origin": {
+      "checksum": "64af226a9a81b55bbf39ab606a3ec54d757a05ed2b2f6bdd4831908c6f2237f8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's trapezius thoracic origin is printed p. 432; cited p. 433 is an illustration."
+    },
+    "bx-trapezius-descending-actions": {
+      "checksum": "179a86c482e7c1d773c9f2df3e9519ce97b3364149c3c11dfe90f141d6454e6e",
+      "verdict": "fail",
+      "note": "Fail: Gray's Actions attributes upward rotation to middle/lower fibers and head extension to whole trapezii, not both specifically to the descending part; StatPearls alone supports that assignment."
+    },
+    "bx-trapezius-descending-insertion": {
+      "checksum": "536f047e2ba950aaaea5ee4ed22db3b1f2847fc86c5aa0e440b4196291318e53",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives lateral clavicular third without posterior-border or superior-fiber assignment; Gray's specific insertion is printed p. 432."
+    },
+    "bx-trapezius-descending-origin": {
+      "checksum": "bd2832d9d08c66d42b2de4ebe7d6953048953d903a2e189337d412938dc2782b",
+      "verdict": "fail",
+      "note": "Fail: StatPearls superior portion gives superior nuchal line without its medial restriction; Gray's origin is printed p. 432."
+    },
+    "bx-trapezius-innervation": {
+      "checksum": "cb53af05520134ca228a0ffb8f64ee5430692f01a50a295d22f7246cf3ab68e4",
+      "verdict": "fail",
+      "note": "Needs-change: the sensory/motor qualifier is accurate, but Gray's trapezius Nerves are printed p. 434, not cited 435."
+    },
+    "bx-trapezius-insertion": {
+      "checksum": "f9991d86bf9031bc21bda5e0a264cbe9182474fe1436400c94d3725b0a12f0c5",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's clavicle/acromion/scapular-spine insertion is printed p. 432; cited p. 433 is an illustration."
+    },
+    "bx-trapezius-origin": {
+      "checksum": "6ddedb19c9368528e7782a8ce82bf13b6ef48e12e8b8c9a41a8e0f35ab17152f",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives superior nuchal line without medial restriction; Gray's full origin is printed p. 432, not cited 433."
+    },
+    "bx-trapezius-transverse-actions": {
+      "checksum": "3f9ab3ca8f2d137036a20c385262453c267c7d529a0d67197193859e76a71d72",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's trapezius retraction Actions are printed p. 435, not cited 436."
+    },
+    "bx-trapezius-transverse-insertion": {
+      "checksum": "3e685e7a910282e3eda2f35b30d348e6da185dd9af76727a5edb67c0f36b99cb",
+      "verdict": "fail",
+      "note": "Fail: StatPearls gives whole-muscle insertions without middle-fiber medial-acromial/upper-spinal-lip specificity; Gray's precise passage is printed p. 432."
+    },
+    "bx-trapezius-transverse-origin": {
+      "checksum": "512320291e4a4761163d89acfec4361206ce986f4ac859de8c3b18ef3c10de79",
+      "verdict": "fail",
+      "note": "Needs-change: the boundary qualifier acknowledges the sources' imprecision, but Gray's aponeurosis/origin passage is printed p. 432, not cited 433."
+    },
+    "bx-triceps-brachii-actions": {
+      "checksum": "e775c1d9244dd1500e94c06c44aa40d1913e1e5c85883f676367e0bc61fed0f8",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's triceps elbow extension/long-head shoulder Actions are printed p. 445, not cited 446."
+    },
+    "bx-triceps-brachii-innervation": {
+      "checksum": "0303b4496e24bc5bd1dfb7ede63237302e6b39cbd3846890c68b0368ba76995f",
+      "verdict": "fail",
+      "note": "Needs-change: the nerve-root/variant qualifier is accurate, but Gray's radial C7-C8 Nerves are printed p. 445, not cited 446."
+    },
+    "bx-triceps-brachii-insertion": {
+      "checksum": "c0996befff6415a6de09d5e0793138acf9dc93ca5ea272b19e5069e644e44bd3",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Muscles lists each head's olecranon insertion but not a common tendon (which is in its uncited Introduction); Gray p. 445 does support a common tendon."
+    },
+    "bx-triceps-lateral-head-origin": {
+      "checksum": "9415f1fb04ff5196e00a3ab4cb11b75eb3cc5d320f613483f6b3160aa78c3e73",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's lateral-head posterior humerus origin is printed p. 444, not cited 445."
+    },
+    "bx-triceps-long-head-origin": {
+      "checksum": "56e6e39554d62d50d312c14526909a4aeb6e4c87ff18c0ddc04c805cb204ee1f",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's triceps long-head infraglenoid origin is printed p. 444, not cited 445."
+    },
+    "bx-triceps-medial-head-origin": {
+      "checksum": "87438da899d0698b700be212af46cadf124534470308605f7155ccd44df95d0f",
+      "verdict": "fail",
+      "note": "Fail: cited StatPearls Muscles gives the below-groove origin without the mostly-deep-to-other-heads relationship; Gray's origin is printed p. 444."
+    },
+    "bx-vastus-intermedius-origin": {
+      "checksum": "b481233fdc1b51849b51a4a918d1a814e665485b29d2b3b5000d48e9f3bbfae4",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's vastus intermedius femoral origin is printed p. 471, not cited 472; the text encompasses the two-thirds/three-quarters source descriptions."
+    },
+    "bx-vastus-lateralis-origin": {
+      "checksum": "ae6baeee2100b829dcf7f5e3749e6ce2843e155d8608cfcbd35053a254705e9c",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Quadriceps S&F lists greater trochanter, gluteal tuberosity and linea aspera but not an upper intertrochanteric-line origin; Gray's passage begins printed p. 470."
+    },
+    "bx-vastus-medialis-insertion": {
+      "checksum": "a7fb3a21a479a9b5b934097153c437d80baf738a065d99fb58bdb0d6cd2c0f5b",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's vastus medialis patellar/quadriceps-tendon insertion is printed p. 471, not cited 472."
+    },
+    "bx-vastus-medialis-origin": {
+      "checksum": "cfc2beb23a6ced8bfcabd67304c23aa7475f3912361d5c6bdba4ee8ca0eee7ee",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's lower-intertrochanteric/medial-linea-aspera origin is printed p. 471, not cited 472."
+    },
+    "lens-back-squat-adductor-longus": {
+      "checksum": "3dac6bb4796a7cd28cc7bca0177138ee07e9ab58af6655cef42e30427505c9f6",
+      "verdict": "fail",
+      "note": "Fail: PMID 33477561 finds the wide-stance adductor-longus difference during ascent, not both phases; the draft omits the phase and the ten-male-bodybuilder/80%-1RM scope."
+    },
+    "lens-back-squat-biceps-femoris": {
+      "checksum": "49f680bc5953f642c5ea9736d1a7482b83f569e2d6ae02e43e8cdfed7413a8a9",
+      "verdict": "fail",
+      "note": "Fail: PMID 12173958 reports no statistically significant depth difference in relative BF share during the concentric phase; 'did not change' turns a nonsignificant result into equivalence and omits phase."
+    },
+    "lens-back-squat-erector-spinae": {
+      "checksum": "c164be5fec2b599f2a034ce1c07359d1744a091bea49ccb4badaf174ea92d346",
+      "verdict": "fail",
+      "note": "Fail: PMID 33477561 reports the front-squat iliocostalis advantage during descent; the unqualified item extends it to the lift generally."
+    },
+    "lens-back-squat-gluteus-maximus": {
+      "checksum": "0680aeab27da51ce62fd46edde98cd7d7f958b9f592ee7029a04a3fa2aab0feb",
+      "verdict": "pass",
+      "note": "Pass: PMID 12173958 supports an increasing relative GM share during ascent across the tested depths; low certainty and 'share' appropriately retain the proxy."
+    },
+    "lens-back-squat-quadriceps": {
+      "checksum": "0f6f244937980632bc6e32eff261a93340e55cc6bde08fa37f889381745d665a",
+      "verdict": "fail",
+      "note": "Fail: both abstracts say VL/VM were measured, but neither establishes the draft's 'highly active' classification for both muscles."
+    },
+    "lens-barbell-row-biceps-brachii": {
+      "checksum": "ae64d388aa3cb929917da45e692e3844b0362a1041d139224ff8fc02f3ba81d7",
+      "verdict": "fail",
+      "note": "Needs-change: the anatomy supports elbow flexion as an inference, but Gray's biceps Actions are printed p. 444, not cited 445; no direct rowing EMG claim is accepted."
+    },
+    "lens-barbell-row-erector-spinae": {
+      "checksum": "e68958898c73f8917c1fc6e828ed5085eb1e75907f14200745c7439c65a54f79",
+      "verdict": "pass",
+      "note": "Pass: PMID 19620925 reports large upper/lower back activation and the greatest lumbar load for standing bent-over rows among the three tested rows; stabilizer/low is fair."
+    },
+    "lens-barbell-row-latissimus-dorsi": {
+      "checksum": "65e46f0a7914424da1363de679f9e452ee061c7b66088a1ff74211dc503047a0",
+      "verdict": "pass",
+      "note": "Pass: PMID 19620925 measures latissimus and describes broad bent-over-row back activation; prime is an atlas anatomical interpretation, not an EMG-derived force percentage."
+    },
+    "lens-barbell-row-rhomboids": {
+      "checksum": "c836fd663d0f509b18fd3e9ce90e6ebfe9e1e4a09fa06124376e6e748fd4488f",
+      "verdict": "fail",
+      "note": "Fail: StatPearls Rhomboid S&F does not establish the middle-trapezius action included in this item; Gray's relevant Actions are printed p. 435, not 436."
+    },
+    "lens-bench-press-deltoid-clavicular": {
+      "checksum": "c4388c4f9392714489e0230d1ac1f081c7f040eb270f521ff042719bbf324f94",
+      "verdict": "pass",
+      "note": "Pass: PMID 28170449 supports lower anterior-deltoid EMG than PM/TB, and PMID 33555823 supports higher anterior-deltoid EMG with narrower grip; moderate concerns the EMG findings."
+    },
+    "lens-bench-press-pectoralis-major": {
+      "checksum": "e26d2cd8ad1e4d6d9a005097480658dbe949eaaa58360319979b19db85e928a1",
+      "verdict": "pass",
+      "note": "Pass: PMID 28170449 reports comparable PM/TB EMG amplitudes exceeding anterior deltoid; prime/moderate is fair for this signal-level summary."
+    },
+    "lens-bench-press-triceps-brachii": {
+      "checksum": "d009124a2f5898c8a1073fd8991ab10fcfce45b29b4dfcf2bfe3458763a66b95",
+      "verdict": "fail",
+      "note": "Needs-change: PMID 28170449 identifies triceps as the most frequent object of activity change, not the muscle with the largest magnitude of change; 'changed most' conflates these."
+    },
+    "lens-biceps-curl-biceps-brachii": {
+      "checksum": "0bd324cf5dd2fe436313561ce0dbbb61f91969695c4a701483559b8a27e9f019",
+      "verdict": "fail",
+      "note": "Fail: PMID 36976950 supports greater supinated BB excitation during ascent, not all phases; PMID 30013836 compares apparatus and reports distinct eccentric effects."
+    },
+    "lens-biceps-curl-brachialis": {
+      "checksum": "9e6627af1900d72b8e7386343ab651711bcca575b685a12c3ca887ba03ca31ca",
+      "verdict": "fail",
+      "note": "Fail: Gray's flexion passage (printed p. 444) does not establish every forearm position, and 'prime' conflicts with this lens's measured-among-most-active definition for an unmeasured inference."
+    },
+    "lens-biceps-curl-brachioradialis": {
+      "checksum": "52fcb50a3ced0192ffbbd92a52ad1f6e499eb6e631390852fed985a088d15f7c",
+      "verdict": "pass",
+      "note": "Pass: PMIDs 36976950 and 30013836 support measured brachioradialis excitation differences with grip/apparatus; synergist/low avoids a force or growth inference."
+    },
+    "lens-biceps-curl-deltoid-clavicular": {
+      "checksum": "a903ba22c7d6a730d8a30364604992dec86a59b969919ec297175635b8302770",
+      "verdict": "fail",
+      "note": "Fail: PMID 36976950 supports both pronated/neutral increases during ascent, but only pronated versus supinated during descent; the omitted phase changes the statement's scope."
+    },
+    "lens-deadlift-biceps-femoris": {
+      "checksum": "802b5fdb532fb2109c5eb198ccf65dc9ff37dd4bda338d72efc9d85be4be6317",
+      "verdict": "pass",
+      "note": "Pass: PMID 32107499 supports BF as the most-studied muscle and generally lower EMG than erectors/quadriceps; the named conventional deadlift avoids the review's Romanian exception."
+    },
+    "lens-deadlift-erector-spinae": {
+      "checksum": "1e3c52206efd745f863555c98b94cbacf9932fe95988171fa1a1e5ed360ea720",
+      "verdict": "fail",
+      "note": "Fail: PMID 32107499 reports high erector EMG but not its stated anti-flexion job; labeling this mainly isometric trunk role 'prime' conflicts with the lens's main-movement definition."
+    },
+    "lens-deadlift-gluteus-maximus": {
+      "checksum": "a072907ba81c2140d7683b26e227607480408e8a39ef3808f554045612285dfe",
+      "verdict": "pass",
+      "note": "Pass: PMID 32132843 places conventional/hex-bar deadlifts above its 60%-MVIC GM threshold; moderate is appropriate only for the EMG classification, not force or hypertrophy."
+    },
+    "lens-deadlift-quadriceps": {
+      "checksum": "bff5dd063c3a90770284f0ad3352d795eed11d0db333bd50f8e8b8eb34394868",
+      "verdict": "pass",
+      "note": "Pass: PMID 32107499 reports greater quadriceps EMG than GM/hamstrings in the conventional deadlift context; prime/moderate remains a signal-level interpretation."
+    },
+    "lens-deadlift-semitendinosus": {
+      "checksum": "c92809822e8b699c70c9cd79f7fa1687ac72ae6e8132c2141f3a95104ed01899",
+      "verdict": "pass",
+      "note": "Pass: PMID 32107499 conclusion 3 reports slightly greater semitendinosus than BF activation; synergist/moderate fairly summarizes the review."
+    },
+    "lens-hip-thrust-biceps-femoris": {
+      "checksum": "a6369a93e3c125a8d27ac1af9bad75d9783d86d5ecc1f4f9b2522161c644e935",
+      "verdict": "pass",
+      "note": "Pass: PMID 31191088 result 1 supports the BF hip-thrust/squat and straight-bar-deadlift comparisons; synergist/moderate is fair."
+    },
+    "lens-hip-thrust-erector-spinae": {
+      "checksum": "0f11315cfd97bdad2536227d2df53c6fbb5d410db7be8adac1037ab1580c687f",
+      "verdict": "fail",
+      "note": "Needs-change: PMID 31191088 lists erectors second in an excitation ordering but does not report time-resolved onset; specify an EMG-amplitude ranking to avoid implying a temporal sequence."
+    },
+    "lens-hip-thrust-gluteus-maximus": {
+      "checksum": "d8c5ffb226193a2e823a2dfa1e7c6167172a0f92701cb1810bc55b1b80b8dc49",
+      "verdict": "fail",
+      "note": "Needs-change: the hip-thrust/squat GM comparison is supported, but PMID 31191088 does not establish temporal first recruitment; clarify that its ordering concerns excitation magnitude."
+    },
+    "lens-hip-thrust-quadriceps": {
+      "checksum": "78d9080515ba041add59f0a14e92fcf404353bcb3d9a0133e2e83b038e7eadf0",
+      "verdict": "fail",
+      "note": "Fail: PMID 31191088 lists an excitation order without late-phase timing; 'come late' implies unsupported chronology, and the publisher discussion describes isometric knee stabilization."
+    },
+    "lens-overhead-press-deltoid": {
+      "checksum": "233988159fcfa192157e24d63bdd7fcaf15332b41830ebfcc2b7b9d9f43f3bec",
+      "verdict": "fail",
+      "note": "Fail: PMID 23096062 reports position effects separately by muscle/apparatus, with some differences only trends (p=.062/.070); it does not establish a blanket standing advantage for all three parts."
+    },
+    "lens-overhead-press-serratus-anterior": {
+      "checksum": "0a4e32bb8d3a1eddd879a4711894ecb44388e7a8d907e783e3c2a3461c36b6cf",
+      "verdict": "fail",
+      "note": "Needs-change: anatomy supports an overhead scapular-rotation hypothesis, but Gray's serratus/trapezius Actions are printed p. 439, not cited 440."
+    },
+    "lens-overhead-press-trapezius": {
+      "checksum": "f7c8cabdc6f8c2ef6fafc0531c56fe32eaf0706ae2e17db8278bb1660d7dd285",
+      "verdict": "fail",
+      "note": "Needs-change: Gray's serratus/trapezius overhead-rotation passage is printed p. 439, not cited 440; retain the inference label after correcting the locator."
+    },
+    "lens-overhead-press-triceps-brachii": {
+      "checksum": "7beca9c9baf75582209b26a79ed9f797f4be446d781ef5bcd99fdeaef72c811e",
+      "verdict": "pass",
+      "note": "Pass: PMID 23096062 reports higher triceps EMG for standing barbell versus dumbbell pressing; prime/low is a fair elbow-extension interpretation."
+    },
+    "lens-pull-up-biceps-brachii": {
+      "checksum": "6c9289a4d368c0801a414b814f29c1ab7234e4afbf801b5491db0adcf30c957a",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 supports 78-96% MVIC, higher chin-up BB EMG and a generally later peak/recruitment pattern in this sample; synergist/low is fair."
+    },
+    "lens-pull-up-erector-spinae": {
+      "checksum": "2ae223299fb4fa5f6244c2e4302008fa171f369e983a1358ebe33319c56083be",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 reports erector 39-41% MVIC across the tested pull-up variants; stabilizer/low is an anatomical role interpretation."
+    },
+    "lens-pull-up-external-oblique": {
+      "checksum": "2b38e737d35182e958039c86d27a8b84334a69f79041591b9edd1174624c8fa1",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 reports external-oblique 31-35% MVIC; stabilizer/low is a fair trunk-role interpretation, not a force share."
+    },
+    "lens-pull-up-infraspinatus": {
+      "checksum": "b9f63e34ce50fe7e3279af545b7e42c5b161c4398e53ca74874374b8f2979998",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 reports infraspinatus 71-79% MVIC; stabilizer/low is a fair cuff-role interpretation, not a direct stability measurement."
+    },
+    "lens-pull-up-latissimus-dorsi": {
+      "checksum": "5f3fb9d1f77e97362e2c4cf2feaab645e5c2c7d68717d027c4b2526c704930de",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 reports the highest normalized amplitudes for latissimus (117-130% MVIC) and generally later recruitment; prime/low does not assert force dominance."
+    },
+    "lens-pull-up-pectoralis-major": {
+      "checksum": "3d64880bbd16adccb854ca058a8f8b00f08df33f8e5940106f8db20e4d070d4b",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 supports PM 44-57% MVIC, higher chin-up EMG and generally early recruitment; synergist/low is fair."
+    },
+    "lens-pull-up-trapezius-ascending": {
+      "checksum": "d60dca03aad927f6a5b67bdebbee5b6bd05621a3c2363a3c8e9d540abe5e1ed0",
+      "verdict": "pass",
+      "note": "Pass: PMID 21068680 supports lower-trapezius 45-56% MVIC, higher pull-up EMG and generally early recruitment; ascending-trapezius mapping is appropriate."
+    }
+  }
+}
