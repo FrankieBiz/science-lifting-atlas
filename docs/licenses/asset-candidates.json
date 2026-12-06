@@ -3,7 +3,7 @@
   "recordedOn": "2026-09-09",
   "recordedBy": "SBLA-006",
   "licenseInventoryAcceptedFrom": "SBLA-004",
-  "reverifyBy": "2026-11-30",
+  "reverifyBy": "2027-03-06",
   "scoringNote": "Scores are 0-5. license_clarity below 4 rejects a candidate outright regardless of total, per master plan §8.3.",
   "candidates": [
     {
@@ -107,7 +107,35 @@
         "license_clarity": "3, below the 8.3 floor. Revised down from an earlier 4 after following the referral the LICENSE file gives on its own second line: the picture is mixed, not blanket CC BY-SA 4.0."
       },
       "selectionEligible": false,
-      "ineligibleReason": "Mixed licensing: two NonCommercial reference models are listed inside the human model and their redistribution status is unestablished. Ineligible under master plan 8.3 until the component boundary is resolved."
+      "ineligibleReason": "Mixed licensing: two NonCommercial reference models are listed inside the human model and their redistribution status is unestablished. Ineligible under master plan 8.3 until the component boundary is resolved.",
+      "reverification": {
+        "date": "2026-12-06",
+        "documents": [
+          {
+            "url": "https://docs.google.com/document/d/1peWW_7IiVgTTAwcI_auv38YSJ6qGWRuTMxzzhkRpXIk/export?format=txt",
+            "sha256": "7cbb11301a60c10f2ecb5cf0938e966a67c933ea03cc43b735f822c40a853364"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/LluisV/Z-Anatomy/PC-Version/LICENSE",
+            "sha256": "5e7dd512c01cfb822e3253f8f8df923103a64e269deb9bb5303f23b2376cad46"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/5a07944a0c73f4802450ec6d2adb4a171e8cdb30/License.txt",
+            "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520"
+          }
+        ],
+        "unchanged": "The accepted record's top-level CC-BY-SA 4.0 quote, its share-alike quote, its attribution string and its human-model component licences (CC-BY 4.0 Dundee cranial nerves, CC-BY-NC-SA 4.0 inner ear, CC-BY-NC 4.0 kidney, white matter with no licence stated) all match the live document.",
+        "newFacts": [
+          {
+            "fact": "The model licence document now contains this statement, which the 2026-08-30 record did not capture. No archive snapshot exists to date it.",
+            "quote": "(FAQ: Yes, the integration of (a part of) the model inside an app made to read it requires sharing the modified model and the code of this app. Exported pictures and videos are also derivative works)."
+          },
+          {
+            "fact": "The NonCommercial geometry is shipped: Startup.blend in Z-Anatomy.zip (commit bb293be4, read 2026-12-05) contains Kidney.l, Kidney.r and Cochlea meshes. The body explorer's allowlist excludes them and every other non-musculoskeletal system, and its build fails if one is selected."
+          }
+        ],
+        "consequence": "On 2026-12-06 the owner decided that the body explorer's application code is published under GPL-3.0-only, the licence Creative Commons declared one-way compatible with BY-SA 4.0 on 8 October 2015 (https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/). The model files stay CC BY-SA 4.0 (see NOTICE.md and LICENSE-ASSETS.md). This is a good-faith reading, not legal advice. This candidate's licence_clarity score and SBLA-006 eligibility are asset-selection facts and are not changed here; the explorer's use of Z-Anatomy still needs an ADR."
+      }
     },
     {
       "id": "path-c-bodyparts3d",
@@ -332,6 +360,17 @@
         "linesSearched": 60317,
         "corroboration": "The erector-spinae grouping is present through its iliocostalis, longissimus, and spinalis components and mesh mappings. Neighbouring back muscles are present - pectoralis major 72, deltoid 69, trapezius 44, rhomboid 42, teres major 13 - so zero hits for latissimus is a gap, not a naming mismatch.",
         "japaneseLabelsChecked": true
+      },
+      "reverification": {
+        "date": "2026-12-06",
+        "documents": [
+          {
+            "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+            "sha256": "93bfa01669b31335f9821efc5f2ab426e174731c7feba26ee3d661b4e73c2e09"
+          }
+        ],
+        "unchanged": "Last updated 2025/02/27; Creative Commons Attribution 4.0 International; the required attribution string matches the accepted record.",
+        "newFacts": []
       }
     },
     {
@@ -371,7 +410,18 @@
         "license_clarity": "5: terms, attribution string, and the commercial restriction are stated unambiguously at the primary source. Clear terms are not the same as suitable terms - the NC restriction is a suitability problem, recorded in notes, not a clarity problem."
       },
       "selectionEligible": false,
-      "ineligibleReason": "NonCommercial under 8.1, and prohibits LLM ingestion without permission, which this AI-executed project cannot satisfy for ingestion-based use."
+      "ineligibleReason": "NonCommercial under 8.1, and prohibits LLM ingestion without permission, which this AI-executed project cannot satisfy for ingestion-based use.",
+      "reverification": {
+        "date": "2026-12-06",
+        "documents": [
+          {
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/preface",
+            "sha256": "badece214b712f699401e303702f68d3ac4b4c543e519cae7cfef39a45a60261"
+          }
+        ],
+        "unchanged": "CC BY-NC-SA 4.0, and no training or ingestion by large language models without OpenStax's prior written permission.",
+        "newFacts": []
+      }
     }
   ],
   "exerciseMedia": {
@@ -379,5 +429,9 @@
     "separateCandidatesRequired": false,
     "constraint": "SBLA-008 through SBLA-011 must approve scientific content before a technique diagram is produced; SBLA-013 must checksum every production asset; SBLA-015 must prove the complete no-WebGL path. Any later rig source requires a separate license and benchmark gate. Generated photoreal human video is excluded by §11.9.",
     "prohibited": "Do not use generative image models to fabricate anatomical structures presented as accurate anatomy (§8.4)."
+  },
+  "lastReverification": {
+    "date": "2026-12-06",
+    "method": "Re-fetched every candidate's primary licence source and compared it with the accepted licence record. Each candidate's reverification entry records the SHA-256 of each fetched document. Accepted licence records are hash-pinned by the scorecard, so they are left byte-identical; new facts are appended in the dated reverification entries, never edited into the accepted records. Path A has no source to re-check."
   }
 }
