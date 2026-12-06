@@ -12,6 +12,7 @@ import {
 import { BodyModel, LAYER_STOPS } from './engine/body';
 import { project } from './engine/spring';
 import { Stage } from './engine/stage';
+import { TOUR_STEPS, tourCaption, tourStructureIds } from './tour';
 
 const LAYER_TEXT = ['Skin', 'Superficial muscles', 'Deep muscles', 'Skeleton'];
 const LAYER_NAME: Record<string, string> = {
@@ -26,6 +27,9 @@ const HEADLINE_MIN_WIDTH = 1100;
 /** Below this width the inspector is a bottom sheet, not a side panel. */
 const SIDE_PANEL_MIN_WIDTH = 1024;
 const BODY_TARGET = new Vector3(0, 0.9, 0);
+/** Intro: skin peels to muscle once per session (under 3 s, skippable). */
+const INTRO = { delay: 0.28, sweep: 1.75, dolly: 1.07 };
+const INTRO_KEY = 'bx-intro-seen';
 
 interface Selection {
   /** Mesh ids that are isolated. */
@@ -105,6 +109,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   let stage: Stage | null = null;
   let body: BodyModel | null = null;
   let lastStop = 1;
+  /** Guided tour state; null outside presentation mode. */
+  let tour: { index: number } | null = null;
+  const params = new URLSearchParams(location.search);
 
   const announce = (text: string) => {
     statusText.textContent = text;
@@ -349,6 +356,28 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   const freeArea = () => {
     const width = root.clientWidth;
     const height = root.clientHeight;
+    if (tour) {
+      // Presentation: chrome is hidden. Wide screens keep the left third for
+      // the caption; narrow ones keep the caption's band at the bottom.
+      const margin = 0.05;
+      if (tourWide()) {
+        const left = 0.36;
+        return {
+          w: 1 - left,
+          h: 1 - margin * 2,
+          dx: left / 2,
+          dy: 0,
+        };
+      }
+      const caption = $(root, '.bx-tour__caption').offsetHeight + 40;
+      const covered = Math.min(0.45, caption / height);
+      return {
+        w: 1,
+        h: 1 - covered - margin,
+        dx: 0,
+        dy: (covered - margin) / 2,
+      };
+    }
     // Below the headline breakpoint the onboarding chips sit under the top
     // bar until something is selected.
     const onboarding = width < HEADLINE_MIN_WIDTH && !selection ? 52 : 0;
@@ -477,6 +506,147 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       area,
     );
   };
+
+  // ----------------------------------------------------------------- tour --
+  const tourEl = $(root, '.bx-tour');
+  const tourWide = () =>
+    root.clientWidth >= 900 && root.clientWidth / root.clientHeight >= 1.15;
+  let idleTimer = 0;
+  const wakeTour = () => {
+    if (!tour) return;
+    root.dataset.tourIdle = 'false';
+    window.clearTimeout(idleTimer);
+    // Coarse pointers (phones, tablets) keep their controls visible.
+    if (finePointer) {
+      idleTimer = window.setTimeout(() => {
+        if (tour) root.dataset.tourIdle = 'true';
+      }, 2600);
+    }
+  };
+
+  const renderTourCaption = (index: number) => {
+    const caption = tourCaption(index);
+    $(tourEl, '.bx-tour__count').textContent =
+      `${String(index + 1).padStart(2, '0')} / ${String(caption.total).padStart(2, '0')}`;
+    $(tourEl, '.bx-tour__kicker').textContent = caption.kicker;
+    $(tourEl, '.bx-tour__title').textContent = caption.title;
+    const names = $(tourEl, '.bx-tour__names');
+    names.replaceChildren(
+      ...caption.names.map((name) => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        return li;
+      }),
+    );
+    names.hidden = caption.names.length === 0;
+    const note = $(tourEl, '.bx-tour__note');
+    note.textContent = caption.note ?? '';
+    note.hidden = !caption.note;
+    const progress = $(tourEl, '.bx-tour__progress');
+    progress.style.setProperty(
+      '--bx-tour-progress',
+      String((index + 1) / caption.total),
+    );
+    ($(tourEl, '[data-action="tour-prev"]') as HTMLButtonElement).disabled =
+      index === 0;
+    ($(tourEl, '[data-action="tour-next"]') as HTMLButtonElement).disabled =
+      index === caption.total - 1;
+    // Replay the caption entrance on every step.
+    const card = $(tourEl, '.bx-tour__caption');
+    card.classList.remove('is-entering');
+    void card.offsetWidth;
+    card.classList.add('is-entering');
+  };
+
+  /** Frame the current tour step: its muscles, or the whole body. */
+  const frameTourStep = () => {
+    if (!tour || !stage) return;
+    const step = TOUR_STEPS[tour.index]!;
+    const ids = tourStructureIds(step);
+    const polar = step.polar ?? HERO.polar;
+    const azimuth = nearestAngle(stage.controls.azimuthAngle, step.azimuth);
+    if (!instant()) stage.controls.smoothTime = 0.7;
+    const focus = ids.length > 0 ? body?.focusOf(ids) : null;
+    if (!focus) {
+      compose(BODY_TARGET, heroDistance(), polar, azimuth, freeArea());
+      return;
+    }
+    const area = freeArea();
+    const tanHalf = Math.tan((stage.camera.fov * Math.PI) / 360);
+    const fit = Math.min(area.h, stage.camera.aspect * area.w);
+    const radius = Math.max(focus.sphere.radius, 0.12);
+    const distance = Math.min(
+      6,
+      Math.max(1.0, (radius * (step.padding ?? 1.2)) / tanHalf / fit),
+    );
+    compose(focus.sphere.center.clone(), distance, polar, azimuth, area);
+  };
+
+  const goToStep = (index: number) => {
+    if (!tour) return;
+    const clamped = Math.max(0, Math.min(TOUR_STEPS.length - 1, index));
+    tour.index = clamped;
+    const step = TOUR_STEPS[clamped]!;
+    renderTourCaption(clamped);
+    void loadDeepNow?.();
+    setLayerStop(step.layer, { announce: false });
+    body?.select(tourStructureIds(step));
+    frameTourStep();
+    announce(`Step ${clamped + 1} of ${TOUR_STEPS.length}: ${step.title}.`);
+    const url = new URL(location.href);
+    url.searchParams.set('tour', String(clamped + 1));
+    url.hash = '';
+    history.replaceState(null, '', url);
+    wakeTour();
+    stage?.invalidate();
+  };
+
+  const startTour = (index = 0) => {
+    if (tour) return goToStep(index);
+    skipIntro?.();
+    if (selection) {
+      selection = null;
+      renderSheet();
+      syncInert();
+    }
+    closeTools();
+    hideHover();
+    tour = { index };
+    root.dataset.tour = 'on';
+    tourEl.hidden = false;
+    syncInert();
+    goToStep(index);
+    $(tourEl, '.bx-tour__title').focus({ preventScroll: true });
+  };
+
+  const exitTour = () => {
+    if (!tour) return;
+    tour = null;
+    window.clearTimeout(idleTimer);
+    root.dataset.tour = 'off';
+    root.dataset.tourIdle = 'false';
+    root.dataset.blackout = 'false';
+    tourEl.hidden = true;
+    syncInert();
+    body?.select([]);
+    setLayerStop(1, { announce: false });
+    resetCamera();
+    const url = new URL(location.href);
+    url.searchParams.delete('tour');
+    history.replaceState(null, '', url);
+    announce('Tour ended.');
+    $(root, '[data-action="tour"]').focus({ preventScroll: true });
+    stage?.invalidate();
+  };
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen?.();
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+
+  // Set once the 3D stage exists (the tour still works without it).
+  let loadDeepNow: (() => Promise<void>) | null = null;
+  let skipIntro: (() => void) | null = null;
 
   // --------------------------------------------------------------- layers --
   /** Stop centres and widths in the track's padding-box coordinates. */
@@ -730,8 +900,17 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   /** Hidden controls leave the tab order and the accessibility tree. */
   const syncInert = () => {
     const selected = Boolean(selection);
-    hero.inert = selected;
-    viewtools.inert = selected && root.clientWidth < SIDE_PANEL_MIN_WIDTH;
+    const presenting = Boolean(tour);
+    hero.inert = selected || presenting;
+    viewtools.inert =
+      presenting || (selected && root.clientWidth < SIDE_PANEL_MIN_WIDTH);
+    for (const element of [
+      $(root, '.bx-topbar'),
+      $(root, '.bx-layers'),
+      sheet,
+    ]) {
+      element.inert = presenting;
+    }
   };
   const hideHover = () => {
     hoverLabel.hidden = true;
@@ -902,6 +1081,21 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       case 'sheet-toggle':
         setSheetDetent(root.dataset.sheet === 'full' ? 'peek' : 'full');
         break;
+      case 'tour':
+        startTour(0);
+        break;
+      case 'tour-next':
+        goToStep((tour?.index ?? 0) + 1);
+        break;
+      case 'tour-prev':
+        goToStep((tour?.index ?? 0) - 1);
+        break;
+      case 'tour-exit':
+        exitTour();
+        break;
+      case 'tour-fullscreen':
+        toggleFullscreen();
+        break;
     }
     if (button.dataset.action === 'reset') recenter.hidden = true;
     else if (/^(turn|zoom)-/.test(button.dataset.action ?? '') && !selection) {
@@ -914,6 +1108,47 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   document.addEventListener('keydown', (event) => {
     const target = event.target as HTMLElement;
     if (searchDialog.open || aboutDialog.open) return;
+    if (tour && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      // Presentation remotes send arrows, Page Up/Down, or "." / "b" to blank.
+      const onButton = target.closest('button') && event.key === 'Enter';
+      const tourKeys: Record<string, () => void> = {
+        ArrowRight: () => goToStep(tour!.index + 1),
+        ArrowDown: () => goToStep(tour!.index + 1),
+        PageDown: () => goToStep(tour!.index + 1),
+        ' ': () => goToStep(tour!.index + 1),
+        Enter: () => goToStep(tour!.index + 1),
+        ArrowLeft: () => goToStep(tour!.index - 1),
+        ArrowUp: () => goToStep(tour!.index - 1),
+        PageUp: () => goToStep(tour!.index - 1),
+        Backspace: () => goToStep(tour!.index - 1),
+        Home: () => goToStep(0),
+        End: () => goToStep(TOUR_STEPS.length - 1),
+        Escape: () => exitTour(),
+        r: () => frameTourStep(),
+        R: () => frameTourStep(),
+        f: () => toggleFullscreen(),
+        F: () => toggleFullscreen(),
+        b: () => {
+          root.dataset.blackout =
+            root.dataset.blackout === 'true' ? 'false' : 'true';
+        },
+        '.': () => {
+          root.dataset.blackout =
+            root.dataset.blackout === 'true' ? 'false' : 'true';
+        },
+      };
+      const run = onButton ? undefined : tourKeys[event.key];
+      if (run) {
+        event.preventDefault();
+        if (root.dataset.blackout === 'true' && !/^[b.]$/.test(event.key)) {
+          root.dataset.blackout = 'false';
+        }
+        run();
+        stage?.invalidate();
+      }
+      wakeTour();
+      return;
+    }
     const typing = target.closest(
       'input, textarea, select, [contenteditable="true"]',
     );
@@ -929,6 +1164,11 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       case '/':
         event.preventDefault();
         openSearch();
+        return;
+      case 't':
+      case 'T':
+        event.preventDefault();
+        startTour(0);
         return;
       case 'Escape':
         if (toolsToggle.getAttribute('aria-expanded') === 'true') {
@@ -977,6 +1217,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     }
   });
 
+  root.addEventListener('pointermove', wakeTour, { passive: true });
+  root.addEventListener('pointerdown', wakeTour, { passive: true });
+
   // Deep link: /explore/#latissimus-dorsi selects on load.
   const selectFromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
@@ -988,7 +1231,9 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
 
   // ------------------------------------------------------------------ 3D --
   setLayerStop(1, { announce: false });
-  selectFromHash();
+  const tourParam = params.get('tour');
+  if (tourParam !== null) startTour(Math.max(0, (Number(tourParam) || 1) - 1));
+  else selectFromHash();
   if (!webglAvailable()) {
     root.dataset.state = 'fallback';
     announce(
@@ -1023,8 +1268,21 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
   reducedMotionQuery.addEventListener('change', applyMotionPreference);
 
   let thumbValue = -1;
+  // The contact shadow follows the visible anatomy: recomputed once the
+  // layer settles on a stop, or when meshes stream in.
+  let shadowStop = -1;
+  const refreshShadow = () => {
+    shadowStop = -1;
+    liveStage.invalidate();
+  };
   liveStage.addTicker((dt) => {
     const moving = model.tick(dt);
+    const value = model.layerValue;
+    const stop = Math.round(value);
+    if (Math.abs(value - stop) < 0.002 && stop !== shadowStop) {
+      shadowStop = stop;
+      liveStage.updateContactShadow();
+    }
     if (
       thumbOverride === null &&
       Math.abs(model.layerValue - thumbValue) > 0.0005
@@ -1038,6 +1296,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     renderLayerThumb(model.layerValue);
     syncInert();
     layoutSheet(false);
+    if (tour) frameTourStep();
   });
 
   liveStage.controls.addEventListener('controlstart', () => {
@@ -1098,11 +1357,70 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     console.error(error);
     return;
   }
-  model.setLayer(lastStop, { immediate: true });
+  // Intro: once per session, when nothing else was asked for, the skin
+  // peels away top to bottom while the camera settles in (under 3 s).
+  // Any input finishes it at once; reduced motion never plays it.
+  let introSeen = true;
+  try {
+    introSeen = sessionStorage.getItem(INTRO_KEY) === 'true';
+    sessionStorage.setItem(INTRO_KEY, 'true');
+  } catch {
+    // Storage unavailable: play it.
+    introSeen = false;
+  }
+  const playIntro =
+    !introSeen &&
+    !instant() &&
+    !tour &&
+    !selection &&
+    !params.has('static') &&
+    !params.has('perf');
+  model.setLayer(playIntro ? 0 : lastStop, { immediate: true });
   liveStage.renderNow();
   root.dataset.state = 'ready';
   announce(`Body loaded. ${LAYER_TEXT[lastStop]}.`);
   if (selection) applySelection({ from: 'load' });
+  const presenting = tour as { index: number } | null;
+  if (presenting) goToStep(presenting.index);
+  if (playIntro) {
+    root.dataset.intro = 'playing';
+    // Start a touch further out and settle to the hero framing.
+    const settle = heroDistance();
+    void liveStage.controls.dollyTo(settle * INTRO.dolly, false);
+    liveStage.controls.smoothTime = 0.75;
+    void liveStage.controls.dollyTo(settle, true);
+    let elapsed = 0;
+    let done = false;
+    const ease = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+    const removeIntro = liveStage.addTicker((dt) => {
+      if (done) return false;
+      elapsed += dt;
+      const t = Math.min(1, Math.max(0, (elapsed - INTRO.delay) / INTRO.sweep));
+      model.setLayer(ease(t), { immediate: true });
+      if (t >= 1) finish();
+      return !done;
+    });
+    const finish = () => {
+      if (done) return;
+      done = true;
+      removeIntro();
+      root.dataset.intro = 'done';
+      // Hand over to the spring: whatever stop was chosen meanwhile wins.
+      model.setLayer(lastStop);
+      liveStage.controls.smoothTime = instant() ? 0.04 : 0.28;
+      liveStage.invalidate();
+    };
+    skipIntro = finish;
+    for (const type of [
+      'pointerdown',
+      'wheel',
+      'keydown',
+      'touchstart',
+    ] as const) {
+      root.addEventListener(type, finish, { once: true, passive: true });
+    }
+  }
   liveStage.invalidate();
 
   const loadDeep = async () => {
@@ -1111,17 +1429,24 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         reveal: true,
       });
       root.dataset.deep = 'ready';
-      if (selection) focusCamera(selection.ids);
+      refreshShadow();
+      if (tour) {
+        body?.select(tourStructureIds(TOUR_STEPS[tour.index]!));
+        frameTourStep();
+      } else if (selection) focusCamera(selection.ids);
       liveStage.invalidate();
     } catch (error) {
       console.error(error);
       root.dataset.deep = 'failed';
     }
   };
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => void loadDeep(), { timeout: 1200 });
+  let deepRequested: Promise<void> | null = null;
+  loadDeepNow = () => (deepRequested ??= loadDeep());
+  if (tour) void loadDeepNow();
+  else if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => void loadDeepNow?.(), { timeout: 1200 });
   } else {
-    setTimeout(() => void loadDeep(), 300);
+    setTimeout(() => void loadDeepNow?.(), 300);
   }
 
   // ------------------------------------------------------------- picking --
@@ -1149,7 +1474,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
     const moved = Math.hypot(event.clientX - press.x, event.clientY - press.y);
     const held = event.timeStamp - press.t;
     press = null;
-    if (moved > 7 || held > 650) return;
+    if (moved > 7 || held > 650 || tour) return;
     const id = model.pick(toNdc(event), liveStage.camera);
     if (id) {
       if (selection?.ids.length === 1 && selection.ids[0] === id) return;
@@ -1174,7 +1499,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
         return;
       }
       lastPick = now;
-      const id = model.pick(toNdc(event), liveStage.camera);
+      const id = tour ? null : model.pick(toNdc(event), liveStage.camera);
       model.setHover(id);
       const structure = id ? catalog.get(id) : null;
       if (structure) {
@@ -1256,6 +1581,7 @@ export async function mountBodyExplorer(root: HTMLElement): Promise<void> {
       selectStructure: (id: string) => selectStructure(id, { from: 'debug' }),
       selectMuscle: (id: string) => selectMuscle(id, { from: 'debug' }),
       setLayer: (index: number) => setLayerStop(index),
+      startTour: (index = 0) => startTour(index),
       /** Render one frame and return it as a WebP data URL (poster capture). */
       poster(quality = 0.86) {
         // No floor in the poster: its edges would show as a seam where the

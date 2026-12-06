@@ -23,7 +23,11 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-import { createStudioEnvironment, createStudioLights } from './studio';
+import {
+  ContactShadow,
+  createStudioEnvironment,
+  createStudioLights,
+} from './studio';
 
 CameraControls.install({
   THREE: {
@@ -63,6 +67,7 @@ export class Stage {
   readonly controls: CameraControls;
   readonly root = new Group();
   readonly lights: ReturnType<typeof createStudioLights>;
+  readonly contactShadow = new ContactShadow();
 
   private lastFrameTime = 0;
   private frameRequested = false;
@@ -111,6 +116,7 @@ export class Stage {
       this.lights.key.target,
       this.lights.fill,
       this.lights.contact,
+      this.contactShadow.mesh,
     );
     this.scene.add(this.root);
 
@@ -161,6 +167,13 @@ export class Stage {
     return parts;
   }
 
+  /** Recompute the floor contact shadow from what is visible now. */
+  updateContactShadow(): void {
+    this.root.updateMatrixWorld(true);
+    this.contactShadow.update(this.renderer, this.scene, [this.lights.contact]);
+    this.invalidate();
+  }
+
   addTicker(ticker: (delta: number) => boolean): () => void {
     this.tickers.add(ticker);
     this.invalidate();
@@ -204,6 +217,7 @@ export class Stage {
     this.disposed = true;
     this.resizeObserver.disconnect();
     this.controls.dispose();
+    this.contactShadow.dispose();
     this.renderer.dispose();
   }
 }

@@ -4,13 +4,19 @@ import {
   CanvasTexture,
   Color,
   DirectionalLight,
+  HalfFloatType,
   HemisphereLight,
+  LinearFilter,
   Mesh,
   MeshBasicMaterial,
+  OrthographicCamera,
   PMREMGenerator,
   PlaneGeometry,
   Scene,
+  ShaderMaterial,
   SRGBColorSpace,
+  Vector2,
+  WebGLRenderTarget,
   type Object3D,
   type Texture,
   type WebGLRenderer,
@@ -166,11 +172,177 @@ function floorTexture(): CanvasTexture {
       context.fill();
       context.restore();
     };
-    shadow(0, 0.01, 0.42, 0.26, 0.42);
-    shadow(-0.1, 0.03, 0.12, 0.16, 0.55);
-    shadow(0.1, 0.03, 0.12, 0.16, 0.55);
+    // A broad, faint occlusion under the stance; the feet themselves cast
+    // real contact shadows (ContactShadow below).
+    shadow(0, 0.01, 0.46, 0.3, 0.26);
   }
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   return texture;
+}
+
+/**
+ * Soft contact shadow from the actual geometry near the floor. The body is
+ * rendered once from below with an orthographic camera into a small target,
+ * each fragment darkened by its closeness to the floor, then blurred. It is
+ * recomputed only when the visible anatomy changes (load, layer stop), never
+ * per frame, so it costs nothing while orbiting.
+ */
+export class ContactShadow {
+  readonly mesh: Mesh;
+  private readonly camera: OrthographicCamera;
+  private readonly target: WebGLRenderTarget;
+  private readonly scratch: WebGLRenderTarget;
+  private readonly heightMaterial: ShaderMaterial;
+  private readonly blurMaterial: ShaderMaterial;
+  private readonly blurScene = new Scene();
+  private readonly blurCamera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  constructor(
+    readonly size = 1.6,
+    readonly height = 0.22,
+    readonly resolution = 256,
+  ) {
+    const options = {
+      type: HalfFloatType,
+      magFilter: LinearFilter,
+      minFilter: LinearFilter,
+    };
+    this.target = new WebGLRenderTarget(resolution, resolution, options);
+    this.scratch = new WebGLRenderTarget(resolution, resolution, options);
+    const half = size / 2;
+    // Looks up from the floor: nearest geometry casts the darkest shadow.
+    this.camera = new OrthographicCamera(-half, half, half, -half, 0, height);
+    this.camera.position.set(0, -0.001, 0);
+    this.camera.lookAt(0, 1, 0);
+    this.camera.up.set(0, 0, -1);
+    this.camera.lookAt(0, 1, 0);
+    this.camera.updateMatrixWorld();
+    this.heightMaterial = new ShaderMaterial({
+      uniforms: { uHeight: { value: height } },
+      vertexShader: /* glsl */ `
+        varying float vY;
+        void main() {
+          vec4 world = modelMatrix * vec4( position, 1.0 );
+          vY = world.y;
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform float uHeight;
+        varying float vY;
+        void main() {
+          float k = 1.0 - clamp( vY / uHeight, 0.0, 1.0 );
+          gl_FragColor = vec4( k * k * k, 0.0, 0.0, 1.0 );
+        }`,
+    });
+    this.heightMaterial.side = 2; // DoubleSide: soles face down, shells are closed.
+    this.blurMaterial = new ShaderMaterial({
+      uniforms: {
+        uMap: { value: null },
+        uStep: { value: new Vector2() },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }`,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uMap;
+        uniform vec2 uStep;
+        varying vec2 vUv;
+        void main() {
+          float w[5] = float[5]( 0.227027, 0.1945946, 0.1216216, 0.054054, 0.016216 );
+          float sum = texture2D( uMap, vUv ).r * w[0];
+          for ( int i = 1; i < 5; i ++ ) {
+            sum += texture2D( uMap, vUv + uStep * float( i ) ).r * w[i];
+            sum += texture2D( uMap, vUv - uStep * float( i ) ).r * w[i];
+          }
+          gl_FragColor = vec4( sum, 0.0, 0.0, 1.0 );
+        }`,
+      depthTest: false,
+      depthWrite: false,
+    });
+    this.blurScene.add(new Mesh(new PlaneGeometry(2, 2), this.blurMaterial));
+
+    const shadowMaterial = new ShaderMaterial({
+      uniforms: {
+        uMap: { value: this.target.texture },
+        uStrength: { value: 0.62 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }`,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uMap;
+        uniform float uStrength;
+        varying vec2 vUv;
+        void main() {
+          // Fade to nothing well inside the plane so its edge never shows.
+          vec2 c = vUv * 2.0 - 1.0;
+          float edge = 1.0 - smoothstep( 0.6, 0.98, length( c ) );
+          float a = texture2D( uMap, vUv ).r * uStrength * edge;
+          gl_FragColor = vec4( 0.02, 0.02, 0.025, a );
+        }`,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    this.mesh = new Mesh(new PlaneGeometry(size, size), shadowMaterial);
+    this.mesh.rotation.x = -Math.PI / 2;
+    // The capture looks up from below, which mirrors x; flip the plane back.
+    this.mesh.scale.x = -1;
+    this.mesh.position.y = 0.003;
+    this.mesh.renderOrder = -1;
+  }
+
+  /** Re-render the shadow from the meshes currently visible in `scene`. */
+  update(renderer: WebGLRenderer, scene: Scene, hide: Object3D[]): void {
+    const previousTarget = renderer.getRenderTarget();
+    const previousOverride = scene.overrideMaterial;
+    const previousBackground = scene.background;
+    const previousEnvironment = scene.environment;
+    const autoClear = renderer.autoClear;
+    const visible = hide.map((object) => object.visible);
+    for (const object of hide) object.visible = false;
+    this.mesh.visible = false;
+    scene.overrideMaterial = this.heightMaterial;
+    scene.background = null;
+    scene.environment = null;
+    renderer.autoClear = true;
+    renderer.setRenderTarget(this.target);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, this.camera);
+    scene.overrideMaterial = previousOverride;
+    scene.background = previousBackground;
+    scene.environment = previousEnvironment;
+    hide.forEach((object, index) => (object.visible = visible[index]!));
+    this.mesh.visible = true;
+    // Two separable blur passes: a tight one and a wide one.
+    const texel = 1 / this.resolution;
+    for (const spread of [1.2, 2.6]) {
+      this.blurMaterial.uniforms.uMap!.value = this.target.texture;
+      (this.blurMaterial.uniforms.uStep!.value as Vector2).set(
+        texel * spread,
+        0,
+      );
+      renderer.setRenderTarget(this.scratch);
+      renderer.render(this.blurScene, this.blurCamera);
+      this.blurMaterial.uniforms.uMap!.value = this.scratch.texture;
+      (this.blurMaterial.uniforms.uStep!.value as Vector2).set(
+        0,
+        texel * spread,
+      );
+      renderer.setRenderTarget(this.target);
+      renderer.render(this.blurScene, this.blurCamera);
+    }
+    renderer.setRenderTarget(previousTarget);
+    renderer.setClearColor(0x000000, 0);
+    renderer.autoClear = autoClear;
+  }
+
+  dispose(): void {
+    this.target.dispose();
+    this.scratch.dispose();
+    this.heightMaterial.dispose();
+    this.blurMaterial.dispose();
+  }
 }

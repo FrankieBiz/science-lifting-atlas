@@ -1,0 +1,4 @@
+{
+  "$comment": "Public notes for guided-tour steps, keyed by step id (see tour.ts). Only reviewed, publishable text belongs here; a missing note shows nothing.",
+  "steps": {}
+}

@@ -23,7 +23,13 @@ import {
  *   muscle's principal axis, applied as a screen-space bump (no tangents or
  *   UVs needed) and faded out where it would alias;
  * - optional low-frequency mottling and an exposure-based lift (worn,
- *   polished ivory on convex bone).
+ *   polished ivory on convex bone);
+ * - a soft edge falloff (deeper, redder tone toward the silhouette) that
+ *   gives tissue the weight of a subsurface material without a blur pass;
+ * - a horizontal section plane for layer peeling: fragments above it are
+ *   cut away, the exposed inside of a closed shell is shaded as a matte
+ *   section, and a hairline marks the cut. Surfaces stay opaque and
+ *   depth-correct mid-peel (no stipple, no intersecting veils).
  *
  * Every instance shares one shader program; only uniforms differ.
  */
@@ -47,6 +53,10 @@ export interface TissueOptions {
   mottle?: number;
   /** Brighten exposed convex areas (polished edge), 0..0.15. */
   edgeLift?: number;
+  /** Multiplier reached at the silhouette (1 = no falloff). */
+  edgeFalloff?: ColorRepresentation;
+  /** Colour of the inside of a cut shell while peeling. */
+  sectionColor?: ColorRepresentation;
 }
 
 export interface TissueUniforms {
@@ -66,6 +76,10 @@ export interface TissueUniforms {
   /** Isolation dimming, applied after the tendon/cartilage blend. */
   uDim: { value: number };
   uDimColor: { value: Color };
+  uEdgeFalloff: { value: Color };
+  /** World-space height of the peel section plane (fragments above are cut). */
+  uClipY: { value: number };
+  uSectionColor: { value: Color };
 }
 
 export type TissueMaterial = MeshPhysicalMaterial & {
@@ -117,6 +131,9 @@ vec3 bxPerturb( vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDir ) {
 }
 `;
 
+/** Section-plane height that cuts nothing. */
+export const NO_CLIP = 100;
+
 export function createTissueMaterial(options: TissueOptions): TissueMaterial {
   const material = new MeshPhysicalMaterial({
     color: options.color,
@@ -146,6 +163,11 @@ export function createTissueMaterial(options: TissueOptions): TissueMaterial {
     uEdgeLift: { value: options.edgeLift ?? 0 },
     uDim: { value: 0 },
     uDimColor: { value: new Color(0x2a2a2c) },
+    uEdgeFalloff: { value: new Color(options.edgeFalloff ?? 0xffffff) },
+    uClipY: { value: NO_CLIP },
+    uSectionColor: {
+      value: new Color(options.sectionColor ?? options.color),
+    },
   };
   material.userData = { tissue: uniforms };
 
@@ -185,7 +207,16 @@ uniform float uMottle;
 uniform float uEdgeLift;
 uniform float uDim;
 uniform vec3 uDimColor;
+uniform vec3 uEdgeFalloff;
+uniform float uClipY;
+uniform vec3 uSectionColor;
 ${NOISE}`,
+      )
+      .replace(
+        '#include <clipping_planes_fragment>',
+        /* glsl */ `#include <clipping_planes_fragment>
+if ( vBodyPos.y > uClipY ) discard;
+float sectionLine = 1.0 - smoothstep( 0.0, 0.0035, uClipY - vBodyPos.y );`,
       )
       .replace(
         '#include <color_fragment>',
@@ -198,7 +229,9 @@ if ( uMottle > 0.0 ) {
 }
 diffuseColor.rgb *= 1.0 + uEdgeLift * ( 1.0 - uDim ) * ( vTissue.g - 0.6 );
 diffuseColor.rgb = mix( diffuseColor.rgb, uDimColor, uDim );
-diffuseColor.rgb = mix( diffuseColor.rgb, uTint, uTintAmount );`,
+diffuseColor.rgb = mix( diffuseColor.rgb, uTint, uTintAmount );
+// The inside of a shell exposed by the peel section reads as matte tissue.
+if ( ! gl_FrontFacing ) diffuseColor.rgb = uSectionColor * ( 1.0 - 0.6 * uDim );`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
@@ -241,8 +274,21 @@ sheenSpecularIndirect *= bakedAo;
 float cavity = mix( 1.0, aoTerm * aoTerm, uCavityStrength );
 reflectedLight.directDiffuse *= cavity;
 reflectedLight.directSpecular *= cavity;`,
+      )
+      .replace(
+        '#include <opaque_fragment>',
+        /* glsl */ `// Edge falloff: tissue deepens toward the silhouette, as light that
+// enters a translucent volume at grazing angles is absorbed before it exits.
+float facing = saturate( dot( normal, normalize( vViewPosition ) ) );
+outgoingLight *= mix( uEdgeFalloff, vec3( 1.0 ), smoothstep( 0.02, 0.7, facing ) );
+// Isolation dimming also quiets highlights and sheen, so dimmed bone
+// recedes instead of reading as a grey, glossy second subject.
+outgoingLight *= 1.0 - 0.55 * uDim;
+// A hairline where the peel section cuts the surface.
+outgoingLight = mix( outgoingLight, vec3( 0.86, 0.82, 0.78 ), sectionLine * 0.55 * float( uClipY < 50.0 ) );
+#include <opaque_fragment>`,
       );
   };
-  material.customProgramCacheKey = () => 'sbla-tissue-v3';
+  material.customProgramCacheKey = () => 'sbla-tissue-v4';
   return material;
 }

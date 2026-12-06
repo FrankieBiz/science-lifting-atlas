@@ -113,6 +113,19 @@ const byRegion = catalog.regions
       Rotate the body. Select a muscle. Explore four layers.
     </p>
     <ul class="bx-hero__chips" aria-label="Start with a region">
+      <li class="bx-hero__tour">
+        <button
+          type="button"
+          class="bx-chip bx-chip--tour"
+          data-action="tour"
+          aria-keyshortcuts="T"
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"
+            ><path class="bx-dot" d="M7 5.2v9.6l7.6-4.8z"></path></svg
+          >
+          Guided tour
+        </button>
+      </li>
       {
         quickStarts.map((item) => (
           <li>
@@ -271,6 +284,70 @@ const byRegion = catalog.regions
       }
     </div>
   </div>
+
+  <section
+    class="bx-tour"
+    aria-roledescription="presentation"
+    aria-labelledby="bx-tour-title"
+    hidden
+  >
+    <div class="bx-tour__caption">
+      <p class="bx-tour__meta">
+        <span class="bx-tour__count"></span>
+        <span class="bx-tour__kicker"></span>
+      </p>
+      <h2 class="bx-tour__title" id="bx-tour-title" tabindex="-1">
+        Guided tour
+      </h2>
+      <ul class="bx-tour__names" aria-label="Highlighted muscles"></ul>
+      <p class="bx-tour__note" hidden></p>
+    </div>
+    <div class="bx-tour__controls" role="toolbar" aria-label="Tour">
+      <span class="bx-tour__progress" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="bx-button bx-button--icon"
+        data-action="tour-prev"
+        aria-label="Previous step"
+        aria-keyshortcuts="ArrowLeft PageUp"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-button bx-button--icon"
+        data-action="tour-next"
+        aria-label="Next step"
+        aria-keyshortcuts="ArrowRight PageDown Space"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-button bx-button--icon bx-tour__fullscreen"
+        data-action="tour-fullscreen"
+        aria-label="Full screen"
+        aria-keyshortcuts="F"
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"
+          ><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="bx-button bx-tour__exit"
+        data-action="tour-exit"
+        aria-keyshortcuts="Escape"
+      >
+        End tour
+      </button>
+    </div>
+  </section>
+  <div class="bx-blackout" aria-hidden="true"></div>
 
   <aside class="bx-sheet" aria-labelledby="bx-sheet-title" hidden>
     <button
@@ -489,6 +566,22 @@ const byRegion = catalog.regions
         </div>
         <div><dt><kbd>0</kbd></dt><dd>Reset the view</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>Clear the selection</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Start the guided tour</dd></div>
+      </dl>
+      <h3>Guided tour</h3>
+      <dl class="bx-keys">
+        <div>
+          <dt><kbd>→</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd></dt><dd>
+            Next step (presentation remotes work)
+          </dd>
+        </div>
+        <div>
+          <dt><kbd>←</kbd> <kbd>Page Up</kbd></dt><dd>Previous step</dd>
+        </div>
+        <div><dt><kbd>R</kbd></dt><dd>Reframe the current step</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Full screen</dd></div>
+        <div><dt><kbd>B</kbd></dt><dd>Blank the screen</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>End the tour</dd></div>
       </dl>
     </form>
   </dialog>
