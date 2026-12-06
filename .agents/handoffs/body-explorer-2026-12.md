@@ -156,3 +156,111 @@ Next concrete step: owner looks at `/explore/` on a real iPhone/Android
 (`pnpm build && pnpm preview --host`), then decides on (a) publishing the
 public build of the page, (b) sending drafts.json through the evidence
 pipeline, (c) the CC BY-SA boundary question with a lawyer.
+
+## Polish pass (2026-12-05, Orca task `task_47afc8394959`)
+
+Owner asked for Apple product-page polish before anything is pushed. Commits:
+`9a139ee` (look, framing, transitions, chrome, assets) and this handoff update.
+
+### Look iterations (one line each on what still looked wrong)
+
+1. **polish-1:** composition fixed (headline left, figure right, porcelain
+   hands and feet). Still wrong: fibre relief read as sand on the abs; muscle
+   still too orange; chest isolate exposed a grinning skull through the
+   ghosted head.
+2. **polish-2:** rose-terracotta colour reads as clay; phone and 768 heroes
+   fill the screen. Still wrong: abs still slightly grainy, and the ghosted
+   head was a large pale shape during isolation.
+3. **polish-3:** fibres are a quiet striation that only appears up close
+   (rectus abdominis isolate shows tendinous intersections cleanly); head,
+   hands and feet stay solid and dim instead of ghosting. Still wrong: see
+   "Remaining flaws".
+
+### What changed
+
+- **Framing:** 27° lens, three-quarter turn (0.42 rad) from slightly below
+  chest height; the figure fits the area the chrome leaves free (top bar and
+  scrubber) and, on screens ≥ 1100 px, the right two thirds beside a new
+  editorial headline ("Every muscle you train.") with Chest/Back/Shoulders/
+  Core/Legs quick starts. The first live frame is the hero framing (it matches
+  the poster), then a slow ±10° idle drift starts; any pointer, wheel, touch
+  or key stops it for good. No drift under reduced motion. `?static` disables
+  it for screenshots and tests.
+- **Materials:** procedural fibre relief (anisotropic value noise along each
+  muscle's principal axis, computed per mesh at load, applied as a
+  screen-space bump, skipped where sub-pixel); per-muscle tonal variation;
+  deep muscles a touch darker; lighter, glossier tendons; ivory bone with
+  mottling and an exposure-based edge lift; stronger cavity term. Floor: a
+  baked light pool with soft contact shadows. CSS vignette (no post pass).
+  Depth of field was not added: it needs a full-screen pass, which the phone
+  budget does not allow.
+- **Mesh flaws:** muscle shells are Laplacian-relaxed (3 iterations,
+  volume-preserving) before the AO bake. Hands and feet are now porcelain
+  (Z-Anatomy skin regions, new `skin-extremities` node in the `head` layer):
+  that hides the busy distal tendons. They become ghosts only when the hand
+  or foot intrinsic muscles are isolated.
+- **Transitions:** isolation ghosting ripples outward from the selection
+  (0–160 ms delay by distance); re-selecting re-targets every spring from its
+  current value, so rapid reversal never queues. Deep muscles hidden behind a
+  superficial ghost are not drawn (a measured win, see below). Layer peel
+  travels down the body as a wave. Camera eases to isolates with a slower
+  smoothTime (0.42 s), restored when the user takes control.
+- **Scrubber:** a tap animates to the stop; a drag scrubs directly and
+  rubber-bands past either end; release projects momentum to the nearest stop.
+- **Chrome:** the vertical undo/redo/zoom rail is gone. One quiet "View"
+  button opens a tool row (turn, zoom, reset); a "Reset view" pill appears only
+  after the camera has been moved. The card shows TA2 ids as small tabular
+  meta lines. Phone sheet: draggable with peek and full detents, flick
+  projection, pull down to dismiss; the scrubber hides while it is open.
+- **Loading:** two posters captured from the live renderer
+  (`poster.webp` 540×1200@1.5 contained, `poster-wide.webp` 1440×900 covered on
+  ≥ 1100 px); deep-layer meshes fade in instead of popping.
+
+### Measurements (headless Chromium, Intel Panther Lake iGPU, ANGLE/GL, vsync off)
+
+`node scripts/body-explorer/measure.mjs <url> uncapped`. GPU-synced frame
+intervals, median over 150 orbit frames. Runs vary ±2–4 ms on this machine;
+these are two runs each.
+
+| View                   | Before (`09add40`) | After (`9a139ee`) |
+| ---------------------- | ------------------ | ----------------- |
+| Phone 390×844@2, hero  | 6.2 / 6.3 ms       | 7.0 / 11.6 ms     |
+| Phone, isolated lats   | 7.7 / 7.0 ms       | 5.6 / 6.1 ms      |
+| Desktop 1440×900, hero | 7.3 / 3.7 ms       | 7.8 / 8.8 ms      |
+| Desktop, isolated lats | 6.0 / 6.9 ms       | 5.3 / 5.6 ms      |
+
+The hero costs more (bigger figure on screen, fibre and mottle shading); isolate
+costs less (buried ghosts culled, no fibre on ghosts). Stated budget: ≤ 12 ms
+median on this iGPU uncapped in every state, and 60 fps vsync-capped.
+**Real phone fps is still unmeasured.** Payload: `body-core.glb` 2.01 MB,
+`body-deep.glb` 0.77 MB (unchanged budget), posters 93 KB + 51 KB, explorer JS
+758 KB raw / 189 KB gzip (+3 KB).
+
+### Gates after the polish
+
+`format:check`, `lint`, `typecheck`, `build`, `test:portability`,
+`verify:foundation`, `assets:decision`, content/graph/research checks,
+`test:a11y`, `test:visual`, `test:performance` pass; `test:e2e` 13/13 (new
+phone-sheet/view-tools test), `test:prototype` 7/7; `pnpm test` 352/353 with
+the known date-expired `asset-spike` failure; `evidence:status` and
+`assets:spike` fail on the same calendar expiries as `main`. axe-core 4.14.1:
+0 violations in hero, selected, phone-selected, search and credits states.
+
+Screenshots: `~/.config/orca/chat-scratch/69d6b32b0dd484b43c1a45a00fa847da/body-explorer-polish/`
+(review set from `scripts/body-explorer/shot-set.sh`, plus `compare-*.png`
+before/after for the 1440 and 390 heroes and the isolated lats).
+
+### Remaining flaws (harsh)
+
+- Porcelain hands end at the wrist with a visible cut edge; up close it reads
+  as a mannequin glove over the radius/ulna.
+- Bones dim only slightly during isolation; at close range the skeleton still
+  competes with the selected muscle.
+- Source-geometry ragged edges remain at the pec/sternum border and some
+  aponeuroses (relaxing softened them, it did not remove them).
+- Fibre direction is a single principal axis per muscle: fan-shaped muscles
+  (pec, traps, lats) get parallel rather than radiating striation.
+- Mid-peel frames still show mild transparency sorting between overlapping
+  translucent muscles.
+- The hero headline copy is mine ("Every muscle you train."); the owner may
+  want different wording.
