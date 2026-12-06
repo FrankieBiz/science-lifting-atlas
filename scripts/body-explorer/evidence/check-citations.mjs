@@ -43,18 +43,20 @@ async function loadGray() {
   const index = JSON.parse(
     await readFile(join(CACHE, 'gray/hocr_pageindex.json'), 'utf8'),
   );
-  /** @type {{ pages: Array<{ pageNumber: string }> }} */
+  /** @type {{ pages: Array<{ leafNum: number, pageNumber: string }> }} */
   const numbers = JSON.parse(
     await readFile(join(CACHE, 'gray/page_numbers.json'), 'utf8'),
   );
+  // page_numbers.json is keyed by leafNum (starting at 1); hocr_pageindex.json
+  // is indexed by leaf from 0. Join on leafNum, never on array position.
   /** @type {Map<string, string>} */
   const pages = new Map();
-  index.forEach((range, leaf) => {
-    const printed = numbers.pages[leaf]?.pageNumber;
-    if (!printed) return;
+  for (const { leafNum, pageNumber } of numbers.pages) {
+    const range = index[leafNum];
+    if (!pageNumber || !range) continue;
     const slice = text.slice(range[0] ?? 0, range[1] ?? 0);
-    pages.set(printed, (pages.get(printed) ?? '') + slice);
-  });
+    pages.set(pageNumber, (pages.get(pageNumber) ?? '') + slice);
+  }
   return pages;
 }
 
@@ -128,12 +130,7 @@ async function main() {
         ).trim();
         const word = letters(heading.split(/\s+/)[0] ?? '').slice(0, 5);
         const text = letters(
-          pages
-            .flatMap((page) => [
-              gray.get(String(page)) ?? '',
-              gray.get(String(page - 1)) ?? '',
-            ])
-            .join(' '),
+          pages.map((page) => gray.get(String(page)) ?? '').join(' '),
         );
         if (word.length >= 4 && !text.includes(word)) {
           issues.push({
