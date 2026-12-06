@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 
+import { publicEvidenceGraph } from './scripts/build/public-graph.mjs';
 import { relativeAssetUrls } from './scripts/portability/rewrite-relative-assets.mjs';
 import {
   PROTOTYPE_ROUTES,
@@ -15,6 +16,7 @@ export default defineConfig({
   },
   integrations: [
     relativeAssetUrls(),
+    publicEvidenceGraph({ keepUnpublished: localOwnerReview }),
     {
       name: 'sbla-local-owner-review-routes',
       hooks: {
