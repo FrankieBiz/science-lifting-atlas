@@ -1,0 +1,514 @@
+{
+  "$comment": "Receipt from scripts/body-explorer/evidence/status-check.mjs: PubMed efetch publication types and comment/correction links, and Crossref updated-by notices. Gray (1918) has no identifier and is out of scope.",
+  "checkedAt": "2026-12-06",
+  "sources": [
+    {
+      "id": "statpearls-144658",
+      "pmid": "35593812",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-145103",
+      "pmid": "35593871",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-151268",
+      "pmid": "36943954",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-17084",
+      "pmid": "29763092",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-17186",
+      "pmid": "30521263",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-18251",
+      "pmid": "30137823",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-18501",
+      "pmid": "31869094",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-18504",
+      "pmid": "30252366",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-20331",
+      "pmid": "30725741",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-21466",
+      "pmid": "30969697",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-21817",
+      "pmid": "30252307",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-21818",
+      "pmid": "30252302",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-21819",
+      "pmid": "30969545",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-22091",
+      "pmid": "30422541",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-22325",
+      "pmid": "30855781",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-22326",
+      "pmid": "32491441",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-22327",
+      "pmid": "32310604",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-22380",
+      "pmid": "30855817",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-23367",
+      "pmid": "30285403",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-23522",
+      "pmid": "30020627",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-24113",
+      "pmid": "28846224",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-24227",
+      "pmid": "31971759",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-24833",
+      "pmid": "32310519",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-26549",
+      "pmid": "30137801",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-26785",
+      "pmid": "30252247",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-26786",
+      "pmid": "30855905",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-27041",
+      "pmid": "31536256",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-27042",
+      "pmid": "30571048",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-27239",
+      "pmid": "30137781",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-27434",
+      "pmid": "30252340",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28131",
+      "pmid": "30571028",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28132",
+      "pmid": "30020706",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28274",
+      "pmid": "30969719",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28277",
+      "pmid": "30725838",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28567",
+      "pmid": "30521277",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28724",
+      "pmid": "30422484",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28742",
+      "pmid": "31985930",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-28922",
+      "pmid": "30285352",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-29638",
+      "pmid": "30020716",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-29751",
+      "pmid": "30725887",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-29956",
+      "pmid": "29763045",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-29968",
+      "pmid": "30020696",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-30184",
+      "pmid": "30020676",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-30185",
+      "pmid": "30969735",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-30528",
+      "pmid": "30085536",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-30580",
+      "pmid": "30725681",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-31415",
+      "pmid": "30521226",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32104",
+      "pmid": "30247850",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32105",
+      "pmid": "29262084",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32106",
+      "pmid": "32310494",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32123",
+      "pmid": "31869113",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32230",
+      "pmid": "30969527",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32240",
+      "pmid": "30137811",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32250",
+      "pmid": "30860696",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32251",
+      "pmid": "30521196",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32320",
+      "pmid": "30422476",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32383",
+      "pmid": "32119307",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32406",
+      "pmid": "30725660",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-32427",
+      "pmid": "31424825",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-34034",
+      "pmid": "30969547",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-34466",
+      "pmid": "30725759",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-35887",
+      "pmid": "30969598",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-35961",
+      "pmid": "32491352",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36086",
+      "pmid": "31536294",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36089",
+      "pmid": "30969541",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36135",
+      "pmid": "31335014",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36137",
+      "pmid": "30860725",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36139",
+      "pmid": "30085600",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36165",
+      "pmid": "30969582",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "statpearls-36325",
+      "pmid": "30726025",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "pmid-32107499",
+      "pmid": "32107499",
+      "doi": "10.1371/journal.pone.0229507",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-28170449",
+      "pmid": "28170449",
+      "doi": "10.1371/journal.pone.0171632",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-31191088",
+      "pmid": "31191088",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "pmid-32132843",
+      "pmid": "32132843",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "pmid-22373894",
+      "pmid": "22373894",
+      "doi": "10.1519/JSC.0b013e31822d533d",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-12173958",
+      "pmid": "12173958",
+      "doi": null,
+      "pubmed": "no notice"
+    },
+    {
+      "id": "pmid-33477561",
+      "pmid": "33477561",
+      "doi": "10.3390/ijerph18020772",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-33555823",
+      "pmid": "33555823",
+      "doi": "10.1519/JSC.0000000000003948",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-23096062",
+      "pmid": "23096062",
+      "doi": "10.1519/JSC.0b013e318276b873",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-19620925",
+      "pmid": "19620925",
+      "doi": "10.1519/JSC.0b013e3181b07334",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-21068680",
+      "pmid": "21068680",
+      "doi": "10.1519/JSC.0b013e3181f1598c",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-36976950",
+      "pmid": "36976950",
+      "doi": "10.3390/sports11030064",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    },
+    {
+      "id": "pmid-30013836",
+      "pmid": "30013836",
+      "doi": "10.7717/peerj.5165",
+      "pubmed": "no notice",
+      "crossref": "no notice"
+    }
+  ]
+}

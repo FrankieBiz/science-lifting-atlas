@@ -41,19 +41,6 @@
             "loc": "Nerves"
           }
         ]
-      },
-      "actions": {
-        "text": "Adducts and medially rotates the humerus.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 439, Actions"
-          },
-          {
-            "id": "statpearls-26785",
-            "loc": "Structure and Function"
-          }
-        ]
       }
     },
     "pectoralis-major-clavicular": {
@@ -99,7 +86,6 @@
         ]
       }
     },
-    "pectoralis-major-abdominal": {},
     "pectoralis-minor": {
       "origin": {
         "text": "Third, fourth and fifth ribs near their costal cartilages.",
@@ -514,19 +500,6 @@
     "anconeus": {
       "origin": {
         "text": "Lateral epicondyle of the humerus.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 454, Anconaeus"
-          },
-          {
-            "id": "statpearls-32406",
-            "loc": "Muscles"
-          }
-        ]
-      },
-      "insertion": {
-        "text": "Lateral side of the olecranon and the upper ulna.",
         "sources": [
           {
             "id": "gray-1918",

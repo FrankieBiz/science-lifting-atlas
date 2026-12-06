@@ -63,25 +63,6 @@
       "checksum": "eb9df6d7446e4b235d080bac0407c90381dc9f62af480795dca62fdeb7356330"
     },
     {
-      "id": "bx-adductor-brevis-insertion",
-      "kind": "fact",
-      "structure": "adductor-brevis",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Upper linea aspera of the femur.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 473, Adductor brevis"
-        },
-        {
-          "id": "statpearls-32251",
-          "loc": "Muscles"
-        }
-      ],
-      "checksum": "afff4a7ac39e3d20171201dac28e72c26afb0422201a75916661b185217061a7"
-    },
-    {
       "id": "bx-adductor-brevis-origin",
       "kind": "fact",
       "structure": "adductor-brevis",
@@ -279,25 +260,6 @@
       "checksum": "36ceb2315cafbb531da99224c17cb1f2303e62621146ab5036c088c7d852b852"
     },
     {
-      "id": "bx-anconeus-insertion",
-      "kind": "fact",
-      "structure": "anconeus",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Lateral side of the olecranon and the upper ulna.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 454, Anconaeus"
-        },
-        {
-          "id": "statpearls-32406",
-          "loc": "Muscles"
-        }
-      ],
-      "checksum": "30262ccd4fa7918bbc9a346eb964a851d52db07133adc07199c3a89bd130f778"
-    },
-    {
       "id": "bx-anconeus-origin",
       "kind": "fact",
       "structure": "anconeus",
@@ -430,25 +392,6 @@
         }
       ],
       "checksum": "cc7eb0d990b145e73a7436144ab9f0e984aa465a50f6b479f0d2077f8974c535"
-    },
-    {
-      "id": "bx-biceps-femoris-long-head-origin",
-      "kind": "fact",
-      "structure": "biceps-femoris-long-head",
-      "field": "origin",
-      "certainty": "established-descriptive-fact",
-      "text": "Ischial tuberosity, by a tendon shared with semitendinosus.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "pp. 478–479, Biceps femoris"
-        },
-        {
-          "id": "statpearls-36086",
-          "loc": "Structure and Function (table); Physiologic Variants"
-        }
-      ],
-      "checksum": "1613e968d1c85799dddf3d9fe3d73d10d237801c70538d977c82ba62ecef4f3f"
     },
     {
       "id": "bx-biceps-femoris-short-head-origin",
@@ -964,26 +907,6 @@
       "checksum": "0daae097f6ce8fc793b623367d633ecaf5bd213170f4798ea42930460757424b"
     },
     {
-      "id": "bx-erector-spinae-actions",
-      "kind": "fact",
-      "structure": "erector-spinae",
-      "field": "actions",
-      "certainty": "established-descriptive-fact",
-      "text": "Holds the spine upright.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 402, Actions"
-        },
-        {
-          "id": "statpearls-34466",
-          "loc": "Muscles (Erector Spinae, Action)"
-        }
-      ],
-      "qualifier": "StatPearls describes its role as controlling forward bending of the trunk under gravity.",
-      "checksum": "cfa3bf2e8b37b43860dc702ac5b6ed0eed4d16fd8259e8642165c0bd7044cfef"
-    },
-    {
       "id": "bx-erector-spinae-innervation",
       "kind": "fact",
       "structure": "erector-spinae",
@@ -1309,25 +1232,6 @@
       "checksum": "0f25a6d296fde4f2cbbdabad80aff44ace62bae8c490c68c60cc15f77a796081"
     },
     {
-      "id": "bx-extensor-digitorum-longus-origin",
-      "kind": "fact",
-      "structure": "extensor-digitorum-longus",
-      "field": "origin",
-      "certainty": "established-descriptive-fact",
-      "text": "Lateral condyle of the tibia, the fibula and the interosseous membrane.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 481, Extensor digitorum longus"
-        },
-        {
-          "id": "statpearls-32230",
-          "loc": "Structure and Function"
-        }
-      ],
-      "checksum": "f3de9c1719aa6a0f7188738bfe50a4b0115976588ec7c79298e04970eacc16f1"
-    },
-    {
       "id": "bx-extensor-digitorum-origin",
       "kind": "fact",
       "structure": "extensor-digitorum",
@@ -1442,26 +1346,6 @@
       "checksum": "eb6bb6e8a1dd248ff057c7ce49fdfd23b1c38d2c9a997f8f94330b9bf03e6481"
     },
     {
-      "id": "bx-extensor-indicis-origin",
-      "kind": "fact",
-      "structure": "extensor-indicis",
-      "field": "origin",
-      "certainty": "established-descriptive-fact",
-      "text": "Ulna.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 456, Extensor indicis proprius"
-        },
-        {
-          "id": "statpearls-32406",
-          "loc": "Muscles"
-        }
-      ],
-      "qualifier": "Gray (1918) specifies its posterior surface and the interosseous membrane.",
-      "checksum": "5b4fd72bc2c99c16a9d4ad1fad78a17bacac065eb15d2b76337986b2a20c88ed"
-    },
-    {
       "id": "bx-extensor-pollicis-brevis-insertion",
       "kind": "fact",
       "structure": "extensor-pollicis-brevis",
@@ -1574,26 +1458,6 @@
         }
       ],
       "checksum": "ab22f12990ea38242094a805bec174afc830b345ca42658fe014a5e98d9fa2bb"
-    },
-    {
-      "id": "bx-external-oblique-origin",
-      "kind": "fact",
-      "structure": "external-oblique",
-      "field": "origin",
-      "certainty": "established-descriptive-fact",
-      "text": "Lower seven or eight ribs.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 409, Obliquus externus abdominis"
-        },
-        {
-          "id": "statpearls-32104",
-          "loc": "Muscles"
-        }
-      ],
-      "qualifier": "Gray (1918) gives eight ribs, StatPearls seven.",
-      "checksum": "8a908716c8357bba55d94b76d656b95e84ed8ee460f5bcd106c7d289a7af83aa"
     },
     {
       "id": "bx-fibularis-brevis-actions",
@@ -2035,26 +1899,6 @@
       "checksum": "db7216747e4edf3361a01fbbae0b8fd025a88c0f400f69b5f97809b671e04faa"
     },
     {
-      "id": "bx-flexor-digitorum-profundus-innervation",
-      "kind": "fact",
-      "structure": "flexor-digitorum-profundus",
-      "field": "innervation",
-      "certainty": "established-descriptive-fact",
-      "text": "Ulnar nerve and the anterior interosseous branch of the median nerve.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 450, Nerves"
-        },
-        {
-          "id": "statpearls-32406",
-          "loc": "Nerves"
-        }
-      ],
-      "qualifier": "StatPearls assigns the ulnar part to the ring and little fingers.",
-      "checksum": "80f2731fe15393837bddd4a5a565d225fd86ef436f442a48ea35d379a33ef3ed"
-    },
-    {
       "id": "bx-flexor-digitorum-profundus-insertion",
       "kind": "fact",
       "structure": "flexor-digitorum-profundus",
@@ -2358,25 +2202,6 @@
         }
       ],
       "checksum": "31c479bf37fd36d462d6794017f7f6651804ab5a186fbc54828a97f0f7ded115"
-    },
-    {
-      "id": "bx-gastrocnemius-insertion",
-      "kind": "fact",
-      "structure": "gastrocnemius",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Back of the calcaneus through the calcaneal (Achilles) tendon, shared with soleus.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 483, Tendo calcaneus"
-        },
-        {
-          "id": "statpearls-22091",
-          "loc": "Introduction; Structure and Function"
-        }
-      ],
-      "checksum": "a1dee0d9b049f62deeab38eddd8743c736faae88fa43f276ca21b40b98f5b6c2"
     },
     {
       "id": "bx-gastrocnemius-lateral-head-origin",
@@ -2893,25 +2718,6 @@
       "checksum": "4968a39c7c333c1c8ecb3bc4c2bf302d987ce49dd1545291e4070e4f9929fbea"
     },
     {
-      "id": "bx-infraspinatus-actions",
-      "kind": "fact",
-      "structure": "infraspinatus",
-      "field": "actions",
-      "certainty": "established-descriptive-fact",
-      "text": "Laterally (externally) rotates the humerus and helps stabilise the back of the shoulder joint.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 442, Actions"
-        },
-        {
-          "id": "statpearls-23522",
-          "loc": "Muscles; Structure and Function"
-        }
-      ],
-      "checksum": "a9b64cf3864ec4f1248396ce5ba02948f942439b7a0be9e76f3c565d195079f9"
-    },
-    {
       "id": "bx-infraspinatus-innervation",
       "kind": "fact",
       "structure": "infraspinatus",
@@ -3276,26 +3082,6 @@
       "checksum": "59a35ac36ac452e0a99823846d5ed663628497e08eaae479d10fdca7a4e7bf44"
     },
     {
-      "id": "bx-multifidus-insertion",
-      "kind": "fact",
-      "structure": "multifidus",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Spinous processes of vertebrae a few segments higher.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 400, Multifidus"
-        },
-        {
-          "id": "statpearls-34466",
-          "loc": "Muscles (Multifidus)"
-        }
-      ],
-      "qualifier": "StatPearls gives two to four segments; Gray (1918) adds that the deepest fasciculi join neighbouring vertebrae.",
-      "checksum": "e5e0d0dc4151f2af162737e86deae21f13da1e1fc3ec66eca39656737350b0ab"
-    },
-    {
       "id": "bx-multifidus-origin",
       "kind": "fact",
       "structure": "multifidus",
@@ -3353,45 +3139,6 @@
       ],
       "qualifier": "StatPearls specifies its posterior branch.",
       "checksum": "8f41e58961024f7e9bea96617753a5a88213aca8a934942dedf7b5fc23ce7fff"
-    },
-    {
-      "id": "bx-obturator-externus-insertion",
-      "kind": "fact",
-      "structure": "obturator-externus",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Femur, at the greater trochanter.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 477, Obturator externus"
-        },
-        {
-          "id": "statpearls-151268",
-          "loc": "Introduction; Structure and Function"
-        }
-      ],
-      "qualifier": "Gray (1918) names the trochanteric fossa.",
-      "checksum": "f7d649e7d4da56d4730ef66dbe06e7cf998041ae366ef0ad5cf8e1bb2c6eabd6"
-    },
-    {
-      "id": "bx-obturator-externus-origin",
-      "kind": "fact",
-      "structure": "obturator-externus",
-      "field": "origin",
-      "certainty": "established-descriptive-fact",
-      "text": "Margin of the obturator foramen and the obturator membrane.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 477, Obturator externus"
-        },
-        {
-          "id": "statpearls-151268",
-          "loc": "Structure and Function"
-        }
-      ],
-      "checksum": "36cd6dcfdaad1c5225e30939fd0d43b486e7e7e8bd8cd0d60e62c4b930d990d8"
     },
     {
       "id": "bx-obturator-internus-innervation",
@@ -3569,25 +3316,6 @@
         }
       ],
       "checksum": "5bf061de8f9f1e55a7ffead9513cb324e229a53cff06d6972b17615572aeefe9"
-    },
-    {
-      "id": "bx-pectoralis-major-actions",
-      "kind": "fact",
-      "structure": "pectoralis-major",
-      "field": "actions",
-      "certainty": "established-descriptive-fact",
-      "text": "Adducts and medially rotates the humerus.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 439, Actions"
-        },
-        {
-          "id": "statpearls-26785",
-          "loc": "Structure and Function"
-        }
-      ],
-      "checksum": "0db5a9cbf1d5d2b57d75c82b7a3e1b3f22be84a9b55a9e92309ea179e9eab4e8"
     },
     {
       "id": "bx-pectoralis-major-clavicular-origin",
@@ -4153,26 +3881,6 @@
       "checksum": "880b78043b63e72e028d16f5255b0eb796777c663e9769824a8fe842636711f6"
     },
     {
-      "id": "bx-quadratus-lumborum-actions",
-      "kind": "fact",
-      "structure": "quadratus-lumborum",
-      "field": "actions",
-      "certainty": "established-descriptive-fact",
-      "text": "Anatomy texts describe it as bending the lumbar spine to the side and assisting inspiration.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 420, Actions"
-        },
-        {
-          "id": "statpearls-28131",
-          "loc": "Structure and Function (Function)"
-        }
-      ],
-      "qualifier": "StatPearls reports that its measured forces are small and questions these conventional roles, favouring a force-transfer account.",
-      "checksum": "577d673a212158621b404b24c202d038b2c92b7a92467331090b1c79da1cc6b9"
-    },
-    {
       "id": "bx-quadratus-lumborum-insertion",
       "kind": "fact",
       "structure": "quadratus-lumborum",
@@ -4707,26 +4415,6 @@
         }
       ],
       "checksum": "2cb15fca9168307945654027d38f8f3f39d0031c199f1a5c4d1f35a998f0b690"
-    },
-    {
-      "id": "bx-semispinalis-insertion",
-      "kind": "fact",
-      "structure": "semispinalis",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Spinous processes of the upper thoracic and cervical vertebrae, several segments higher.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 400, Semispinalis dorsi; Semispinalis cervicis"
-        },
-        {
-          "id": "statpearls-34466",
-          "loc": "Muscles (Semispinalis)"
-        }
-      ],
-      "qualifier": "StatPearls gives a span of four to six segments.",
-      "checksum": "1402e1b1ee1735224a971c39aa86c9f1796025c41dbc81a319487fcafc0520b4"
     },
     {
       "id": "bx-semispinalis-origin",
@@ -5781,25 +5469,6 @@
       "checksum": "32c26771fc8c4d53af3be8c48f9e66558455557bb1d83d440161e283e769f8d3"
     },
     {
-      "id": "bx-tibialis-posterior-origin",
-      "kind": "fact",
-      "structure": "tibialis-posterior",
-      "field": "origin",
-      "certainty": "established-descriptive-fact",
-      "text": "Back of the interosseous membrane and the adjoining posterior surfaces of the tibia and fibula.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "pp. 485–486, Tibialis posterior"
-        },
-        {
-          "id": "statpearls-30185",
-          "loc": "Introduction; Structure and Function"
-        }
-      ],
-      "checksum": "ce3e638b6e991aafc9ac61529d87250b64ceed9f9f3eff125b81099d4f3f9597"
-    },
-    {
       "id": "bx-transversus-abdominis-innervation",
       "kind": "fact",
       "structure": "transversus-abdominis",
@@ -5817,25 +5486,6 @@
         }
       ],
       "checksum": "3fc4d832377704a42471ce6f80154d22834b0b644d38d20df0ac4dcd78cab520"
-    },
-    {
-      "id": "bx-transversus-abdominis-insertion",
-      "kind": "fact",
-      "structure": "transversus-abdominis",
-      "field": "insertion",
-      "certainty": "established-descriptive-fact",
-      "text": "Its aponeurosis joins the rectus sheath, and with the internal oblique it forms the conjoint tendon.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 414, Transversus abdominis"
-        },
-        {
-          "id": "statpearls-32104",
-          "loc": "Muscles"
-        }
-      ],
-      "checksum": "f6d0278de0820cfa8db0f0966d6d1106c30b894f63941f47f994729897eb9283"
     },
     {
       "id": "bx-transversus-abdominis-origin",
@@ -6241,102 +5891,6 @@
       "checksum": "33f05c5dd63743543f22269f7bd2d1e751334a8362caff163c5aac96c581b188"
     },
     {
-      "id": "lens-back-squat-adductor-longus",
-      "kind": "lens",
-      "structure": "adductor-longus",
-      "lift": "back-squat",
-      "role": "synergist",
-      "certainty": "low",
-      "text": "In the rising phase, more active with a wide (sumo) stance, in 10 competitive male bodybuilders at 80% of their one-repetition maximum.",
-      "sources": [
-        {
-          "id": "pmid-33477561",
-          "loc": "Abstract"
-        }
-      ],
-      "checksum": "06a95f25d74b6be16766d6764be31f260e68b221c76eca08e346cc643d71674e"
-    },
-    {
-      "id": "lens-back-squat-biceps-femoris",
-      "kind": "lens",
-      "structure": "biceps-femoris",
-      "lift": "back-squat",
-      "role": "synergist",
-      "certainty": "low",
-      "text": "Measured; its relative share of activity in the rising phase did not differ significantly between squat depths.",
-      "sources": [
-        {
-          "id": "pmid-12173958",
-          "loc": "Abstract"
-        }
-      ],
-      "checksum": "dc6f6f6ef364e8e0e1085ee431ab2127f997a3867f4c55786e10930ae399631b"
-    },
-    {
-      "id": "lens-back-squat-erector-spinae",
-      "kind": "lens",
-      "structure": "erector-spinae",
-      "lift": "back-squat",
-      "role": "stabilizer",
-      "certainty": "low",
-      "text": "Longissimus and iliocostalis were measured; in the lowering phase iliocostalis was more active in the front squat than in the back-squat variations.",
-      "sources": [
-        {
-          "id": "pmid-33477561",
-          "loc": "Abstract"
-        }
-      ],
-      "checksum": "246c480eaca1a65e6d03f2920e34fed06de82bc977f77ed173b0f29e143f646b"
-    },
-    {
-      "id": "lens-back-squat-gluteus-maximus",
-      "kind": "lens",
-      "structure": "gluteus-maximus",
-      "lift": "back-squat",
-      "role": "prime",
-      "certainty": "low",
-      "text": "Its share of activity in the rising phase grew as squat depth increased.",
-      "sources": [
-        {
-          "id": "pmid-12173958",
-          "loc": "Abstract"
-        },
-        {
-          "id": "pmid-32132843",
-          "loc": "Abstract (belt squat and split squat among very high activation exercises)"
-        }
-      ],
-      "checksum": "0680aeab27da51ce62fd46edde98cd7d7f958b9f592ee7029a04a3fa2aab0feb"
-    },
-    {
-      "id": "lens-back-squat-quadriceps",
-      "kind": "lens",
-      "structure": "quadriceps",
-      "lift": "back-squat",
-      "role": "prime",
-      "certainty": "inference",
-      "text": "Knee extension, the main movement when rising, is the quadriceps' anatomical action. Both studies measured vastus lateralis and medialis, but their abstracts do not rank them against the other muscles.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 471, Actions"
-        },
-        {
-          "id": "statpearls-28132",
-          "loc": "Structure and Function"
-        },
-        {
-          "id": "pmid-12173958",
-          "loc": "Abstract"
-        },
-        {
-          "id": "pmid-33477561",
-          "loc": "Abstract"
-        }
-      ],
-      "checksum": "941da67726a5d44281fbdbd3194da306137c0fae06a4ca51c9264a0e46dfc825"
-    },
-    {
       "id": "lens-barbell-row-biceps-brachii",
       "kind": "lens",
       "structure": "biceps-brachii",
@@ -6687,78 +6241,6 @@
         }
       ],
       "checksum": "b1f9aac2facdd282ac74cf0a18b9fcf1d28e2f980f0ca4b39743b44cc0fcf0aa"
-    },
-    {
-      "id": "lens-overhead-press-deltoid",
-      "kind": "lens",
-      "structure": "deltoid",
-      "lift": "overhead-press",
-      "role": "prime",
-      "certainty": "low",
-      "text": "All three parts were measured; body position and bar type changed their activity, most clearly the posterior deltoid, which was about a quarter less active seated than standing.",
-      "sources": [
-        {
-          "id": "pmid-23096062",
-          "loc": "Abstract"
-        }
-      ],
-      "checksum": "8e52b0d24d2ba5fa8611c9706a292e742bbbafe90cd01151595191bbbf2e1ea9"
-    },
-    {
-      "id": "lens-overhead-press-serratus-anterior",
-      "kind": "lens",
-      "structure": "serratus-anterior",
-      "lift": "overhead-press",
-      "role": "synergist",
-      "certainty": "inference",
-      "text": "Not measured in the cited study; see trapezius.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 439, Actions"
-        },
-        {
-          "id": "statpearls-28922",
-          "loc": "Structure and Function"
-        }
-      ],
-      "checksum": "410fa89253c3f61095e38ea6dc913523f4b5ee8aa6aa105ab44443190c10a40f"
-    },
-    {
-      "id": "lens-overhead-press-trapezius",
-      "kind": "lens",
-      "structure": "trapezius",
-      "lift": "overhead-press",
-      "role": "synergist",
-      "certainty": "inference",
-      "text": "Not measured in the cited study. Upward rotation of the scapula, which pressing overhead needs, is an action of the trapezius and serratus anterior.",
-      "sources": [
-        {
-          "id": "gray-1918",
-          "loc": "p. 439, Actions (Serratus anterior with Trapezius raise the arm overhead)"
-        },
-        {
-          "id": "statpearls-28922",
-          "loc": "Structure and Function"
-        }
-      ],
-      "checksum": "ff0222679e81b7d4f9835cbea8d5961ab698436c850448ba1d62095a20f003d9"
-    },
-    {
-      "id": "lens-overhead-press-triceps-brachii",
-      "kind": "lens",
-      "structure": "triceps-brachii",
-      "lift": "overhead-press",
-      "role": "prime",
-      "certainty": "low",
-      "text": "Measured; more active with a barbell than with dumbbells when standing.",
-      "sources": [
-        {
-          "id": "pmid-23096062",
-          "loc": "Abstract"
-        }
-      ],
-      "checksum": "7beca9c9baf75582209b26a79ed9f797f4be446d781ef5bcd99fdeaef72c811e"
     },
     {
       "id": "lens-pull-up-biceps-brachii",

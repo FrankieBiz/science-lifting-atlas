@@ -566,19 +566,6 @@
             "loc": "Nerves"
           }
         ]
-      },
-      "actions": {
-        "text": "Laterally (externally) rotates the humerus and helps stabilise the back of the shoulder joint.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 442, Actions"
-          },
-          {
-            "id": "statpearls-23522",
-            "loc": "Muscles; Structure and Function"
-          }
-        ]
       }
     },
     "teres-minor": {

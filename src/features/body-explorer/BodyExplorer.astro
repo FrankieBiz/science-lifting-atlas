@@ -587,9 +587,11 @@ const byRegion = catalog.regions
       </p>
       <p class="bx-about__fine">
         {
-          evidence.counts.published > 0
-            ? `${evidence.counts.published} of ${evidence.counts.drafted} drafted statements have passed that check and are shown; ${evidence.counts.withheld} are held back until they do.`
-            : `None of the ${evidence.counts.drafted} drafted statements has passed that check yet, so cards show names and TA2 terms only.`
+          evidence.counts.published === 0
+            ? `None of the ${evidence.counts.drafted} drafted statements has passed that check yet, so cards show names and TA2 terms only.`
+            : evidence.counts.withheld === 0
+              ? `All ${evidence.counts.published} statements shown have passed that check. Statements that did not pass were withdrawn, so some cards show fewer rows than others.`
+              : `${evidence.counts.published} of ${evidence.counts.drafted} drafted statements have passed that check and are shown; ${evidence.counts.withheld} are held back until they do.`
         }
       </p>
       <p>

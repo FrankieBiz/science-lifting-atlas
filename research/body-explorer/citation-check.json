@@ -1,7 +1,7 @@
 {
   "$comment": "Builder self-check from scripts/body-explorer/evidence/check-citations.mjs. Mechanical only: it confirms locators point at real pages and sections; it does not judge support.",
-  "claims": 361,
-  "links": 704,
+  "claims": 334,
+  "links": 653,
   "integrity": [],
   "issues": [
     {

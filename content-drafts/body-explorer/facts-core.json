@@ -31,20 +31,6 @@
       }
     },
     "external-oblique": {
-      "origin": {
-        "text": "Lower seven or eight ribs.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 409, Obliquus externus abdominis"
-          },
-          {
-            "id": "statpearls-32104",
-            "loc": "Muscles"
-          }
-        ],
-        "qualifier": "Gray (1918) gives eight ribs, StatPearls seven."
-      },
       "insertion": {
         "text": "Anterior half of the iliac crest, and through its aponeurosis into the linea alba; its lower border forms the inguinal ligament.",
         "sources": [
@@ -155,19 +141,6 @@
         ],
         "qualifier": "Gray (1918) adds the thoracolumbar fascia and the inguinal ligament; StatPearls adds the lumbar vertebrae and the iliopsoas fascia."
       },
-      "insertion": {
-        "text": "Its aponeurosis joins the rectus sheath, and with the internal oblique it forms the conjoint tendon.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 414, Transversus abdominis"
-          },
-          {
-            "id": "statpearls-32104",
-            "loc": "Muscles"
-          }
-        ]
-      },
       "innervation": {
         "text": "Lower intercostal nerves, with branches of the iliohypogastric and ilioinguinal nerves.",
         "sources": [
@@ -236,20 +209,6 @@
             "loc": "Structure and Function"
           }
         ]
-      },
-      "actions": {
-        "text": "Anatomy texts describe it as bending the lumbar spine to the side and assisting inspiration.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 420, Actions"
-          },
-          {
-            "id": "statpearls-28131",
-            "loc": "Structure and Function (Function)"
-          }
-        ],
-        "qualifier": "StatPearls reports that its measured forces are small and questions these conventional roles, favouring a force-transfer account."
       }
     }
   }

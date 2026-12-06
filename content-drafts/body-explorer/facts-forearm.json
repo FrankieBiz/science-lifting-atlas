@@ -316,20 +316,6 @@
           }
         ]
       },
-      "innervation": {
-        "text": "Ulnar nerve and the anterior interosseous branch of the median nerve.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 450, Nerves"
-          },
-          {
-            "id": "statpearls-32406",
-            "loc": "Nerves"
-          }
-        ],
-        "qualifier": "StatPearls assigns the ulnar part to the ring and little fingers."
-      },
       "actions": {
         "text": "Flexes the fingertips (distal interphalangeal joints) and assists flexion of the wrist.",
         "sources": [
@@ -745,20 +731,6 @@
       }
     },
     "extensor-indicis": {
-      "origin": {
-        "text": "Ulna.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 456, Extensor indicis proprius"
-          },
-          {
-            "id": "statpearls-32406",
-            "loc": "Muscles"
-          }
-        ],
-        "qualifier": "Gray (1918) specifies its posterior surface and the interosseous membrane."
-      },
       "insertion": {
         "text": "Joins the extensor expansion of the index finger.",
         "sources": [

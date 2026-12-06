@@ -14,20 +14,6 @@
             "loc": "Nerves"
           }
         ]
-      },
-      "actions": {
-        "text": "Holds the spine upright.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 402, Actions"
-          },
-          {
-            "id": "statpearls-34466",
-            "loc": "Muscles (Erector Spinae, Action)"
-          }
-        ],
-        "qualifier": "StatPearls describes its role as controlling forward bending of the trunk under gravity."
       }
     },
     "iliocostalis": {
@@ -90,20 +76,6 @@
         ],
         "qualifier": "Gray (1918) names the lumbar mamillary and thoracic transverse processes; StatPearls gives the transverse processes of T1–L5 and the articular processes of C4–C7."
       },
-      "insertion": {
-        "text": "Spinous processes of vertebrae a few segments higher.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 400, Multifidus"
-          },
-          {
-            "id": "statpearls-34466",
-            "loc": "Muscles (Multifidus)"
-          }
-        ],
-        "qualifier": "StatPearls gives two to four segments; Gray (1918) adds that the deepest fasciculi join neighbouring vertebrae."
-      },
       "innervation": {
         "text": "Dorsal (posterior) rami of the spinal nerves.",
         "sources": [
@@ -131,20 +103,6 @@
             "loc": "Muscles (Semispinalis)"
           }
         ]
-      },
-      "insertion": {
-        "text": "Spinous processes of the upper thoracic and cervical vertebrae, several segments higher.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 400, Semispinalis dorsi; Semispinalis cervicis"
-          },
-          {
-            "id": "statpearls-34466",
-            "loc": "Muscles (Semispinalis)"
-          }
-        ],
-        "qualifier": "StatPearls gives a span of four to six segments."
       },
       "innervation": {
         "text": "Dorsal (posterior) rami of the spinal nerves.",

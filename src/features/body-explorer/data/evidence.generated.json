@@ -8,9 +8,9 @@
     "report": "reviews/citations/ATLAS-A-r2.md"
   },
   "counts": {
-    "drafted": 361,
-    "published": 341,
-    "withheld": 20
+    "drafted": 334,
+    "published": 334,
+    "withheld": 0
   },
   "roleDefinitions": {
     "prime": "Prime mover: produces the main joint movement of the lift and was among the most active muscles measured.",
@@ -5019,12 +5019,6 @@
       "url": "https://archive.org/details/anatomyofhumanbo1918gray",
       "licence": "Public domain (published 1918)"
     },
-    "pmid-12173958": {
-      "label": "Caterisano et al. 2002",
-      "citation": "Caterisano A, Moss RF, Pellinger TK, et al. The effect of back squat depth on the EMG activity of 4 superficial hip and thigh muscles. J Strength Cond Res. 2002;16(3):428-32.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/12173958/",
-      "licence": null
-    },
     "pmid-19620925": {
       "label": "Fenwick et al. 2009",
       "citation": "Fenwick CMJ, Brown SHM, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res. 2009;23(5):1408-17.",
@@ -5035,12 +5029,6 @@
       "label": "Youdas et al. 2010",
       "citation": "Youdas JW, Amundson CL, Cicero KS, et al. Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res. 2010;24(12):3404-14.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/",
-      "licence": null
-    },
-    "pmid-23096062": {
-      "label": "Saeterbakken and Fimland 2013",
-      "citation": "Saeterbakken AH, Fimland MS. Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res. 2013;27(7):1824-31.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
       "licence": null
     },
     "pmid-28170449": {
@@ -5071,12 +5059,6 @@
       "label": "Neto et al. 2020",
       "citation": "Neto WK, Soares EG, Vieira TL, et al. Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review. J Sports Sci Med. 2020;19(1):195-203.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/",
-      "licence": null
-    },
-    "pmid-33477561": {
-      "label": "Coratella et al. 2021",
-      "citation": "Coratella G, Tornatore G, Caccavale F, et al. The activation of gluteal, thigh, and lower back muscles in different squat variations performed by competitive bodybuilders. Int J Environ Res Public Health. 2021;18(2):772.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/",
       "licence": null
     },
     "pmid-33555823": {

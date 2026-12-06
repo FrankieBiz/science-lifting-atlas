@@ -257,19 +257,6 @@
         ],
         "qualifier": "Gray (1918) describes the origin from the superior and inferior rami; StatPearls gives the body and the anteroinferior ramus."
       },
-      "insertion": {
-        "text": "Upper linea aspera of the femur.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 473, Adductor brevis"
-          },
-          {
-            "id": "statpearls-32251",
-            "loc": "Muscles"
-          }
-        ]
-      },
       "innervation": {
         "text": "Obturator nerve.",
         "sources": [

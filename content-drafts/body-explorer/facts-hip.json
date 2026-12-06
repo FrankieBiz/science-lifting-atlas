@@ -386,33 +386,6 @@
       }
     },
     "obturator-externus": {
-      "origin": {
-        "text": "Margin of the obturator foramen and the obturator membrane.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 477, Obturator externus"
-          },
-          {
-            "id": "statpearls-151268",
-            "loc": "Structure and Function"
-          }
-        ]
-      },
-      "insertion": {
-        "text": "Femur, at the greater trochanter.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 477, Obturator externus"
-          },
-          {
-            "id": "statpearls-151268",
-            "loc": "Introduction; Structure and Function"
-          }
-        ],
-        "qualifier": "Gray (1918) names the trochanteric fossa."
-      },
       "innervation": {
         "text": "Obturator nerve.",
         "sources": [

@@ -42,21 +42,6 @@
         ]
       }
     },
-    "biceps-femoris-long-head": {
-      "origin": {
-        "text": "Ischial tuberosity, by a tendon shared with semitendinosus.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "pp. 478–479, Biceps femoris"
-          },
-          {
-            "id": "statpearls-36086",
-            "loc": "Structure and Function (table); Physiologic Variants"
-          }
-        ]
-      }
-    },
     "biceps-femoris-short-head": {
       "origin": {
         "text": "Lateral lip of the linea aspera of the femur. It does not cross the hip.",
@@ -181,19 +166,6 @@
       }
     },
     "gastrocnemius": {
-      "insertion": {
-        "text": "Back of the calcaneus through the calcaneal (Achilles) tendon, shared with soleus.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 483, Tendo calcaneus"
-          },
-          {
-            "id": "statpearls-22091",
-            "loc": "Introduction; Structure and Function"
-          }
-        ]
-      },
       "innervation": {
         "text": "Tibial nerve (S1–S2).",
         "sources": [
@@ -418,19 +390,6 @@
       }
     },
     "extensor-digitorum-longus": {
-      "origin": {
-        "text": "Lateral condyle of the tibia, the fibula and the interosseous membrane.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "p. 481, Extensor digitorum longus"
-          },
-          {
-            "id": "statpearls-32230",
-            "loc": "Structure and Function"
-          }
-        ]
-      },
       "insertion": {
         "text": "Middle and distal phalanges of the four lesser toes, through the extensor expansions.",
         "sources": [
@@ -676,19 +635,6 @@
       }
     },
     "tibialis-posterior": {
-      "origin": {
-        "text": "Back of the interosseous membrane and the adjoining posterior surfaces of the tibia and fibula.",
-        "sources": [
-          {
-            "id": "gray-1918",
-            "loc": "pp. 485–486, Tibialis posterior"
-          },
-          {
-            "id": "statpearls-30185",
-            "loc": "Introduction; Structure and Function"
-          }
-        ]
-      },
       "innervation": {
         "text": "Tibial nerve.",
         "sources": [
