@@ -868,6 +868,11 @@ globalThis.fetch = async (url) => {
 `,
         );
         const output = `research/source-status/${new Date().toISOString().slice(0, 10)}-status-refresh.json`;
+        // The scratch copy includes the real research/ directory. On a day a
+        // genuine receipt was recorded, that file occupies today's output
+        // slot; drop it from the copy only, so the first run starts from the
+        // state this test describes. The repository's receipt is untouched.
+        await rm(path.join(directory, output), { force: true });
         const run = () =>
           execFileAsync(
             process.execPath,
