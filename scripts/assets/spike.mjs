@@ -8,8 +8,15 @@ import {
   evaluateInventory,
 } from './scorecard.mjs';
 
-const inventoryUrl = process.argv[2]
-  ? pathToFileURL(resolve(process.argv[2]))
+// Usage: spike.mjs [inventory.json] [--as-of YYYY-MM-DD]
+// --as-of exists so tests can score a fixture on a fixed date; the gate itself
+// (pnpm assets:spike) always runs on today's date.
+const args = process.argv.slice(2);
+const asOfIndex = args.indexOf('--as-of');
+const asOfDate =
+  asOfIndex === -1 ? undefined : (args.splice(asOfIndex, 2)[1] ?? '');
+const inventoryUrl = args[0]
+  ? pathToFileURL(resolve(args[0]))
   : new URL('../../docs/licenses/asset-candidates.json', import.meta.url);
 
 /** @type {{recordedOn?: string, reverifyBy?: string, candidates?: unknown}} */
@@ -22,7 +29,7 @@ try {
   process.exit(1);
 }
 
-const { issues, results } = evaluateInventory(inventory);
+const { issues, results } = evaluateInventory(inventory, asOfDate);
 
 console.log(
   `Asset spike scorecard (recorded ${inventory.recordedOn ?? 'unknown'}, re-verify by ${inventory.reverifyBy ?? 'unknown'})`,

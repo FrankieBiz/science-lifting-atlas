@@ -24,7 +24,12 @@ import {
 
 const execFileAsync = promisify(execFile);
 
-async function runSpike(candidates: unknown[]) {
+// The fixture inventory is valid from recordedOn to reverifyBy; the CLI scores
+// it on a fixed date inside that window so the result does not depend on the
+// wall clock. Expiry itself is tested separately with an injected date.
+const FIXTURE_AS_OF = '2026-11-01';
+
+async function runSpike(candidates: unknown[], asOf = FIXTURE_AS_OF) {
   const fixtureRoot = await mkdtemp(join(tmpdir(), 'sbla-asset-spike-'));
   const inventoryPath = join(fixtureRoot, 'inventory.json');
   await writeFile(
@@ -44,6 +49,8 @@ async function runSpike(candidates: unknown[]) {
           new URL('../../scripts/assets/spike.mjs', import.meta.url),
         ),
         inventoryPath,
+        '--as-of',
+        asOf,
       ],
       { encoding: 'utf8' },
     );
@@ -1330,6 +1337,16 @@ describe('SBLA-005 measured candidate scorecard', () => {
     );
     expect(result.stdout).toContain(
       'SBLA-005 measurement remains 73/100. SBLA-006 selects BodyParts3D only as bounded optional 3D enhancement; the 2D/text path is authoritative; no asset was purchased.',
+    );
+  });
+
+  it('fails closed from the CLI once the fixture window has passed', async () => {
+    const inventory = await inventoryRecord();
+    const result = await runSpike(inventory.candidates, '2026-12-01');
+
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr).toContain(
+      'inventory licence evidence expired on 2026-11-30; re-verify before scoring on 2026-12-01',
     );
   });
 
