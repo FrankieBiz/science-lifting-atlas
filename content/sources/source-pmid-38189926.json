@@ -22,12 +22,12 @@
   },
   "projectSummary": "Independent confirmation that the layered description of the insertion is contested in the primary anatomical literature, which is the same disagreement the imaging-and-histology study resolves against a bilaminar enthesis.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2026-11-13",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "statusCheckedAt": "2026-10-14",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Crossref REST API works record plus the Crossref/Retraction Watch CSV export, both fetched 2026-09-13"
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",

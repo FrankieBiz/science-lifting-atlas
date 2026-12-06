@@ -1,10 +1,15 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { format as formatWithPrettier } from 'prettier';
 
 import { validateRecord } from '../../src/lib/content/schemas.ts';
+import {
+  applySourceStatusRefresh,
+  verifiedRefreshHistory,
+  sourceStatusRefreshSchema,
+} from '../../src/lib/content/source-status-refresh.ts';
 import { canonicalJson } from '../../src/lib/graph/compiler.ts';
 
 /**
@@ -44,6 +49,10 @@ const claimsPath = path.join(
 const extractionsPath = path.join(
   repositoryRoot,
   'research/extractions/SBLA-009-source-extractions.json',
+);
+const statusRefreshDirectory = path.join(
+  repositoryRoot,
+  'research/source-status',
 );
 const pageInputs = [
   {
@@ -186,6 +195,43 @@ function claimRecord(claim) {
   };
 }
 
+/**
+ * Dated status-refresh receipts, in file-name order. They overlay only the
+ * publication-status fields; the original extraction is never rewritten.
+ * Receipts for sources no approved claim links are kept as history and
+ * ignored, so a source can be dropped without editing an immutable receipt.
+ */
+async function loadStatusRefreshes() {
+  let names;
+  try {
+    names = await readdir(statusRefreshDirectory);
+  } catch (error) {
+    if (/** @type {NodeJS.ErrnoException} */ (error).code === 'ENOENT') {
+      return [];
+    }
+    throw error;
+  }
+  return Promise.all(
+    names
+      .filter((name) => name.endsWith('.json'))
+      .sort()
+      .map(async (name) => {
+        const result = sourceStatusRefreshSchema.safeParse(
+          JSON.parse(
+            await readFile(path.join(statusRefreshDirectory, name), 'utf8'),
+          ),
+        );
+        if (result.success) return result.data;
+        const details = result.error.issues
+          .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+          .join('; ');
+        throw new Error(
+          `research/source-status/${name} is invalid: ${details}`,
+        );
+      }),
+  );
+}
+
 async function expectedFiles() {
   const claimArtifact = /** @type {{claims: DraftClaim[]}} */ (
     JSON.parse(await readFile(claimsPath, 'utf8'))
@@ -205,6 +251,7 @@ async function expectedFiles() {
       extraction,
     ]),
   );
+  const statusHistory = verifiedRefreshHistory(await loadStatusRefreshes());
   const files = new Map();
 
   for (const claim of claimArtifact.claims) {
@@ -223,9 +270,14 @@ async function expectedFiles() {
         `Approved claim references missing extraction ${sourceId}.`,
       );
     }
+    const extracted = sourceRecord(extraction);
+    const refreshes = statusHistory.get(sourceId) ?? [];
     const record = assertValid(
       'source',
-      sourceRecord(extraction),
+      refreshes.reduce(
+        (source, entry) => applySourceStatusRefresh(source, entry),
+        extracted,
+      ),
       `content/sources/${sourceId}.json`,
     );
     files.set(`content/sources/${sourceId}.json`, await formattedJson(record));

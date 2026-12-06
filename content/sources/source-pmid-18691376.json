@@ -15,12 +15,12 @@
   },
   "projectSummary": "Direct mechanical evidence that the pectoralis major does not act as a single unit: its sub-regions have significantly different leverage at the glenohumeral joint. Abstract-only, so no millimetre value is carried forward.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2026-11-13",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "statusCheckedAt": "2026-10-14",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Crossref REST API works record plus the Crossref/Retraction Watch CSV export, both fetched 2026-09-13"
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",

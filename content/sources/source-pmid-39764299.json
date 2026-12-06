@@ -15,12 +15,12 @@
   },
   "projectSummary": "Within-participant acute surface-EMG comparison of bench angles in 15 male training beginners at 50 per cent of one-repetition maximum measured at 0 degrees.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2026-11-13",
     "stage": "peer-reviewed",
-    "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "status": "retracted",
+    "statusCheckedAt": "2026-10-14",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "NCBI PubMed and PMC records fetched 2026-09-13; no retraction or correction notice"
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter, the PubMed efetch comments-and-corrections and publication-type fields and the Crossref Retraction Watch CSV export on 2026-10-14; notices found: retraction (retraction-watch) [10.1589/jpts.37.48r1]; retraction (retraction-watch) [10.1589/jpts.37.48r1]; PublicationType: Retracted Publication [PMID:39764299]; RetractionIn: J Phys Ther Sci. 2025 Apr;37(4):r3. doi: 10.1589/jpts.37.48r1. [PMID:40171178]; Retraction; notice 10.1589/jpts.37.48r1 [RW:69756]."
   },
   "quality": {
     "applicability": "partially-direct",

@@ -15,12 +15,12 @@
   },
   "projectSummary": "Within-participant acute surface-EMG comparison of nine chest exercises in 14 resistance-trained men, with every exercise normalised to the barbell bench press rather than to a maximal voluntary contraction. MSc thesis, University of Wisconsin-La Crosse; grey literature, not peer-reviewed.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2026-11-13",
     "stage": "other-non-peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "statusCheckedAt": "2026-10-14",
     "statusMethod": "institutional-repository-manual-verification",
-    "statusSource": "Institutional repository item page (MINDS@UW, University of Wisconsin) fetched 2026-09-13; no withdrawal or correction notice on the item page. OpenAlex W2902661686 carries no retraction flag."
+    "statusSource": "Checked the MINDS@UW DSpace REST item record and the OpenAlex work record on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",

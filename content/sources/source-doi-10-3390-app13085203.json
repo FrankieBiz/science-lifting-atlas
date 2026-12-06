@@ -21,12 +21,12 @@
   },
   "projectSummary": "Systematic review and meta-analysis of surface-EMG comparisons between the barbell bench press and other pectoral exercises. PRISMA-declared. Methods 2.1 and Appendix A name three databases (PubMed/MEDLINE, SPORTDiscus, Web of Science) searched to 25 March 2023, with reference-list screening; the Abstract says four. 951 publications identified, 23 studies included. Pooled with DerSimonian-Laird random or fixed effects depending on heterogeneity.",
   "publication": {
-    "nextStatusCheckAt": "2026-10-13",
+    "nextStatusCheckAt": "2026-11-13",
     "stage": "peer-reviewed",
     "status": "current",
-    "statusCheckedAt": "2026-09-13",
+    "statusCheckedAt": "2026-10-14",
     "statusMethod": "doi-crossref-retraction-watch",
-    "statusSource": "Crossref REST API works record fetched 2026-09-13; no update-to entry and no retraction notice"
+    "statusSource": "Checked the Crossref REST works record (updated-by) and updates filter and the Crossref Retraction Watch CSV export on 2026-10-14; no correction, expression-of-concern, retraction, withdrawal or new-version notice found."
   },
   "quality": {
     "applicability": "partially-direct",
