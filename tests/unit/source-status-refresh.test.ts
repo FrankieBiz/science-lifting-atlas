@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import {
   cp,
   mkdir,
+  readdir,
   mkdtemp,
   readFile,
   rm,
@@ -878,6 +879,17 @@ globalThis.fetch = async (url) => {
         // slot; drop it from the copy only, so the first run starts from the
         // state this test describes. The repository's receipt is untouched.
         await rm(path.join(directory, output), { force: true });
+        // Receipts recorded after the fixture history (2026-10-14) carry the
+        // real OpenAlex entry and would leak into this scenario on any later
+        // day. Keep only the fixture receipt so the test does not depend on
+        // today's date.
+        const historyDirectory = path.join(directory, 'research/source-status');
+        for (const name of await readdir(historyDirectory))
+          if (
+            name.endsWith('-status-refresh.json') &&
+            name !== path.basename(receiptPath)
+          )
+            await rm(path.join(historyDirectory, name), { force: true });
         const run = () =>
           execFileAsync(
             process.execPath,
