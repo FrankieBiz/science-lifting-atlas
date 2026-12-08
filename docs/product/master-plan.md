@@ -22,21 +22,26 @@
 
 ## 1. Executive decision summary
 
-The product is not a generic fitness blog, an exercise list, a workout tracker, or an AI chatbot. It is a visual evidence graph for resistance training.
+The product is a visual training atlas for general strength, bodyweight training, mobility, and conditioning. It combines an evidence-graded claim graph with a separate practical coaching layer, rather than a generic fitness blog. Workout tracking and unrestricted AI chat remain outside scope. **Amended by ADR 0008 (proposed).**
+
+**Proposal status — Amended by ADR 0008 (proposed):** The marked passages describe the pending [ADR 0008](../adr/0008-two-tier-general-atlas.md) proposal. They do not authorize publication or override accepted gates before owner approval and separately reviewed implementation. Existing claim-only validators remain in force until the practical-guidance schema and publication boundary are implemented.
 
 Its core promise is:
 
-> Select any trainable structure on a human body, understand what it does, see how exercises load it, and inspect the evidence and uncertainty behind every meaningful claim.
+> Select any trainable structure on a human body, understand what it does, explore relevant movements and clearly labelled practical guidance, and inspect the evidence and uncertainty behind every scientific claim.
 
-The experience should feel like a cinematic anatomy museum combined with a restrained scientific journal. A user may begin with the body, a muscle, an exercise, a movement, or a question. Every route converges on the same structured records and atomic claims, so explanations and citations remain consistent across the site.
+**Amended by ADR 0008 (proposed).**
+
+The experience should feel like a cinematic anatomy museum combined with a restrained scientific journal. A user may begin with the body, a muscle, an exercise, a movement, or a question. Every route converges on the same structured records: scientific assertions use reviewed atomic claims; coaching instructions use typed `PracticalGuide` records labelled “Practical guidance, not evidence-graded”. Explanations, citations, and the distinction between tiers remain consistent across the site. **Amended by ADR 0008 (proposed).**
 
 The first release is intentionally finite:
 
 - All major trainable skeletal-muscle groups, with subdivisions only when they materially change function or training decisions.
-- Approximately 75–120 cornerstone resistance exercises.
+- Approximately 75–120 cornerstone movements across strength, bodyweight training, mobility, and conditioning; the final mix still requires catalog approval. **Amended by ADR 0008 (proposed).**
 - A deeply polished 3D explorer with accessible non-3D equivalents.
 - High-quality muscle, exercise, comparison, evidence, glossary, and methodology pages.
 - Claim-level citations, evidence certainty, applicability, and uncertainty labels.
+- Separate setup instructions, execution cues, variations, and general practice notes labelled “Practical guidance, not evidence-graded”; no certainty badges or implied scientific endorsement. **Amended by ADR 0008 (proposed).**
 - No accounts, subscriptions, individual behavioral or workout/progress tracking, program generation, community, nutrition, rehabilitation, or unrestricted AI chat. Minimal aggregate product analytics is optional under Section 11.8.
 
 The site may later add a constrained question-answering interface, but only after the approved knowledge graph is large enough to ground every answer. Such an interface must retrieve from approved claims and source records; it must never answer from unconstrained model memory.
@@ -50,8 +55,8 @@ The site may later add a constrained question-answering interface, but only afte
 1. **Evidence is a visible product feature.** Citations, study type, certainty, applicability, and update status must be understandable without opening a methodology paper.
 2. **The anatomy model is navigation, not decoration.** Every selectable structure must map to a stable content identifier and meaningful related content.
 3. **No fake precision.** Do not turn ambiguous literature into exact rankings, percentages, activation scores, or universal prescriptions.
-4. **Show uncertainty without becoming unusable.** Each page needs a clear practical takeaway followed by deeper evidence detail.
-5. **Separate fact, synthesis, and inference.** Users should be able to distinguish established anatomy, observed study results, the project's synthesis, and practical interpretation.
+4. **Show uncertainty without becoming unusable.** Evidence-backed takeaways must match reviewed claims and their certainty. Ungraded coaching instructions belong in a separate `PracticalGuide` block labelled “Practical guidance, not evidence-graded”. **Amended by ADR 0008 (proposed).**
+5. **Separate fact, synthesis, inference, and coaching guidance.** Users must distinguish established anatomy, observed study results, reviewed synthesis, and non-graded practical instructions. Guidance cannot inherit a grade from nearby claims, citations, or anatomy visuals. **Amended by ADR 0008 (proposed).**
 6. **Static-first by default.** The initial product does not need accounts or a runtime database. Static delivery improves speed, cost, security, reproducibility, and resilience.
 7. **Progressive enhancement.** Core learning and navigation must work when WebGL is unavailable, data saving is enabled, motion is reduced, or assistive technology is used.
 8. **One canonical fact, many presentations.** A claim is authored and reviewed once, then reused by muscle pages, exercise pages, comparisons, tooltips, search, and future interfaces.
@@ -60,7 +65,8 @@ The site may later add a constrained question-answering interface, but only afte
 
 ### 2.2 Explicitly prohibited behavior
 
-- Publishing a factual training claim without a claim record and at least one valid supporting source.
+- Publishing a factual anatomy or training assertion without an independently reviewed `Claim` record and valid supporting `Source` records under Section 9. This includes factual rationales inside practical guidance; setup instructions and contextual coaching preferences may use `PracticalGuide` only when they make no unsupported scientific assertion. **Amended by ADR 0008 (proposed).**
+- Presenting practical guidance as evidence-graded, omitting “Practical guidance, not evidence-graded”, or using its label to bypass claim review for effectiveness, comparative, or safety assertions. **Amended by ADR 0008 (proposed).**
 - Using a model's internal knowledge, a search-result snippet, or another website's summary as the final source.
 - Citing a paper merely because its topic is related; the cited source must support the exact nearby claim.
 - Presenting EMG amplitude as a direct measurement of hypertrophy.
@@ -131,11 +137,12 @@ The Core Web Vitals thresholds above follow Google's current published guidance 
 - Front, back, left, right, focus, isolate, and reset views.
 - Skin/surface, superficial musculature, deep-muscle subsets where training-relevant, and skeleton context where useful.
 - Text search, command-style quick search, filters, breadcrumbs, related entities, and deep links.
-- Muscle, muscle subdivision, exercise, joint action, equipment, movement pattern, claim, source, glossary, methodology, attribution, correction, and changelog records.
-- 75–120 exercises selected for coverage and usefulness, not novelty.
+- Muscle, muscle subdivision, exercise, joint action, equipment, movement pattern, claim, source, glossary, methodology, attribution, correction, and changelog records, plus separately typed `PracticalGuide` records after schema/publication-gate implementation. **Amended by ADR 0008 (proposed).**
+- 75–120 movements selected for coverage and usefulness across strength, bodyweight training, mobility, and conditioning; no new catalog approval is implied. **Amended by ADR 0008 (proposed).**
 - Side-by-side comparison for two exercises.
 - Static source pages with DOI/PMID links and all claims supported by each source.
 - Evidence grades, claim status, applicability tags, and plain-language uncertainty.
+- Clearly separated practical coaching blocks labelled “Practical guidance, not evidence-graded”, without certainty badges or scientific audit stamps. Factual rationales still render as reviewed claims. **Amended by ADR 0008 (proposed).**
 - Citation export for individual sources in a common style or structured metadata.
 - Source correction/retraction status.
 - Accessible list-based anatomy explorer and reduced-motion/non-WebGL modes.
@@ -157,6 +164,8 @@ The Core Web Vitals thresholds above follow Google's current published guidance 
 - “Muscle activation percentages” or pseudo-quantitative heat maps.
 - Native mobile apps.
 - Localization beyond preparing the architecture for later translation.
+
+**Amended by ADR 0008 (proposed):** Broader movement coverage and practical cues do not lift these exclusions. Practical guidance does not authorize programs, individualized prescriptions, medical or rehabilitation advice, unsupported outcome claims, or context-free rankings.
 
 ### 4.3 Initial anatomy coverage
 
@@ -503,9 +512,11 @@ Reject any candidate with license clarity below 4/5, regardless of total score.
 
 ## 9. Scientific evidence and citation system
 
+**Amended by ADR 0008 (proposed):** This section governs the evidence-graded layer across strength, bodyweight training, mobility, and conditioning. The separate `PracticalGuide` layer covers observable coaching instructions and contextual practice notes labelled “Practical guidance, not evidence-graded”. It carries no certainty grade or scientific approval. Any factual rationale, comparative benefit, adaptation, or safety assertion remains subject to the existing `Claim`/`Source` model and all applicable review and publication gates. Proposed guidance support does not change current records or validators.
+
 ### 9.1 Why a custom system is required
 
-Resistance-training questions combine several evidence families that cannot be ranked by one simplistic pyramid:
+Training questions across the expanded movement scope combine several evidence families that cannot be ranked by one simplistic pyramid. **Amended by ADR 0008 (proposed).**
 
 - Descriptive anatomy and terminology.
 - Biomechanical modeling and direct measurements.
@@ -528,7 +539,7 @@ Use established methods as references, while explicitly stating that this projec
 
 ### 9.3 Claim taxonomy
 
-Every publishable assertion must use one of these claim types:
+Every publishable scientific assertion must use one of these claim types. `PracticalGuide` is a separate non-graded record, not another certainty level or an exemption for unsupported factual assertions. The existing practical-synthesis claim type remains graded and supported by reviewed claims. **Amended by ADR 0008 (proposed).**
 
 | Claim type | Example form | Preferred evidence |
 |---|---|---|
@@ -544,6 +555,8 @@ Every publishable assertion must use one of these claim types:
 ### 9.4 Evidence certainty scale
 
 Rate certainty for each claim, not each article or page.
+
+**Amended by ADR 0008 (proposed):** Never rate a `PracticalGuide` or imply that a nearby claim's certainty applies to its coaching cues. “Not evidence-graded” does not mean the `very-low` claim grade; an uncertain scientific assertion still requires a reviewed claim.
 
 **High**
 
@@ -662,6 +675,8 @@ scale with claim risk:
 Every claim still receives independent citation-entailment review. A claim
 contradicted during review moves to the full pipeline. Search and screening
 records are kept once per wave and topic and reused across records.
+
+**Amended by ADR 0008 (proposed):** The table applies to all evidence-graded claims, including practical-synthesis claims and any factual claim used to justify guidance. Routine `PracticalGuide` instructions do not require a thirteen-stage scientific review per cue; they require typed validation, editorial boundary checks, UX/accessibility checks, and owner publication approval under a separately implemented guidance gate. Code controlling either tier's publication is Publish-tier work. No graded claim loses any required review, source-status check, or owner-approved manifest requirement.
 
 ### 9.9 Full-text and copyright rules
 

@@ -25,6 +25,7 @@ copying assumed limits from model memory.
 | [0005](0005-zero-cost-infrastructure-model.md)         | $0/month infrastructure model at three traffic scenarios | Accepted                                      |
 | [0006](0006-execution-quality-and-validation-gates.md) | Execution quality and validation gates                   | Accepted (review-count rules amended by 0007) |
 | [0007](0007-throughput-and-parallel-delivery.md)       | Throughput, risk-tiered review, and parallel delivery    | Accepted                                      |
+| [0008](0008-two-tier-general-atlas.md)                 | Two-tier general training atlas                          | Proposed (pending owner approval)             |
 
 ## Recorded external facts
 

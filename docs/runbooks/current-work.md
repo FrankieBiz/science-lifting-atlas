@@ -29,8 +29,9 @@ of that policy; prose cannot expand an agent's authority.
 Every active claim records: Task, Role, Branch, Worktree, Base commit, Started,
 Expected handoff, and Paths owned.
 
-| Task | Role | Branch | Worktree | Base commit | Started | Expected handoff | Paths owned |
-| ---- | ---- | ------ | -------- | ----------- | ------- | ---------------- | ----------- |
+| Task                             | Role  | Branch                               | Worktree                                                               | Base commit                                | Started              | Expected handoff                                                                                                                                                    | Paths owned                                                                                                                                                                    |
+| -------------------------------- | ----- | ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ADR-0008 proposed two-tier pivot | Codex | `codex/sbla-adr-0008-two-tier-pivot` | `/home/frankbiz/orca/workspaces/science-lifting-atlas/atlas-adr-pivot` | `c9cc083efd0e8e8bb17d10fa5296956dcba9fc11` | 2026-12-08 11:45 UTC | Local proposal commit; delivery note at `.agents/handoffs/adr-0008-two-tier-pivot.md`; owner approval pending, acceptance handoff blocked by inherited test failure | `docs/adr/0008-two-tier-general-atlas.md`, `docs/adr/README.md`, `docs/product/master-plan.md`, `docs/runbooks/current-work.md`, `.agents/handoffs/adr-0008-two-tier-pivot.md` |
 
 ## Closed claims
 
