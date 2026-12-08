@@ -1,6 +1,6 @@
 # ADR 0008 — Two-tier general training atlas
 
-- Status: Proposed (pending owner approval)
+- Status: Accepted (approved by the owner as proposed on 2026-12-08)
 - Date: 2026-12-08
 - Task: Owner-requested Option A pivot
 - Supersedes: on acceptance, the resistance-training-only scope in master plan
