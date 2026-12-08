@@ -247,8 +247,8 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
 
 <style>
   .claim-card {
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    background: var(--color-bg-surface, #12151a);
     border-radius: var(--radius-md, 8px);
     padding: 1.25rem;
     display: flex;
@@ -260,8 +260,8 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
   }
 
   .claim-card:hover {
-    border-color: var(--color-border-strong, rgb(142 160 173 / 35%));
-    background: var(--color-bg-elevated, #162230);
+    border-color: var(--color-border-strong, rgb(255 255 255 / 16%));
+    background: var(--color-bg-elevated, #181c23);
   }
 
   .claim-card__header {
@@ -285,7 +285,7 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     border-radius: var(--radius-sm, 4px);
     font-size: 0.6875rem;
     font-weight: 500;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -317,15 +317,15 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
 
   .claim-type-tag {
     font-size: 0.6875rem;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
 
   .claim-unpublished-tag {
     font-size: 0.6875rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--color-certainty-moderate, #f59e0b);
@@ -337,17 +337,17 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
   .claim-warning-tag {
     font-size: 0.625rem;
     padding: 0.15rem 0.4rem;
-    border-radius: 3px;
+    border-radius: 4px;
     background: rgb(245 158 11 / 20%);
     color: #f59e0b;
     border: 1px solid rgb(245 158 11 / 30%);
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 
   .claim-card__id {
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.625rem;
-    color: var(--color-text-tertiary, #5c7080);
+    color: var(--color-text-tertiary, #8a9099);
   }
 
   .claim-card__body {
@@ -356,13 +356,13 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
 
   .claim-statement {
     margin: 0;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     font-size: 0.9375rem;
   }
 
   .claim-statement--formal {
-    color: #cad6e2;
-    font-style: italic;
+    color: #c9cdd3;
+    font-style: normal;
   }
 
   .claim-card__controls {
@@ -375,10 +375,10 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     align-items: center;
     gap: 0.4rem;
     padding: 0.25rem 0.5rem;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: 4px;
     background: transparent;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     font-size: 0.75rem;
     cursor: pointer;
     transition:
@@ -389,12 +389,12 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
   }
 
   .claim-toggle-btn:hover {
-    color: var(--color-text-primary, #e8e3d7);
-    background: rgba(142, 160, 173, 0.1);
+    color: var(--color-text-primary, #ecebe6);
+    background: rgb(255 255 255 / 8%);
   }
 
   .claim-card__drawer {
-    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-top: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     padding-top: 0.75rem;
   }
 
@@ -404,8 +404,8 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     justify-content: space-between;
     cursor: pointer;
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
     list-style: none;
     user-select: none;
   }
@@ -438,15 +438,15 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     margin-bottom: 0.25rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 
   .claim-qualifiers ul {
     margin: 0;
     padding-left: 1.25rem;
-    color: #9cb1c2;
+    color: #a1a6ae;
   }
 
   .claim-sources__list {
@@ -460,8 +460,8 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
 
   .claim-source-item {
     padding: 0.5rem 0.65rem;
-    background: var(--color-bg-base, #080e13);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 12%));
+    background: var(--color-bg-base, #0b0d10);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: 4px;
     display: flex;
     flex-direction: column;
@@ -476,9 +476,9 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
 
   .source-role-pill {
     padding: 0.1rem 0.35rem;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
   }
 
@@ -498,7 +498,7 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
   }
 
   .source-title-link {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     text-decoration: none;
     font-weight: 500;
   }
@@ -512,22 +512,22 @@ const typeLabel = typeLabels[claim.type] ?? claim.type;
     align-items: center;
     gap: 0.4rem;
     font-size: 0.75rem;
-    color: var(--color-text-tertiary, #5c7080);
+    color: var(--color-text-tertiary, #8a9099);
     flex-wrap: wrap;
   }
 
   .locator-text {
-    color: #7b8f9e;
-    font-style: italic;
+    color: #8a9099;
+    font-style: normal;
   }
 
   .external-source-link {
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     text-decoration: none;
     font-size: 0.8125rem;
   }
 
   .external-source-link:hover {
-    color: #38bdf8;
+    color: var(--color-accent-text, #e8857b);
   }
 </style>

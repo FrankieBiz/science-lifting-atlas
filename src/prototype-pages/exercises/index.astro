@@ -172,20 +172,20 @@ const description =
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
+    color: #d46a5f;
   }
 
   .plate-number {
     font-weight: 600;
-    color: #2dd4bf;
+    color: var(--color-accent-text, #e8857b);
   }
 
   .plate-divider {
-    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+    color: var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .page-title {
@@ -193,14 +193,14 @@ const description =
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 500;
     letter-spacing: -0.03em;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .page-desc {
     margin: 0;
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .exercises-grid {
@@ -210,9 +210,9 @@ const description =
   }
 
   .exercise-card {
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    background: var(--color-bg-surface, #0f1822);
-    border-radius: var(--radius-lg, 14px);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    background: var(--color-bg-surface, #12151a);
+    border-radius: var(--radius-md, 8px);
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
@@ -225,8 +225,8 @@ const description =
   }
 
   .exercise-card:hover {
-    border-color: var(--color-border-strong, rgb(142 160 173 / 35%));
-    background: var(--color-bg-elevated, #162230);
+    border-color: var(--color-border-strong, rgb(255 255 255 / 16%));
+    background: var(--color-bg-elevated, #181c23);
   }
 
   .exercise-card__top {
@@ -239,7 +239,7 @@ const description =
     padding: 0.15rem 0.55rem;
     border-radius: 4px;
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -251,13 +251,13 @@ const description =
 
   .ex-pill--isolation {
     background: rgb(212 106 95 / 18%);
-    color: #e07267;
+    color: #e8857b;
   }
 
   .ex-id {
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
-    color: var(--color-text-tertiary, #5c7080);
+    font-family: var(--font-mono);
+    color: var(--color-text-tertiary, #8a9099);
   }
 
   .exercise-card__title {
@@ -267,28 +267,28 @@ const description =
   }
 
   .exercise-card__title a {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     text-decoration: none;
   }
 
   .exercise-card__kinematics {
     margin: -0.35rem 0 0;
     font-size: 0.75rem;
-    color: #6aafa3;
-    font-family: ui-monospace, monospace;
+    color: #d46a5f;
+    font-family: var(--font-mono);
   }
 
   .exercise-card__desc {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .exercise-specs {
     margin: 0;
     padding: 0.75rem 0;
-    border-block: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-block: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -302,13 +302,13 @@ const description =
   }
 
   .exercise-specs dt {
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
   }
 
   .exercise-specs dd {
     margin: 0;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .exercise-card__actions {
@@ -323,7 +323,7 @@ const description =
   .action-btn {
     font-size: 0.8125rem;
     font-weight: 500;
-    color: #38bdf8;
+    color: var(--color-accent-text, #e8857b);
     text-decoration: none;
   }
 
@@ -333,10 +333,10 @@ const description =
 
   .compare-btn {
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     text-decoration: none;
     padding: 0.25rem 0.5rem;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: 4px;
     transition:
       color var(--motion-fast, 120ms ease-out),
@@ -346,8 +346,8 @@ const description =
   }
 
   .compare-btn:hover {
-    color: var(--color-text-primary, #e8e3d7);
-    background: var(--color-bg-elevated, #162230);
+    color: var(--color-text-primary, #ecebe6);
+    background: var(--color-bg-elevated, #181c23);
   }
 
   @media (max-width: 58rem) {

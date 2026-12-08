@@ -144,8 +144,8 @@ const claimLinks = Object.fromEntries(
             <stop offset="100%" stop-color="#80261c"></stop>
           </linearGradient>
           <linearGradient id="bone-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d9e2ec"></stop>
-            <stop offset="100%" stop-color="#7b8e9f"></stop>
+            <stop offset="0%" stop-color="#dad8d3"></stop>
+            <stop offset="100%" stop-color="#8a9099"></stop>
           </linearGradient>
           <linearGradient
             id="cartilage-grad"
@@ -154,8 +154,8 @@ const claimLinks = Object.fromEntries(
             x2="100%"
             y2="100%"
           >
-            <stop offset="0%" stop-color="#8ea0ad"></stop>
-            <stop offset="100%" stop-color="#486581"></stop>
+            <stop offset="0%" stop-color="#a1a6ae"></stop>
+            <stop offset="100%" stop-color="#4a4f58"></stop>
           </linearGradient>
         </defs>
 
@@ -166,8 +166,8 @@ const claimLinks = Object.fromEntries(
           width="780"
           height="630"
           rx="12"
-          fill="#0a0f16"
-          stroke="rgb(142 160 173 / 15%)"
+          fill="#0b0d10"
+          stroke="rgb(255 255 255 / 8%)"
           stroke-width="1"></rect>
         <circle cx="480" cy="300" r="260" fill="url(#plate-bg-glow)"></circle>
 
@@ -177,14 +177,14 @@ const claimLinks = Object.fromEntries(
           y1="20"
           x2="400"
           y2="630"
-          stroke="rgb(142 160 173 / 10%)"
+          stroke="rgb(255 255 255 / 8%)"
           stroke-dasharray="4 6"></line>
         <line
           x1="20"
           y1="325"
           x2="780"
           y2="325"
-          stroke="rgb(142 160 173 / 10%)"
+          stroke="rgb(255 255 255 / 8%)"
           stroke-dasharray="4 6"></line>
 
         <!-- SKELETAL LAYER -->
@@ -193,7 +193,7 @@ const claimLinks = Object.fromEntries(
           <path
             d="M260,80 Q400,90 540,80 Q640,110 700,200 Q740,300 710,480 Q620,580 400,600 Q180,580 90,480 Q60,300 100,200 Q160,110 260,80 Z"
             fill="none"
-            stroke="rgb(142 160 173 / 15%)"
+            stroke="rgb(255 255 255 / 8%)"
             stroke-width="1.5"
             stroke-dasharray="2 4"></path>
 
@@ -203,7 +203,7 @@ const claimLinks = Object.fromEntries(
             y1="80"
             x2="400"
             y2="580"
-            stroke="rgb(142 160 173 / 25%)"
+            stroke="rgb(255 255 255 / 8%)"
             stroke-width="3"></line>
 
           <!-- Clavicle (Collar Bone) -->
@@ -214,7 +214,7 @@ const claimLinks = Object.fromEntries(
             data-label="Clavicle"
             d="M385,130 C450,115 540,105 630,140 C645,146 642,160 625,155 C535,125 450,135 385,148 Z"
             fill="url(#bone-grad)"
-            stroke="#162230"
+            stroke="#181c23"
             stroke-width="1.5"
             tabindex="0"
             role="button"
@@ -228,7 +228,7 @@ const claimLinks = Object.fromEntries(
             data-label="Sternum (Breastbone)"
             d="M380,135 L420,135 L425,180 L418,340 L400,380 L382,340 L375,180 Z"
             fill="url(#bone-grad)"
-            stroke="#162230"
+            stroke="#181c23"
             stroke-width="1.5"
             tabindex="0"
             role="button"
@@ -279,7 +279,7 @@ const claimLinks = Object.fromEntries(
             data-label="Humerus (Bicipital Crest)"
             d="M660,170 C690,185 710,210 705,250 L685,420 C680,440 660,440 655,420 L665,250 C665,225 650,200 640,185 Z"
             fill="url(#bone-grad)"
-            stroke="#162230"
+            stroke="#181c23"
             stroke-width="1.5"
             tabindex="0"
             role="button"
@@ -337,7 +337,7 @@ const claimLinks = Object.fromEntries(
             data-id="pectoralis-major-tendon"
             data-label="Humeral Bilaminar Tendon Footprint"
             d="M665,225 L675,230 L672,255 L662,250 Z"
-            fill="#dbe4ee"
+            fill="#dad8d3"
             stroke="#d46a5f"
             stroke-width="2"
             tabindex="0"
@@ -978,7 +978,7 @@ const claimLinks = Object.fromEntries(
             ctx2d.scale(1, Math.max(0.5, Math.min(1.5, 1 + angleX * 0.3)));
 
             // Torso grid silhouette
-            ctx2d.strokeStyle = 'rgba(142, 160, 173, 0.15)';
+            ctx2d.strokeStyle = 'rgb(255 255 255 / 8%)';
             ctx2d.lineWidth = 1;
             for (let r = 80; r < 240; r += 40) {
               ctx2d.beginPath();
@@ -999,7 +999,7 @@ const claimLinks = Object.fromEntries(
             ctx2d.stroke();
 
             // Clavicle & Sternum accents
-            ctx2d.strokeStyle = '#e8e3d7';
+            ctx2d.strokeStyle = '#ecebe6';
             ctx2d.lineWidth = 3;
             ctx2d.beginPath();
             ctx2d.moveTo(-50, -70);
@@ -1054,11 +1054,11 @@ const claimLinks = Object.fromEntries(
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    background: var(--color-bg-surface, #0f1822);
-    border-radius: var(--radius-lg, 14px);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    background: var(--color-bg-surface, #12151a);
+    border-radius: var(--radius-md, 8px);
     padding: clamp(1rem, 2.5vw, 1.75rem);
-    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 40%);
+    box-shadow: var(--shadow-float, 0 4px 12px rgb(0 0 0 / 8%));
   }
 
   .anatomy-workbench__toolbar {
@@ -1068,7 +1068,7 @@ const claimLinks = Object.fromEntries(
     gap: 1.5rem;
     flex-wrap: wrap;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-bottom: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .toolbar-group {
@@ -1081,25 +1081,25 @@ const claimLinks = Object.fromEntries(
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
   }
 
   .pill-segmented {
     display: inline-flex;
     padding: 2px;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: var(--radius-md, 8px);
-    background: var(--color-bg-base, #080e13);
+    background: var(--color-bg-base, #0b0d10);
   }
 
   .pill-btn {
     padding: 0.35rem 0.75rem;
     border: none;
     background: transparent;
-    border-radius: 6px;
+    border-radius: 4px;
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     cursor: pointer;
     transition:
       color var(--motion-fast, 120ms ease-out),
@@ -1109,22 +1109,22 @@ const claimLinks = Object.fromEntries(
   }
 
   .pill-btn:hover {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .pill-btn--active {
-    background: var(--color-bg-elevated, #162230);
-    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #181c23);
+    color: var(--color-text-primary, #ecebe6);
     font-weight: 500;
   }
 
   .reset-view-btn,
   .reset-camera-btn {
     padding: 0.35rem 0.75rem;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: var(--radius-md, 8px);
     background: transparent;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     font-size: 0.75rem;
     cursor: pointer;
     transition:
@@ -1136,8 +1136,8 @@ const claimLinks = Object.fromEntries(
 
   .reset-view-btn:hover,
   .reset-camera-btn:hover {
-    color: var(--color-text-primary, #e8e3d7);
-    background: rgba(142, 160, 173, 0.1);
+    color: var(--color-text-primary, #ecebe6);
+    background: rgb(255 255 255 / 8%);
   }
 
   .anatomy-workbench__stage {
@@ -1150,8 +1150,8 @@ const claimLinks = Object.fromEntries(
   .stage-viewport {
     position: relative;
     border-radius: var(--radius-md, 8px);
-    background: #0a0f16;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    background: #0b0d10;
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     overflow: hidden;
   }
 
@@ -1184,7 +1184,7 @@ const claimLinks = Object.fromEntries(
   }
 
   .bone:hover {
-    filter: drop-shadow(0 0 8px rgba(142, 160, 173, 0.8));
+    filter: drop-shadow(0 0 8px rgb(255 255 255 / 16%));
   }
 
   .bone.selected {
@@ -1196,7 +1196,7 @@ const claimLinks = Object.fromEntries(
     position: relative;
     width: 100%;
     min-height: 480px;
-    background: #0a0f16;
+    background: #0b0d10;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1223,14 +1223,14 @@ const claimLinks = Object.fromEntries(
     max-width: 100%;
     height: auto;
     border-radius: 8px;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .poster-caption {
     margin: 0.75rem 0 0;
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
   }
 
   .viewport-3d-controls {
@@ -1250,19 +1250,19 @@ const claimLinks = Object.fromEntries(
 
   .control-tip {
     font-size: 0.6875rem;
-    color: var(--color-text-secondary, #8ea0ad);
-    background: rgba(8, 14, 19, 0.85);
+    color: var(--color-text-secondary, #a1a6ae);
+    background: rgba(11, 13, 16, 0.85);
     padding: 0.25rem 0.6rem;
     border-radius: 4px;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
-    font-family: ui-monospace, monospace;
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    font-family: var(--font-mono);
   }
 
   /* Inspector Card */
   .inspector-card {
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: var(--radius-md, 8px);
-    background: var(--color-bg-base, #080e13);
+    background: var(--color-bg-base, #0b0d10);
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -1274,9 +1274,9 @@ const claimLinks = Object.fromEntries(
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     background: rgb(212 106 95 / 20%);
-    color: #e07267;
+    color: #e8857b;
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -1285,14 +1285,14 @@ const claimLinks = Object.fromEntries(
     margin: 0.4rem 0 0.2rem;
     font-size: 1.125rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .inspector-latin {
     margin: 0;
     font-size: 0.8125rem;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-style: italic;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-style: normal;
   }
 
   .inspector-card__body {
@@ -1307,14 +1307,14 @@ const claimLinks = Object.fromEntries(
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     margin-bottom: 0.2rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 
   .field-value {
     margin: 0;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     line-height: 1.45;
   }
 
@@ -1328,16 +1328,16 @@ const claimLinks = Object.fromEntries(
     display: inline-block;
     padding: 0.25rem 0.55rem;
     border-radius: 4px;
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
-    color: #38bdf8;
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    color: var(--color-accent-text, #e8857b);
     text-decoration: none;
     font-size: 0.75rem;
   }
 
   .tag-link:hover {
-    background: var(--color-bg-elevated, #162230);
-    border-color: #38bdf8;
+    background: var(--color-bg-elevated, #181c23);
+    border-color: var(--color-accent, #d46a5f);
   }
 
   .inspector-claims {
@@ -1352,9 +1352,9 @@ const claimLinks = Object.fromEntries(
   .claim-ref-link {
     display: block;
     padding: 0.4rem 0.5rem;
-    background: var(--color-bg-surface, #0f1822);
+    background: var(--color-bg-surface, #12151a);
     border-radius: 4px;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     text-decoration: none;
     font-size: 0.75rem;
     line-height: 1.35;
@@ -1362,13 +1362,13 @@ const claimLinks = Object.fromEntries(
   }
 
   .claim-ref-link:hover {
-    color: #2dd4bf;
-    background: var(--color-bg-elevated, #162230);
+    color: var(--color-accent-text, #e8857b);
+    background: var(--color-bg-elevated, #181c23);
   }
 
   .inspector-card__footer {
     padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-top: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .inspector-action-btn {
@@ -1377,9 +1377,9 @@ const claimLinks = Object.fromEntries(
     text-align: center;
     padding: 0.55rem;
     border-radius: var(--radius-md, 8px);
-    background: var(--color-bg-elevated, #162230);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 25%));
-    color: var(--color-text-primary, #e8e3d7);
+    background: var(--color-bg-elevated, #181c23);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    color: var(--color-text-primary, #ecebe6);
     text-decoration: none;
     font-size: 0.8125rem;
     font-weight: 500;
