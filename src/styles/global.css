@@ -1,36 +1,39 @@
 :root {
   color-scheme: dark;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  background: #080e13;
-  color: #e8e3d7;
+  font-family: var(--font-sans);
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
 :root {
-  /* Design tokens — the source of truth is DESIGN.md. */
-  --color-bg-base: #080e13;
-  --color-bg-surface: #0f1822;
-  --color-bg-elevated: #162230;
-  --color-bg-overlay: rgb(8 14 19 / 85%);
-  --color-border-subtle: rgb(142 160 173 / 15%);
-  --color-border-strong: rgb(142 160 173 / 35%);
-  --color-text-primary: #e8e3d7;
-  --color-text-secondary: #8ea0ad;
-  --color-text-tertiary: #5c7080;
-  --color-accent-muscle: #d46a5f;
+  /* Design tokens — the source of truth is DESIGN.md. One palette: stepped
+     neutral charcoal, one coral accent, semantic colours only on evidence tags. */
+  --color-bg-base: #0b0d10;
+  --color-bg-surface: #12151a;
+  --color-bg-elevated: #181c23;
+  --color-bg-overlay: rgb(11 13 16 / 85%);
+  --color-border-subtle: rgb(255 255 255 / 8%);
+  --color-border-strong: rgb(255 255 255 / 16%);
+  --color-text-primary: #ecebe6;
+  --color-text-secondary: #a1a6ae;
+  --color-text-tertiary: #8a9099;
+  --color-accent: #d46a5f;
+  --color-accent-text: #e8857b;
+  --color-accent-muscle: var(--color-accent);
   --color-accent-muscle-glow: rgb(212 106 95 / 25%);
+  --color-on-accent: #0b0d10;
   --color-certainty-established: #2dd4bf;
   --color-certainty-high: #38bdf8;
   --color-certainty-moderate: #f59e0b;
   --color-certainty-low: #a78bfa;
   --color-danger: #ef4444;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Consolas, monospace;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -39,10 +42,12 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-full: 9999px;
+  --radius-sm: 4px; /* badges, kbd */
+  --radius-md: 8px; /* inputs, buttons, cards */
+  --radius-lg: 12px; /* modals, sheets */
+  --radius-full: 9999px; /* toggle pills only */
+  --shadow-float: 0 4px 12px rgb(0 0 0 / 8%); /* floating layers only */
+  --focus-ring: 2px solid var(--color-accent);
   --motion-fast: 120ms ease-out;
   --motion-medium: 220ms cubic-bezier(0.16, 1, 0.3, 1);
   --motion-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,7 +59,7 @@
 
 html {
   min-width: 20rem;
-  background: #080e13;
+  background: #0b0d10;
 }
 
 body {
@@ -64,9 +69,7 @@ body {
      (tables, plates) scrolls inside its own wrapper instead of the page. */
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 68% 46%, rgb(212 106 95 / 8%), transparent 28rem),
-    linear-gradient(135deg, #080e13 0%, #0b1319 56%, #070c10 100%);
+  background: var(--color-bg-base);
 }
 
 body > main {
@@ -83,8 +86,8 @@ a {
   z-index: 10;
   padding: 0.75rem 1rem;
   translate: 0 -110%;
-  background: #e8e3d7;
-  color: #080e13;
+  background: #ecebe6;
+  color: #0b0d10;
 }
 
 .skip-link:focus {
@@ -97,15 +100,15 @@ footer {
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem clamp(1.25rem, 4vw, 4rem);
-  color: #8ea0ad;
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  color: #a1a6ae;
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .masthead {
-  border-bottom: 1px solid rgb(142 160 173 / 18%);
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
 }
 
 .wordmark {
@@ -122,8 +125,8 @@ footer {
   place-items: center;
   border: 1px solid rgb(212 106 95 / 64%);
   border-radius: 50%;
-  color: #e8e3d7;
-  font-family: 'Iowan Old Style', Georgia, serif;
+  color: #ecebe6;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
 }
 
@@ -150,14 +153,13 @@ footer {
   justify-self: center;
   width: min(58vw, 35rem);
   aspect-ratio: 4 / 5;
-  filter: drop-shadow(0 2rem 5rem rgb(0 0 0 / 40%));
 }
 
 .plate::before {
   content: '';
   position: absolute;
   inset: 7% 18%;
-  border: 1px solid rgb(142 160 173 / 22%);
+  border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 48% 52% 45% 55% / 36% 38% 62% 64%;
   background:
     linear-gradient(
@@ -179,7 +181,7 @@ footer {
 
 .plate__orbit {
   inset: 0;
-  border: 1px solid rgb(142 160 173 / 18%);
+  border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 50%;
   rotate: -12deg;
 }
@@ -203,7 +205,6 @@ footer {
   translate: -50% -50%;
   border-radius: 50%;
   background: #d46a5f;
-  box-shadow: 0 0 2.5rem rgb(212 106 95 / 70%);
 }
 
 .introduction {
@@ -212,8 +213,8 @@ footer {
 
 .eyebrow {
   margin: 0 0 1.5rem;
-  color: #6aafa3;
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  color: #d46a5f;
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -221,7 +222,7 @@ footer {
 
 h1 {
   margin: 0;
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(3.25rem, 7vw, 7.25rem);
   font-weight: 400;
   letter-spacing: -0.055em;
@@ -231,16 +232,16 @@ h1 {
 
 .thesis {
   margin: 2rem 0 0;
-  color: #e8e3d7;
+  color: #ecebe6;
   font-size: clamp(1.125rem, 2vw, 1.5rem);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.35;
 }
 
 .status {
   max-width: 34rem;
   margin: 1.25rem 0 0;
-  color: #8ea0ad;
+  color: #a1a6ae;
   font-size: 0.9375rem;
   line-height: 1.65;
 }
@@ -250,7 +251,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: clamp(2rem, 8vw, 6rem) 0 0;
-  border-block: 1px solid rgb(142 160 173 / 18%);
+  border-block: 1px solid rgb(255 255 255 / 8%);
 }
 
 .scope div {
@@ -259,12 +260,12 @@ h1 {
 
 .scope div + div {
   padding-left: clamp(1rem, 4vw, 4rem);
-  border-left: 1px solid rgb(142 160 173 / 18%);
+  border-left: 1px solid rgb(255 255 255 / 8%);
 }
 
 .scope dt {
-  color: #8ea0ad;
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  color: #a1a6ae;
+  font-family: var(--font-mono);
   font-size: 0.625rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -278,12 +279,41 @@ h1 {
 footer {
   gap: 1rem;
   justify-content: flex-start;
-  border-top: 1px solid rgb(142 160 173 / 18%);
+  border-top: 1px solid rgb(255 255 255 / 8%);
 }
 
 :focus-visible {
-  outline: 2px solid #6aafa3;
-  outline-offset: 0.25rem;
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Interactive states shared by every control (DESIGN.md "States"). */
+:is(a, button, summary, [role='button']):not(:disabled) {
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast),
+    scale var(--motion-fast);
+}
+
+:is(button, [role='button']):not(:disabled, [aria-disabled='true']):active {
+  scale: 0.98;
+}
+
+:is(button, [role='button'])[aria-disabled='true'],
+:is(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[aria-busy='true'] {
+  cursor: progress;
+}
+
+.numeric,
+table,
+dl {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 52rem) {
@@ -320,7 +350,7 @@ footer {
 
   .scope div + div {
     padding-left: 0;
-    border-top: 1px solid rgb(142 160 173 / 18%);
+    border-top: 1px solid rgb(255 255 255 / 8%);
     border-left: 0;
   }
 }

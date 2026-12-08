@@ -231,17 +231,17 @@ const claimIds = claimsForPage(
     padding: 0;
     list-style: none;
     font-size: 0.75rem;
-    font-family: ui-monospace, monospace;
-    color: var(--color-text-tertiary, #5c7080);
+    font-family: var(--font-mono);
+    color: var(--color-text-tertiary, #8a9099);
   }
 
   .breadcrumb-list a {
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     text-decoration: none;
   }
 
   .breadcrumb-list a:hover {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .muscle-header {
@@ -255,16 +255,16 @@ const claimIds = claimsForPage(
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
+    color: #d46a5f;
   }
 
   .plate-number {
     font-weight: 600;
-    color: #2dd4bf;
+    color: var(--color-accent-text, #e8857b);
   }
 
   .muscle-title {
@@ -272,15 +272,15 @@ const claimIds = claimsForPage(
     font-size: clamp(2.25rem, 5vw, 4rem);
     font-weight: 500;
     letter-spacing: -0.03em;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     line-height: 1.05;
   }
 
   .muscle-latin {
     margin: -0.25rem 0 0;
     font-size: 1.125rem;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-style: italic;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-style: normal;
   }
 
   .ontology-tags {
@@ -294,11 +294,11 @@ const claimIds = claimsForPage(
   .onto-pill {
     padding: 0.2rem 0.55rem;
     border-radius: 4px;
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     font-size: 0.6875rem;
-    font-family: ui-monospace, monospace;
-    color: var(--color-text-secondary, #8ea0ad);
+    font-family: var(--font-mono);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .onto-pill--status {
@@ -311,7 +311,7 @@ const claimIds = claimsForPage(
     margin: 0.5rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.6;
-    color: #cbd5e1;
+    color: #c9cdd3;
   }
 
   .section-subheading {
@@ -322,14 +322,14 @@ const claimIds = claimsForPage(
     margin: 0 0 0.35rem;
     font-size: 1.625rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     letter-spacing: -0.02em;
   }
 
   .section-subheading p {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .subdivision-grid {
@@ -339,9 +339,9 @@ const claimIds = claimsForPage(
   }
 
   .subdivision-card {
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    border-radius: var(--radius-lg, 14px);
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    border-radius: var(--radius-md, 8px);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -353,9 +353,9 @@ const claimIds = claimsForPage(
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     background: rgba(212, 106, 95, 0.18);
-    color: #e07267;
+    color: #e8857b;
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -364,20 +364,20 @@ const claimIds = claimsForPage(
     margin: 0;
     font-size: 1.125rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .subdivision-card p {
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.5;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .subdivision-specs {
     margin: 0.5rem 0 0;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-top: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     list-style: none;
     padding-left: 0;
     display: flex;
@@ -387,11 +387,11 @@ const claimIds = claimsForPage(
   }
 
   .subdivision-specs li {
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .subdivision-specs strong {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .exercise-links-grid {
@@ -401,9 +401,9 @@ const claimIds = claimsForPage(
   }
 
   .exercise-link-card {
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    border-radius: var(--radius-lg, 14px);
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    border-radius: var(--radius-md, 8px);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -417,8 +417,8 @@ const claimIds = claimsForPage(
   }
 
   .exercise-link-card:hover {
-    border-color: #38bdf8;
-    background: var(--color-bg-elevated, #162230);
+    border-color: var(--color-accent, #d46a5f);
+    background: var(--color-bg-elevated, #181c23);
   }
 
   .exercise-link-card__top {
@@ -429,7 +429,7 @@ const claimIds = claimsForPage(
 
   .ex-type {
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: #38bdf8;
@@ -439,14 +439,14 @@ const claimIds = claimsForPage(
     margin: 0;
     font-size: 1.25rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .exercise-link-card p {
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.45;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .claims-stack {

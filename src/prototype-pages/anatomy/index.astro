@@ -130,20 +130,20 @@ const description =
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
+    color: #d46a5f;
   }
 
   .plate-number {
     font-weight: 600;
-    color: #2dd4bf;
+    color: var(--color-accent-text, #e8857b);
   }
 
   .plate-divider {
-    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+    color: var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .page-title {
@@ -151,14 +151,14 @@ const description =
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 500;
     letter-spacing: -0.03em;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .page-desc {
     margin: 0;
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .section-header {
@@ -169,8 +169,8 @@ const description =
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
-    font-family: ui-monospace, monospace;
+    color: #d46a5f;
+    font-family: var(--font-mono);
     margin-bottom: 0.35rem;
   }
 
@@ -178,7 +178,7 @@ const description =
     margin: 0;
     font-size: 1.75rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .compartments-grid {
@@ -188,9 +188,9 @@ const description =
   }
 
   .compartment-card {
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    border-radius: var(--radius-lg, 14px);
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    border-radius: var(--radius-md, 8px);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -202,9 +202,9 @@ const description =
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     background: rgba(212, 106, 95, 0.15);
-    color: #e07267;
+    color: #e8857b;
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -213,20 +213,20 @@ const description =
     margin: 0;
     font-size: 1.125rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .compartment-card p {
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.5;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .card-dl {
     margin: 0.5rem 0 0;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-top: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.35rem 0.6rem;
@@ -234,20 +234,20 @@ const description =
   }
 
   .card-dl dt {
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
   }
 
   .card-dl dd {
     margin: 0;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .card-link {
     margin-top: auto;
     padding-top: 0.5rem;
     font-size: 0.8125rem;
-    color: #38bdf8;
+    color: var(--color-accent-text, #e8857b);
     text-decoration: none;
   }
 

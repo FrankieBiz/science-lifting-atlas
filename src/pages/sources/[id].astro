@@ -227,17 +227,17 @@ const authorStr = source.authors
     padding: 0;
     list-style: none;
     font-size: 0.75rem;
-    font-family: ui-monospace, monospace;
-    color: var(--color-text-tertiary, #5c7080);
+    font-family: var(--font-mono);
+    color: var(--color-text-tertiary, #8a9099);
   }
 
   .breadcrumb-list a {
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     text-decoration: none;
   }
 
   .breadcrumb-list a:hover {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .source-header {
@@ -251,20 +251,20 @@ const authorStr = source.authors
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
+    color: #d46a5f;
   }
 
   .plate-number {
     font-weight: 600;
-    color: #2dd4bf;
+    color: var(--color-accent-text, #e8857b);
   }
 
   .plate-divider {
-    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+    color: var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .source-title {
@@ -272,14 +272,14 @@ const authorStr = source.authors
     font-size: clamp(1.75rem, 4vw, 2.75rem);
     font-weight: 500;
     letter-spacing: -0.02em;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     line-height: 1.2;
   }
 
   .source-authors {
     margin: 0;
     font-size: 1rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .meta-badges {
@@ -297,7 +297,7 @@ const authorStr = source.authors
     padding: 0.2rem 0.55rem;
     border-radius: 4px;
     font-size: 0.6875rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
@@ -328,9 +328,9 @@ const authorStr = source.authors
   }
 
   .check-pill {
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
-    color: var(--color-text-secondary, #8ea0ad);
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .external-links {
@@ -345,24 +345,24 @@ const authorStr = source.authors
     display: inline-block;
     padding: 0.5rem 1rem;
     border-radius: var(--radius-md, 8px);
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 30%));
-    color: #38bdf8;
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 16%));
+    color: var(--color-accent-text, #e8857b);
     text-decoration: none;
     font-size: 0.8125rem;
     font-weight: 500;
   }
 
   .pub-btn:hover {
-    background: var(--color-bg-elevated, #162230);
-    border-color: #38bdf8;
+    background: var(--color-bg-elevated, #181c23);
+    border-color: var(--color-accent, #d46a5f);
   }
 
   .doi-text,
   .pmid-text {
     font-size: 0.75rem;
-    font-family: ui-monospace, monospace;
-    color: var(--color-text-tertiary, #5c7080);
+    font-family: var(--font-mono);
+    color: var(--color-text-tertiary, #8a9099);
   }
 
   .section-subheading {
@@ -373,13 +373,13 @@ const authorStr = source.authors
     margin: 0 0 0.35rem;
     font-size: 1.5rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .section-subheading p {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .details-grid {
@@ -389,8 +389,8 @@ const authorStr = source.authors
   }
 
   .detail-card {
-    background: var(--color-bg-surface, #0f1822);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
+    background: var(--color-bg-surface, #12151a);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: var(--radius-md, 8px);
     padding: 1.25rem;
     display: flex;
@@ -402,23 +402,23 @@ const authorStr = source.authors
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
   }
 
   .detail-card p {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .quality-notes-box {
     margin-top: 1.25rem;
     padding: 1rem 1.25rem;
     border-radius: var(--radius-md, 8px);
-    background: var(--color-bg-base, #080e13);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    background: var(--color-bg-base, #0b0d10);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .quality-notes-box strong {
@@ -427,14 +427,14 @@ const authorStr = source.authors
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: #f59e0b;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     margin-bottom: 0.5rem;
   }
 
   .quality-notes-box ul {
     margin: 0;
     padding-left: 1.25rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     font-size: 0.8125rem;
     line-height: 1.5;
   }
@@ -448,9 +448,9 @@ const authorStr = source.authors
   .empty-claims {
     padding: 2rem;
     text-align: center;
-    background: var(--color-bg-surface, #0f1822);
+    background: var(--color-bg-surface, #12151a);
     border-radius: var(--radius-md, 8px);
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     font-size: 0.875rem;
   }
 

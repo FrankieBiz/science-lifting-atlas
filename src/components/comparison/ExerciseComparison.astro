@@ -403,9 +403,9 @@ const comparisonMetrics = [
 
 <style>
   .comparison-tool {
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    background: var(--color-bg-surface, #0f1822);
-    border-radius: var(--radius-lg, 14px);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    background: var(--color-bg-surface, #12151a);
+    border-radius: var(--radius-md, 8px);
     padding: clamp(1rem, 2.5vw, 1.75rem);
     display: flex;
     flex-direction: column;
@@ -418,7 +418,7 @@ const comparisonMetrics = [
     gap: 1.5rem;
     align-items: center;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    border-bottom: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .entity-col {
@@ -432,7 +432,7 @@ const comparisonMetrics = [
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -444,27 +444,27 @@ const comparisonMetrics = [
 
   .entity-badge--cable {
     background: rgb(212 106 95 / 18%);
-    color: #e07267;
+    color: #e8857b;
   }
 
   .entity-title {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .entity-sub {
     margin: 0;
     font-size: 0.8125rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .entity-link {
     display: inline-block;
     margin-top: 0.25rem;
     font-size: 0.75rem;
-    color: #38bdf8;
+    color: var(--color-accent-text, #e8857b);
     text-decoration: none;
   }
 
@@ -476,13 +476,13 @@ const comparisonMetrics = [
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
-    background: var(--color-bg-base, #080e13);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 25%));
+    background: var(--color-bg-base, #0b0d10);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     display: grid;
     place-items: center;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .comparison-tool__tabs {
@@ -495,9 +495,9 @@ const comparisonMetrics = [
   .comp-tab-btn {
     padding: 0.45rem 0.85rem;
     border-radius: var(--radius-md, 8px);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
-    background: var(--color-bg-base, #080e13);
-    color: var(--color-text-secondary, #8ea0ad);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    background: var(--color-bg-base, #0b0d10);
+    color: var(--color-text-secondary, #a1a6ae);
     font-size: 0.75rem;
     cursor: pointer;
     white-space: nowrap;
@@ -509,14 +509,14 @@ const comparisonMetrics = [
   }
 
   .comp-tab-btn:hover {
-    color: var(--color-text-primary, #e8e3d7);
-    background: var(--color-bg-elevated, #162230);
+    color: var(--color-text-primary, #ecebe6);
+    background: var(--color-bg-elevated, #181c23);
   }
 
   .comp-tab-btn--active {
-    background: var(--color-bg-elevated, #162230);
-    color: var(--color-text-primary, #e8e3d7);
-    border-color: #38bdf8;
+    background: var(--color-bg-elevated, #181c23);
+    color: var(--color-text-primary, #ecebe6);
+    border-color: var(--color-accent, #d46a5f);
     font-weight: 500;
   }
 
@@ -527,8 +527,8 @@ const comparisonMetrics = [
   }
 
   .comp-side {
-    background: var(--color-bg-base, #080e13);
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 15%));
+    background: var(--color-bg-base, #0b0d10);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     border-radius: var(--radius-md, 8px);
     padding: 1.25rem;
     display: flex;
@@ -541,17 +541,17 @@ const comparisonMetrics = [
     align-self: flex-start;
     padding: 0.2rem 0.6rem;
     border-radius: 4px;
-    background: rgba(142, 160, 173, 0.12);
+    background: rgb(255 255 255 / 8%);
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .comp-summary {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .chart-label {
@@ -559,8 +559,8 @@ const comparisonMetrics = [
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
     margin-bottom: 0.5rem;
   }
 
@@ -570,7 +570,7 @@ const comparisonMetrics = [
     gap: 0.75rem;
     height: 90px;
     padding: 0.5rem 0.5rem 0;
-    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 20%));
+    border-bottom: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .bar-col {
@@ -584,20 +584,20 @@ const comparisonMetrics = [
 
   .bar-fill {
     width: 100%;
-    border-radius: 3px 3px 0 0;
-    background: #38bdf8;
+    border-radius: 4px 3px 0 0;
+    background: var(--color-accent, #d46a5f);
     transition: height var(--motion-medium, 220ms ease-out);
   }
 
   .bar-fill--cable {
-    background: #e07267;
+    background: #e8857b;
   }
 
   .bar-legend {
     font-size: 0.625rem;
-    color: var(--color-text-tertiary, #5c7080);
+    color: var(--color-text-tertiary, #8a9099);
     margin-top: 0.35rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 
   .comp-meter {
@@ -610,12 +610,12 @@ const comparisonMetrics = [
     display: flex;
     justify-content: space-between;
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .meter-track {
     height: 8px;
-    background: rgba(142, 160, 173, 0.15);
+    background: rgb(255 255 255 / 8%);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -645,24 +645,24 @@ const comparisonMetrics = [
     gap: 0.5rem;
     align-items: center;
     font-size: 0.75rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .head-bar {
     height: 6px;
-    background: rgba(142, 160, 173, 0.15);
-    border-radius: 3px;
+    background: rgb(255 255 255 / 8%);
+    border-radius: 4px;
     overflow: hidden;
   }
 
   .head-bar__fill {
     height: 100%;
     background: #d46a5f;
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
   .head-bar__fill--synergist {
-    background: #8ea0ad;
+    background: #a1a6ae;
   }
 
   .comp-claim-box {
@@ -670,7 +670,7 @@ const comparisonMetrics = [
     padding: 0.6rem;
     background: rgba(45, 212, 191, 0.08);
     border: 1px solid rgba(45, 212, 191, 0.25);
-    border-radius: 6px;
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -678,15 +678,15 @@ const comparisonMetrics = [
 
   .comp-claim-tag {
     font-size: 0.625rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #2dd4bf;
+    color: var(--color-accent-text, #e8857b);
   }
 
   .comp-claim-link {
     font-size: 0.75rem;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     text-decoration: none;
     line-height: 1.35;
   }

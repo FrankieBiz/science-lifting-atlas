@@ -6,7 +6,7 @@ An evidence-first, static web atlas for resistance-training anatomy, exercise me
 static shell, command contract, license inventory, the Gate A 2D-authoritative
 anatomy decision, validated evidence schemas, and one reviewed evidence slice:
 pectoralis major, barbell flat bench press, and standing cable fly, with 23
-approved claims and 68 sources compiled into a deterministic evidence graph.
+approved claims and 67 sources compiled into a deterministic evidence graph.
 Those claims are not yet published; publication needs owner approval of an
 exact batch manifest.
 

@@ -137,20 +137,20 @@ const description =
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
+    color: #d46a5f;
   }
 
   .plate-number {
     font-weight: 600;
-    color: #2dd4bf;
+    color: var(--color-accent-text, #e8857b);
   }
 
   .plate-divider {
-    color: var(--color-border-subtle, rgb(142 160 173 / 25%));
+    color: var(--color-border-subtle, rgb(255 255 255 / 8%));
   }
 
   .page-title {
@@ -158,14 +158,14 @@ const description =
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 500;
     letter-spacing: -0.03em;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .page-desc {
     margin: 0;
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .section-header {
@@ -176,8 +176,8 @@ const description =
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6aafa3;
-    font-family: ui-monospace, monospace;
+    color: #d46a5f;
+    font-family: var(--font-mono);
     margin-bottom: 0.35rem;
   }
 
@@ -185,14 +185,14 @@ const description =
     margin: 0;
     font-size: 1.75rem;
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .table-wrapper {
     overflow-x: auto;
-    border: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    border-radius: var(--radius-lg, 14px);
-    background: var(--color-bg-surface, #0f1822);
+    border: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-bg-surface, #12151a);
   }
 
   .comparison-table {
@@ -205,14 +205,14 @@ const description =
   .comparison-table th,
   .comparison-table td {
     padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--color-border-subtle, rgb(142 160 173 / 12%));
+    border-bottom: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
     vertical-align: middle;
   }
 
   .comparison-table thead th {
-    background: var(--color-bg-base, #080e13);
-    color: var(--color-text-secondary, #8ea0ad);
-    font-family: ui-monospace, monospace;
+    background: var(--color-bg-base, #0b0d10);
+    color: var(--color-text-secondary, #a1a6ae);
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -220,24 +220,24 @@ const description =
 
   .comparison-table tbody th {
     font-weight: 500;
-    color: var(--color-text-primary, #e8e3d7);
-    background: rgba(8, 14, 19, 0.4);
+    color: var(--color-text-primary, #ecebe6);
+    background: rgba(11, 13, 16, 0.4);
     font-size: 0.8125rem;
   }
 
   .comparison-table td {
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
 
   .verdict-cell {
-    color: #2dd4bf !important;
+    color: var(--color-text-primary, #ecebe6) !important;
     font-weight: 500;
   }
 
   .comparison-table tbody tr:hover td,
   .comparison-table tbody tr:hover th {
-    background: var(--color-bg-elevated, #162230);
+    background: var(--color-bg-elevated, #181c23);
   }
 </style>

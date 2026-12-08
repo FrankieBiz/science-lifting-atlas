@@ -105,11 +105,11 @@ const { baseUrl = './', review = false } = Astro.props;
     text-transform: none;
     letter-spacing: normal;
     font-family: inherit;
-    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 18%));
-    background: var(--color-bg-base, #080e13);
+    border-top: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    background: var(--color-bg-base, #0b0d10);
     padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 4rem) 2rem;
     font-size: 0.8125rem;
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
   }
 
   .atlas-footer__inner {
@@ -130,7 +130,7 @@ const { baseUrl = './', review = false } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
     font-weight: 500;
   }
 
@@ -141,8 +141,8 @@ const { baseUrl = './', review = false } = Astro.props;
     place-items: center;
     border: 1px solid rgb(212 106 95 / 64%);
     border-radius: 50%;
-    color: #e8e3d7;
-    font-family: 'Iowan Old Style', Georgia, serif;
+    color: #ecebe6;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
   }
 
@@ -166,11 +166,11 @@ const { baseUrl = './', review = false } = Astro.props;
   }
 
   .atlas-footer__heading {
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .atlas-footer__col ul {
@@ -183,13 +183,13 @@ const { baseUrl = './', review = false } = Astro.props;
   }
 
   .atlas-footer__col a {
-    color: var(--color-text-secondary, #8ea0ad);
+    color: var(--color-text-secondary, #a1a6ae);
     text-decoration: none;
     transition: color var(--motion-fast, 120ms ease-out);
   }
 
   .atlas-footer__col a:hover {
-    color: var(--color-text-primary, #e8e3d7);
+    color: var(--color-text-primary, #ecebe6);
   }
 
   .status-indicator {
@@ -198,7 +198,7 @@ const { baseUrl = './', review = false } = Astro.props;
     gap: 0.45rem;
     font-size: 0.75rem;
     color: var(--color-certainty-established, #2dd4bf);
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 
   .status-indicator__dot {
@@ -206,13 +206,12 @@ const { baseUrl = './', review = false } = Astro.props;
     height: 6px;
     border-radius: 50%;
     background: var(--color-certainty-established, #2dd4bf);
-    box-shadow: 0 0 8px var(--color-certainty-established, #2dd4bf);
   }
 
   .atlas-footer__meta {
     margin: 0.5rem 0 0;
     font-size: 0.75rem;
-    color: var(--color-text-tertiary, #5c7080);
+    color: var(--color-text-tertiary, #8a9099);
     line-height: 1.4;
   }
 
@@ -223,11 +222,11 @@ const { baseUrl = './', review = false } = Astro.props;
     max-width: 90rem;
     margin: 0 auto;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--color-border-subtle, rgb(142 160 173 / 12%));
-    font-family: ui-monospace, monospace;
+    border-top: 1px solid var(--color-border-subtle, rgb(255 255 255 / 8%));
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
-    color: var(--color-text-tertiary, #5c7080);
+    color: var(--color-text-tertiary, #8a9099);
   }
 
   .atlas-footer__bullet {
