@@ -6,31 +6,42 @@ A high-density, museum-grade scientific atlas for serious resistance training. I
 
 ### 1. Palette & Surface Tokens
 
-| Token                           | Hex / Value                 | Semantic Role                                       |
-| ------------------------------- | --------------------------- | --------------------------------------------------- |
-| `--color-bg-base`               | `#080e13`                   | Deep slate canvas background                        |
-| `--color-bg-surface`            | `#0f1822`                   | Blue-charcoal primary card/surface                  |
-| `--color-bg-elevated`           | `#162230`                   | Elevated hover, modal, and drawer panels            |
-| `--color-bg-overlay`            | `rgba(8, 14, 19, 0.85)`     | Modal backdrop blur surface                         |
-| `--color-border-subtle`         | `rgba(142, 160, 173, 0.15)` | Hairline dividers and quiet component frames        |
-| `--color-border-strong`         | `rgba(142, 160, 173, 0.35)` | Active borders and focus rings                      |
-| `--color-text-primary`          | `#e8e3d7`                   | Cool off-white body and headline text               |
-| `--color-text-secondary`        | `#8ea0ad`                   | Desaturated blue-gray captions and labels           |
-| `--color-text-tertiary`         | `#5c7080`                   | Muted slate auxiliary locators                      |
-| `--color-accent-muscle`         | `#d46a5f`                   | Carmine/coral anatomical muscle fibers              |
-| `--color-accent-muscle-glow`    | `rgba(212, 106, 95, 0.25)`  | Muscle selection glow                               |
-| `--color-certainty-established` | `#2dd4bf`                   | Teal for established descriptive facts              |
-| `--color-certainty-high`        | `#38bdf8`                   | Sky blue for high-certainty evidence                |
-| `--color-certainty-moderate`    | `#f59e0b`                   | Ochre/amber for moderate-certainty claims           |
-| `--color-certainty-low`         | `#a78bfa`                   | Muted violet for low/preliminary evidence           |
-| `--color-danger`                | `#ef4444`                   | Red for explicit retractions or severe injury risks |
+One palette, shared by every page and the body explorer. Stepped neutral
+charcoal surfaces; one coral accent; semantic colours only on compact evidence
+tags. Depth comes from 1 px borders, not shadows.
+
+| Token                           | Hex / Value                  | Semantic Role                                                        |
+| ------------------------------- | ---------------------------- | -------------------------------------------------------------------- |
+| `--color-bg-base`               | `#0b0d10`                    | Page canvas                                                          |
+| `--color-bg-surface`            | `#12151a`                    | Cards, controls, panels                                              |
+| `--color-bg-elevated`           | `#181c23`                    | Hover, modal, drawer surfaces                                        |
+| `--color-bg-overlay`            | `rgba(11, 13, 16, 0.85)`     | Modal backdrop                                                       |
+| `--color-border-subtle`         | `rgba(255, 255, 255, 0.08)`  | 1 px borders and dividers                                            |
+| `--color-border-strong`         | `rgba(255, 255, 255, 0.16)`  | Hover and active borders                                             |
+| `--color-text-primary`          | `#ecebe6`                    | Body and headings (15.2:1 on surface)                                |
+| `--color-text-secondary`        | `#a1a6ae`                    | Captions and labels (7.5:1 on surface)                               |
+| `--color-text-tertiary`         | `#8a9099`                    | Locators and auxiliary text (5.7:1 on surface)                       |
+| `--color-accent`                | `#d46a5f`                    | The one accent: primary actions, focus rings, key indicators (5.3:1) |
+| `--color-accent-text`           | `#e8857b`                    | Accent as small text or link (7.0:1 on surface)                      |
+| `--color-on-accent`             | `#0b0d10`                    | Text on an accent fill (5.6:1)                                       |
+| `--color-certainty-established` | `#2dd4bf`                    | Evidence tags only: established descriptive fact                     |
+| `--color-certainty-high`        | `#38bdf8`                    | Evidence tags only: high certainty                                   |
+| `--color-certainty-moderate`    | `#f59e0b`                    | Evidence tags only: moderate certainty, owner-review banner          |
+| `--color-certainty-low`         | `#a78bfa`                    | Evidence tags only: low or preliminary                               |
+| `--color-danger`                | `#ef4444`                    | Evidence tags only: retractions, severe risk                         |
+| `--shadow-float`                | `0 4px 12px rgba(0,0,0,.08)` | Floating layers only (modal, popover, sheet)                         |
+
+The accent is `#d46a5f` (muted coral): it is the muscle-fibre colour the atlas
+already used, so the anatomy and the interface share one hue. It clears AA as
+text on every surface step, and dark text on an accent fill clears AA too.
 
 ### 2. Typography
 
-- **Interface & Body:** `Inter, ui-sans-serif, system-ui, -apple-system, sans-serif`
-- **Plate Accents & Numbers:** `'Iowan Old Style', Georgia, serif`
-- **Monospace & Locators:** `ui-monospace, 'SFMono-Regular', Consolas, monospace`
-- **Data / Stats:** `font-variant-numeric: tabular-nums;`
+- **Interface & body:** `Inter, ui-sans-serif, system-ui, -apple-system, sans-serif` (`--font-sans`). No serif.
+- **Monospace:** `ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Consolas, monospace` (`--font-mono`) for IDs, DOIs, locators and metrics.
+- **Numbers:** `font-variant-numeric: tabular-nums` on metrics, tables and definition lists.
+- **Tracking:** negative letter-spacing only on headings of 24 px and above.
+- **Emphasis:** weight or colour, never italics.
 
 ### 3. Spacing Scale
 
@@ -45,10 +56,17 @@ A high-density, museum-grade scientific atlas for serious resistance training. I
 
 ### 4. Radius Tokens
 
-- `--radius-sm`: `4px` (tags, small badges)
-- `--radius-md`: `8px` (buttons, input fields, cards)
-- `--radius-lg`: `14px` (major interactive stage plates, modals)
-- `--radius-full`: `9999px` (pills, circular indicators)
+- `--radius-sm`: `4px` (badges, kbd, tags)
+- `--radius-md`: `8px` (inputs, buttons, cards)
+- `--radius-lg`: `12px` (modals and sheets)
+- `--radius-full`: `9999px` (toggle pills only)
+
+### 4a. Interactive States
+
+Every interactive element has: hover (border or surface step), `:focus-visible`
+(2 px `--color-accent` ring, 2 px offset), active (`scale: 0.98`, off under
+reduced motion), and disabled (50 % opacity, `not-allowed`). Data views carry
+loading (`aria-busy`), empty and error states.
 
 ### 5. Motion Tokens
 
@@ -72,16 +90,19 @@ Apple-like restraint, one accent. It deliberately drops the navy surfaces,
 the cyan/teal certainty colours (no certainty data appears here), glows and
 glass. Tokens live in `src/features/body-explorer/explorer.css` (`--bx-*`).
 
-| Token                       | Value                                  | Role                                        |
-| --------------------------- | -------------------------------------- | ------------------------------------------- |
-| `--bx-bg-top/mid/bottom`    | `#1f2023` / `#141517` / `#0b0c0d`      | Neutral charcoal cyclorama (radial)         |
-| `--bx-surface`              | `#1a1b1e`                              | Solid control and sheet surface             |
-| `--bx-surface-raised`       | `#25272b`                              | Selected/hovered control                    |
-| `--bx-hairline` / `-strong` | `rgb(255 255 255 / 9%)` / `16%`        | 1 px borders                                |
-| `--bx-text` / `-2` / `-3`   | `#f2f0ec` / `#a8a7a3` / `#93918d` (AA) | Primary, secondary, tertiary text           |
-| `--bx-accent`               | `#d9673f`                              | The one accent: selection, pressed chip     |
-| `--bx-accent-text`          | `#f0a184`                              | Accent on text (AA on surfaces), focus ring |
-| Tour highlight dot          | `#c9573f`                              | Same hue as the selected-muscle tint in 3D  |
+The explorer now uses the shared palette (see section 1): `--bx-*` tokens
+alias the same values.
+
+| Token                       | Value                                  | Role                                    |
+| --------------------------- | -------------------------------------- | --------------------------------------- |
+| `--bx-bg-top/mid/bottom`    | `#181c23` / `#0b0d10` / `#0b0d10`      | Charcoal cyclorama (radial)             |
+| `--bx-surface`              | `#12151a`                              | Solid control and sheet surface         |
+| `--bx-surface-raised`       | `#1f242c`                              | Selected/hovered control                |
+| `--bx-hairline` / `-strong` | `rgb(255 255 255 / 8%)` / `16%`        | 1 px borders                            |
+| `--bx-text` / `-2` / `-3`   | `#ecebe6` / `#a1a6ae` / `#8a9099` (AA) | Primary, secondary, tertiary text       |
+| `--bx-accent`               | `#d46a5f`                              | The one accent: selection, pressed chip |
+| `--bx-accent-text`          | `#e8857b`                              | Accent on text (AA on surfaces)         |
+| `--bx-focus`                | `#d46a5f`                              | 2 px focus ring                         |
 
 - **Type:** the platform UI face (`-apple-system`, SF Pro on Apple devices, then
   Inter/system-ui). Sizes 12 / 13 / 15 / 17 / 26 px; display tracking −0.03em.
@@ -89,8 +110,8 @@ glass. Tokens live in `src/features/body-explorer/explorer.css` (`--bx-*`).
   a projector: title `clamp(36px, 4.4vw, 144px)`, muscle names
   `clamp(16px, 1.4vw, 44px)`, meta `clamp(13px, 1.05vw, 32px)` (84 / 27 / 20 px
   at 1920 wide).
-- **Spacing:** 4 / 8 / 12 / 16 / 24 / 32 px. **Radius:** 12 px controls, 20 px
-  sheets and dialogs, full pills.
+- **Spacing:** 4 / 8 / 12 / 16 / 24 / 32 px. **Radius:** 8 px controls, 12 px
+  sheets and dialogs, full pills for toggle chips.
 - **Motion:** fast 120 ms (press, hover), medium 220 ms (sheet, dialog,
   chrome hiding in the tour), slow 320 ms (poster-to-canvas cross-fade, tour
   progress). Entrances ease-out `cubic-bezier(0.2, 0.8, 0.2, 1)`; in-place
