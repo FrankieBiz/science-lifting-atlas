@@ -13,3 +13,5 @@ reviews/releases/SBLA-006-r1.md
 reviews/releases/SBLA-006-r2.md
 # Immutable raw Blender measurement manifests; formatting would change their run hashes.
 docs/licenses/measurements/bodyparts3d-feasibility-run-*.json
+# Generated Graphify index; graphify rewrites it on every run.
+graphify-out/
