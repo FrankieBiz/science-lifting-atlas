@@ -948,8 +948,8 @@
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 12px,
-    #000 calc(100% - 28px),
+    var(--bx-bg-mid) 12px,
+    var(--bx-bg-mid) calc(100% - 28px),
     transparent 100%
   );
   padding: var(--bx-space-2);
@@ -1446,19 +1446,11 @@
   opacity: 0;
 }
 
-.bx[data-tour='on'][data-tour-idle='true'] {
-  cursor: none;
-}
-
-.bx[data-tour='on'][data-tour-idle='true'] .bx-canvas {
-  cursor: none !important;
-}
-
 .bx-blackout {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: #000;
+  background: var(--bx-bg-mid);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

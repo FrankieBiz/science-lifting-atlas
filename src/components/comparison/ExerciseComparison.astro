@@ -1,6 +1,7 @@
 ---
 import { claimHref } from '../../lib/presentation/claim-pages';
 import { loadClaimPages } from '../../lib/presentation/load-claim-pages';
+import Percent from './Percent.astro';
 interface Props {
   baseUrl?: string;
 }
@@ -185,7 +186,9 @@ const comparisonMetrics = [
                   <div class="chart-bars">
                     {m.benchPress.curve.map((v, i) => (
                       <div class="bar-col">
-                        <div class="bar-fill" style={`height: ${v}%`} />
+                        <Percent value={v} axis="height">
+                          <div class="bar-fill" />
+                        </Percent>
                         <span class="bar-legend">
                           {['Chest', 'Mid', 'Lockout', 'Top'][i]}
                         </span>
@@ -202,10 +205,9 @@ const comparisonMetrics = [
                     <strong>{m.benchPress.metricPercent}% (High)</strong>
                   </div>
                   <div class="meter-track">
-                    <div
-                      class="meter-fill meter-fill--high"
-                      style={`width: ${m.benchPress.metricPercent}%`}
-                    />
+                    <Percent value={m.benchPress.metricPercent} axis="width">
+                      <div class="meter-fill meter-fill--high" />
+                    </Percent>
                   </div>
                 </div>
               )}
@@ -216,28 +218,31 @@ const comparisonMetrics = [
                   <div class="head-row">
                     <span>Sternocostal Pec:</span>
                     <div class="head-bar">
-                      <div
-                        class="head-bar__fill"
-                        style={`width: ${m.benchPress.heads.sternocostal}%`}
-                      />
+                      <Percent
+                        value={m.benchPress.heads.sternocostal}
+                        axis="width"
+                      >
+                        <div class="head-bar__fill" />
+                      </Percent>
                     </div>
                   </div>
                   <div class="head-row">
                     <span>Clavicular Pec:</span>
                     <div class="head-bar">
-                      <div
-                        class="head-bar__fill"
-                        style={`width: ${m.benchPress.heads.clavicular}%`}
-                      />
+                      <Percent
+                        value={m.benchPress.heads.clavicular}
+                        axis="width"
+                      >
+                        <div class="head-bar__fill" />
+                      </Percent>
                     </div>
                   </div>
                   <div class="head-row">
                     <span>Triceps Brachii:</span>
                     <div class="head-bar">
-                      <div
-                        class="head-bar__fill head-bar__fill--synergist"
-                        style={`width: ${m.benchPress.heads.triceps}%`}
-                      />
+                      <Percent value={m.benchPress.heads.triceps} axis="width">
+                        <div class="head-bar__fill head-bar__fill--synergist" />
+                      </Percent>
                     </div>
                   </div>
                 </div>
@@ -267,10 +272,9 @@ const comparisonMetrics = [
                   <div class="chart-bars">
                     {m.cableFly.curve.map((v, i) => (
                       <div class="bar-col">
-                        <div
-                          class="bar-fill bar-fill--cable"
-                          style={`height: ${v}%`}
-                        />
+                        <Percent value={v} axis="height">
+                          <div class="bar-fill bar-fill--cable" />
+                        </Percent>
                         <span class="bar-legend">
                           {['Stretch', 'Mid', 'Peak', 'Touch'][i]}
                         </span>
@@ -287,10 +291,9 @@ const comparisonMetrics = [
                     <strong>{m.cableFly.metricPercent}% (Isolated)</strong>
                   </div>
                   <div class="meter-track">
-                    <div
-                      class="meter-fill meter-fill--low"
-                      style={`width: ${m.cableFly.metricPercent}%`}
-                    />
+                    <Percent value={m.cableFly.metricPercent} axis="width">
+                      <div class="meter-fill meter-fill--low" />
+                    </Percent>
                   </div>
                 </div>
               )}
@@ -301,28 +304,28 @@ const comparisonMetrics = [
                   <div class="head-row">
                     <span>Sternocostal Pec:</span>
                     <div class="head-bar">
-                      <div
-                        class="head-bar__fill"
-                        style={`width: ${m.cableFly.heads.sternocostal}%`}
-                      />
+                      <Percent
+                        value={m.cableFly.heads.sternocostal}
+                        axis="width"
+                      >
+                        <div class="head-bar__fill" />
+                      </Percent>
                     </div>
                   </div>
                   <div class="head-row">
                     <span>Clavicular Pec:</span>
                     <div class="head-bar">
-                      <div
-                        class="head-bar__fill"
-                        style={`width: ${m.cableFly.heads.clavicular}%`}
-                      />
+                      <Percent value={m.cableFly.heads.clavicular} axis="width">
+                        <div class="head-bar__fill" />
+                      </Percent>
                     </div>
                   </div>
                   <div class="head-row">
                     <span>Triceps Brachii:</span>
                     <div class="head-bar">
-                      <div
-                        class="head-bar__fill head-bar__fill--synergist"
-                        style={`width: ${m.cableFly.heads.triceps}%`}
-                      />
+                      <Percent value={m.cableFly.heads.triceps} axis="width">
+                        <div class="head-bar__fill head-bar__fill--synergist" />
+                      </Percent>
                     </div>
                   </div>
                 </div>
