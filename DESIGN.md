@@ -37,7 +37,7 @@ text on every surface step, and dark text on an accent fill clears AA too.
 
 ### 2. Typography
 
-- **Interface & body:** `Inter, ui-sans-serif, system-ui, -apple-system, sans-serif` (`--font-sans`). No serif.
+- **Interface & body:** Inter is the atlas font. Stack (`--font-sans`): `Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`. Inter is not shipped as a web font, so a device without it installed falls back down this stack. No serif.
 - **Monospace:** `ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Consolas, monospace` (`--font-mono`) for IDs, DOIs, locators and metrics.
 - **Numbers:** `font-variant-numeric: tabular-nums` on metrics, tables and definition lists.
 - **Tracking:** negative letter-spacing only on headings of 24 px and above.
@@ -104,8 +104,10 @@ alias the same values.
 | `--bx-accent-text`          | `#e8857b`                              | Accent on text (AA on surfaces)         |
 | `--bx-focus`                | `#d46a5f`                              | 2 px focus ring                         |
 
-- **Type:** the platform UI face (`-apple-system`, SF Pro on Apple devices, then
-  Inter/system-ui). Sizes 12 / 13 / 15 / 17 / 26 px; display tracking −0.03em.
+- **Type:** the platform UI face first, then Inter. `--bx-font` is
+  `-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, ui-sans-serif, system-ui, 'Segoe UI', sans-serif`;
+  `--bx-font-display` is the same stack with `'SF Pro Display'` in place of
+  `'SF Pro Text'`. Sizes 12 / 13 / 15 / 17 / 26 px; display tracking −0.03em.
   **Presentation scale (guided tour):** fluid with the viewport so it reads on
   a projector: title `clamp(36px, 4.4vw, 144px)`, muscle names
   `clamp(16px, 1.4vw, 44px)`, meta `clamp(13px, 1.05vw, 32px)` (84 / 27 / 20 px
