@@ -1179,7 +1179,7 @@ const claimLinks = Object.fromEntries(
 
   .anatomy-interactive.selected {
     filter: drop-shadow(0 0 14px rgba(212, 106, 95, 1));
-    stroke: #ffffff !important;
+    stroke: var(--color-text-primary, #ecebe6) !important;
     stroke-width: 2.5px !important;
   }
 
@@ -1189,7 +1189,7 @@ const claimLinks = Object.fromEntries(
 
   .bone.selected {
     filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
-    stroke: #ffffff !important;
+    stroke: var(--color-text-primary, #ecebe6) !important;
   }
 
   .viewport-3d-wrapper {
@@ -1393,7 +1393,7 @@ const claimLinks = Object.fromEntries(
   .inspector-action-btn:hover {
     background: rgb(212 106 95 / 20%);
     border-color: #d46a5f;
-    color: #ffffff;
+    color: var(--color-text-primary, #ecebe6);
   }
 
   @media (max-width: 60rem) {

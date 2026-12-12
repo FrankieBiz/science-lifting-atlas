@@ -210,3 +210,27 @@ runtime, not the default.
 Never publish an unsupported scientific claim, unlicensed media, or a production
 evidence record that has not passed its gate. Never paste secrets, Git
 credentials, private keys, or deployment tokens into a chat service.
+
+## Model routing and dispatch
+
+The canonical source for this section is the owner's global instructions file,
+`~/.config/agents/AGENTS.md`. The routing bullet and the automatic skill
+dispatch rules below were copied from it on 2026-12-12. Change them there,
+then copy them here again. Everything earlier in this file still binds. Here,
+"Codex" means the Codex CLI tool, not the repository's Codex role. In the
+copied rules, "the rule above" and "the Orca section" refer to sections of the
+global file.
+
+### Routing (copied)
+
+- Keep installed, working model selections unless the task or user calls for a change. Verify provider model IDs, installed CLI flags, effort support, account availability, and hardware before changing configuration; do not hard-code date-sensitive pricing or model rankings into global rules. OpenCode's configured default is the free `opencode/deepseek-v4.1-flash-free`; its paid first-party `deepseek` provider is disabled, and paid models require explicit user approval. The owner approved OpenCode Go (`opencode-go/deepseek-v4.1-flash`, paid) for bulk work on 2026-12-12. Delegation routing (owner, 2026-12-12): bulk delegation defaults to `opencode-go/deepseek-v4.1-flash`, and scratch runs use `opencode/deepseek-v4.1-flash-free`. GPT work goes through Codex with Fast mode off: `gpt-6.3-astra` for architecture, UI redesign and reviews, and `gpt-6.2-sol` for small follow-up edits. Gemini work uses `gemini-4-hydrogen` at high or medium effort through Orca's `antigravity` agent, because this Orca build has no `gemini` agent and no local Gemini CLI. Unverified: the model ID comes from third-party sources, and student trial access to Hydrogen is reported unavailable. The provider is enabled in `opencode.json`, but the default stays on the free model, so select the paid one explicitly with `--model`.
+
+### Automatic skill dispatch rules (copied)
+
+These rules apply without a user prompt. Check each one against the task before acting. If a named skill or tool is missing, say so once and continue without it.
+
+- Missing repo baseline: before writing code in a git repository that lacks `DESIGN.md`, `PRODUCT.md` or `graphify-out/`, run `repo-anti-slop-bootstrap` first. It applies only to code work in the repository the task is about. It creates the missing files and leaves them uncommitted. It adds no hooks or workflows. This is the one exception to the rule above against installing repository hooks or workflows automatically.
+- Exploration before grep: when `graphify-out/graph.json` exists, run `graphify query "<question>"`, `graphify path "A" "B"` or `graphify explain "X"` before any broad `grep`, `rg` or `find`. Use `rg` or `find` for a known file or an exact string, and whenever no graph exists.
+- Frontend, UI, CSS and extension views: before writing UI code, load `impeccable` for design direction and `vercel-react-best-practices` for React code. Load `web-design-guidelines` for review. Use `design-taste-frontend` for a new page, landing page or redesign. It has no dense-table mode, so use `impeccable` for admin tables. Before finishing, run `scripts/ui-slop-gate.sh` if the repository has it, and run `agent-browser` at 1440, 768 and 390 px wide when the app can run. Report the screenshots, or say why they were not taken.
+- Fan-out: when splitting work across sub-workers, load `orchestration` and `orca-cli`. Resolve the Orca command in the order given in the Orca section. Run at most 3 to 4 workers at once on this 30 GB Fedora machine. A dispatched worker does not fan out.
+- Backend, test and other non-UI workers: for a worktree that changes no UI files, merge `skillOverrides` and `env` from `~/.claude/settings.non-ui.template.json` into that worktree's `.claude/settings.local.json` before starting. Exclude that file from git with `.git/info/exclude` and do not commit it. This turns off the UI skills and sets `IMPECCABLE_HOOK_DISABLED=1`, which skips the Impeccable hooks.

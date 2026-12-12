@@ -1,0 +1,29 @@
+---
+/**
+ * Sizes the bar or meter fill inside it to a percentage of its track, so the
+ * size is set in CSS rather than in an inline style attribute. The wrapper has
+ * no box of its own, so the fill's layout is unchanged.
+ */
+interface Props {
+  value: number;
+  axis: 'width' | 'height';
+}
+
+const { value, axis } = Astro.props;
+---
+
+<div class:list={['percent', `percent--${axis}`]}><slot /></div>
+
+<style define:vars={{ percent: `${value}%` }}>
+  .percent {
+    display: contents;
+  }
+
+  .percent--width > :global(*) {
+    width: var(--percent);
+  }
+
+  .percent--height > :global(*) {
+    height: var(--percent);
+  }
+</style>
