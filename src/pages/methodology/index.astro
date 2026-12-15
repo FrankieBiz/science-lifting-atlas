@@ -21,8 +21,9 @@ const description =
       </div>
       <h1 class="page-title">{title}</h1>
       <p class="page-desc">
-        How claims are formulated, audited for citation entailment, rated for
-        certainty, and continuously monitored against retractions.
+        How claims are formulated, audited for citation entailment and rated for
+        certainty, and how their sources are checked for retractions. Retraction
+        checks are not yet automated.
       </p>
     </header>
 
@@ -205,7 +206,9 @@ const description =
             Policy requires a monthly retraction and correction check of every
             source against Crossref and Retraction Watch data. Each source
             records its next check date, and the build fails closed when any
-            check is overdue.
+            check is overdue. The check itself is not yet automated: it is run
+            by hand, and the monthly scheduled job only checks the recorded
+            dates.
           </p>
         </div>
         <div class="mon-card">

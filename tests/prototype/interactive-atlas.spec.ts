@@ -108,7 +108,7 @@ test.describe('Interactive Atlas Journey', () => {
     // 6. Test Bibliography and Study Detail Page
     await page.goto('/sources/');
     await expect(
-      page.getByRole('heading', { name: 'Peer-Reviewed Bibliography' }),
+      page.getByRole('heading', { name: 'Sources', exact: true }),
     ).toBeVisible();
     const sourceCard = page.locator('.source-card').first();
     await expect(sourceCard).toBeVisible();

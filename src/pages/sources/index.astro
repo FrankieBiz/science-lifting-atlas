@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const title = 'Peer-Reviewed Sources';
+const title = 'Sources';
 const description =
-  'Complete bibliography of 68 authoritative peer-reviewed studies, clinical meta-analyses, and cadaveric anatomical investigations.';
+  'Every source the atlas cites: research studies alongside textbooks and anatomy references.';
 
 const sourcesEntries = await getCollection('sources');
 const sources = sourcesEntries
@@ -32,13 +32,13 @@ const typeCounts = sources.reduce(
       <div class="plate-eyebrow">
         <span class="plate-number">Evidence Repository</span>
         <span class="plate-divider" aria-hidden="true">·</span>
-        <span>Crossref & PubMed Monitored</span>
+        <span>Research, textbooks & anatomy references</span>
       </div>
-      <h1 class="page-title">Peer-Reviewed Bibliography</h1>
+      <h1 class="page-title">Sources</h1>
       <p class="page-desc">
-        All {sources.length} studies supporting the Science-Based Lifting Atlas. Every
-        source is monitored for corrections, errata, and retractions via Crossref
-        and Retraction Watch feeds.
+        All {sources.length} sources cited by the Science-Based Lifting Atlas. They
+        include textbooks and anatomy references alongside research studies. Retraction
+        checks are not yet automated; they are run by hand.
       </p>
     </header>
 
